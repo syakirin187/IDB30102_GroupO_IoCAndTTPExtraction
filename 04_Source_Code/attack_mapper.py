@@ -185,6 +185,26 @@ def default_threshold_for(verifier: str) -> float:
     return 0.35
 
 
+def resolve_operating_point(verifier: str, anchor_count: int) -> Tuple[float, float, str]:
+    """Automatic, benchmark-blind operating-point selector driven ONLY by input text.
+
+    Inspects `anchor_count` (explicit MITRE ATT&CK `Txxxx` citations detected in the
+    document itself) — zero knowledge of benchmark vs. production mode:
+      - `anchor_count > 0`  -> `"anchor_complement"` (high-precision complement)
+      - `anchor_count == 0` -> `"prose_inference"` (unlabelled narrative prose)
+    """
+    has_anchors = anchor_count > 0
+    if verifier == "minilm":
+        return (0.65, 0.65, "anchor_complement") if has_anchors else (0.50, 0.48, "prose_inference")
+    if verifier == "attack_bert":
+        return (0.82, 0.82, "anchor_complement") if has_anchors else (0.72, 0.68, "prose_inference")
+    if verifier == "rerank":
+        return (0.62, 0.50, "anchor_complement" if has_anchors else "prose_inference")
+    if verifier == "hybrid_llm":
+        return (0.65, 0.50, "anchor_complement" if has_anchors else "prose_inference")
+    return (0.35, 0.25, "anchor_complement") if has_anchors else (0.32, 0.22, "prose_inference")
+
+
 def verify_hybrid_llm_selections(
     parsed: Optional[Dict[str, Any]],
     shortlist_by_id: Dict[str, MappedTTP],
@@ -484,6 +504,7 @@ class AttackMapper:
         self._openrouter_api_key = openrouter_api_key
         self._llm_cache_dir = Path(llm_cache_dir) if llm_cache_dir else DEFAULT_LLM_CACHE_DIR
         self.last_llm_meta: Dict[str, object] = {}
+        self.last_regime: str = "anchor_complement"
 
         # Stage 2A: BM25Okapi lexical retrieval index (enriched with STIX `uses` procedures)
         self._tokenized_corpus = [_tokenize(t.search_text) for t in self.techniques]
@@ -928,8 +949,10 @@ class AttackMapper:
         review_floor: float = 0.15,
         min_cosine: Optional[float] = None,
     ) -> Tuple[List[MappedTTP], List[MappedTTP]]:
-        eff_thr = default_threshold_for(self.verifier) if threshold is None else threshold
-        eff_min_cos = default_min_cosine_for(self.verifier) if min_cosine is None else min_cosine
+        auto_thr, auto_cos, regime = resolve_operating_point(self.verifier, len(explicit_map))
+        self.last_regime = regime
+        eff_thr = auto_thr if threshold is None else threshold
+        eff_min_cos = auto_cos if min_cosine is None else min_cosine
         best_verified: Dict[str, MappedTTP] = dict(explicit_map)
         best_flagged: Dict[str, MappedTTP] = {}
 
@@ -1058,8 +1081,9 @@ class AttackMapper:
             '{"verified_ttps": [{"attack_id": "T1486", "sentence_idx": 12, "reason": "short evidence rationale"}]}'
         )
 
-        is_blind = "#blind" in str(doc.source_path)
-        tag = "mode_d_blind" if is_blind else "mode_d_std"
+        has_anchors = len(explicit_map) > 0
+        self.last_regime = "anchor_complement" if has_anchors else "prose_inference"
+        tag = "mode_d_std" if has_anchors else "mode_d_blind"
         cp = make_cache_path(tag, doc.doc_id, prompt, model=PRIMARY_FREE_MODEL, cache_dir=self._llm_cache_dir)
         resp = call_openrouter_free(
             messages=[
@@ -1077,8 +1101,9 @@ class AttackMapper:
 
         if resp["status"] in {"skipped", "error"}:
             self.last_llm_meta = {"status": resp["status"], "reason": resp.get("reason", ""), "hallucinations_rejected": 0}
-            # Clean fallback to offline ATTACK-BERT thresholded output
-            return self.apply_thresholds(explicit_map, implicit_candidates, threshold=0.65 if is_blind else 0.82, min_cosine=0.65 if is_blind else 0.82)
+            # Clean fallback to offline ATTACK-BERT using automatic anchor-count regime
+            fb_thr, fb_cos, _ = resolve_operating_point("attack_bert", len(explicit_map))
+            return self.apply_thresholds(explicit_map, implicit_candidates, threshold=fb_thr, min_cosine=fb_cos)
 
         parsed = extract_json_from_llm_text(resp.get("content", ""))
         accepted_list, rejected_n = verify_hybrid_llm_selections(
@@ -1148,6 +1173,7 @@ __all__ = [
     "resolve_kb_path",
     "default_min_cosine_for",
     "default_threshold_for",
+    "resolve_operating_point",
     "verify_hybrid_llm_selections",
     "redact_attack_markers",
     "load_advisory_blind",

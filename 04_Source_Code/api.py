@@ -25,8 +25,8 @@ from ingest import load_advisory, load_advisory_blind, load_pdf_bytes, load_raw_
 from misp_filter import BenignIoCFilter
 
 api_app = FastAPI(
-    title="CTI-Verify v4.2 API",
-    version="4.2.0",
+    title="CTI-Verify v4.3 API",
+    version="4.3.0",
     description=(
         "Offline CPU-only Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping "
         "(ATTACK-BERT + SecureBERT 2.0), Optional Mode D Nemotron Verifier, STIX 2.1, YARA-X & pySigma API (IDB30102 Group O)."
@@ -73,7 +73,7 @@ def health_check() -> Dict[str, Any]:
 
     return {
         "status": "ok",
-        "version": "4.2.0",
+        "version": "4.3.0",
         "mode": "Mode C (Offline CPU Default)",
         "attack_techniques_loaded": len(mapper.techniques),
         "attack_procedures_loaded": mapper.procedure_count,

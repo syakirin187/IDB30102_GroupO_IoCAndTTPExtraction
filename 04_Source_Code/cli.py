@@ -38,7 +38,7 @@ if str(_THIS_DIR) not in sys.path:
 from attack_mapper import AttackMapper
 from baselines import run_llm_baseline
 from correlator import correlate_bundles
-from evaluate import evaluate_corpus
+from evaluate import evaluate_corpus, evaluate_holdout
 from explainer import render_html_report
 from exporters import (
     build_stix_graph,
@@ -91,19 +91,12 @@ def run_pipeline_on_doc(
         enable_lolrmm_recovery=enable_lolrmm_recovery,
     )
 
-    # Stage 2A & 2B
-    eff_thr = ttp_threshold
-    eff_cos = min_cosine
-    if blind_mode and mapper.verifier == "attack_bert":
-        if eff_thr is None:
-            eff_thr = 0.72
-        if eff_cos is None:
-            eff_cos = 0.68
+    # Stage 2A & 2B (automatic anchor-count regime inside AttackMapper; zero peeking)
     verified_ttps, flagged_ttps = mapper.map_document(
         doc,
         top_k=top_k,
-        threshold=eff_thr,
-        min_cosine=eff_cos,
+        threshold=ttp_threshold,
+        min_cosine=min_cosine,
     )
 
     # Stage 4: STIX 2.1 Bundle + Mandatory stix2-validator Gate
@@ -305,7 +298,7 @@ def process_advisory(
 
 
 def _render_batch_table(results: List[Dict[str, Any]]) -> None:
-    table = Table(title="CTI-Verify v4.2 Pipeline Summary (Mode C Default / Optional Mode D)", show_lines=False)
+    table = Table(title="CTI-Verify v4.3 Pipeline Summary (Mode C Default / Optional Mode D)", show_lines=False)
     table.add_column("Advisory", style="bold cyan")
     table.add_column("IoCs", justify="right")
     table.add_column("Filt.", justify="right", style="yellow")
@@ -421,7 +414,7 @@ def cmd_eval(
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
     verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | hybrid_llm | llm"),
-    ttp_threshold: float = typer.Option(0.35, "--ttp-threshold"),
+    ttp_threshold: Optional[float] = typer.Option(None, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
     top_k: int = typer.Option(3, "--top-k"),
     soft_flag_shared_infra: bool = typer.Option(True, "--soft-flag-shared-infra/--hard-drop-shared-infra"),
@@ -429,7 +422,40 @@ def cmd_eval(
     ablation: bool = typer.Option(False, "--ablation"),
     blind: bool = typer.Option(False, "--blind", help="Also run Blind-Prose benchmark (zero ATT&CK IDs/tables)."),
     llm_baseline: bool = typer.Option(False, "--llm-baseline"),
+    holdout: bool = typer.Option(False, "--holdout", help="Run zero-touch evaluation on unseen CISA + non-CISA holdout sets."),
 ) -> None:
+    if holdout:
+        with console.status("[bold cyan]Running ZERO-TOUCH frozen holdout evaluation (CISA + Non-CISA)...[/bold cyan]"):
+            hs = evaluate_holdout(
+                holdout_cisa_dir=_REPO_ROOT / "05_Data_or_Sample_Input" / "holdout_advisories",
+                holdout_non_cisa_dir=_REPO_ROOT / "05_Data_or_Sample_Input" / "holdout_non_cisa",
+                output_dir=output_dir,
+                kb_path=kb_path,
+                run_llm=True,
+                top_k=top_k,
+            )
+        t_hc = Table(title=f"Unseen CISA Holdout — Standard ({hs['cisa_holdout_count']} advisories, FROZEN engine)")
+        for col in ("System", "IoC P", "IoC F1", "Strict F1", "Parent F1", "STIX Err %", "Ground."):
+            t_hc.add_column(col, justify="left" if col == "System" else "right")
+        for k, s in hs["cisa_holdout"]["standard"].items():
+            t_hc.add_row(k, f"{s['ioc_precision']:.4f}", f"{s['ioc_f1']:.4f}", f"{s['ttp_macro_f1']:.4f}", f"{s['parent_ttp_macro_f1']:.4f}", f"{s['avg_schema_error_rate_pct']:.1f}%", f"{s['avg_evidence_grounding_rate_pct']:.1f}%")
+        console.print(t_hc)
+
+        t_hb = Table(title="Unseen CISA Holdout — Blind-Prose (AUTO prose_inference regime)")
+        for col in ("System", "TTP P", "TTP R", "Strict F1", "Parent F1", "Ground."):
+            t_hb.add_column(col, justify="left" if col == "System" else "right")
+        for k, s in hs["cisa_holdout"]["blind"].items():
+            t_hb.add_row(k, f"{s['ttp_precision']:.4f}", f"{s['ttp_recall']:.4f}", f"{s['ttp_macro_f1']:.4f}", f"{s['parent_ttp_macro_f1']:.4f}", f"{s['avg_evidence_grounding_rate_pct']:.1f}%")
+        console.print(t_hb)
+
+        t_nc = Table(title=f"Non-CISA Cross-Agency Holdout ({hs['non_cisa_holdout_count']} reports)")
+        for col in ("Report", "Agency", "Regime", "IoCs", "Filt.", "TTPs", "STIX", "YARA-X", "pySigma", "Ground."):
+            t_nc.add_column(col, justify="left" if col in {"Report", "Agency", "Regime"} else "right")
+        for r in hs["non_cisa_holdout"]:
+            t_nc.add_row(r["doc_id"], r["agency"], r["regime_selected"], str(r["verified_iocs"]), str(r["filtered_benign"]), str(r["verified_ttps"]), str(r["stix_errors"]), "OK" if r["yara_x_compiled"] else "ERR", "OK" if r["sigma_compiled"] else "ERR", f"{r['grounding_pct']:.1f}%")
+        console.print(t_nc)
+        return
+
     with console.status("[bold cyan]Running RO3 dual evaluation across paired CISA advisories...[/bold cyan]"):
         summary = evaluate_corpus(
             input_dir=input_dir, output_dir=output_dir, kb_path=kb_path, verifier=verifier,
@@ -442,7 +468,7 @@ def cmd_eval(
     t_std = Table(title=f"Standard CISA Benchmark ({summary['advisory_count']} advisories)")
     for col in ("System", "IoC P", "IoC F1", "IoC FP", "Strict F1", "Parent F1", "STIX Err %", "Ground.", "Avg Time"):
         t_std.add_column(col, justify="left" if col == "System" else "right")
-    for k in ("B1_Regex_Only", "B2_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT", "Mode_D_Hybrid_Nemotron"):
+    for k in ("B1_Regex_Only", "B2_ZeroShot_Nemotron_16k", "B2_ZeroShot_Nemotron_FullContext", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT", "Mode_D_Hybrid_Nemotron"):
         if k not in agg: continue
         s = agg[k]
         t_std.add_row(
@@ -458,7 +484,7 @@ def cmd_eval(
         t_bl = Table(title="Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)")
         for col in ("System", "TTP P", "TTP R", "Strict F1", "Parent F1", "Ground.", "Avg Time"):
             t_bl.add_column(col, justify="left" if col == "System" else "right")
-        for k in ("B1_Blind_Regex", "B2_Blind_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind", "Mode_D_Hybrid_Nemotron_Blind"):
+        for k in ("B1_Blind_Regex", "B2_Blind_ZeroShot_Nemotron_16k", "B2_Blind_ZeroShot_Nemotron_FullContext", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind", "Mode_D_Hybrid_Nemotron_Blind"):
             if k not in bagg: continue
             s = bagg[k]
             t_bl.add_row(
@@ -606,7 +632,7 @@ def cmd_doctor() -> None:
     except Exception as exc:
         checks.append(("Gate:stix2-validator", "[red]FAIL[/red]", str(exc))); missing += 1
 
-    table = Table(title="CTI-Verify v4.2 Environment Doctor")
+    table = Table(title="CTI-Verify v4.3 Environment Doctor")
     table.add_column("Component", style="bold")
     table.add_column("Status")
     table.add_column("Details", style="dim")
@@ -618,12 +644,13 @@ def cmd_doctor() -> None:
 
 
 @app.command("fetch")
-def cmd_fetch(force: bool = typer.Option(False, "--force"), skip_kb: bool = typer.Option(False, "--skip-kb"), skip_advisories: bool = typer.Option(False, "--skip-advisories"), target_count: int = typer.Option(17, "--target-count")) -> None:
+def cmd_fetch(force: bool = typer.Option(False, "--force"), skip_kb: bool = typer.Option(False, "--skip-kb"), skip_advisories: bool = typer.Option(False, "--skip-advisories"), holdout: bool = typer.Option(False, "--holdout"), target_count: int = typer.Option(17, "--target-count")) -> None:
     fetch_script = _REPO_ROOT / "05_Data_or_Sample_Input" / "fetch_data.py"
     cmd = [sys.executable, str(fetch_script), "--target-count", str(target_count)]
     if force: cmd.append("--force")
     if skip_kb: cmd.append("--skip-kb")
     if skip_advisories: cmd.append("--skip-advisories")
+    if holdout: cmd.append("--holdout")
     proc = subprocess.run(cmd, check=False)
     if proc.returncode != 0: raise typer.Exit(code=proc.returncode)
 

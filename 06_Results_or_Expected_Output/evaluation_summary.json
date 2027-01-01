@@ -1,7 +1,9 @@
 {
   "status": "preliminary_proof_of_concept",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "label": "Preliminary Proof-of-Concept / Expected Outputs (RO3)",
+  "auto_regime_selector": true,
+  "fp_taxonomy_audit_sample": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\fp_taxonomy_audit_sample.csv",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "kb_technique_count": 706,
   "procedure_count": 4090,
@@ -16,9 +18,10 @@
   "mode_d_effective_verifier": "hybrid_llm",
   "advisory_count": 17,
   "total_lolrmm_recovered": 3,
-  "b2_llm_status": "completed (17/17 std, 17/17 blind)",
+  "b2_llm_status": "16k (17/17 std, 17/17 blind) | Full120k (17/17 std, 17/17 blind)",
   "mode_d_llm_status": "completed (17/17 std, 17/17 blind)",
   "b2_hallucinated_ttps_total": 13,
+  "b2_full_hallucinated_ttps_total": 23,
   "mode_d_hallucinations_rejected_total": 206,
   "aggregate": {
     "B1_Regex_Only": {
@@ -43,7 +46,7 @@
       "total_schema_errors": 9027,
       "avg_schema_error_rate_pct": 100.0,
       "avg_evidence_grounding_rate_pct": 0.0,
-      "avg_runtime_seconds": 0.1546
+      "avg_runtime_seconds": 0.1285
     },
     "Mode_C_Fast_TFIDF": {
       "ioc_tp": 1461,
@@ -67,7 +70,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 1.0036
+      "avg_runtime_seconds": 0.8481
     },
     "Proposed_Hybrid": {
       "ioc_tp": 1461,
@@ -91,7 +94,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 1.0036
+      "avg_runtime_seconds": 0.8481
     },
     "comparison": {
       "ioc_precision_gain_abs_pct": 7.5,
@@ -120,7 +123,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 0.8726
+      "avg_runtime_seconds": 0.8291
     },
     "Mode_C_ATTACK_BERT": {
       "ioc_tp": 1461,
@@ -144,7 +147,31 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 5.1183
+      "avg_runtime_seconds": 5.0358
+    },
+    "B2_ZeroShot_Nemotron_16k": {
+      "ioc_tp": 92,
+      "ioc_fp": 95,
+      "ioc_fn": 1745,
+      "ioc_precision": 0.492,
+      "ioc_recall": 0.0501,
+      "ioc_f1": 0.0909,
+      "ioc_macro_f1": 0.2044,
+      "ttp_tp": 236,
+      "ttp_fp": 24,
+      "ttp_fn": 150,
+      "ttp_precision": 0.9077,
+      "ttp_recall": 0.6114,
+      "ttp_f1": 0.7307,
+      "ttp_macro_f1": 0.6959,
+      "parent_ttp_precision": 0.9217,
+      "parent_ttp_recall": 0.6795,
+      "parent_ttp_f1": 0.7823,
+      "parent_ttp_macro_f1": 0.7347,
+      "total_schema_errors": 223,
+      "avg_schema_error_rate_pct": 100.0,
+      "avg_evidence_grounding_rate_pct": 0.0,
+      "avg_runtime_seconds": 20.1279
     },
     "B2_ZeroShot_Nemotron": {
       "ioc_tp": 92,
@@ -169,6 +196,30 @@
       "avg_schema_error_rate_pct": 100.0,
       "avg_evidence_grounding_rate_pct": 0.0,
       "avg_runtime_seconds": 20.1279
+    },
+    "B2_ZeroShot_Nemotron_FullContext": {
+      "ioc_tp": 163,
+      "ioc_fp": 23,
+      "ioc_fn": 1674,
+      "ioc_precision": 0.8763,
+      "ioc_recall": 0.0887,
+      "ioc_f1": 0.1611,
+      "ioc_macro_f1": 0.3863,
+      "ttp_tp": 210,
+      "ttp_fp": 12,
+      "ttp_fn": 176,
+      "ttp_precision": 0.9459,
+      "ttp_recall": 0.544,
+      "ttp_f1": 0.6908,
+      "ttp_macro_f1": 0.5146,
+      "parent_ttp_precision": 0.95,
+      "parent_ttp_recall": 0.5481,
+      "parent_ttp_f1": 0.6951,
+      "parent_ttp_macro_f1": 0.5247,
+      "total_schema_errors": 250,
+      "avg_schema_error_rate_pct": 100.0,
+      "avg_evidence_grounding_rate_pct": 0.0,
+      "avg_runtime_seconds": 45.787
     },
     "Mode_D_Hybrid_Nemotron": {
       "ioc_tp": 1461,
@@ -482,6 +533,24 @@
       "p_value": 3.7e-05,
       "significant_p05": true
     },
+    "mode_c_vs_b2_full_ioc_f1": {
+      "n": 17,
+      "mean_diff": 0.3518,
+      "ci95_low": 0.1657,
+      "ci95_high": 0.543,
+      "wilcoxon_stat": 8.0,
+      "p_value": 0.003143,
+      "significant_p05": true
+    },
+    "mode_c_vs_b2_full_stix_error_rate": {
+      "n": 17,
+      "mean_diff": -100.0,
+      "ci95_low": -100.0,
+      "ci95_high": -100.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 3.7e-05,
+      "significant_p05": true
+    },
     "mode_d_vs_b2_ioc_f1": {
       "n": 17,
       "mean_diff": 0.5337,
@@ -507,6 +576,33 @@
       "ci95_high": 0.2125,
       "wilcoxon_stat": 22.0,
       "p_value": 0.055533,
+      "significant_p05": false
+    },
+    "mode_d_vs_b2_full_ioc_f1": {
+      "n": 17,
+      "mean_diff": 0.3518,
+      "ci95_low": 0.1657,
+      "ci95_high": 0.543,
+      "wilcoxon_stat": 8.0,
+      "p_value": 0.003143,
+      "significant_p05": true
+    },
+    "mode_d_vs_b2_full_stix_error_rate": {
+      "n": 17,
+      "mean_diff": -100.0,
+      "ci95_low": -100.0,
+      "ci95_high": -100.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 3.7e-05,
+      "significant_p05": true
+    },
+    "mode_d_vs_b2_full_std_ttp_macro_f1": {
+      "n": 17,
+      "mean_diff": 0.2916,
+      "ci95_low": 0.0746,
+      "ci95_high": 0.5257,
+      "wilcoxon_stat": 36.0,
+      "p_value": 0.097989,
       "significant_p05": false
     }
   },
@@ -832,7 +928,7 @@
         "total_schema_errors": 9022,
         "avg_schema_error_rate_pct": 100.0,
         "avg_evidence_grounding_rate_pct": 0.0,
-        "avg_runtime_seconds": 0.159
+        "avg_runtime_seconds": 0.1255
       },
       "Mode_C_Fast_TFIDF_Blind": {
         "ioc_tp": 0,
@@ -856,7 +952,7 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 0.1695
+        "avg_runtime_seconds": 0.1516
       },
       "Mode_C_Semantic_MiniLM_Blind": {
         "ioc_tp": 0,
@@ -880,7 +976,7 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 0.7285
+        "avg_runtime_seconds": 0.6864
       },
       "Mode_C_ATTACK_BERT_Blind": {
         "ioc_tp": 0,
@@ -904,7 +1000,7 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 4.2641
+        "avg_runtime_seconds": 4.1849
       },
       "Mode_C_SecureBERT2_Rerank_Blind": {
         "ioc_tp": 0,
@@ -928,7 +1024,31 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 5.6735
+        "avg_runtime_seconds": 5.6574
+      },
+      "B2_Blind_ZeroShot_Nemotron_16k": {
+        "ioc_tp": 0,
+        "ioc_fp": 0,
+        "ioc_fn": 0,
+        "ioc_precision": 0.0,
+        "ioc_recall": 0.0,
+        "ioc_f1": 0.0,
+        "ioc_macro_f1": 0.0,
+        "ttp_tp": 22,
+        "ttp_fp": 142,
+        "ttp_fn": 364,
+        "ttp_precision": 0.1341,
+        "ttp_recall": 0.057,
+        "ttp_f1": 0.08,
+        "ttp_macro_f1": 0.0646,
+        "parent_ttp_precision": 0.2553,
+        "parent_ttp_recall": 0.0769,
+        "parent_ttp_f1": 0.1182,
+        "parent_ttp_macro_f1": 0.1044,
+        "total_schema_errors": 123,
+        "avg_schema_error_rate_pct": 100.0,
+        "avg_evidence_grounding_rate_pct": 0.0,
+        "avg_runtime_seconds": 28.6405
       },
       "B2_Blind_ZeroShot_Nemotron": {
         "ioc_tp": 0,
@@ -953,6 +1073,30 @@
         "avg_schema_error_rate_pct": 100.0,
         "avg_evidence_grounding_rate_pct": 0.0,
         "avg_runtime_seconds": 28.6405
+      },
+      "B2_Blind_ZeroShot_Nemotron_FullContext": {
+        "ioc_tp": 0,
+        "ioc_fp": 0,
+        "ioc_fn": 0,
+        "ioc_precision": 0.0,
+        "ioc_recall": 0.0,
+        "ioc_f1": 0.0,
+        "ioc_macro_f1": 0.0,
+        "ttp_tp": 12,
+        "ttp_fp": 100,
+        "ttp_fn": 374,
+        "ttp_precision": 0.1071,
+        "ttp_recall": 0.0311,
+        "ttp_f1": 0.0482,
+        "ttp_macro_f1": 0.0267,
+        "parent_ttp_precision": 0.1754,
+        "parent_ttp_recall": 0.0321,
+        "parent_ttp_f1": 0.0542,
+        "parent_ttp_macro_f1": 0.0326,
+        "total_schema_errors": 81,
+        "avg_schema_error_rate_pct": 100.0,
+        "avg_evidence_grounding_rate_pct": 0.0,
+        "avg_runtime_seconds": 54.597
       },
       "Mode_D_Hybrid_Nemotron_Blind": {
         "ioc_tp": 0,
@@ -1070,6 +1214,42 @@
         "p_value": 0.04799,
         "significant_p05": true
       },
+      "blind_attack_bert_vs_b2_full_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.1867,
+        "ci95_low": 0.1123,
+        "ci95_high": 0.2554,
+        "wilcoxon_stat": 3.0,
+        "p_value": 0.002977,
+        "significant_p05": true
+      },
+      "blind_attack_bert_vs_b2_full_parent_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.2871,
+        "ci95_low": 0.1806,
+        "ci95_high": 0.3875,
+        "wilcoxon_stat": 1.0,
+        "p_value": 0.001865,
+        "significant_p05": true
+      },
+      "blind_rerank_vs_b2_full_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.1805,
+        "ci95_low": 0.1128,
+        "ci95_high": 0.2455,
+        "wilcoxon_stat": 2.0,
+        "p_value": 0.001519,
+        "significant_p05": true
+      },
+      "blind_rerank_vs_b2_full_parent_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.2933,
+        "ci95_low": 0.1937,
+        "ci95_high": 0.3856,
+        "wilcoxon_stat": 0.0,
+        "p_value": 0.000979,
+        "significant_p05": true
+      },
       "blind_mode_d_vs_b1_ttp_macro_f1": {
         "n": 17,
         "mean_diff": -0.0657,
@@ -1114,6 +1294,24 @@
         "wilcoxon_stat": 11.0,
         "p_value": 0.050461,
         "significant_p05": false
+      },
+      "blind_mode_d_vs_b2_full_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.0814,
+        "ci95_low": 0.0371,
+        "ci95_high": 0.1294,
+        "wilcoxon_stat": 3.0,
+        "p_value": 0.012515,
+        "significant_p05": true
+      },
+      "blind_mode_d_vs_b2_full_parent_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.1682,
+        "ci95_low": 0.0899,
+        "ci95_high": 0.2504,
+        "wilcoxon_stat": 0.0,
+        "p_value": 0.005062,
+        "significant_p05": true
       }
     }
   },
@@ -1155,7 +1353,7 @@
         "schema_error_count": 136,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0582
+        "runtime_seconds": 0.0529
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1183,7 +1381,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2606
+        "runtime_seconds": 0.2059
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1211,7 +1409,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2606
+        "runtime_seconds": 0.2059
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1236,10 +1434,11 @@
           "parent_recall": 0.625,
           "parent_f1": 0.7143
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5375
+        "runtime_seconds": 0.5143
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1264,10 +1463,11 @@
           "parent_recall": 0.625,
           "parent_f1": 0.5882
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.2449
+        "runtime_seconds": 3.1129
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1340,7 +1540,35 @@
           "parent_recall": 0.375,
           "parent_f1": 0.3
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 8,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 8,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 12,
@@ -1377,6 +1605,34 @@
         "schema_error_count": 18,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 20,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.8333,
+          "recall": 0.9524,
+          "f1": 0.8889
+        },
+        "ttp_enterprise": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316,
+          "parent_tp": 5,
+          "parent_fp": 1,
+          "parent_fn": 3,
+          "parent_precision": 0.8333,
+          "parent_recall": 0.625,
+          "parent_f1": 0.7143
+        },
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 19.7751
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 20,
@@ -1404,6 +1660,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 19.7751
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.8696,
+          "recall": 0.9524,
+          "f1": 0.9091
+        },
+        "ttp_enterprise": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316,
+          "parent_tp": 5,
+          "parent_fp": 1,
+          "parent_fn": 3,
+          "parent_precision": 0.8333,
+          "parent_recall": 0.625,
+          "parent_f1": 0.7143
+        },
+        "chars_sent": 20152,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 13,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 23.9847
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -1473,7 +1759,7 @@
         "schema_error_count": 261,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1553
+        "runtime_seconds": 0.0866
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1501,7 +1787,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5763
+        "runtime_seconds": 0.4391
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1529,7 +1815,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5763
+        "runtime_seconds": 0.4391
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1554,10 +1840,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.8571
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.1857
+        "runtime_seconds": 1.1426
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1582,10 +1869,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.6667
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 9.0394
+        "runtime_seconds": 8.8319
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1658,6 +1946,20 @@
           "parent_recall": 0.0,
           "parent_f1": 0.0
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 16,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 10,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 0,
           "fp": 16,
@@ -1667,6 +1969,20 @@
           "f1": 0.0,
           "parent_tp": 0,
           "parent_fp": 10,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
           "parent_fn": 3,
           "parent_precision": 0.0,
           "parent_recall": 0.0,
@@ -1695,6 +2011,34 @@
         "schema_error_count": 9,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 11,
+          "fp": 18,
+          "fn": 7,
+          "precision": 0.3793,
+          "recall": 0.6111,
+          "f1": 0.4681
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "parent_tp": 3,
+          "parent_fp": 1,
+          "parent_fn": 0,
+          "parent_precision": 0.75,
+          "parent_recall": 1.0,
+          "parent_f1": 0.8571
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 24.9874
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 11,
@@ -1722,6 +2066,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 24.9874
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 35804,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 54.4188
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -1791,7 +2165,7 @@
         "schema_error_count": 6,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0304
+        "runtime_seconds": 0.0283
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1819,7 +2193,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.1535
+        "runtime_seconds": 0.126
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1847,7 +2221,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.1535
+        "runtime_seconds": 0.126
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1872,10 +2246,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.2857
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5061
+        "runtime_seconds": 0.4914
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1900,10 +2275,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.2857
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 2.6869
+        "runtime_seconds": 2.6772
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1976,6 +2352,20 @@
           "parent_recall": 0.0,
           "parent_f1": 0.0
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 9,
+          "parent_fn": 1,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 0,
           "fp": 9,
@@ -1985,6 +2375,20 @@
           "f1": 0.0,
           "parent_tp": 0,
           "parent_fp": 9,
+          "parent_fn": 1,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 41,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 18,
           "parent_fn": 1,
           "parent_precision": 0.0,
           "parent_recall": 0.0,
@@ -2013,6 +2417,34 @@
         "schema_error_count": 9,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 1,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "parent_tp": 1,
+          "parent_fp": 5,
+          "parent_fn": 0,
+          "parent_precision": 0.1667,
+          "parent_recall": 1.0,
+          "parent_f1": 0.2857
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 4.6034
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 0,
@@ -2040,6 +2472,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 4.6034
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 1,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 26683,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 53.7124
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -2109,7 +2571,7 @@
         "schema_error_count": 206,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0499
+        "runtime_seconds": 0.0539
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2137,7 +2599,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2802
+        "runtime_seconds": 0.2742
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2165,7 +2627,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2802
+        "runtime_seconds": 0.2742
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2190,10 +2652,11 @@
           "parent_recall": 1.0,
           "parent_f1": 1.0
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2781
+        "runtime_seconds": 0.2852
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2218,10 +2681,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.7692
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.3955
+        "runtime_seconds": 1.5503
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2294,7 +2758,35 @@
           "parent_recall": 0.2,
           "parent_f1": 0.08
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 5,
@@ -2331,6 +2823,34 @@
         "schema_error_count": 1,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 41.5143
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 0,
@@ -2358,6 +2878,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 41.5143
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 24,
+          "fp": 9,
+          "fn": 5,
+          "precision": 0.7273,
+          "recall": 0.8276,
+          "f1": 0.7742
+        },
+        "ttp_enterprise": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "parent_tp": 5,
+          "parent_fp": 0,
+          "parent_fn": 0,
+          "parent_precision": 1.0,
+          "parent_recall": 1.0,
+          "parent_f1": 1.0
+        },
+        "chars_sent": 17950,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 24,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 54.9046
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -2427,7 +2977,7 @@
         "schema_error_count": 111,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0675
+        "runtime_seconds": 0.071
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2455,7 +3005,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4283
+        "runtime_seconds": 0.3889
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2483,7 +3033,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4283
+        "runtime_seconds": 0.3889
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2508,10 +3058,11 @@
           "parent_recall": 0.9714,
           "parent_f1": 0.9714
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6503
+        "runtime_seconds": 0.6717
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2536,10 +3087,11 @@
           "parent_recall": 0.9714,
           "parent_f1": 0.9315
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.0726
+        "runtime_seconds": 3.0452
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2612,7 +3164,35 @@
           "parent_recall": 0.4,
           "parent_f1": 0.4444
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 35,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 35,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 42,
@@ -2649,6 +3229,34 @@
         "schema_error_count": 22,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 16,
+          "fp": 6,
+          "fn": 27,
+          "precision": 0.7273,
+          "recall": 0.3721,
+          "f1": 0.4923
+        },
+        "ttp_enterprise": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.963,
+          "recall": 0.619,
+          "f1": 0.7536,
+          "parent_tp": 26,
+          "parent_fp": 1,
+          "parent_fn": 9,
+          "parent_precision": 0.963,
+          "parent_recall": 0.7429,
+          "parent_f1": 0.8387
+        },
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 47.5114
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 16,
@@ -2676,6 +3284,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 47.5114
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 43,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 35,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 32915,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 55.1856
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -2745,7 +3383,7 @@
         "schema_error_count": 406,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1179
+        "runtime_seconds": 0.1162
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2773,7 +3411,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6942
+        "runtime_seconds": 0.7236
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2801,7 +3439,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6942
+        "runtime_seconds": 0.7236
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2826,10 +3464,11 @@
           "parent_recall": 0.8421,
           "parent_f1": 0.8421
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.3782
+        "runtime_seconds": 1.341
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2854,10 +3493,11 @@
           "parent_recall": 0.8421,
           "parent_f1": 0.7901
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 10.7723
+        "runtime_seconds": 10.3397
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2930,7 +3570,35 @@
           "parent_recall": 0.5,
           "parent_f1": 0.5205
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 52,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 38,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 52,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 38,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 52,
@@ -2967,6 +3635,34 @@
         "schema_error_count": 3,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 115,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 21,
+          "fp": 2,
+          "fn": 31,
+          "precision": 0.913,
+          "recall": 0.4038,
+          "f1": 0.56,
+          "parent_tp": 19,
+          "parent_fp": 1,
+          "parent_fn": 19,
+          "parent_precision": 0.95,
+          "parent_recall": 0.5,
+          "parent_f1": 0.6552
+        },
+        "schema_error_count": 3,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 8.8698
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 0,
@@ -2994,6 +3690,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 8.8698
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 115,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 40,
+          "fp": 4,
+          "fn": 12,
+          "precision": 0.9091,
+          "recall": 0.7692,
+          "f1": 0.8333,
+          "parent_tp": 27,
+          "parent_fp": 2,
+          "parent_fn": 11,
+          "parent_precision": 0.931,
+          "parent_recall": 0.7105,
+          "parent_f1": 0.806
+        },
+        "chars_sent": 55436,
+        "hallucinated_ttp_count": 2,
+        "schema_error_count": 48,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 53.6563
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -3063,7 +3789,7 @@
         "schema_error_count": 66,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0405
+        "runtime_seconds": 0.0348
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3091,7 +3817,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.305
+        "runtime_seconds": 0.2551
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3119,7 +3845,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.305
+        "runtime_seconds": 0.2551
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3144,10 +3870,11 @@
           "parent_recall": 0.8889,
           "parent_f1": 0.8
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6343
+        "runtime_seconds": 0.598
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3172,10 +3899,11 @@
           "parent_recall": 0.8889,
           "parent_f1": 0.7273
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 2.9138
+        "runtime_seconds": 2.8958
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3248,6 +3976,20 @@
           "parent_recall": 0.5556,
           "parent_f1": 0.2778
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 5,
+          "fp": 16,
+          "fn": 4,
+          "precision": 0.2381,
+          "recall": 0.5556,
+          "f1": 0.3333,
+          "parent_tp": 6,
+          "parent_fp": 5,
+          "parent_fn": 3,
+          "parent_precision": 0.5455,
+          "parent_recall": 0.6667,
+          "parent_f1": 0.6
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 5,
           "fp": 16,
@@ -3261,6 +4003,20 @@
           "parent_precision": 0.5455,
           "parent_recall": 0.6667,
           "parent_f1": 0.6
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 9,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 0,
@@ -3284,6 +4040,34 @@
         "hallucinated_ttp_count": 1,
         "schema_error_count": 25,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8889,
+          "f1": 0.8421,
+          "parent_tp": 8,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.8889,
+          "parent_recall": 0.8889,
+          "parent_f1": 0.8889
+        },
+        "schema_error_count": 25,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 20.3173
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -3312,6 +4096,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 20.3173
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ttp_enterprise": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "parent_tp": 9,
+          "parent_fp": 0,
+          "parent_fn": 0,
+          "parent_precision": 1.0,
+          "parent_recall": 1.0,
+          "parent_f1": 1.0
+        },
+        "chars_sent": 26248,
+        "hallucinated_ttp_count": 1,
+        "schema_error_count": 30,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 16.1501
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -3381,7 +4195,7 @@
         "schema_error_count": 1111,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.2945
+        "runtime_seconds": 0.2438
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3409,7 +4223,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.4139
+        "runtime_seconds": 1.1176
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3437,7 +4251,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.4139
+        "runtime_seconds": 1.1176
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3462,10 +4276,11 @@
           "parent_recall": 0.95,
           "parent_f1": 0.9268
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.514
+        "runtime_seconds": 1.3668
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3490,10 +4305,11 @@
           "parent_recall": 0.95,
           "parent_f1": 0.9268
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 10.3178
+        "runtime_seconds": 9.9094
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3566,6 +4382,20 @@
           "parent_recall": 0.6,
           "parent_f1": 0.4138
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 3,
+          "fp": 14,
+          "fn": 19,
+          "precision": 0.1765,
+          "recall": 0.1364,
+          "f1": 0.1538,
+          "parent_tp": 5,
+          "parent_fp": 5,
+          "parent_fn": 15,
+          "parent_precision": 0.5,
+          "parent_recall": 0.25,
+          "parent_f1": 0.3333
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 3,
           "fp": 14,
@@ -3579,6 +4409,20 @@
           "parent_precision": 0.5,
           "parent_recall": 0.25,
           "parent_f1": 0.3333
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 20,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 2,
@@ -3602,6 +4446,34 @@
         "hallucinated_ttp_count": 0,
         "schema_error_count": 19,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 13,
+          "fn": 302,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9444,
+          "recall": 0.7727,
+          "f1": 0.85,
+          "parent_tp": 16,
+          "parent_fp": 1,
+          "parent_fn": 4,
+          "parent_precision": 0.9412,
+          "parent_recall": 0.8,
+          "parent_f1": 0.8649
+        },
+        "schema_error_count": 19,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 19.0598
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -3630,6 +4502,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 19.0598
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 302,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 20,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 58259,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 63.8701
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -3699,7 +4601,7 @@
         "schema_error_count": 166,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0527
+        "runtime_seconds": 0.0505
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3727,7 +4629,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3747
+        "runtime_seconds": 0.3648
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3755,7 +4657,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3747
+        "runtime_seconds": 0.3648
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3780,10 +4682,11 @@
           "parent_recall": 0.875,
           "parent_f1": 0.9032
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5886
+        "runtime_seconds": 0.5774
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3808,10 +4711,11 @@
           "parent_recall": 0.875,
           "parent_f1": 0.875
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.2267
+        "runtime_seconds": 3.0922
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3884,6 +4788,20 @@
           "parent_recall": 0.375,
           "parent_f1": 0.3429
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 3,
+          "fp": 35,
+          "fn": 16,
+          "precision": 0.0789,
+          "recall": 0.1579,
+          "f1": 0.1053,
+          "parent_tp": 4,
+          "parent_fp": 15,
+          "parent_fn": 12,
+          "parent_precision": 0.2105,
+          "parent_recall": 0.25,
+          "parent_f1": 0.2286
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 3,
           "fp": 35,
@@ -3897,6 +4815,20 @@
           "parent_precision": 0.2105,
           "parent_recall": 0.25,
           "parent_f1": 0.2286
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 6,
+          "fp": 46,
+          "fn": 13,
+          "precision": 0.1154,
+          "recall": 0.3158,
+          "f1": 0.169,
+          "parent_tp": 6,
+          "parent_fp": 21,
+          "parent_fn": 10,
+          "parent_precision": 0.2222,
+          "parent_recall": 0.375,
+          "parent_f1": 0.2791
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 2,
@@ -3920,6 +4852,34 @@
         "hallucinated_ttp_count": 2,
         "schema_error_count": 9,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9444,
+          "recall": 0.8947,
+          "f1": 0.9189,
+          "parent_tp": 14,
+          "parent_fp": 1,
+          "parent_fn": 2,
+          "parent_precision": 0.9333,
+          "parent_recall": 0.875,
+          "parent_f1": 0.9032
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 12.3706
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -3948,6 +4908,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 12.3706
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 7,
+          "precision": 0.5556,
+          "recall": 0.4167,
+          "f1": 0.4762
+        },
+        "ttp_enterprise": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9474,
+          "f1": 0.973,
+          "parent_tp": 15,
+          "parent_fp": 0,
+          "parent_fn": 1,
+          "parent_precision": 1.0,
+          "parent_recall": 0.9375,
+          "parent_f1": 0.9677
+        },
+        "chars_sent": 28028,
+        "hallucinated_ttp_count": 2,
+        "schema_error_count": 8,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 18.7434
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -4017,7 +5007,7 @@
         "schema_error_count": 1216,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.2872
+        "runtime_seconds": 0.2715
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4045,7 +5035,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.5082
+        "runtime_seconds": 1.4813
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4073,7 +5063,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.5082
+        "runtime_seconds": 1.4813
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4098,10 +5088,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.9057
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.5765
+        "runtime_seconds": 1.6141
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4126,10 +5117,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.8727
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 10.2558
+        "runtime_seconds": 10.2647
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4202,7 +5194,35 @@
           "parent_recall": 0.75,
           "parent_f1": 0.5294
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 24,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 24,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 30,
@@ -4239,6 +5259,34 @@
         "schema_error_count": 11,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 264,
+          "precision": 0.5,
+          "recall": 0.0112,
+          "f1": 0.022
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 13,
+          "precision": 0.9444,
+          "recall": 0.5667,
+          "f1": 0.7083,
+          "parent_tp": 15,
+          "parent_fp": 1,
+          "parent_fn": 9,
+          "parent_precision": 0.9375,
+          "parent_recall": 0.625,
+          "parent_f1": 0.75
+        },
+        "schema_error_count": 11,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 10.1866
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 3,
@@ -4266,6 +5314,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 10.1866
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 244,
+          "precision": 1.0,
+          "recall": 0.0861,
+          "f1": 0.1586
+        },
+        "ttp_enterprise": {
+          "tp": 28,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333,
+          "parent_tp": 24,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.9231,
+          "parent_recall": 1.0,
+          "parent_f1": 0.96
+        },
+        "chars_sent": 61531,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 44.2024
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -4335,7 +5413,7 @@
         "schema_error_count": 221,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0799
+        "runtime_seconds": 0.0769
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4363,7 +5441,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5892
+        "runtime_seconds": 0.6265
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4391,7 +5469,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5892
+        "runtime_seconds": 0.6265
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4416,10 +5494,11 @@
           "parent_recall": 0.7619,
           "parent_f1": 0.8312
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.1503
+        "runtime_seconds": 1.1634
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4444,10 +5523,11 @@
           "parent_recall": 0.7619,
           "parent_f1": 0.8
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 6.5689
+        "runtime_seconds": 6.5724
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4520,7 +5600,35 @@
           "parent_recall": 0.4048,
           "parent_f1": 0.4304
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 42,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 42,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 51,
@@ -4557,6 +5665,34 @@
         "schema_error_count": 10,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 44,
+          "precision": 1.0,
+          "recall": 0.0222,
+          "f1": 0.0435
+        },
+        "ttp_enterprise": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 35,
+          "precision": 0.9412,
+          "recall": 0.3137,
+          "f1": 0.4706,
+          "parent_tp": 15,
+          "parent_fp": 1,
+          "parent_fn": 27,
+          "parent_precision": 0.9375,
+          "parent_recall": 0.3571,
+          "parent_f1": 0.5172
+        },
+        "schema_error_count": 10,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 18.5719
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 1,
@@ -4584,6 +5720,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 18.5719
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 23,
+          "fp": 0,
+          "fn": 22,
+          "precision": 1.0,
+          "recall": 0.5111,
+          "f1": 0.6765
+        },
+        "ttp_enterprise": {
+          "tp": 35,
+          "fp": 2,
+          "fn": 16,
+          "precision": 0.9459,
+          "recall": 0.6863,
+          "f1": 0.7955,
+          "parent_tp": 32,
+          "parent_fp": 2,
+          "parent_fn": 10,
+          "parent_precision": 0.9412,
+          "parent_recall": 0.7619,
+          "parent_f1": 0.8421
+        },
+        "chars_sent": 49134,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 26,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 53.8943
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -4653,7 +5819,7 @@
         "schema_error_count": 251,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0738
+        "runtime_seconds": 0.0765
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4681,7 +5847,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4332
+        "runtime_seconds": 0.4521
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4709,7 +5875,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4332
+        "runtime_seconds": 0.4521
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4734,10 +5900,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.9565
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.8431
+        "runtime_seconds": 0.8331
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4762,10 +5929,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.9167
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.6419
+        "runtime_seconds": 4.5738
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4838,7 +6006,35 @@
           "parent_recall": 0.4091,
           "parent_f1": 0.4
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 22,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 22,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 24,
@@ -4875,6 +6071,34 @@
         "schema_error_count": 21,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 23,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "parent_tp": 19,
+          "parent_fp": 0,
+          "parent_fn": 3,
+          "parent_precision": 1.0,
+          "parent_recall": 0.8636,
+          "parent_f1": 0.9268
+        },
+        "schema_error_count": 21,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 31.5389
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 0,
@@ -4902,6 +6126,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 31.5389
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 22,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 38626,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 50.9201
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -4971,7 +6225,7 @@
         "schema_error_count": 106,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0837
+        "runtime_seconds": 0.046
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4999,7 +6253,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3877
+        "runtime_seconds": 0.319
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -5027,7 +6281,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3877
+        "runtime_seconds": 0.319
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -5052,10 +6306,11 @@
           "parent_recall": 1.0,
           "parent_f1": 1.0
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4843
+        "runtime_seconds": 0.4509
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -5080,10 +6335,11 @@
           "parent_recall": 1.0,
           "parent_f1": 1.0
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 2.3613
+        "runtime_seconds": 2.4179
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -5156,6 +6412,20 @@
           "parent_recall": 0.0,
           "parent_f1": 0.0
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 8,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 0,
           "fp": 11,
@@ -5165,6 +6435,20 @@
           "f1": 0.0,
           "parent_tp": 0,
           "parent_fp": 8,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
           "parent_fn": 3,
           "parent_precision": 0.0,
           "parent_recall": 0.0,
@@ -5193,6 +6477,34 @@
         "schema_error_count": 5,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "parent_tp": 3,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.6,
+          "parent_recall": 1.0,
+          "parent_f1": 0.75
+        },
+        "schema_error_count": 5,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 8.6449
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 21,
@@ -5220,6 +6532,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 8.6449
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "parent_tp": 3,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.6,
+          "parent_recall": 1.0,
+          "parent_f1": 0.75
+        },
+        "chars_sent": 31311,
+        "hallucinated_ttp_count": 2,
+        "schema_error_count": 15,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 52.7993
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -5289,7 +6631,7 @@
         "schema_error_count": 296,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1302
+        "runtime_seconds": 0.1065
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -5317,7 +6659,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.8003
+        "runtime_seconds": 0.6406
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -5345,7 +6687,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.8003
+        "runtime_seconds": 0.6406
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -5370,10 +6712,11 @@
           "parent_recall": 1.0,
           "parent_f1": 1.0
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.9695
+        "runtime_seconds": 0.8251
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -5398,10 +6741,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.9804
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.308
+        "runtime_seconds": 4.3511
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -5474,7 +6818,35 @@
           "parent_recall": 0.48,
           "parent_f1": 0.4528
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 25,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
         "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 25,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
           "tp": 0,
           "fp": 0,
           "fn": 37,
@@ -5511,6 +6883,34 @@
         "schema_error_count": 20,
         "schema_error_rate_pct": 100.0
       },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 27,
+          "precision": 0.3333,
+          "recall": 0.0357,
+          "f1": 0.0645
+        },
+        "ttp_enterprise": {
+          "tp": 22,
+          "fp": 4,
+          "fn": 15,
+          "precision": 0.8462,
+          "recall": 0.5946,
+          "f1": 0.6984,
+          "parent_tp": 19,
+          "parent_fp": 0,
+          "parent_fn": 6,
+          "parent_precision": 1.0,
+          "parent_recall": 0.76,
+          "parent_f1": 0.8636
+        },
+        "schema_error_count": 20,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 21.7767
+      },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
           "tp": 1,
@@ -5538,6 +6938,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 21.7767
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 18,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.8182,
+          "recall": 0.6429,
+          "f1": 0.72
+        },
+        "ttp_enterprise": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9459,
+          "f1": 0.9722,
+          "parent_tp": 24,
+          "parent_fp": 0,
+          "parent_fn": 1,
+          "parent_precision": 1.0,
+          "parent_recall": 0.96,
+          "parent_f1": 0.9796
+        },
+        "chars_sent": 58231,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 38,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 56.191
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -5607,7 +7037,7 @@
         "schema_error_count": 181,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0869
+        "runtime_seconds": 0.067
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -5635,7 +7065,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.648
+        "runtime_seconds": 0.5467
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -5663,7 +7093,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.648
+        "runtime_seconds": 0.5467
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -5688,10 +7118,11 @@
           "parent_recall": 0.9697,
           "parent_f1": 0.9552
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.0231
+        "runtime_seconds": 0.7931
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -5716,10 +7147,11 @@
           "parent_recall": 0.9697,
           "parent_f1": 0.9412
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.5361
+        "runtime_seconds": 4.3519
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -5792,6 +7224,20 @@
           "parent_recall": 0.6061,
           "parent_f1": 0.5714
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 36,
+          "precision": 1.0,
+          "recall": 0.027,
+          "f1": 0.0526,
+          "parent_tp": 1,
+          "parent_fp": 0,
+          "parent_fn": 32,
+          "parent_precision": 1.0,
+          "parent_recall": 0.0303,
+          "parent_f1": 0.0588
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 1,
           "fp": 0,
@@ -5805,6 +7251,20 @@
           "parent_precision": 1.0,
           "parent_recall": 0.0303,
           "parent_f1": 0.0588
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 33,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 5,
@@ -5828,6 +7288,34 @@
         "hallucinated_ttp_count": 0,
         "schema_error_count": 1,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.7568,
+          "f1": 0.8615,
+          "parent_tp": 25,
+          "parent_fp": 0,
+          "parent_fn": 8,
+          "parent_precision": 1.0,
+          "parent_recall": 0.7576,
+          "parent_f1": 0.8621
+        },
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 4.987
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -5856,6 +7344,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 4.987
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 23,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.92,
+          "recall": 0.7931,
+          "f1": 0.8519
+        },
+        "ttp_enterprise": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.8378,
+          "f1": 0.9118,
+          "parent_tp": 27,
+          "parent_fp": 0,
+          "parent_fn": 6,
+          "parent_precision": 1.0,
+          "parent_recall": 0.8182,
+          "parent_f1": 0.9
+        },
+        "chars_sent": 41811,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 19,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 39.5139
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -5925,7 +7443,7 @@
         "schema_error_count": 4156,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.9606
+        "runtime_seconds": 0.7515
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -5953,7 +7471,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 7.6775
+        "runtime_seconds": 6.0558
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -5981,7 +7499,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 7.6775
+        "runtime_seconds": 6.0558
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -6006,10 +7524,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.9565
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7154
+        "runtime_seconds": 0.7223
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -6034,10 +7553,11 @@
           "parent_recall": 1.0,
           "parent_f1": 1.0
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.9074
+        "runtime_seconds": 3.9533
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -6110,6 +7630,20 @@
           "parent_recall": 0.5455,
           "parent_f1": 0.4
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 12,
+          "precision": 0.2353,
+          "recall": 0.25,
+          "f1": 0.2424,
+          "parent_tp": 2,
+          "parent_fp": 6,
+          "parent_fn": 9,
+          "parent_precision": 0.25,
+          "parent_recall": 0.1818,
+          "parent_f1": 0.2105
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 4,
           "fp": 13,
@@ -6123,6 +7657,20 @@
           "parent_precision": 0.25,
           "parent_recall": 0.1818,
           "parent_f1": 0.2105
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 11,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 2,
@@ -6146,6 +7694,34 @@
         "hallucinated_ttp_count": 0,
         "schema_error_count": 22,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 810,
+          "precision": 0.6429,
+          "recall": 0.011,
+          "f1": 0.0216
+        },
+        "ttp_enterprise": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.8966,
+          "parent_tp": 11,
+          "parent_fp": 0,
+          "parent_fn": 0,
+          "parent_precision": 1.0,
+          "parent_recall": 1.0,
+          "parent_f1": 1.0
+        },
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 26.4091
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -6174,6 +7750,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 26.4091
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 819,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 11,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 74535,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 52.0129
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {
@@ -6243,7 +7849,7 @@
         "schema_error_count": 131,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0585
+        "runtime_seconds": 0.0504
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -6271,7 +7877,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5298
+        "runtime_seconds": 0.3997
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -6299,7 +7905,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5298
+        "runtime_seconds": 0.3997
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -6324,10 +7930,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.8095
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7989
+        "runtime_seconds": 0.7048
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -6352,10 +7959,11 @@
           "parent_recall": 1.0,
           "parent_f1": 0.7556
         },
+        "regime": "anchor_complement",
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.7612
+        "runtime_seconds": 3.6684
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -6428,6 +8036,20 @@
           "parent_recall": 0.5882,
           "parent_f1": 0.3774
         },
+        "B2_Blind_ZeroShot_Nemotron_16k": {
+          "tp": 6,
+          "fp": 28,
+          "fn": 17,
+          "precision": 0.1765,
+          "recall": 0.2609,
+          "f1": 0.2105,
+          "parent_tp": 6,
+          "parent_fp": 12,
+          "parent_fn": 11,
+          "parent_precision": 0.3333,
+          "parent_recall": 0.3529,
+          "parent_f1": 0.3429
+        },
         "B2_Blind_ZeroShot_Nemotron": {
           "tp": 6,
           "fp": 28,
@@ -6441,6 +8063,20 @@
           "parent_precision": 0.3333,
           "parent_recall": 0.3529,
           "parent_f1": 0.3429
+        },
+        "B2_Blind_ZeroShot_Nemotron_FullContext": {
+          "tp": 6,
+          "fp": 13,
+          "fn": 17,
+          "precision": 0.3158,
+          "recall": 0.2609,
+          "f1": 0.2857,
+          "parent_tp": 4,
+          "parent_fp": 8,
+          "parent_fn": 13,
+          "parent_precision": 0.3333,
+          "parent_recall": 0.2353,
+          "parent_f1": 0.2759
         },
         "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 5,
@@ -6464,6 +8100,34 @@
         "hallucinated_ttp_count": 0,
         "schema_error_count": 18,
         "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron_16k": {
+        "ioc": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.9091,
+          "recall": 0.3846,
+          "f1": 0.5405
+        },
+        "ttp_enterprise": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.9,
+          "recall": 0.7826,
+          "f1": 0.8372,
+          "parent_tp": 13,
+          "parent_fp": 2,
+          "parent_fn": 4,
+          "parent_precision": 0.8667,
+          "parent_recall": 0.7647,
+          "parent_f1": 0.8125
+        },
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 21.0509
       },
       "B2_ZeroShot_Nemotron": {
         "ioc": {
@@ -6492,6 +8156,36 @@
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
         "runtime_seconds": 21.0509
+      },
+      "B2_ZeroShot_Nemotron_FullContext": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 26,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 17,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "chars_sent": 36861,
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 34.2186
       },
       "Mode_D_Hybrid_Nemotron": {
         "ioc": {

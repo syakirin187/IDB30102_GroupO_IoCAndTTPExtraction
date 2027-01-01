@@ -22,11 +22,19 @@ from typer.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from api import api_app
-from attack_mapper import AttackMapper, load_attack_procedure_graph, verify_hybrid_llm_selections
+from attack_mapper import AttackMapper, load_attack_procedure_graph, resolve_operating_point, verify_hybrid_llm_selections
 from baselines import run_llm_baseline, run_regex_baseline
 from cli import app as cli_app
 from correlator import correlate_bundles
-from evaluate import audit_ioc_fp_taxonomy, collapse_to_parent, compute_ttp_metrics, evaluate_corpus, load_cisa_ground_truth
+from evaluate import (
+    audit_ioc_fp_taxonomy,
+    collapse_to_parent,
+    compute_ttp_metrics,
+    evaluate_corpus,
+    evaluate_holdout,
+    export_fp_taxonomy_audit_sample,
+    load_cisa_ground_truth,
+)
 from explainer import render_html_report, verify_grounding
 from exporters import (
     build_stix_graph,
@@ -500,7 +508,7 @@ def test_v4_fastapi_health_and_analyze() -> None:
     h = client.get("/api/v1/health")
     assert h.status_code == 200
     hj = h.json()
-    assert hj["version"] == "4.2.0"
+    assert hj["version"] == "4.3.0"
     assert "attack_bert" in hj["available_verifiers"]
     assert "hybrid_llm" in hj["available_verifiers"]
     assert hj["yara_x_available"] is True
@@ -797,7 +805,7 @@ def test_v42_live_uvicorn_http_smoke() -> None:
                 try:
                     r = client.get(f"{base}/api/v1/health")
                     if r.status_code == 200:
-                        assert r.json()["version"] == "4.2.0"
+                        assert r.json()["version"] == "4.3.0"
                         healthy = True
                         break
                 except Exception:
@@ -856,3 +864,102 @@ def test_v42_live_streamlit_headless_boot_smoke() -> None:
             proc.wait(timeout=8)
         except Exception:
             proc.kill()
+
+
+# --- CTI-Verify v4.3 Tests (Zero-Peeking, Full-Context B2, Holdout, FP Audit Sample) ---
+
+def test_v43_automatic_anchor_regime_no_peeking() -> None:
+    # Verify resolve_operating_point uses anchor_count ONLY
+    assert resolve_operating_point("attack_bert", 3) == (0.82, 0.82, "anchor_complement")
+    assert resolve_operating_point("attack_bert", 0) == (0.72, 0.68, "prose_inference")
+    assert resolve_operating_point("minilm", 2) == (0.65, 0.65, "anchor_complement")
+    assert resolve_operating_point("minilm", 0) == (0.50, 0.48, "prose_inference")
+    assert resolve_operating_point("tfidf", 1) == (0.35, 0.25, "anchor_complement")
+    assert resolve_operating_point("tfidf", 0) == (0.32, 0.22, "prose_inference")
+
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    # Same text under two completely different source_paths (NO #blind vs #blind) -> identical output & regime
+    txt_no_anchor = "Threat actors deployed ransomware to encrypt network files and deleted volume shadow copies."
+    d1 = load_raw_text(txt_no_anchor, doc_id="a", source_path="prod/vendor_blog.txt")
+    d2 = load_raw_text(txt_no_anchor, doc_id="a", source_path="eval/advisory.txt#blind")
+    v1, _ = mapper.map_document(d1)
+    r1 = mapper.last_regime
+    v2, _ = mapper.map_document(d2)
+    r2 = mapper.last_regime
+    assert r1 == "prose_inference" and r2 == "prose_inference"
+    assert [t.attack_id for t in v1] == [t.attack_id for t in v2]
+
+    d_anchor = load_raw_text("Threat actors executed ransomware (T1486) on servers.", doc_id="b", source_path="prod/adv.txt")
+    mapper.map_document(d_anchor)
+    assert mapper.last_regime == "anchor_complement"
+
+
+def test_v43_b2_full_context_offline() -> None:
+    # Create a >20k-char document with a marker placed PAST the 16k truncation cutoff
+    filler = "Normal network monitoring observed routine traffic across workstations. " * 300  # >21k chars
+    full_text = filler + "\nMalicious host contacted 45.142.212.100 and deployed T1486 ransomware."
+    assert len(full_text) > 19000
+    doc = load_raw_text(full_text, doc_id="long_doc")
+    seen_prompt = {}
+
+    def _adapter(prompt: str) -> str:
+        seen_prompt["text"] = prompt
+        return json.dumps({
+            "iocs": [{"ioc_type": "ipv4", "value": "45.142.212.100"}],
+            "ttps": ["T1486"],
+            "stix_bundle": {"type": "bundle", "id": "bundle--bad", "objects": [{"type": "indicator", "pattern": "BAD"}]},
+        })
+
+    res = run_llm_baseline(doc, adapter_fn=_adapter, max_chars=120000, max_tokens=4096)
+    assert res["name"] == "B2_ZeroShot_Nemotron_FullContext"
+    assert "45.142.212.100" in seen_prompt["text"]  # Proves ZERO 16k truncation!
+    assert res["chars_sent"] == len(full_text)
+    assert res["schema_error_count"] > 0
+
+
+def test_v43_holdout_evaluation_runner(tmp_path: Path) -> None:
+    nc_dir = tmp_path / "non_cisa"
+    nc_dir.mkdir()
+    (nc_dir / "UK_NCSC_TEST.txt").write_text(
+        "Overview\nState-sponsored actors exploited CVE-2024-3400 and contacted 45.142.212.100.\n"
+        "Mitigations\nApply vendor patches and review logs at https://www.microsoft.com/en-us/security.\n",
+        encoding="utf-8",
+    )
+    (nc_dir / "manifest.json").write_text(
+        json.dumps([{"id": "UK_NCSC_TEST", "agency": "UK NCSC", "txt": "UK_NCSC_TEST.txt"}]),
+        encoding="utf-8",
+    )
+    hs = evaluate_holdout(
+        holdout_cisa_dir=FIXTURES_DIR,
+        holdout_non_cisa_dir=nc_dir,
+        output_dir=tmp_path / "out",
+        kb_path=MINI_ATTACK_KB,
+        run_llm=False,
+    )
+    assert (tmp_path / "out" / "holdout_evaluation.json").exists()
+    assert hs["frozen_engine"] is True
+    assert hs["cisa_holdout_count"] >= 1
+    assert hs["compiler_gates_cisa_holdout"]["stix_ok"] == hs["cisa_holdout_count"]
+    assert hs["compiler_gates_cisa_holdout"]["yara_x_ok"] == hs["cisa_holdout_count"]
+    assert hs["compiler_gates_cisa_holdout"]["sigma_ok"] == hs["cisa_holdout_count"]
+    assert len(hs["non_cisa_holdout"]) == 1
+    assert hs["non_cisa_holdout"][0]["all_gates_ok"] is True
+    assert hs["non_cisa_holdout"][0]["grounding_pct"] == 100.0
+
+
+def test_v43_fp_taxonomy_audit_sample_csv(tmp_path: Path) -> None:
+    import csv
+    recs = []
+    for i in range(15):
+        recs.append({"doc_id": f"D{i}", "ioc_type": "cve", "value": f"CVE-2024-{1000+i}", "source_sentence": f"Ref CVE-2024-{1000+i}."})
+        recs.append({"doc_id": f"D{i}", "ioc_type": "sha256", "value": f"{i:064x}", "source_sentence": f"Hash {i}."})
+        recs.append({"doc_id": f"D{i}", "ioc_type": "domain", "value": f"noise-{i}.example", "source_sentence": f"Visited noise-{i}.example."})
+    out_csv = export_fp_taxonomy_audit_sample(recs, tmp_path / "fp_sample.csv", per_category=10, seed=42)
+    assert out_csv.exists()
+    with out_csv.open("r", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert list(rows[0].keys()) == ["doc_id", "value", "ioc_type", "category", "source_sentence"]
+    assert len(rows) == 30
+    assert sum(1 for r in rows if r["category"] == "unlisted_narrative_cve") == 10
+    assert sum(1 for r in rows if r["category"] == "unlisted_narrative_hash") == 10
+    assert sum(1 for r in rows if r["category"] == "true_residual_noise_fp") == 10

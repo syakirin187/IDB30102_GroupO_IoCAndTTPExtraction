@@ -184,14 +184,29 @@ def _clean_b2_ttps(raw_ttps: Any, kb_ids: Optional[Set[str]] = None) -> Tuple[Li
     return sorted(valid_list), hallucinated
 
 
-def _build_b2_prompt(doc: AdvisoryDocument) -> str:
-    body = doc.raw_text[:_B2_MAX_CHARS]
+def _build_b2_prompt(doc: AdvisoryDocument, max_chars: int = _B2_MAX_CHARS) -> str:
+    if max_chars <= _B2_MAX_CHARS:
+        body = doc.raw_text[:max_chars]
+        return (
+            "You are a standalone CTI analyst extracting structured threat intelligence in one pass.\n"
+            "From the advisory text below (truncated to 16,000 chars), extract:\n"
+            "1. Malicious IoCs (exclude benign vendor portals/RFC1918/private IPs/DNS resolvers).\n"
+            "   Allowed ioc_type values: ipv4, domain, url, md5, sha1, sha256, cve.\n"
+            "2. MITRE ATT&CK Enterprise technique IDs (e.g., T1566.001, T1059.001, T1486).\n"
+            "3. A valid STIX 2.1 JSON bundle ('stix_bundle') containing indicator/attack-pattern objects.\n\n"
+            "Return STRICT JSON ONLY (no markdown prose) with exact top-level keys:\n"
+            '{"iocs": [{"ioc_type": "ipv4", "value": "..."}], "ttps": ["T1486"], '
+            '"stix_bundle": {"type": "bundle", "id": "bundle--...", "objects": [...]}}\n\n'
+            f"ADVISORY ({doc.doc_id}):\n{body}"
+        )
+
+    body = doc.raw_text[:max_chars]
     return (
         "You are a standalone CTI analyst extracting structured threat intelligence in one pass.\n"
-        "From the advisory text below (truncated to 16,000 chars), extract:\n"
-        "1. Malicious IoCs (exclude benign vendor portals/RFC1918/private IPs/DNS resolvers).\n"
+        f"From the FULL advisory text below (up to {max_chars:,} chars, no 16k truncation), extract:\n"
+        "1. ALL malicious IoCs (exclude benign vendor portals/RFC1918/private IPs/DNS resolvers).\n"
         "   Allowed ioc_type values: ipv4, domain, url, md5, sha1, sha256, cve.\n"
-        "2. MITRE ATT&CK Enterprise technique IDs (e.g., T1566.001, T1059.001, T1486).\n"
+        "2. ALL MITRE ATT&CK Enterprise technique IDs (e.g., T1566.001, T1059.001, T1486).\n"
         "3. A valid STIX 2.1 JSON bundle ('stix_bundle') containing indicator/attack-pattern objects.\n\n"
         "Return STRICT JSON ONLY (no markdown prose) with exact top-level keys:\n"
         '{"iocs": [{"ioc_type": "ipv4", "value": "..."}], "ttps": ["T1486"], '
@@ -211,12 +226,15 @@ def run_llm_baseline(
     cache_dir: Optional[Path] = None,
     kb_ids: Optional[Set[str]] = None,
     allow_live: bool = True,
+    max_chars: int = _B2_MAX_CHARS,
+    max_tokens: int = 3072,
 ) -> Dict[str, Any]:
     """Baseline B2: Real zero-shot standalone Nemotron extractor via strict free OpenRouter."""
+    baseline_name = "B2_ZeroShot_Nemotron_FullContext" if max_chars > _B2_MAX_CHARS else "B2_ZeroShot_Nemotron_16k"
     t0 = time.perf_counter()
     if mock_response is not None:
         return {
-            "name": "B2_ZeroShot_Nemotron",
+            "name": baseline_name,
             "status": "completed_mock",
             "iocs": mock_response.get("iocs", []),
             "ttps": mock_response.get("ttps", []),
@@ -228,7 +246,7 @@ def run_llm_baseline(
             "runtime_seconds": round(time.perf_counter() - t0, 4),
         }
 
-    prompt = _build_b2_prompt(doc)
+    prompt = _build_b2_prompt(doc, max_chars=max_chars)
 
     if adapter_fn is not None:
         raw_out = adapter_fn(prompt)
@@ -237,8 +255,9 @@ def run_llm_baseline(
         ttps, hall = _clean_b2_ttps(parsed.get("ttps"), kb_ids=kb_ids)
         s_errs, s_rate = _validate_b2_stix(parsed)
         return {
-            "name": "B2_ZeroShot_Nemotron",
+            "name": baseline_name,
             "status": "completed_adapter",
+            "chars_sent": min(len(doc.raw_text), max_chars),
             "iocs": iocs,
             "ttps": ttps,
             "hallucinated_ttp_count": hall,
@@ -259,14 +278,14 @@ def run_llm_baseline(
         model=model,
         api_key=api_key,
         temperature=0.0,
-        max_tokens=3072,
-        timeout=90,
+        max_tokens=max_tokens,
+        timeout=120 if max_chars > _B2_MAX_CHARS else 90,
         allow_live=allow_live,
     )
 
     if resp["status"] in {"skipped", "error"}:
         return {
-            "name": "B2_ZeroShot_Nemotron",
+            "name": baseline_name,
             "status": resp["status"],
             "reason": resp.get("reason", ""),
             "iocs": [],
@@ -285,9 +304,10 @@ def run_llm_baseline(
     s_errs, s_rate = _validate_b2_stix(parsed)
 
     return {
-        "name": "B2_ZeroShot_Nemotron",
+        "name": baseline_name,
         "status": resp["status"],
         "from_cache": bool(resp.get("from_cache", False)),
+        "chars_sent": min(len(doc.raw_text), max_chars),
         "requested_model": resp.get("requested_model"),
         "returned_model": resp.get("returned_model"),
         "json_parsed": bool(parsed is not None),

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>CTI-Verify v4.2 — Executive SOC Scorecard</title>
+<title>CTI-Verify v4.3 — Executive SOC Scorecard</title>
 <style>
   :root {
     --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
@@ -53,10 +53,10 @@
 <body>
 <header>
   <div>
-    <h1>CTI-Verify <span>v4.2</span> — Executive SOC Scorecard</h1>
-    <div class="sub">Mode C Offline CPU Default &bull; Optional Mode D Nemotron ($0 Free Allowlist) &bull; Head-to-Head vs. B1 &amp; B2</div>
+    <h1>CTI-Verify <span>v4.3</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Zero-Peeking Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
   </div>
-  <div class="badge">Preliminary PoC (RO3) &bull; Generated 2027-01-01 14:08 UTC</div>
+  <div class="badge">Preliminary PoC (RO3) &bull; Generated 2027-01-01 15:49 UTC</div>
 </header>
 
 <section class="kpi-grid">
@@ -73,11 +73,12 @@
     <h2>Standard CISA Benchmark (With Explicit IDs)</h2>
     <table>
       <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
-      <tbody><tr><td><strong>B1 Regex-Only</strong></td><td class='num'>48.7%</td><td class='num'>92.0%</td><td class='num accent'>56.1%</td><td class='num hi'>63.3%</td><td class='num'>0.0%</td><td class='num'>0.15s</td></tr>
-<tr><td><strong>B2 Zero-Shot Nemotron (Free API)</strong></td><td class='num'>90.8%</td><td class='num'>61.1%</td><td class='num accent'>69.6%</td><td class='num hi'>73.5%</td><td class='num'>0.0%</td><td class='num'>20.13s</td></tr>
-<tr><td><strong>Mode C-Fast (BM25 + TF-IDF)</strong></td><td class='num'>78.5%</td><td class='num'>90.7%</td><td class='num accent'>80.2%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>1.00s</td></tr>
-<tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>86.4%</td><td class='num'>90.2%</td><td class='num accent'>84.9%</td><td class='num hi'>86.6%</td><td class='num'>100.0%</td><td class='num'>0.87s</td></tr>
-<tr><td><strong>Mode C-Domain (ATTACK-BERT + Proc-Graph)</strong></td><td class='num'>72.6%</td><td class='num'>89.9%</td><td class='num accent'>76.2%</td><td class='num hi'>81.3%</td><td class='num'>100.0%</td><td class='num'>5.12s</td></tr>
+      <tbody><tr><td><strong>B1 Regex-Only</strong></td><td class='num'>48.7%</td><td class='num'>92.0%</td><td class='num accent'>56.1%</td><td class='num hi'>63.3%</td><td class='num'>0.0%</td><td class='num'>0.13s</td></tr>
+<tr><td><strong>B2 Zero-Shot Nemotron (16k cap)</strong></td><td class='num'>90.8%</td><td class='num'>61.1%</td><td class='num accent'>69.6%</td><td class='num hi'>73.5%</td><td class='num'>0.0%</td><td class='num'>20.13s</td></tr>
+<tr><td><strong>B2 Zero-Shot Nemotron (Full 120k)</strong></td><td class='num'>94.6%</td><td class='num'>54.4%</td><td class='num accent'>51.5%</td><td class='num hi'>52.5%</td><td class='num'>0.0%</td><td class='num'>45.79s</td></tr>
+<tr><td><strong>Mode C-Fast (BM25 + TF-IDF)</strong></td><td class='num'>78.5%</td><td class='num'>90.7%</td><td class='num accent'>80.2%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>0.85s</td></tr>
+<tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>86.4%</td><td class='num'>90.2%</td><td class='num accent'>84.9%</td><td class='num hi'>86.6%</td><td class='num'>100.0%</td><td class='num'>0.83s</td></tr>
+<tr><td><strong>Mode C-Domain (ATTACK-BERT + Proc-Graph)</strong></td><td class='num'>72.6%</td><td class='num'>89.9%</td><td class='num accent'>76.2%</td><td class='num hi'>81.3%</td><td class='num'>100.0%</td><td class='num'>5.04s</td></tr>
 <tr><td><strong>Mode D Hybrid + Nemotron (Anti-Hallucination)</strong></td><td class='num'>85.3%</td><td class='num'>90.2%</td><td class='num accent'>80.6%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>14.78s</td></tr></tbody>
     </table>
   </div>
@@ -85,12 +86,13 @@
     <h2>Blind-Prose Benchmark (Zero ATT&CK IDs / Tables)</h2>
     <table>
       <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
-      <tbody><tr><td><strong>B1 Blind Regex (IDs stripped)</strong></td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num accent'>17.4%</td><td class='num hi'>25.2%</td><td class='num'>0.0%</td><td class='num'>0.16s</td></tr>
-<tr><td><strong>B2 Blind Zero-Shot Nemotron</strong></td><td class='num'>13.4%</td><td class='num'>5.7%</td><td class='num accent'>6.5%</td><td class='num hi'>10.4%</td><td class='num'>0.0%</td><td class='num'>28.64s</td></tr>
-<tr><td><strong>TF-IDF Blind</strong></td><td class='num'>40.6%</td><td class='num'>10.1%</td><td class='num accent'>10.8%</td><td class='num hi'>14.7%</td><td class='num'>100.0%</td><td class='num'>0.17s</td></tr>
-<tr><td><strong>MiniLM Blind</strong></td><td class='num'>25.7%</td><td class='num'>24.9%</td><td class='num accent'>18.9%</td><td class='num hi'>27.1%</td><td class='num'>100.0%</td><td class='num'>0.73s</td></tr>
-<tr><td><strong>ATTACK-BERT + Margin Gate Blind</strong></td><td class='num'>29.0%</td><td class='num'>27.7%</td><td class='num accent'>21.3%</td><td class='num hi'>32.0%</td><td class='num'>100.0%</td><td class='num'>4.26s</td></tr>
-<tr><td><strong>ATTACK-BERT + SecureBERT 2.0 Rerank</strong></td><td class='num'>23.3%</td><td class='num'>32.4%</td><td class='num accent'>20.7%</td><td class='num hi'>32.6%</td><td class='num'>100.0%</td><td class='num'>5.67s</td></tr>
+      <tbody><tr><td><strong>B1 Blind Regex (IDs stripped)</strong></td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num accent'>17.4%</td><td class='num hi'>25.2%</td><td class='num'>0.0%</td><td class='num'>0.13s</td></tr>
+<tr><td><strong>B2 Blind Nemotron (16k cap)</strong></td><td class='num'>13.4%</td><td class='num'>5.7%</td><td class='num accent'>6.5%</td><td class='num hi'>10.4%</td><td class='num'>0.0%</td><td class='num'>28.64s</td></tr>
+<tr><td><strong>B2 Blind Nemotron (Full 120k)</strong></td><td class='num'>10.7%</td><td class='num'>3.1%</td><td class='num accent'>2.7%</td><td class='num hi'>3.3%</td><td class='num'>0.0%</td><td class='num'>54.60s</td></tr>
+<tr><td><strong>TF-IDF Blind</strong></td><td class='num'>40.6%</td><td class='num'>10.1%</td><td class='num accent'>10.8%</td><td class='num hi'>14.7%</td><td class='num'>100.0%</td><td class='num'>0.15s</td></tr>
+<tr><td><strong>MiniLM Blind</strong></td><td class='num'>25.7%</td><td class='num'>24.9%</td><td class='num accent'>18.9%</td><td class='num hi'>27.1%</td><td class='num'>100.0%</td><td class='num'>0.69s</td></tr>
+<tr><td><strong>ATTACK-BERT + Margin Gate Blind</strong></td><td class='num'>29.0%</td><td class='num'>27.7%</td><td class='num accent'>21.3%</td><td class='num hi'>32.0%</td><td class='num'>100.0%</td><td class='num'>4.18s</td></tr>
+<tr><td><strong>ATTACK-BERT + SecureBERT 2.0 Rerank</strong></td><td class='num'>23.3%</td><td class='num'>32.4%</td><td class='num accent'>20.7%</td><td class='num hi'>32.6%</td><td class='num'>100.0%</td><td class='num'>5.66s</td></tr>
 <tr><td><strong>Mode D Hybrid + Nemotron Blind</strong></td><td class='num'>24.2%</td><td class='num'>9.8%</td><td class='num accent'>10.8%</td><td class='num hi'>20.1%</td><td class='num'>100.0%</td><td class='num'>12.75s</td></tr></tbody>
     </table>
   </div>
@@ -114,9 +116,15 @@
   </div>
 </div>
 
-<div class="grid2">
-  <div class="card">
-    <h2>Cross-Campaign Correlation</h2>
+<div class="card">
+  <h2>Unseen Holdout Generalization (Zero-Touch CISA + Non-CISA Cross-Agency)</h2>
+  <div class='grid2'><div><h3 style='margin:0 0 8px;font-size:0.88rem;color:#94A3B8'>Unseen Paired CISA Holdout (6 advisories, ZERO tuning)</h3><table><thead><tr><th>System</th><th class='num'>IoC P</th><th class='num'>IoC F1</th><th class='num'>Strict F1</th><th class='num'>Parent F1</th><th class='num'>STIX Err</th><th class='num'>Ground.</th></tr></thead><tbody><tr><td><strong>B1 Regex-Only</strong></td><td class='num'>63.4%</td><td class='num'>70.6%</td><td class='num accent'>68.3%</td><td class='num hi'>75.9%</td><td class='num'>100.0%</td><td class='num'>0.0%</td></tr><tr><td><strong>B2 Full-Context (120k)</strong></td><td class='num'>67.9%</td><td class='num'>26.4%</td><td class='num accent'>27.5%</td><td class='num hi'>30.4%</td><td class='num'>100.0%</td><td class='num'>0.0%</td></tr><tr><td><strong>Mode C-Fast (TF-IDF)</strong></td><td class='num'>66.9%</td><td class='num'>71.8%</td><td class='num accent'>79.0%</td><td class='num hi'>84.2%</td><td class='num'>0.0%</td><td class='num'>100.0%</td></tr><tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>66.9%</td><td class='num'>71.8%</td><td class='num accent'>81.1%</td><td class='num hi'>85.9%</td><td class='num'>0.0%</td><td class='num'>100.0%</td></tr><tr><td><strong>Mode C-Domain (ATTACK-BERT)</strong></td><td class='num'>66.9%</td><td class='num'>71.8%</td><td class='num accent'>79.7%</td><td class='num hi'>85.5%</td><td class='num'>0.0%</td><td class='num'>100.0%</td></tr></tbody></table><p class='muted' style='margin-top:8px'>Unseen Blind-Prose (0 anchors, auto-regime): ATTACK-BERT Strict <strong>20.7%</strong> / Parent <strong>32.0%</strong> &bull; SecureBERT 2.0 Rerank Strict <strong>22.8%</strong> / Parent <strong>34.2%</strong></p></div><div><h3 style='margin:0 0 8px;font-size:0.88rem;color:#94A3B8'>Non-CISA Cross-Agency Reports (3 reports)</h3><table><thead><tr><th>Report</th><th>Agency</th><th class='num'>IoCs</th><th class='num'>Filt.</th><th class='num'>TTPs</th><th class='num'>3 Gates</th><th class='num'>Ground.</th></tr></thead><tbody><tr><td><strong>CERT_EU_SA_2026_029</strong></td><td>CERT-EU</td><td class='num'>1</td><td class='num'>5</td><td class='num'>1</td><td class='num'><span class='pill ok'>PASS</span></td><td class='num'>100.0%</td></tr>
+<tr><td><strong>JPCERT_AOF_ATTACKS</strong></td><td>JPCERT/CC</td><td class='num'>6</td><td class='num'>17</td><td class='num'>2</td><td class='num'><span class='pill ok'>PASS</span></td><td class='num'>100.0%</td></tr>
+<tr><td><strong>UK_NCSC_ASPNET_EXPLOIT</strong></td><td>UK NCSC</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'><span class='pill ok'>PASS</span></td><td class='num'>100.0%</td></tr></tbody></table></div></div>
+</div>
+
+<div class="card">
+  <h2>Cross-Campaign Correlation</h2>
     <div class='mini-grid'><div><span class='lbl'>Advisories</span><span class='val'>17</span></div><div><span class='lbl'>Shared CVEs</span><span class='val'>8</span></div><div><span class='lbl'>Shared TTPs</span><span class='val'>109</span></div><div><span class='lbl'>Shared IoCs</span><span class='val'>0</span></div></div>
   </div>
   <div class="card">
@@ -139,9 +147,14 @@
 <tr><td><code>attack_bert_vs_minilm_ttp_macro_f1</code></td><td class='num'>-0.0864</td><td class='num'>[-0.1263, -0.0530]</td><td class='num'>0.00065</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>mode_c_vs_b2_ioc_f1</code></td><td class='num'>+0.5337</td><td class='num'>[+0.3614, +0.6803]</td><td class='num'>0.00065</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>mode_c_vs_b2_stix_error_rate</code></td><td class='num'>-100.0000</td><td class='num'>[-100.0000, -100.0000]</td><td class='num'>0.00004</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>mode_c_vs_b2_full_ioc_f1</code></td><td class='num'>+0.3518</td><td class='num'>[+0.1657, +0.5430]</td><td class='num'>0.00314</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>mode_c_vs_b2_full_stix_error_rate</code></td><td class='num'>-100.0000</td><td class='num'>[-100.0000, -100.0000]</td><td class='num'>0.00004</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>mode_d_vs_b2_ioc_f1</code></td><td class='num'>+0.5337</td><td class='num'>[+0.3614, +0.6803]</td><td class='num'>0.00065</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>mode_d_vs_b2_stix_error_rate</code></td><td class='num'>-100.0000</td><td class='num'>[-100.0000, -100.0000]</td><td class='num'>0.00004</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>mode_d_vs_b2_std_ttp_macro_f1</code></td><td class='num'>+0.1103</td><td class='num'>[+0.0092, +0.2125]</td><td class='num'>0.05553</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>mode_d_vs_b2_full_ioc_f1</code></td><td class='num'>+0.3518</td><td class='num'>[+0.1657, +0.5430]</td><td class='num'>0.00314</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>mode_d_vs_b2_full_stix_error_rate</code></td><td class='num'>-100.0000</td><td class='num'>[-100.0000, -100.0000]</td><td class='num'>0.00004</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>mode_d_vs_b2_full_std_ttp_macro_f1</code></td><td class='num'>+0.2916</td><td class='num'>[+0.0746, +0.5257]</td><td class='num'>0.09799</td><td class='num'><span class="pill warn">NO</span></td></tr>
 <tr><td><code>blind_tfidf_vs_b1_ttp_macro_f1</code></td><td class='num'>-0.0658</td><td class='num'>[-0.1168, -0.0127]</td><td class='num'>0.03857</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>blind_minilm_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.0151</td><td class='num'>[-0.0443, +0.0753]</td><td class='num'>0.60503</td><td class='num'><span class="pill warn">NO</span></td></tr>
 <tr><td><code>blind_attack_bert_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.0396</td><td class='num'>[-0.0155, +0.0916]</td><td class='num'>0.19603</td><td class='num'><span class="pill warn">NO</span></td></tr>
@@ -152,11 +165,17 @@
 <tr><td><code>blind_rerank_vs_b1_parent_ttp_macro_f1</code></td><td class='num'>+0.0740</td><td class='num'>[+0.0080, +0.1386]</td><td class='num'>0.04942</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>blind_rerank_vs_minilm_ttp_macro_f1</code></td><td class='num'>+0.0183</td><td class='num'>[-0.0323, +0.0634]</td><td class='num'>0.36349</td><td class='num'><span class="pill warn">NO</span></td></tr>
 <tr><td><code>blind_rerank_vs_minilm_parent_ttp_macro_f1</code></td><td class='num'>+0.0546</td><td class='num'>[-0.0002, +0.1040]</td><td class='num'>0.04799</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_b2_full_ttp_macro_f1</code></td><td class='num'>+0.1867</td><td class='num'>[+0.1123, +0.2554]</td><td class='num'>0.00298</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_b2_full_parent_ttp_macro_f1</code></td><td class='num'>+0.2871</td><td class='num'>[+0.1806, +0.3875]</td><td class='num'>0.00186</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_rerank_vs_b2_full_ttp_macro_f1</code></td><td class='num'>+0.1805</td><td class='num'>[+0.1128, +0.2455]</td><td class='num'>0.00152</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_rerank_vs_b2_full_parent_ttp_macro_f1</code></td><td class='num'>+0.2933</td><td class='num'>[+0.1937, +0.3856]</td><td class='num'>0.00098</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>blind_mode_d_vs_b1_ttp_macro_f1</code></td><td class='num'>-0.0657</td><td class='num'>[-0.1178, -0.0108]</td><td class='num'>0.03857</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>blind_mode_d_vs_b1_parent_ttp_macro_f1</code></td><td class='num'>-0.0511</td><td class='num'>[-0.1317, +0.0315]</td><td class='num'>0.35190</td><td class='num'><span class="pill warn">NO</span></td></tr>
 <tr><td><code>blind_mode_d_vs_minilm_ttp_macro_f1</code></td><td class='num'>-0.0808</td><td class='num'>[-0.1248, -0.0382]</td><td class='num'>0.00763</td><td class='num'><span class="pill ok">YES</span></td></tr>
 <tr><td><code>blind_mode_d_vs_b2_ttp_macro_f1</code></td><td class='num'>+0.0436</td><td class='num'>[-0.0301, +0.1057]</td><td class='num'>0.13067</td><td class='num'><span class="pill warn">NO</span></td></tr>
-<tr><td><code>blind_mode_d_vs_b2_parent_ttp_macro_f1</code></td><td class='num'>+0.0965</td><td class='num'>[-0.0225, +0.1946]</td><td class='num'>0.05046</td><td class='num'><span class="pill warn">NO</span></td></tr></tbody>
+<tr><td><code>blind_mode_d_vs_b2_parent_ttp_macro_f1</code></td><td class='num'>+0.0965</td><td class='num'>[-0.0225, +0.1946]</td><td class='num'>0.05046</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_mode_d_vs_b2_full_ttp_macro_f1</code></td><td class='num'>+0.0814</td><td class='num'>[+0.0371, +0.1294]</td><td class='num'>0.01252</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_mode_d_vs_b2_full_parent_ttp_macro_f1</code></td><td class='num'>+0.1682</td><td class='num'>[+0.0899, +0.2504]</td><td class='num'>0.00506</td><td class='num'><span class="pill ok">YES</span></td></tr></tbody>
   </table>
 </div>
 
@@ -168,6 +187,6 @@
   </table>
 </div>
 
-<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.2 (Offline CPU Mode C / Optional Free Mode D) &bull; Self-contained report (zero external CDN requests)</footer>
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.3 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
 </body>
 </html>

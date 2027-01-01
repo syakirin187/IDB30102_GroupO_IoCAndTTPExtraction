@@ -1,0 +1,30 @@
+Security Advisory 2026-029
+- Home
+- Security Advisories
+Critical Vulnerability in Keycloak
+- Download PDF MD5 SHA-1 SHA-256 SHA-512
+- Download MARKDOWN
+- Download JSON
+History:
+- 17/12/2026 --- v1.0 -- Initial publication
+- 21/12/2026 --- v1.1 -- Add missing references
+Summary
+On 15 December 2026, RedHat published an advisory addressing a critical authentication bypass affecting Keycloak deployments configured with external identity brokering. An attacker could exploit this vulnerability to impersonate local users, including realm administrators. [1]
+CERT-EU recommends updating affected deployments as soon as possible.
+Technical Details
+The vulnerability CVE-2026-127227 , with a CVSS score of 9.6, is a flaw in Keycloak. When completing an identity provider broker login flow, Keycloak records that the flow was finished in the authentication session without tracking which user completed it. A remote attacker with a valid brokered account can manipulate the active user in the session to bypass authentication, allowing them to log in as any local user, including realm administrators, without requiring the victim's password or multi-factor authentication (MFA) [1].
+Affected Products
+The vulnerability affects deployments using external identity brokering, including:
+- Upstream Keycloak 26.8.2 . The full affected version range is not established in the release notes. [2]
+- Red Hat build of Keycloak 26.4 and 26.6 . [3, 4]
+- Red Hat Single Sign-On 7.6 . [5]
+Recommendations
+CERT-EU recommends updating affected deployments as soon as possible.
+References
+[1] https://access.redhat.com/security/cve/cve-2026-127227
+[2] https://github.com/keycloak/keycloak/releases/tag/26.8.3
+[3] https://access.redhat.com/errata/RHSA-2026:115617
+[4] https://access.redhat.com/errata/RHSA-2026:115627
+[5] https://access.redhat.com/errata/RHSA-2026:115640
+We got cookies
+We only use cookies that are necessary for the technical functioning of our website. Find out more on here .
