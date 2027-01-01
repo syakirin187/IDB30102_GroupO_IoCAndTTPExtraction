@@ -671,11 +671,12 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
     # Panel 1: Standard (with explicit CISA IDs & tables)
     std_order = [
         ("B1_Regex_Only", "B1\nRegex"),
-        ("B2_ZeroShot_Nemotron", "B2 Zero-Shot\nNemotron"),
+        ("B2_ZeroShot_Nemotron_16k", "B2\n16k"),
+        ("B2_ZeroShot_Nemotron_FullContext", "B2 Full\n120k"),
         ("Mode_C_Fast_TFIDF", "TF-IDF\nFast"),
         ("Mode_C_Semantic_MiniLM", "MiniLM\nBi-Enc"),
         ("Mode_C_ATTACK_BERT", "ATTACK-\nBERT"),
-        ("Mode_D_Hybrid_Nemotron", "Mode D\nHybrid+LLM"),
+        ("Mode_D_Hybrid_Nemotron", "Mode D\nHybrid"),
     ]
     std_items = [(label, std[k]) for k, label in std_order if k in std]
     sx = list(range(len(std_items)))
@@ -695,13 +696,14 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
 
     # Panel 2: Blind-Prose (ALL ATT&CK IDs & summary tables stripped)
     bl_order = [
-        ("B1_Blind_Regex", "B1 Blind\nRegex"),
-        ("B2_Blind_ZeroShot_Nemotron", "B2 Blind\nNemotron"),
+        ("B1_Blind_Regex", "B1\nBlind"),
+        ("B2_Blind_ZeroShot_Nemotron_16k", "B2\n16k"),
+        ("B2_Blind_ZeroShot_Nemotron_FullContext", "B2 Full\n120k"),
         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF\nBlind"),
         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM\nBlind"),
         ("Mode_C_ATTACK_BERT_Blind", "ATTACK-\nBERT"),
-        ("Mode_C_SecureBERT2_Rerank_Blind", "SecureBERT2\nRerank"),
-        ("Mode_D_Hybrid_Nemotron_Blind", "Mode D\nHybrid+LLM"),
+        ("Mode_C_SecureBERT2_Rerank_Blind", "SecBERT2\nRerank"),
+        ("Mode_D_Hybrid_Nemotron_Blind", "Mode D\nHybrid"),
     ]
     bl_items = [(label, blind[k]) for k, label in bl_order if k in blind]
     if bl_items:
@@ -746,6 +748,7 @@ def export_executive_scorecard(
     corr_summary: Optional[Dict[str, Any]] = None,
     stress_summary: Optional[Dict[str, Any]] = None,
     audit_dir: Optional[str | Path] = None,
+    holdout_summary: Optional[Dict[str, Any]] = None,
 ) -> Path:
     """Generate a single self-contained dark-SOC `executive_scorecard.html` dashboard."""
     out = Path(output_path)
@@ -766,6 +769,13 @@ def export_executive_scorecard(
                 stress_summary = json.loads(sp.read_text(encoding="utf-8"))
             except Exception:
                 stress_summary = None
+    if holdout_summary is None:
+        hp = base_dir / "holdout_evaluation.json"
+        if hp.exists():
+            try:
+                holdout_summary = json.loads(hp.read_text(encoding="utf-8"))
+            except Exception:
+                holdout_summary = None
 
     adir = Path(audit_dir) if audit_dir else (base_dir / "audit_logs")
     stix_ok = yara_ok = sigma_ok = audit_count = 0
@@ -810,7 +820,8 @@ def export_executive_scorecard(
 
     std_rows = _rows_html(agg, [
         ("B1_Regex_Only", "B1 Regex-Only"),
-        ("B2_ZeroShot_Nemotron", "B2 Zero-Shot Nemotron (Free API)"),
+        ("B2_ZeroShot_Nemotron_16k", "B2 Zero-Shot Nemotron (16k cap)"),
+        ("B2_ZeroShot_Nemotron_FullContext", "B2 Zero-Shot Nemotron (Full 120k)"),
         ("Mode_C_Fast_TFIDF", "Mode C-Fast (BM25 + TF-IDF)"),
         ("Mode_C_Semantic_MiniLM", "Mode C-Semantic (MiniLM)"),
         ("Mode_C_ATTACK_BERT", "Mode C-Domain (ATTACK-BERT + Proc-Graph)"),
@@ -818,7 +829,8 @@ def export_executive_scorecard(
     ])
     bl_rows = _rows_html(blind, [
         ("B1_Blind_Regex", "B1 Blind Regex (IDs stripped)"),
-        ("B2_Blind_ZeroShot_Nemotron", "B2 Blind Zero-Shot Nemotron"),
+        ("B2_Blind_ZeroShot_Nemotron_16k", "B2 Blind Nemotron (16k cap)"),
+        ("B2_Blind_ZeroShot_Nemotron_FullContext", "B2 Blind Nemotron (Full 120k)"),
         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF Blind"),
         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM Blind"),
         ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT + Margin Gate Blind"),
@@ -889,12 +901,65 @@ def export_executive_scorecard(
             f"</div>"
         )
 
+    holdout_html = "<p class='muted'>Run <code>cti-verify eval --holdout</code> to populate.</p>"
+    if holdout_summary:
+        h_std = holdout_summary.get("cisa_holdout", {}).get("standard", {})
+        h_bl = holdout_summary.get("cisa_holdout", {}).get("blind", {})
+        h_nc = holdout_summary.get("non_cisa_holdout", [])
+        h_rows = []
+        for k, lbl in [
+            ("B1_Regex_Only", "B1 Regex-Only"),
+            ("B2_ZeroShot_Nemotron_FullContext", "B2 Full-Context (120k)"),
+            ("Mode_C_Fast_TFIDF", "Mode C-Fast (TF-IDF)"),
+            ("Mode_C_Semantic_MiniLM", "Mode C-Semantic (MiniLM)"),
+            ("Mode_C_ATTACK_BERT", "Mode C-Domain (ATTACK-BERT)"),
+        ]:
+            if k not in h_std: continue
+            s = h_std[k]
+            h_rows.append(
+                f"<tr><td><strong>{_esc(lbl)}</strong></td>"
+                f"<td class='num'>{s['ioc_precision']*100:.1f}%</td>"
+                f"<td class='num'>{s['ioc_f1']*100:.1f}%</td>"
+                f"<td class='num accent'>{s['ttp_macro_f1']*100:.1f}%</td>"
+                f"<td class='num hi'>{s.get('parent_ttp_macro_f1', 0)*100:.1f}%</td>"
+                f"<td class='num'>{s['avg_schema_error_rate_pct']:.1f}%</td>"
+                f"<td class='num'>{s['avg_evidence_grounding_rate_pct']:.1f}%</td></tr>"
+            )
+        nc_rows = "\n".join(
+            f"<tr><td><strong>{_esc(r['doc_id'])}</strong></td><td>{_esc(r.get('agency', 'External'))}</td>"
+            f"<td class='num'>{r['verified_iocs']}</td><td class='num'>{r['filtered_benign']}</td>"
+            f"<td class='num'>{r['verified_ttps']}</td>"
+            f"<td class='num'><span class='pill ok'>{'PASS' if r['all_gates_ok'] else 'FAIL'}</span></td>"
+            f"<td class='num'>{r['grounding_pct']:.1f}%</td></tr>"
+            for r in h_nc
+        )
+        h_bl_note = ""
+        if "Mode_C_ATTACK_BERT_Blind" in h_bl:
+            ab_b = h_bl["Mode_C_ATTACK_BERT_Blind"]
+            rr_b = h_bl.get("Mode_C_SecureBERT2_Rerank_Blind", {})
+            h_bl_note = (
+                f"<p class='muted' style='margin-top:8px'>Unseen Blind-Prose (0 anchors, auto-regime): "
+                f"ATTACK-BERT Strict <strong>{ab_b['ttp_macro_f1']*100:.1f}%</strong> / Parent <strong>{ab_b['parent_ttp_macro_f1']*100:.1f}%</strong>"
+                + (f" &bull; SecureBERT 2.0 Rerank Strict <strong>{rr_b['ttp_macro_f1']*100:.1f}%</strong> / Parent <strong>{rr_b['parent_ttp_macro_f1']*100:.1f}%</strong>" if rr_b else "")
+                + "</p>"
+            )
+        holdout_html = (
+            f"<div class='grid2'>"
+            f"<div><h3 style='margin:0 0 8px;font-size:0.88rem;color:#94A3B8'>Unseen Paired CISA Holdout ({holdout_summary.get('cisa_holdout_count', 0)} advisories, ZERO tuning)</h3>"
+            f"<table><thead><tr><th>System</th><th class='num'>IoC P</th><th class='num'>IoC F1</th><th class='num'>Strict F1</th><th class='num'>Parent F1</th><th class='num'>STIX Err</th><th class='num'>Ground.</th></tr></thead>"
+            f"<tbody>{''.join(h_rows)}</tbody></table>{h_bl_note}</div>"
+            f"<div><h3 style='margin:0 0 8px;font-size:0.88rem;color:#94A3B8'>Non-CISA Cross-Agency Reports ({len(h_nc)} reports)</h3>"
+            f"<table><thead><tr><th>Report</th><th>Agency</th><th class='num'>IoCs</th><th class='num'>Filt.</th><th class='num'>TTPs</th><th class='num'>3 Gates</th><th class='num'>Ground.</th></tr></thead>"
+            f"<tbody>{nc_rows}</tbody></table></div>"
+            f"</div>"
+        )
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>CTI-Verify v4.2 — Executive SOC Scorecard</title>
+<title>CTI-Verify v4.3 — Executive SOC Scorecard</title>
 <style>
   :root {{
     --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
@@ -944,8 +1009,8 @@ def export_executive_scorecard(
 <body>
 <header>
   <div>
-    <h1>CTI-Verify <span>v4.2</span> — Executive SOC Scorecard</h1>
-    <div class="sub">Mode C Offline CPU Default &bull; Optional Mode D Nemotron ($0 Free Allowlist) &bull; Head-to-Head vs. B1 &amp; B2</div>
+    <h1>CTI-Verify <span>v4.3</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Zero-Peeking Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
   </div>
   <div class="badge">Preliminary PoC (RO3) &bull; Generated {_esc(gen_ts)}</div>
 </header>
@@ -994,9 +1059,13 @@ def export_executive_scorecard(
   </div>
 </div>
 
-<div class="grid2">
-  <div class="card">
-    <h2>Cross-Campaign Correlation</h2>
+<div class="card">
+  <h2>Unseen Holdout Generalization (Zero-Touch CISA + Non-CISA Cross-Agency)</h2>
+  {holdout_html}
+</div>
+
+<div class="card">
+  <h2>Cross-Campaign Correlation</h2>
     {corr_html}
   </div>
   <div class="card">
@@ -1021,7 +1090,7 @@ def export_executive_scorecard(
   </table>
 </div>
 
-<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.2 (Offline CPU Mode C / Optional Free Mode D) &bull; Self-contained report (zero external CDN requests)</footer>
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.3 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
 </body>
 </html>
 """

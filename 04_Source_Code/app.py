@@ -1,4 +1,4 @@
-"""CTI-Verify v4.2 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
+"""CTI-Verify v4.3 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from stress_test import run_stress_test
 ADVISORIES_DIR = _REPO_ROOT / "05_Data_or_Sample_Input" / "advisories"
 RESULTS_DIR = _REPO_ROOT / "06_Results_or_Expected_Output"
 
-st.set_page_config(page_title="CTI-Verify v4.2 — SOC Workbench", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="CTI-Verify v4.3 — SOC Workbench", page_icon="🛡️", layout="wide")
 
 
 @st.cache_resource(show_spinner="Loading MISP Warninglists, CIDR Index & LOLRMM...")
@@ -71,7 +71,7 @@ def _dark_css() -> str:
 
 
 def main() -> None:
-    st.title("CTI-Verify v4.2 — Explainable Hybrid CTI SOC Workbench")
+    st.title("CTI-Verify v4.3 — Explainable Hybrid CTI SOC Workbench")
     st.caption(
         "Dark SOC Edition | Mode C Offline CPU Default | Optional Mode D Nemotron ($0 Free Allowlist) | "
         "Section-Aware ATTACK-BERT + SecureBERT 2.0 + STIX 2.1 + YARA-X + pySigma | IDB30102 Group O"

@@ -1,7 +1,7 @@
-# TECH_REALITY.md — CTI-Verify v4.2 Executed Repository Snapshot
+# TECH_REALITY.md — CTI-Verify v4.3 Scientific Integrity & Holdout Audit Snapshot
 
-> **Generated:** 2027-01-01 13:55:15 UTC  
-> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v4.2` (Mode C Offline CPU Default + Optional Mode D `$0/M` NVIDIA Free Allowlist)  
+> **Generated:** 2027-01-01 15:36:14 UTC  
+> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v4.3` (Frozen Engine, Zero-Peeking Auto-Regime, Full-Context B2, Unseen Holdouts)  
 > **Status Label:** Preliminary Proof-of-Concept / Expected Outputs
 
 ## 1. Environment & Installed Package Versions
@@ -50,30 +50,32 @@ yara-x==1.25.0
 ├── templates/ (1 items)
 │   └── report.html.j2 (16,763 bytes)
 ├── tests/ (2 items)
-│   └── test_pipeline.py (36,313 bytes)
+│   └── test_pipeline.py (41,773 bytes)
 ├── __init__.py (499 bytes)
 ├── api.py (6,281 bytes)
 ├── app.py (20,994 bytes)
-├── attack_mapper.py (52,683 bytes)
-├── baselines.py (11,579 bytes)
-├── cli.py (32,495 bytes)
+├── attack_mapper.py (54,152 bytes)
+├── baselines.py (13,281 bytes)
+├── cli.py (35,076 bytes)
 ├── correlator.py (11,032 bytes)
-├── evaluate.py (43,341 bytes)
+├── evaluate.py (60,448 bytes)
 ├── explainer.py (7,733 bytes)
-├── exporters.py (50,528 bytes)
+├── exporters.py (54,789 bytes)
 ├── ingest.py (19,759 bytes)
 ├── ioc_extractor.py (7,646 bytes)
 ├── misp_filter.py (21,049 bytes)
-├── openrouter_client.py (12,311 bytes)
+├── openrouter_client.py (12,638 bytes)
 ├── README.md (1,967 bytes)
 ├── stix_builder.py (12,466 bytes)
 └── stress_test.py (11,773 bytes)
 05_Data_or_Sample_Input/
 ├── advisories/ (35 items)
 ├── fixtures/ (4 items)
+├── holdout_advisories/ (13 items)
+├── holdout_non_cisa/ (4 items)
 ├── kb/ (6 items)
-├── llm_cache/ (69 items)
-├── fetch_data.py (16,936 bytes)
+├── llm_cache/ (115 items)
+├── fetch_data.py (25,388 bytes)
 └── README.md (3,297 bytes)
 06_Results_or_Expected_Output/
 ├── audit_logs/ (34 items)
@@ -89,15 +91,15 @@ yara-x==1.25.0
 ├── yara_rules/ (17 items)
 ├── ablation_and_pr_curve.png (134,840 bytes)
 ├── benchmark_comparison.png (111,723 bytes)
-├── blind_vs_standard_ablation.png (116,846 bytes)
-├── evaluation_summary.csv (1,384 bytes)
-├── evaluation_summary.json (177,989 bytes)
-├── executive_scorecard.html (22,388 bytes)
+├── blind_vs_standard_ablation.png (117,159 bytes)
+├── evaluation_summary.csv (1,698 bytes)
+├── evaluation_summary.json (224,759 bytes)
+├── executive_scorecard.html (28,069 bytes)
+├── fp_taxonomy_audit_sample.csv (5,002 bytes)
+├── holdout_evaluation.json (11,092 bytes)
 ├── README.md (1,510 bytes)
 ├── stress_test_chart.png (66,085 bytes)
 └── stress_test_summary.json (4,899 bytes)
-scripts/
-└── dump_tech_reality.py (12,159 bytes)
 ```
 
 ## 3. Executed Verification Commands
@@ -105,7 +107,7 @@ scripts/
 ```text
 $ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe doctor
 (exit=0)
-CTI-Verify v4.2 Environment Doctor                       
+CTI-Verify v4.3 Environment Doctor                       
 ┌─────────────────────────────────────┬────────┬──────────────────────────────┐
 │ Component                           │ Status │ Details                      │
 ├─────────────────────────────────────┼────────┼──────────────────────────────┤
@@ -145,7 +147,7 @@ CTI-Verify v4.2 Environment Doctor
 │ KB:attack_bert_cache.npz            │ OK     │ 12,035,796 bytes             │
 │ KB:rmm_tools.json                   │ OK     │ 2,291,282 bytes              │
 │ Fallback:lolrmm_fallback.json       │ OK     │ 5,692 bytes                  │
-│ Cache:llm_cache (OpenRouter $0)     │ OK     │ 69 sanitized responses       │
+│ Cache:llm_cache (OpenRouter $0)     │ OK     │ 115 sanitized responses      │
 │ Guard:OpenRouter Allowlist          │ OK     │ 3 NVIDIA :free models locked │
 │ Env:OPENROUTER_API_KEY              │ SET    │ masked (never logged)        │
 │ HF:basel/ATTACK-BERT                │ OK     │ cached locally               │
@@ -156,7 +158,7 @@ CTI-Verify v4.2 Environment Doctor
 └─────────────────────────────────────┴────────┴──────────────────────────────┘
 ```
 
-### 3.2 Offline Test Suite + Live HTTP/Streamlit Smoke Tests (`pytest`)
+### 3.2 Full Test Suite (`pytest`, 39 tests incl. zero-peeking, B2 full-context, holdout, FP CSV, live HTTP & Streamlit smokes)
 ```text
 $ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\python.exe -m pytest -v 04_Source_Code/tests/test_pipeline.py
 (exit=0)
@@ -166,108 +168,52 @@ cachedir: .pytest_cache
 rootdir: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3
 configfile: pytest.ini
 plugins: anyio-4.17.0, huggingface_hub-2.9.0, platformdirs-4.16.0
-collecting ... collected 35 items
+collecting ... collected 39 items
 
 04_Source_Code/tests/test_pipeline.py::test_i1_ingest_and_exact_offsets PASSED [  2%]
 04_Source_Code/tests/test_pipeline.py::test_i1_ioc_extraction_and_misp_filtering PASSED [  5%]
-04_Source_Code/tests/test_pipeline.py::test_i2_attack_mapper_offline_kb PASSED [  8%]
-04_Source_Code/tests/test_pipeline.py::test_i3_explainer_grounding_and_html PASSED [ 11%]
-04_Source_Code/tests/test_pipeline.py::test_i4_stix_bundle_zero_errors_and_quarantine PASSED [ 14%]
-04_Source_Code/tests/test_pipeline.py::test_i4_evaluation_harness_and_baselines PASSED [ 17%]
-04_Source_Code/tests/test_pipeline.py::test_u1_attack_mapper_cosine_floor_rationale PASSED [ 20%]
-04_Source_Code/tests/test_pipeline.py::test_u2_pdf_and_raw_text_ingestion PASSED [ 22%]
-04_Source_Code/tests/test_pipeline.py::test_u3_navigator_layer_and_pyvis_graph PASSED [ 25%]
-04_Source_Code/tests/test_pipeline.py::test_u4_cli_typer_invocation PASSED [ 28%]
-04_Source_Code/tests/test_pipeline.py::test_v3_lolrmm_dual_use_recovery_vs_benign_blog PASSED [ 31%]
-04_Source_Code/tests/test_pipeline.py::test_v3_minilm_verifier_or_clean_fallback PASSED [ 34%]
-04_Source_Code/tests/test_pipeline.py::test_v3_sigma_yaml_exporter PASSED [ 37%]
-04_Source_Code/tests/test_pipeline.py::test_v3_yara_rule_exporter PASSED [ 40%]
-04_Source_Code/tests/test_pipeline.py::test_v3_misp_event_json_exporter PASSED [ 42%]
-04_Source_Code/tests/test_pipeline.py::test_v3_cross_campaign_correlator PASSED [ 45%]
-04_Source_Code/tests/test_pipeline.py::test_v3_stress_test_and_cli_subcommands PASSED [ 48%]
-04_Source_Code/tests/test_pipeline.py::test_v4_tfidf_speed_regression PASSED [ 51%]
-04_Source_Code/tests/test_pipeline.py::test_v4_blind_redaction_and_prose_ttp_extraction PASSED [ 54%]
-04_Source_Code/tests/test_pipeline.py::test_v4_cross_encoder_reranker PASSED [ 57%]
-04_Source_Code/tests/test_pipeline.py::test_v4_yarax_and_pysigma_compiler_gates PASSED [ 60%]
-04_Source_Code/tests/test_pipeline.py::test_v4_case_pack_zip_export PASSED [ 62%]
-04_Source_Code/tests/test_pipeline.py::test_v4_fastapi_health_and_analyze PASSED [ 65%]
-04_Source_Code/tests/test_pipeline.py::test_v4_doctor_and_stress_test_tp_preservation PASSED [ 68%]
-04_Source_Code/tests/test_pipeline.py::test_v41_section_role_classifier PASSED [ 71%]
-04_Source_Code/tests/test_pipeline.py::test_v41_procedure_graph_and_tool_priors PASSED [ 74%]
-04_Source_Code/tests/test_pipeline.py::test_v41_attack_bert_cached_verifier PASSED [ 77%]
-04_Source_Code/tests/test_pipeline.py::test_v41_hierarchical_parent_ttp_metrics PASSED [ 80%]
-04_Source_Code/tests/test_pipeline.py::test_v41_ioc_fp_taxonomy_audit PASSED [ 82%]
-04_Source_Code/tests/test_pipeline.py::test_v41_executive_scorecard_generation PASSED [ 85%]
-04_Source_Code/tests/test_pipeline.py::test_v42_openrouter_free_model_allowlist_guard PASSED [ 88%]
-04_Source_Code/tests/test_pipeline.py::test_v42_blind_precision_margin_and_aggregation PASSED [ 91%]
-04_Source_Code/tests/test_pipeline.py::test_v42_b2_and_mode_d_offline_anti_hallucination PASSED [ 94%]
-04_Source_Code/tests/test_pipeline.py::test_v42_live_uvicorn_http_smoke PASSED [ 97%]
-04_Source_Code/tests/test_pipeline.py::test_v42_live_streamlit_headless_boot_smoke PASSED [100%]
+04_Source_Code/tests/test_pipeline.py::test_i2_attack_mapper_offline_kb PASSED [  7%]
+04_Source_Code/tests/test_pipeline.py::test_i3_explainer_grounding_and_html PASSED [ 10%]
+04_Source_Code/tests/test_pipeline.py::test_i4_stix_bundle_zero_errors_and_quarantine PASSED [ 12%]
+04_Source_Code/tests/test_pipeline.py::test_i4_evaluation_harness_and_baselines PASSED [ 15%]
+04_Source_Code/tests/test_pipeline.py::test_u1_attack_mapper_cosine_floor_rationale PASSED [ 17%]
+04_Source_Code/tests/test_pipeline.py::test_u2_pdf_and_raw_text_ingestion PASSED [ 20%]
+04_Source_Code/tests/test_pipeline.py::test_u3_navigator_layer_and_pyvis_graph PASSED [ 23%]
+04_Source_Code/tests/test_pipeline.py::test_u4_cli_typer_invocation PASSED [ 25%]
+04_Source_Code/tests/test_pipeline.py::test_v3_lolrmm_dual_use_recovery_vs_benign_blog PASSED [ 28%]
+04_Source_Code/tests/test_pipeline.py::test_v3_minilm_verifier_or_clean_fallback PASSED [ 30%]
+04_Source_Code/tests/test_pipeline.py::test_v3_sigma_yaml_exporter PASSED [ 33%]
+04_Source_Code/tests/test_pipeline.py::test_v3_yara_rule_exporter PASSED [ 35%]
+04_Source_Code/tests/test_pipeline.py::test_v3_misp_event_json_exporter PASSED [ 38%]
+04_Source_Code/tests/test_pipeline.py::test_v3_cross_campaign_correlator PASSED [ 41%]
+04_Source_Code/tests/test_pipeline.py::test_v3_stress_test_and_cli_subcommands PASSED [ 43%]
+04_Source_Code/tests/test_pipeline.py::test_v4_tfidf_speed_regression PASSED [ 46%]
+04_Source_Code/tests/test_pipeline.py::test_v4_blind_redaction_and_prose_ttp_extraction PASSED [ 48%]
+04_Source_Code/tests/test_pipeline.py::test_v4_cross_encoder_reranker PASSED [ 51%]
+04_Source_Code/tests/test_pipeline.py::test_v4_yarax_and_pysigma_compiler_gates PASSED [ 53%]
+04_Source_Code/tests/test_pipeline.py::test_v4_case_pack_zip_export PASSED [ 56%]
+04_Source_Code/tests/test_pipeline.py::test_v4_fastapi_health_and_analyze PASSED [ 58%]
+04_Source_Code/tests/test_pipeline.py::test_v4_doctor_and_stress_test_tp_preservation PASSED [ 61%]
+04_Source_Code/tests/test_pipeline.py::test_v41_section_role_classifier PASSED [ 64%]
+04_Source_Code/tests/test_pipeline.py::test_v41_procedure_graph_and_tool_priors PASSED [ 66%]
+04_Source_Code/tests/test_pipeline.py::test_v41_attack_bert_cached_verifier PASSED [ 69%]
+04_Source_Code/tests/test_pipeline.py::test_v41_hierarchical_parent_ttp_metrics PASSED [ 71%]
+04_Source_Code/tests/test_pipeline.py::test_v41_ioc_fp_taxonomy_audit PASSED [ 74%]
+04_Source_Code/tests/test_pipeline.py::test_v41_executive_scorecard_generation PASSED [ 76%]
+04_Source_Code/tests/test_pipeline.py::test_v42_openrouter_free_model_allowlist_guard PASSED [ 79%]
+04_Source_Code/tests/test_pipeline.py::test_v42_blind_precision_margin_and_aggregation PASSED [ 82%]
+04_Source_Code/tests/test_pipeline.py::test_v42_b2_and_mode_d_offline_anti_hallucination PASSED [ 84%]
+04_Source_Code/tests/test_pipeline.py::test_v42_live_uvicorn_http_smoke PASSED [ 87%]
+04_Source_Code/tests/test_pipeline.py::test_v42_live_streamlit_headless_boot_smoke PASSED [ 89%]
+04_Source_Code/tests/test_pipeline.py::test_v43_automatic_anchor_regime_no_peeking PASSED [ 92%]
+04_Source_Code/tests/test_pipeline.py::test_v43_b2_full_context_offline PASSED [ 94%]
+04_Source_Code/tests/test_pipeline.py::test_v43_holdout_evaluation_runner PASSED [ 97%]
+04_Source_Code/tests/test_pipeline.py::test_v43_fp_taxonomy_audit_sample_csv PASSED [100%]
 
-======================= 35 passed in 104.88s (0:01:44) ========================
+======================= 39 passed in 136.61s (0:02:16) ========================
 ```
 
-### 3.3 Batch Pipeline (`cti-verify batch --verifier attack_bert`)
-```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe batch --verifier attack_bert
-(exit=0)
-Ready: 706 ATT&CK techniques, 4090 procedures, 975 tool priors, 114650 IPv4 
-CIDRs, 860 LOLRMM domains (verifier=attack_bert).
-      CTI-Verify v4.2 Pipeline Summary (Mode C Default / Optional Mode D)      
-┌──────────┬──────┬───────┬──────┬──────┬────────┬─────────┬─────────┬────────┐
-│ Advisory │ IoCs │ Filt. │ TTPs │ STIX │ YARA-X │ pySigma │ Ground. │   Time │
-├──────────┼──────┼───────┼──────┼──────┼────────┼─────────┼─────────┼────────┤
-│ AA23-28… │   24 │     2 │   11 │    0 │     OK │      OK │  100.0% │  3.54s │
-│ AA23-32… │   33 │     9 │    8 │    0 │     OK │      OK │  100.0% │  9.39s │
-│ AA23-33… │    0 │     1 │    6 │    0 │     OK │      OK │  100.0% │  2.87s │
-│ AA23-35… │   36 │     5 │    8 │    0 │     OK │      OK │  100.0% │  1.82s │
-│ AA24-06… │   21 │     1 │   50 │    0 │     OK │      OK │  100.0% │  3.43s │
-│ AA24-10… │   61 │    18 │   69 │    0 │     OK │      OK │  100.0% │ 11.25s │
-│ AA24-13… │   11 │     2 │   14 │    0 │     OK │      OK │  100.0% │  3.02s │
-│ AA24-20… │  197 │    25 │   28 │    0 │     OK │      OK │  100.0% │ 11.47s │
-│ AA24-24… │   29 │     4 │   18 │    0 │     OK │      OK │  100.0% │  3.57s │
-│ AA24-24… │  226 │    11 │   46 │    0 │     OK │      OK │  100.0% │ 12.03s │
-│ AA25-07… │   34 │     8 │   44 │    0 │     OK │      OK │  100.0% │  7.08s │
-│ AA25-20… │   38 │    10 │   31 │    0 │     OK │      OK │  100.0% │  5.04s │
-│ AA26-09… │   21 │     0 │    3 │    0 │     OK │      OK │  100.0% │  2.71s │
-│ AA26-20… │   47 │    12 │   38 │    0 │     OK │      OK │  100.0% │  4.86s │
-│ AA26-22… │   28 │     5 │   46 │    0 │     OK │      OK │  100.0% │  4.78s │
-│ AA26-28… │  795 │    21 │   19 │    0 │     OK │      OK │  100.0% │ 11.76s │
-│ AA26-29… │   24 │     1 │   39 │    0 │     OK │      OK │  100.0% │  4.03s │
-└──────────┴──────┴───────┴──────┴──────┴────────┴─────────┴─────────┴────────┘
-
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16596.74it/s]
-```
-
-### 3.4 Cross-Campaign Correlation (`cti-verify correlate`)
-```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe correlate
-(exit=0)
-┌─────────────────────────────────────────────────────────────────────┐
-│ Cross-Campaign Correlation                                          │
-│ Advisories: 17 | Shared CVEs: 8 | Shared TTPs: 109 | Shared IoCs: 0 │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-### 3.5 Adversarial Noise Stress Test (`cti-verify stress-test`)
-```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe stress-test
-(exit=0)
-Adversarial Stress Test (6 advisories × 12 decoys)               
-┌───────────────┬──────────────┬───────────────┬──────────────┬───────────────┐
-│               │              │            TP │         STIX │    Final STIX │
-│ System        │ FP Injection │  Preservation │    Rejection │           Err │
-├───────────────┼──────────────┼───────────────┼──────────────┼───────────────┤
-│ B1 Regex-Only │       100.0% │        100.0% │         0.0% │        100.0% │
-│ CTI-Verify    │         0.0% │        100.0% │       100.0% │          0.0% │
-│ v4.2          │              │               │              │               │
-└───────────────┴──────────────┴───────────────┴──────────────┴───────────────┘
-```
-
-### 3.6 Full Head-to-Head Dual Benchmark (`cti-verify eval --ablation --blind --llm-baseline`)
+### 3.3 Development Dual Benchmark (`cti-verify eval --ablation --blind --llm-baseline`)
 ```text
 $ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe eval --ablation --blind --llm-baseline
 (exit=0)
@@ -276,23 +222,25 @@ Standard CISA Benchmark (17 advisories)
 │        │        │        │        │ Stri… │ Parent │  STIX │        │   Avg │
 │ System │  IoC P │ IoC F1 │ IoC FP │    F1 │     F1 │ Err % │ Groun… │  Time │
 ├────────┼────────┼────────┼────────┼───────┼────────┼───────┼────────┼───────┤
-│ B1_Re… │ 0.8241 │ 0.8162 │    317 │ 0.56… │ 0.6331 │ 100.… │   0.0% │ 0.15s │
+│ B1_Re… │ 0.8241 │ 0.8162 │    317 │ 0.56… │ 0.6331 │ 100.… │   0.0% │ 0.13s │
 │ B2_Ze… │ 0.4920 │ 0.0909 │     95 │ 0.69… │ 0.7347 │ 100.… │   0.0% │ 20.1… │
-│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.80… │ 0.8328 │  0.0% │ 100.0% │ 1.00s │
-│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.84… │ 0.8656 │  0.0% │ 100.0% │ 0.87s │
-│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.76… │ 0.8134 │  0.0% │ 100.0% │ 5.12s │
+│ B2_Ze… │ 0.8763 │ 0.1611 │     23 │ 0.51… │ 0.5247 │ 100.… │   0.0% │ 45.7… │
+│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.80… │ 0.8328 │  0.0% │ 100.0% │ 0.85s │
+│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.84… │ 0.8656 │  0.0% │ 100.0% │ 0.83s │
+│ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.76… │ 0.8134 │  0.0% │ 100.0% │ 5.04s │
 │ Mode_… │ 0.8991 │ 0.8440 │    164 │ 0.80… │ 0.8333 │  0.0% │ 100.0% │ 14.7… │
 └────────┴────────┴────────┴────────┴───────┴────────┴───────┴────────┴───────┘
            Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)            
 ┌──────────────┬────────┬────────┬───────────┬───────────┬─────────┬──────────┐
 │ System       │  TTP P │  TTP R │ Strict F1 │ Parent F1 │ Ground. │ Avg Time │
 ├──────────────┼────────┼────────┼───────────┼───────────┼─────────┼──────────┤
-│ B1_Blind_Re… │ 0.2238 │ 0.1658 │    0.1739 │    0.2520 │    0.0% │    0.16s │
+│ B1_Blind_Re… │ 0.2238 │ 0.1658 │    0.1739 │    0.2520 │    0.0% │    0.13s │
 │ B2_Blind_Ze… │ 0.1341 │ 0.0570 │    0.0646 │    0.1044 │    0.0% │   28.64s │
-│ Mode_C_Fast… │ 0.4062 │ 0.1010 │    0.1081 │    0.1467 │  100.0% │    0.17s │
-│ Mode_C_Sema… │ 0.2567 │ 0.2487 │    0.1889 │    0.2713 │  100.0% │    0.73s │
-│ Mode_C_ATTA… │ 0.2900 │ 0.2772 │    0.2134 │    0.3198 │  100.0% │    4.26s │
-│ Mode_C_Secu… │ 0.2332 │ 0.3238 │    0.2072 │    0.3259 │  100.0% │    5.67s │
+│ B2_Blind_Ze… │ 0.1071 │ 0.0311 │    0.0267 │    0.0326 │    0.0% │   54.60s │
+│ Mode_C_Fast… │ 0.4062 │ 0.1010 │    0.1081 │    0.1467 │  100.0% │    0.15s │
+│ Mode_C_Sema… │ 0.2567 │ 0.2487 │    0.1889 │    0.2713 │  100.0% │    0.69s │
+│ Mode_C_ATTA… │ 0.2900 │ 0.2772 │    0.2134 │    0.3198 │  100.0% │    4.18s │
+│ Mode_C_Secu… │ 0.2332 │ 0.3238 │    0.2072 │    0.3259 │  100.0% │    5.66s │
 │ Mode_D_Hybr… │ 0.2420 │ 0.0984 │    0.1082 │    0.2009 │  100.0% │   12.75s │
 └──────────────┴────────┴────────┴───────────┴───────────┴─────────┴──────────┘
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -307,55 +255,105 @@ Standard CISA Benchmark (17 advisories)
 
 
 Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3467.59it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3682.35it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14860.44it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32712.78it/s]
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24883.48it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33592.24it/s]
 
 Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
-Loading weights:  11%|█         | 15/138 [00:00<00:00, 127.35it/s]
-Loading weights:  20%|██        | 28/138 [00:00<00:01, 100.98it/s]
-Loading weights: 100%|██████████| 138/138 [00:00<00:00, 443.33it/s]
+Loading weights:  14%|█▍        | 19/138 [00:00<00:00, 169.42it/s]
+Loading weights:  26%|██▌       | 36/138 [00:00<00:00, 153.80it/s]
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 510.02it/s]
 
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 199/199 [00:00<00:00, 28434.51it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33141.41it/s]
 ```
 
-## 4. Standard & Blind-Prose Head-to-Head Results (`evaluation_summary.json`)
-- **Paired CISA Advisories:** `17` | **ATT&CK Techniques:** `706` | **STIX Procedures:** `4090` | **Tool Priors:** `975` | **LOLRMM Recovered:** `3`
-- **B2 Status:** `completed (17/17 std, 17/17 blind)` | **Mode D Status:** `completed (17/17 std, 17/17 blind)` | **B2 Hallucinated TTPs:** `13` | **Mode D Hallucinations Rejected:** `206`
+### 3.4 Zero-Touch Unseen Holdout Evaluation (`cti-verify eval --holdout`)
+```text
+$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe eval --holdout
+(exit=0)
+Unseen CISA Holdout — Standard (6 advisories, FROZEN engine)          
+┌────────────┬────────┬────────┬───────────┬───────────┬────────────┬─────────┐
+│ System     │  IoC P │ IoC F1 │ Strict F1 │ Parent F1 │ STIX Err % │ Ground. │
+├────────────┼────────┼────────┼───────────┼───────────┼────────────┼─────────┤
+│ B1_Regex_… │ 0.6341 │ 0.7064 │    0.6828 │    0.7592 │     100.0% │    0.0% │
+│ Mode_C_Fa… │ 0.6693 │ 0.7181 │    0.7902 │    0.8418 │       0.0% │  100.0% │
+│ Mode_C_Se… │ 0.6693 │ 0.7181 │    0.8110 │    0.8594 │       0.0% │  100.0% │
+│ Mode_C_AT… │ 0.6693 │ 0.7181 │    0.7969 │    0.8553 │       0.0% │  100.0% │
+│ B2_ZeroSh… │ 0.6792 │ 0.2642 │    0.2753 │    0.3037 │     100.0% │    0.0% │
+└────────────┴────────┴────────┴───────────┴───────────┴────────────┴─────────┘
+        Unseen CISA Holdout — Blind-Prose (AUTO prose_inference regime)        
+┌─────────────────────────┬────────┬────────┬───────────┬───────────┬─────────┐
+│ System                  │  TTP P │  TTP R │ Strict F1 │ Parent F1 │ Ground. │
+├─────────────────────────┼────────┼────────┼───────────┼───────────┼─────────┤
+│ B1_Blind_Regex          │ 0.2871 │ 0.1415 │    0.1954 │    0.3063 │    0.0% │
+│ Mode_C_Fast_TFIDF_Blind │ 0.5676 │ 0.1024 │    0.1714 │    0.2110 │  100.0% │
+│ Mode_C_Semantic_MiniLM… │ 0.3571 │ 0.1707 │    0.2375 │    0.2792 │  100.0% │
+│ Mode_C_ATTACK_BERT_Bli… │ 0.3261 │ 0.1463 │    0.2073 │    0.3196 │  100.0% │
+│ Mode_C_SecureBERT2_Rer… │ 0.2941 │ 0.1951 │    0.2276 │    0.3425 │  100.0% │
+│ B2_Blind_ZeroShot_Nemo… │ 0.0000 │ 0.0000 │    0.0000 │    0.0000 │    0.0% │
+└─────────────────────────┴────────┴────────┴───────────┴───────────┴─────────┘
+                   Non-CISA Cross-Agency Holdout (3 reports)                   
+┌───────┬───────┬───────┬──────┬───────┬──────┬──────┬───────┬────────┬───────┐
+│ Repo… │ Agen… │ Regi… │ IoCs │ Filt. │ TTPs │ STIX │ YARA… │ pySig… │ Grou… │
+├───────┼───────┼───────┼──────┼───────┼──────┼──────┼───────┼────────┼───────┤
+│ CERT… │ CERT… │ pros… │    1 │     5 │    1 │    0 │    OK │     OK │ 100.… │
+│ JPCE… │ JPCE… │ pros… │    6 │    17 │    2 │    0 │    OK │     OK │ 100.… │
+│ UK_N… │ UK    │ pros… │    1 │     1 │    1 │    0 │    OK │     OK │ 100.… │
+│       │ NCSC  │       │      │       │      │      │       │        │       │
+└───────┴───────┴───────┴──────┴───────┴──────┴──────┴───────┴────────┴───────┘
+
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3518.94it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 35902.72it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32134.69it/s]
+
+Loading weights:   0%|          | 0/138 [00:00<?, ?it/s]
+Loading weights:  12%|█▏        | 16/138 [00:00<00:01, 109.04it/s]
+Loading weights:  20%|█▉        | 27/138 [00:00<00:01, 97.97it/s] 
+Loading weights: 100%|██████████| 138/138 [00:00<00:00, 504.32it/s]
+```
+
+## 4. Development Set Results (17 Advisories, Zero-Peeking Auto-Regime)
+- **Auto Regime Selector:** `True` | **B2 Status:** `16k (17/17 std, 17/17 blind) | Full120k (17/17 std, 17/17 blind)` | **Mode D Status:** `completed (17/17 std, 17/17 blind)`
+- **B2 Hallucinated TTPs:** 16k=`13`, Full120k=`23` | **Mode D Hallucinations Rejected:** `206`
+- **FP Taxonomy Sample CSV:** `C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\06_Results_or_Expected_Output\fp_taxonomy_audit_sample.csv`
 
 ### 4.1 Standard CISA Benchmark (With Explicit IDs)
-| System | IoC TP | IoC FP | IoC Precision | IoC F1 | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | STIX Err % | Grounding % | Avg Time (s) |
+| System | IoC TP | IoC FP | IoC Precision | IoC F1 | TTP P | TTP R | Strict F1 | Parent F1 | STIX Err % | Grounding % | Avg Time (s) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **B1_Regex_Only** | 1485 | 317 | 0.8241 | 0.8162 | 0.4870 | 0.9197 | 0.5606 | 0.6331 | 100.00% | 0.00% | 0.1546 |
-| **B2_ZeroShot_Nemotron** | 92 | 95 | 0.4920 | 0.0909 | 0.9077 | 0.6114 | 0.6959 | 0.7347 | 100.00% | 0.00% | 20.1279 |
-| **Mode_C_Fast_TFIDF** | 1461 | 164 | 0.8991 | 0.8440 | 0.7848 | 0.9067 | 0.8023 | 0.8328 | 0.00% | 100.00% | 1.0036 |
-| **Mode_C_Semantic_MiniLM** | 1461 | 164 | 0.8991 | 0.8440 | 0.8635 | 0.9016 | 0.8489 | 0.8656 | 0.00% | 100.00% | 0.8726 |
-| **Mode_C_ATTACK_BERT** | 1461 | 164 | 0.8991 | 0.8440 | 0.7259 | 0.8990 | 0.7624 | 0.8134 | 0.00% | 100.00% | 5.1183 |
+| **B1_Regex_Only** | 1485 | 317 | 0.8241 | 0.8162 | 0.4870 | 0.9197 | 0.5606 | 0.6331 | 100.00% | 0.00% | 0.1285 |
+| **B2_ZeroShot_Nemotron_16k** | 92 | 95 | 0.4920 | 0.0909 | 0.9077 | 0.6114 | 0.6959 | 0.7347 | 100.00% | 0.00% | 20.1279 |
+| **B2_ZeroShot_Nemotron_FullContext** | 163 | 23 | 0.8763 | 0.1611 | 0.9459 | 0.5440 | 0.5146 | 0.5247 | 100.00% | 0.00% | 45.7870 |
+| **Mode_C_Fast_TFIDF** | 1461 | 164 | 0.8991 | 0.8440 | 0.7848 | 0.9067 | 0.8023 | 0.8328 | 0.00% | 100.00% | 0.8481 |
+| **Mode_C_Semantic_MiniLM** | 1461 | 164 | 0.8991 | 0.8440 | 0.8635 | 0.9016 | 0.8489 | 0.8656 | 0.00% | 100.00% | 0.8291 |
+| **Mode_C_ATTACK_BERT** | 1461 | 164 | 0.8991 | 0.8440 | 0.7259 | 0.8990 | 0.7624 | 0.8134 | 0.00% | 100.00% | 5.0358 |
 | **Mode_D_Hybrid_Nemotron** | 1461 | 164 | 0.8991 | 0.8440 | 0.8529 | 0.9016 | 0.8062 | 0.8333 | 0.00% | 100.00% | 14.7768 |
 
-### 4.2 Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)
-| System | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | Grounding % | Avg Time (s) |
+### 4.2 Blind-Prose Benchmark (0 Anchors -> Automatic `prose_inference` Regime)
+| System | TTP P | TTP R | Strict F1 | Parent F1 | Grounding % | Avg Time (s) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **B1_Blind_Regex** | 0.2238 | 0.1658 | 0.1739 | 0.2520 | 0.00% | 0.1590 |
-| **B2_Blind_ZeroShot_Nemotron** | 0.1341 | 0.0570 | 0.0646 | 0.1044 | 0.00% | 28.6405 |
-| **Mode_C_Fast_TFIDF_Blind** | 0.4062 | 0.1010 | 0.1081 | 0.1467 | 100.00% | 0.1695 |
-| **Mode_C_Semantic_MiniLM_Blind** | 0.2567 | 0.2487 | 0.1889 | 0.2713 | 100.00% | 0.7285 |
-| **Mode_C_ATTACK_BERT_Blind** | 0.2900 | 0.2772 | 0.2134 | 0.3198 | 100.00% | 4.2641 |
-| **Mode_C_SecureBERT2_Rerank_Blind** | 0.2332 | 0.3238 | 0.2072 | 0.3259 | 100.00% | 5.6735 |
+| **B1_Blind_Regex** | 0.2238 | 0.1658 | 0.1739 | 0.2520 | 0.00% | 0.1255 |
+| **B2_Blind_ZeroShot_Nemotron_16k** | 0.1341 | 0.0570 | 0.0646 | 0.1044 | 0.00% | 28.6405 |
+| **B2_Blind_ZeroShot_Nemotron_FullContext** | 0.1071 | 0.0311 | 0.0267 | 0.0326 | 0.00% | 54.5970 |
+| **Mode_C_Fast_TFIDF_Blind** | 0.4062 | 0.1010 | 0.1081 | 0.1467 | 100.00% | 0.1516 |
+| **Mode_C_Semantic_MiniLM_Blind** | 0.2567 | 0.2487 | 0.1889 | 0.2713 | 100.00% | 0.6864 |
+| **Mode_C_ATTACK_BERT_Blind** | 0.2900 | 0.2772 | 0.2134 | 0.3198 | 100.00% | 4.1849 |
+| **Mode_C_SecureBERT2_Rerank_Blind** | 0.2332 | 0.3238 | 0.2072 | 0.3259 | 100.00% | 5.6574 |
 | **Mode_D_Hybrid_Nemotron_Blind** | 0.2420 | 0.0984 | 0.1082 | 0.2009 | 100.00% | 12.7498 |
 
-### 4.3 IoC False-Positive Taxonomy Audit
-- **Strict STIX TP:** `1461` | **Total Strict FPs:** `164`
-- **Unlisted Narrative CVEs:** `66` | **Unlisted Narrative Hashes:** `42` | **True Residual Noise FPs:** `56` (`{'ipv4': 19, 'url': 8, 'domain': 29}`)
-- **Strict STIX Precision:** `0.8991` | **Effective Noise-Only Precision (strict TP):** `0.9631` | **Effective Noise-Only Precision (incl. narrative CVEs/hashes):** `0.9655`
-
-### 4.4 Paired Wilcoxon Signed-Rank & Bootstrap 95% CI
+### 4.3 Paired Wilcoxon Signed-Rank & Bootstrap 95% CI
 | Comparison | n | Mean Diff | 95% CI Low | 95% CI High | Wilcoxon p | Sig (p<0.05) |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | `tfidf_vs_b1_ioc_precision` | 17 | +0.1032 | +0.0667 | +0.1415 | 0.000655 | True |
@@ -368,9 +366,14 @@ Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2843
 | `attack_bert_vs_minilm_ttp_macro_f1` | 17 | -0.0864 | -0.1263 | -0.0530 | 0.000655 | True |
 | `mode_c_vs_b2_ioc_f1` | 17 | +0.5337 | +0.3614 | +0.6803 | 0.000655 | True |
 | `mode_c_vs_b2_stix_error_rate` | 17 | -100.0000 | -100.0000 | -100.0000 | 0.000037 | True |
+| `mode_c_vs_b2_full_ioc_f1` | 17 | +0.3518 | +0.1657 | +0.5430 | 0.003143 | True |
+| `mode_c_vs_b2_full_stix_error_rate` | 17 | -100.0000 | -100.0000 | -100.0000 | 0.000037 | True |
 | `mode_d_vs_b2_ioc_f1` | 17 | +0.5337 | +0.3614 | +0.6803 | 0.000655 | True |
 | `mode_d_vs_b2_stix_error_rate` | 17 | -100.0000 | -100.0000 | -100.0000 | 0.000037 | True |
 | `mode_d_vs_b2_std_ttp_macro_f1` | 17 | +0.1103 | +0.0092 | +0.2125 | 0.055533 | False |
+| `mode_d_vs_b2_full_ioc_f1` | 17 | +0.3518 | +0.1657 | +0.5430 | 0.003143 | True |
+| `mode_d_vs_b2_full_stix_error_rate` | 17 | -100.0000 | -100.0000 | -100.0000 | 0.000037 | True |
+| `mode_d_vs_b2_full_std_ttp_macro_f1` | 17 | +0.2916 | +0.0746 | +0.5257 | 0.097989 | False |
 | `blind_tfidf_vs_b1_ttp_macro_f1` | 17 | -0.0658 | -0.1168 | -0.0127 | 0.038575 | True |
 | `blind_minilm_vs_b1_ttp_macro_f1` | 17 | +0.0151 | -0.0443 | +0.0753 | 0.605035 | False |
 | `blind_attack_bert_vs_b1_ttp_macro_f1` | 17 | +0.0396 | -0.0155 | +0.0916 | 0.196033 | False |
@@ -381,16 +384,44 @@ Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2843
 | `blind_rerank_vs_b1_parent_ttp_macro_f1` | 17 | +0.0740 | +0.0080 | +0.1386 | 0.049422 | True |
 | `blind_rerank_vs_minilm_ttp_macro_f1` | 17 | +0.0183 | -0.0323 | +0.0634 | 0.363488 | False |
 | `blind_rerank_vs_minilm_parent_ttp_macro_f1` | 17 | +0.0546 | -0.0002 | +0.1040 | 0.047990 | True |
+| `blind_attack_bert_vs_b2_full_ttp_macro_f1` | 17 | +0.1867 | +0.1123 | +0.2554 | 0.002977 | True |
+| `blind_attack_bert_vs_b2_full_parent_ttp_macro_f1` | 17 | +0.2871 | +0.1806 | +0.3875 | 0.001865 | True |
+| `blind_rerank_vs_b2_full_ttp_macro_f1` | 17 | +0.1805 | +0.1128 | +0.2455 | 0.001519 | True |
+| `blind_rerank_vs_b2_full_parent_ttp_macro_f1` | 17 | +0.2933 | +0.1937 | +0.3856 | 0.000979 | True |
 | `blind_mode_d_vs_b1_ttp_macro_f1` | 17 | -0.0657 | -0.1178 | -0.0108 | 0.038575 | True |
 | `blind_mode_d_vs_b1_parent_ttp_macro_f1` | 17 | -0.0511 | -0.1317 | +0.0315 | 0.351898 | False |
 | `blind_mode_d_vs_minilm_ttp_macro_f1` | 17 | -0.0808 | -0.1248 | -0.0382 | 0.007630 | True |
 | `blind_mode_d_vs_b2_ttp_macro_f1` | 17 | +0.0436 | -0.0301 | +0.1057 | 0.130665 | False |
 | `blind_mode_d_vs_b2_parent_ttp_macro_f1` | 17 | +0.0965 | -0.0225 | +0.1946 | 0.050461 | False |
+| `blind_mode_d_vs_b2_full_ttp_macro_f1` | 17 | +0.0814 | +0.0371 | +0.1294 | 0.012515 | True |
+| `blind_mode_d_vs_b2_full_parent_ttp_macro_f1` | 17 | +0.1682 | +0.0899 | +0.2504 | 0.005062 | True |
 
-## 5. Cross-Campaign Correlation Summary
-- **Advisories Linked:** `17` | **Shared CVEs:** `8` | **Shared TTPs:** `109` | **Shared IoCs:** `0`
+## 5. Zero-Touch Unseen Holdout Generalization (`holdout_evaluation.json`)
+- **Frozen Engine:** `True` | **Unseen CISA Pairs:** `6` | **Non-CISA Reports:** `3`
+- **Compiler Gates (CISA Holdout):** STIX `6/6`, YARA-X `6/6`, pySigma `6/6` | **B2 Full Hallucinated TTPs:** `2`
 
-## 6. Adversarial Noise Robustness Stress Test
-- **Tested:** `6` advisories × `12` decoys + `3` malformed STIX objects
-- **B1 Regex-Only:** FP Injection `100.0%` | TP Preservation `100.0%` | STIX Rejection `0.0%` | Final STIX Err `100.0%`
-- **CTI-Verify v4.2:** FP Injection `0.0%` | TP Preservation `100.0%` | STIX Rejection `100.0%` | Final STIX Err `0.0%`
+### 5.1 Unseen Paired CISA Holdout — Standard
+| System | IoC P | IoC F1 | TTP P | TTP R | Strict F1 | Parent F1 | STIX Err % | Grounding % |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **B1_Regex_Only** | 0.6341 | 0.7064 | 0.5723 | 0.8683 | 0.6828 | 0.7592 | 100.00% | 0.00% |
+| **Mode_C_Fast_TFIDF** | 0.6693 | 0.7181 | 0.7938 | 0.7512 | 0.7902 | 0.8418 | 0.00% | 100.00% |
+| **Mode_C_Semantic_MiniLM** | 0.6693 | 0.7181 | 0.8580 | 0.7366 | 0.8110 | 0.8594 | 0.00% | 100.00% |
+| **Mode_C_ATTACK_BERT** | 0.6693 | 0.7181 | 0.8095 | 0.7463 | 0.7969 | 0.8553 | 0.00% | 100.00% |
+| **B2_ZeroShot_Nemotron_FullContext** | 0.6792 | 0.2642 | 0.9535 | 0.2000 | 0.2753 | 0.3037 | 100.00% | 0.00% |
+
+### 5.2 Unseen Paired CISA Holdout — Blind-Prose (Auto `prose_inference`)
+| System | TTP P | TTP R | Strict F1 | Parent F1 | Grounding % |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **B1_Blind_Regex** | 0.2871 | 0.1415 | 0.1954 | 0.3063 | 0.00% |
+| **Mode_C_Fast_TFIDF_Blind** | 0.5676 | 0.1024 | 0.1714 | 0.2110 | 100.00% |
+| **Mode_C_Semantic_MiniLM_Blind** | 0.3571 | 0.1707 | 0.2375 | 0.2792 | 100.00% |
+| **Mode_C_ATTACK_BERT_Blind** | 0.3261 | 0.1463 | 0.2073 | 0.3196 | 100.00% |
+| **Mode_C_SecureBERT2_Rerank_Blind** | 0.2941 | 0.1951 | 0.2276 | 0.3425 | 100.00% |
+| **B2_Blind_ZeroShot_Nemotron_FullContext** | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.00% |
+
+### 5.3 Non-CISA Cross-Agency Reports
+| Report | Agency | Regime | IoCs | Filtered | TTPs | STIX Err | YARA-X | pySigma | Grounding % |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- | ---: |
+| **CERT_EU_SA_2026_029** | CERT-EU | `prose_inference` | 1 | 5 | 1 | 0 | OK | OK | 100.0% |
+| **JPCERT_AOF_ATTACKS** | JPCERT/CC | `prose_inference` | 6 | 17 | 2 | 0 | OK | OK | 100.0% |
+| **UK_NCSC_ASPNET_EXPLOIT** | UK NCSC | `prose_inference` | 1 | 1 | 1 | 0 | OK | OK | 100.0% |

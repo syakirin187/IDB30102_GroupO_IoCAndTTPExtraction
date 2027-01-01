@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [],\n  \"ttps\": [\"T1078\", \"T1021\", \"T1059\", \"T1075\", \"T1087\", \"T1566\", \"T1040\", \"T1036\", \"T1053\", \"T1068\", \"T1046\", \"T1018\", \"T1055\", \"T1070\", \"T1039\", \"T1082\", \"T1014\", \"T1059.001\", \"T1078.001\", \"T1566.001\", \"T1059.005\", \"T1021.004\", \"T1021.005\", \"T1021.006\", \"T1021.007\", \"T1021.008\", \"T1055.001\", \"T1055.002\", \"T1055.003\", \"T1055.004\", \"T1486\", \"T1075.001\", \"T1075.002\", \"T1082.001\", \"T1082.002\", \"T1087.001\", \"T1087.002\", \"T1087.003\", \"T1087.004\", \"T1087.005\", \"T1087.006\"],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--f2a1c2e0-8c7e-4f1a-9b3c-5d6e7f8a9b0c\",\n    \"objects\": [\n      {\n        \"type\": \"malware\",\n        \"id\": \"malware--12345678-1234-1234-1234-123456789abc\",\n        \"name\": \"CyberAv3ngers Unitronics Exploit\",\n        \"description\": \"Malware used by IRGC-affiliated actors to target Unitronics PLCs\"\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--f2a1c2e0-8c7e-4f1a-9b3c-5d6e7f8a9b0c\",\n        \"name\": \"CyberAv3ngers TTPs\",\n        \"description\": \"Tactics and techniques used by CyberAv3ngers IRGC-affiliated APT\",\n        \"kill_chain_phase\": [\n          {\n            \"phase_name\": \"reconnaissance\",\n            \"name\": \"T1087\"\n          },\n          {\n            \"phase_name\": \"resource development\",\n            \"name\": \"T1059\"\n          },\n          {\n            \"phase_name\": \"initial access\",\n            \"name\": \"T1075\"\n          },\n          {\n            \"phase_name\": \"execution\",\n            \"name\": \"T1059.001\"\n          },\n          {\n            \"phase_name\": \"persistence\",\n            \"name\": \"T1053\"\n          },\n          {\n            \"phase_name\": \"privilege escalation\",\n            \"name\": \"T1068\"\n          },\n          {\n            \"phase_name\": \"defense evasion\",\n            \"name\": \"T1499\"\n          },\n          {\n            \"phase_name\": \"credential access\",\n            \"name\": \"T1566.001\"\n          },\n          {\n            \"phase_name\": \"discovery\",\n            \"name\": \"T1082\"\n          },\n          {\n            \"phase_name\": \"lateral movement\",\n            \"name\": \"T1021\"\n          },\n          {\n            \"phase_name\": \"collection\",\n            \"name\": \"T1119\"\n          },\n          {\n            \"phase_name\": \"command and control\",\n            \"name\": \"T1071\"\n          },\n          {\n            \"phase_name\": \"exfiltration\",\n            \"name\": \"T1041\"\n          },\n          {\n            \"phase_name\": \"impact\",\n            \"name\": \"T1486\"\n          }\n        ],\n        \"external_references\": [\n          {\n            \"source_name\": \"MITRE\",\n            \"external_id\": \"T1486\"\n          },\n          {\n            \"source_name\": \"MITRE\",\n            \"external_id\": \"T1078\"\n          },\n          {\n            \"source_name\": \"MITRE\",\n            \"external_id\": \"T1059.001\"\n          }\n        ]\n      },\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"pattern\": \"[ipv4-addr:value = '192.0.2.1']\",\n        \"labels\": [\"malicious-activity\"],\n        \"created\": \"2023-12-01T00:00:00Z\",\n        \"modified\": \"2024-12-18T00:00:00Z\",\n        \"name\": \"IRGC CyberAv3ngers IOC\",\n        \"description\": \"Indicator of compromise from AA23-335A advisory\"\n      }\n    ]\n  }\n}",
+  "latency_seconds": 23.1488,
+  "usage": {
+    "prompt_tokens": 5381,
+    "completion_tokens": 1273,
+    "total_tokens": 6654,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T14:52:37Z"
+}
