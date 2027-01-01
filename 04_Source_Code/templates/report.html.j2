@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Explainable Hybrid CTI Report — {{ doc_id }}</title>
+  <title>CTI-Verify Report — {{ doc_id }}</title>
   <style>
     :root {
       --bg: #f5f7fa;
@@ -19,7 +19,6 @@
       --benign-fg: #92400e;
       --accent: #0f3a60;
       --ok: #15803d;
-      --warn: #b45309;
       --err: #b91c1c;
     }
     * { box-sizing: border-box; }
@@ -34,20 +33,35 @@
       background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
       color: #fff;
       padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
     header h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    header .subtitle { color: #cbd5e1; font-size: 0.92rem; margin: 0; }
+    header .subtitle { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
     .badge {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       background: rgba(254, 243, 199, 0.95);
       color: #92400e;
     }
-    main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
+    .summary-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      text-align: right;
+      min-width: 220px;
+    }
+    .summary-badge strong { color: #5eead4; }
+    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 48px; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -61,7 +75,7 @@
       padding: 16px;
       box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
     }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
     .kpi .value.ok { color: var(--ok); }
     .kpi .value.err { color: var(--err); }
@@ -81,9 +95,29 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 0.85rem; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.83rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-btn.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
     .swatch.ioc { background: var(--ioc-bg); }
     .swatch.ttp { background: var(--ttp-bg); }
     .swatch.benign { background: var(--benign-bg); }
@@ -99,30 +133,17 @@
       max-height: 520px;
       overflow-y: auto;
     }
-    mark.hl-ioc {
-      background: var(--ioc-bg);
-      color: var(--ioc-fg);
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    mark.hl-ttp {
-      background: var(--ttp-bg);
-      color: var(--ttp-fg);
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-    mark.hl-benign {
-      background: var(--benign-bg);
-      color: var(--benign-fg);
-      padding: 1px 4px;
-      border-radius: 4px;
-      text-decoration: line-through;
-    }
+    mark.hl-ioc { background: var(--ioc-bg); color: var(--ioc-fg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    mark.hl-ttp { background: var(--ttp-bg); color: var(--ttp-fg); padding: 1px 4px; border-radius: 4px; }
+    mark.hl-benign { background: var(--benign-bg); color: var(--benign-fg); padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
     tr:hover td { background: #f8fafc; }
+    tr.hidden-row { display: none; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
     .pill {
       display: inline-block;
@@ -136,15 +157,40 @@
     .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
     .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
     .pill.review { background: #e0e7ff; color: #3730a3; }
-    .snippet { color: #334155; font-size: 0.81rem; max-width: 420px; }
+    .snippet { color: #334155; font-size: 0.81rem; max-width: 440px; }
+    .search-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      min-width: 240px;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #fff; color: var(--accent); }
+    details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
     footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Explainable Hybrid CTI Report: {{ doc_id }}</h1>
-    <p class="subtitle">Source: {{ source_path }} | Verifier: {{ verifier_mode }} | Generated: {{ generated_at }}</p>
-    <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+    <div>
+      <h1>CTI-Verify Report: {{ doc_id }}</h1>
+      <p class="subtitle">Source: {{ source_path }} | Verifier: {{ verifier_mode }} | Generated: {{ generated_at }}</p>
+      <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+    </div>
+    <div class="summary-badge">
+      <div><strong>STIX 2.1:</strong> {{ schema_error_count }} schema errors</div>
+      <div><strong>Grounding:</strong> {{ "%.1f"|format(evidence_grounding_rate) }}% span-verified</div>
+      <div><strong>Mode C Runtime:</strong> {{ "%.2f"|format(runtime_seconds) }}s (Offline CPU)</div>
+    </div>
   </header>
 
   <main>
@@ -162,7 +208,7 @@
       <div class="kpi">
         <div class="label">Verified ATT&amp;CK TTPs</div>
         <div class="value">{{ verified_ttps | length }}</div>
-        <div class="sub">{{ flagged_ttps | length }} flagged for analyst review</div>
+        <div class="sub">{{ flagged_ttps | length }} flagged for review</div>
       </div>
       <div class="kpi">
         <div class="label">STIX 2.1 Validation</div>
@@ -183,12 +229,21 @@
 
     <section class="card">
       <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
-      <div class="legend">
-        <span><i class="swatch ioc"></i> Verified IoC (retained)</span>
-        <span><i class="swatch ttp"></i> Verified ATT&amp;CK TTP evidence sentence</span>
-        <span><i class="swatch benign"></i> Filtered benign IoC (hover for MISP warninglist reason)</span>
+      <div class="toolbar">
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
+            <i class="swatch ioc"></i> Verified IoCs ({{ verified_iocs | length }})
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="ttp" onclick="toggleHighlight('ttp', this)">
+            <i class="swatch ttp"></i> Verified TTPs ({{ verified_ttps | length }})
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="benign" onclick="toggleHighlight('benign', this)">
+            <i class="swatch benign"></i> Benign Filtered ({{ excluded_iocs | length }})
+          </button>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted);">Click badges above to toggle highlight layers</span>
       </div>
-      <div class="source-box">{{ highlighted_html | safe }}</div>
+      <div id="source-box" class="source-box">{{ highlighted_html | safe }}</div>
     </section>
 
     <section class="card">
@@ -256,15 +311,15 @@
     </section>
 
     <section class="card">
-      <h2>4. Quarantined / Filtered Items (Benign IoCs &amp; Low-Confidence TTPs)</h2>
-      {% if excluded_iocs or flagged_ttps %}
+      <h2>4. Quarantined Benign IoCs ({{ excluded_iocs | length }})</h2>
+      {% if excluded_iocs %}
       <table>
         <thead>
           <tr>
             <th>Category</th>
-            <th>Item</th>
-            <th>Rule / Warninglist</th>
-            <th>Reason / Score</th>
+            <th>Value</th>
+            <th>Warninglist / Filter</th>
+            <th>Reason</th>
           </tr>
         </thead>
         <tbody>
@@ -276,24 +331,103 @@
             <td class="snippet">{{ item.reason }}</td>
           </tr>
           {% endfor %}
-          {% for ttp in flagged_ttps %}
-          <tr>
-            <td><span class="pill review">Needs Review</span></td>
-            <td><code>{{ ttp.attack_id }}</code> — {{ ttp.name }}</td>
-            <td>TTP Confidence Gate</td>
-            <td class="snippet">score={{ "%.3f"|format(ttp.confidence) }} — {{ ttp.justification }}</td>
-          </tr>
-          {% endfor %}
         </tbody>
       </table>
       {% else %}
-      <p>No items were quarantined or flagged for analyst review.</p>
+      <p>No benign IoCs were excluded.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates ({{ flagged_ttps | length }})</h2>
+      {% if flagged_ttps %}
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of {{ flagged_ttps | length }} by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div>
+            <span id="review-count" style="font-size:0.82rem;color:var(--muted);margin-right:10px;"></span>
+            {% if flagged_ttps | length > 25 %}
+            <button id="expand-btn" type="button" class="btn secondary" onclick="toggleExpandAll()">Expand All ({{ flagged_ttps | length }})</button>
+            {% endif %}
+          </div>
+        </div>
+        <table id="review-table">
+          <thead>
+            <tr>
+              <th>Technique ID</th>
+              <th>Name</th>
+              <th>Tactic(s)</th>
+              <th>Score</th>
+              <th>Review Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ttp in flagged_ttps %}
+            <tr class="review-row {% if loop.index > 25 %}capped-row hidden-row{% endif %}" data-search="{{ (ttp.attack_id ~ ' ' ~ ttp.name ~ ' ' ~ ttp.tactic ~ ' ' ~ ttp.justification) | lower }}">
+              <td><span class="pill review">{{ ttp.attack_id }}</span></td>
+              <td>{{ ttp.name }}</td>
+              <td>{{ ttp.tactic }}</td>
+              <td>{{ "%.3f"|format(ttp.confidence) }}</td>
+              <td class="snippet">{{ ttp.justification }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </details>
+      {% else %}
+      <p>No low-confidence TTP candidates flagged for review.</p>
       {% endif %}
     </section>
   </main>
 
   <footer>
-    IDB30102 Group O — Explainable Hybrid CTI Extraction &amp; Verification Framework (Mode C Offline CPU Default)
+    CTI-Verify v2.0 — IDB30102 Group O Explainable Hybrid CTI Workbench (Mode C Offline CPU Default)
   </footer>
+
+  <script>
+    let expandedAll = false;
+
+    function toggleHighlight(kind, btn) {
+      const box = document.getElementById("source-box");
+      const cls = "hide-" + kind;
+      box.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    function updateReviewVisibility() {
+      const input = document.getElementById("review-search");
+      const q = input ? input.value.trim().toLowerCase() : "";
+      const rows = document.querySelectorAll("#review-table tbody tr.review-row");
+      let shown = 0;
+      rows.forEach((row, idx) => {
+        const hay = row.getAttribute("data-search") || "";
+        const matches = !q || hay.includes(q);
+        const withinCap = expandedAll || Boolean(q) || idx < 25;
+        if (matches && withinCap) {
+          row.classList.remove("hidden-row");
+          shown += 1;
+        } else {
+          row.classList.add("hidden-row");
+        }
+      });
+      const cnt = document.getElementById("review-count");
+      if (cnt) cnt.textContent = `Showing ${shown} of ${rows.length}`;
+    }
+
+    function filterReviewRows() {
+      updateReviewVisibility();
+    }
+
+    function toggleExpandAll() {
+      expandedAll = !expandedAll;
+      const btn = document.getElementById("expand-btn");
+      const total = document.querySelectorAll("#review-table tbody tr.review-row").length;
+      if (btn) btn.textContent = expandedAll ? "Collapse to Top 25" : `Expand All (${total})`;
+      updateReviewVisibility();
+    }
+
+    updateReviewVisibility();
+  </script>
 </body>
 </html>

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import platform
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -46,6 +47,7 @@ def get_installed_versions() -> List[str]:
         for line in (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
+    req_norm = {r.replace("-", "_") for r in req_lines}
     proc = subprocess.run(
         [sys.executable, "-m", "pip", "freeze"],
         capture_output=True,
@@ -57,7 +59,7 @@ def get_installed_versions() -> List[str]:
         if "==" not in line:
             continue
         pkg = line.split("==", 1)[0].strip().lower()
-        if pkg in req_lines or pkg.replace("-", "_") in {r.replace("-", "_") for r in req_lines}:
+        if pkg in req_lines or pkg.replace("-", "_") in req_norm:
             matched.append(line.strip())
     return sorted(matched, key=str.lower)
 
@@ -79,13 +81,18 @@ def main() -> int:
     py_ver = platform.python_version()
     pkg_versions = get_installed_versions()
 
+    # Prefer installed `cti-verify` console script inside the active venv
+    cti_bin = str(Path(sys.executable).parent / "cti-verify.exe")
+    if not Path(cti_bin).exists():
+        cti_bin = shutil.which("cti-verify") or "cti-verify"
+
     pytest_out = run_cmd(
         [sys.executable, "-m", "pytest", "-v", "04_Source_Code/tests/test_pipeline.py"]
     )
-    cli_out = run_cmd(
+    batch_out = run_cmd(
         [
-            sys.executable,
-            "04_Source_Code/cli.py",
+            cti_bin,
+            "batch",
             "--input-dir",
             "05_Data_or_Sample_Input/advisories",
             "--output-dir",
@@ -94,8 +101,8 @@ def main() -> int:
     )
     eval_out = run_cmd(
         [
-            sys.executable,
-            "04_Source_Code/evaluate.py",
+            cti_bin,
+            "eval",
             "--input-dir",
             "05_Data_or_Sample_Input/advisories",
             "--output-dir",
@@ -122,28 +129,27 @@ def main() -> int:
     # Sample excluded benign IoCs from audit_logs
     audit_files = sorted((RESULTS_DIR / "audit_logs").glob("*_audit.json"))
     benign_sample = ""
-    if audit_files:
-        for af in audit_files:
-            ad = json.loads(af.read_text(encoding="utf-8"))
-            if ad.get("excluded_iocs"):
-                sample_aud = {
-                    "doc_id": ad["doc_id"],
-                    "counts": ad["counts"],
-                    "sample_excluded_iocs_first_5": ad["excluded_iocs"][:5],
-                }
-                benign_sample = json.dumps(sample_aud, indent=2)
-                break
+    for af in audit_files:
+        ad = json.loads(af.read_text(encoding="utf-8"))
+        if ad.get("excluded_iocs"):
+            sample_aud = {
+                "doc_id": ad["doc_id"],
+                "counts": ad["counts"],
+                "sample_excluded_iocs_first_5": ad["excluded_iocs"][:5],
+            }
+            benign_sample = json.dumps(sample_aud, indent=2)
+            break
 
-    # Build Markdown report
     lines: List[str] = [
-        "# TECH_REALITY.md — Executed Repository Snapshot",
+        "# TECH_REALITY.md — CTI-Verify Executed Repository Snapshot",
         "",
         f"> **Generated:** {now}  ",
-        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` (Mode C — Offline CPU Default)  ",
+        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v2.0` (Mode C — Offline CPU Default)  ",
         "> **Status Label:** Preliminary Proof-of-Concept / Expected Outputs",
         "",
         "## 1. Environment & Installed Package Versions",
         f"- **Python:** `{py_ver}` (`{sys.executable}`)",
+        f"- **CLI Entrypoint:** `{cti_bin}`",
         "- **OS:** " + platform.platform(),
         "",
         "```text",
@@ -164,12 +170,12 @@ def main() -> int:
         pytest_out,
         "```",
         "",
-        "### 3.2 End-to-End Pipeline (`cli.py`)",
+        "### 3.2 End-to-End Batch Pipeline (`cti-verify batch`)",
         "```text",
-        cli_out,
+        batch_out,
         "```",
         "",
-        "### 3.3 Comparative Evaluation (`evaluate.py`)",
+        "### 3.3 Comparative Evaluation (`cti-verify eval`)",
         "```text",
         eval_out,
         "```",
@@ -183,7 +189,7 @@ def main() -> int:
         lines.extend(
             [
                 "## 4. Dataset Summary (Paired Public CISA Advisories)",
-                "| Advisory | STIX Ground Truth | GT IoCs | GT IoCs in Text | GT Enterprise TTPs | GT ICS TTPs | Benign IoCs Filtered |",
+                "| Advisory | STIX Ground Truth | GT IoCs | GT IoCs in Text (Refanged) | GT Enterprise TTPs | GT ICS TTPs | Benign IoCs Filtered |",
                 "| :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
             ]
         )
@@ -198,7 +204,8 @@ def main() -> int:
                 "",
                 "## 5. Aggregate RO3 Metrics (`evaluation_summary.json`)",
                 f"- **ATT&CK KB:** `{eval_data.get('kb_path')}` ({eval_data.get('kb_technique_count')} techniques)",
-                f"- **Verifier:** `{eval_data.get('verifier')}` | **TTP Threshold:** `{eval_data.get('ttp_threshold')}` | **B2 LLM:** `{eval_data.get('b2_llm_status')}`",
+                f"- **Verifier:** `{eval_data.get('verifier')}` | **TTP Threshold:** `{eval_data.get('ttp_threshold')}` | **Cosine Floor:** `{eval_data.get('min_cosine', 0.25)}` | **B2 LLM:** `{eval_data.get('b2_llm_status')}`",
+                f"- **Benchmark Chart:** `{eval_data.get('benchmark_chart', '06_Results_or_Expected_Output/benchmark_comparison.png')}`",
                 "",
                 "| System | IoC TP | IoC FP | IoC FN | IoC Precision | IoC Recall | IoC F1 | IoC Macro-F1 | TTP Precision | TTP Recall | TTP Macro-F1 | STIX 2.1 Errors | STIX Err Rate (%) | Grounding (%) | Avg Runtime (s) |",
                 "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",

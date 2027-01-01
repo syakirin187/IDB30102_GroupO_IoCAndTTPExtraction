@@ -4,7 +4,10 @@
   "source_path": "05_Data_or_Sample_Input\\advisories\\AA26-293A_safepay.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "verifier": "tfidf",
-  "runtime_seconds": 2.9132,
+  "ttp_threshold": 0.35,
+  "min_cosine": 0.25,
+  "soft_flag_shared_infra": true,
+  "runtime_seconds": 2.9057,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
@@ -15,7 +18,10 @@
     "flagged_ttps": 212,
     "stix_objects": 76,
     "stix_schema_errors": 0,
-    "stix_quarantined_objects": 0
+    "stix_quarantined_objects": 0,
+    "navigator_techniques": 34,
+    "graph_nodes": 67,
+    "graph_edges": 113
   },
   "excluded_iocs": [
     {
@@ -46,7 +52,7 @@
       "end_char": 21364,
       "sentence_idx": 194,
       "source_sentence": "Archive Collected Data: Archive via Utility | T1560.001 | SafePay threat actors use utilities to compress or encrypt collected data prior to exfiltration to change the format of the data to one compatible for transportation.",
-      "justification": "Below threshold (0.46 < 0.35; BM25=1.00, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.23 < 0.25; combined=0.46, BM25=1.00) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1048.003",
@@ -61,7 +67,7 @@
       "end_char": 21854,
       "sentence_idx": 197,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or another network protocol variation that is not the main or current command and control channel.",
-      "justification": "Below threshold (0.42 < 0.35; BM25=1.00, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.17 < 0.25; combined=0.42, BM25=1.00) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1041",
@@ -76,7 +82,7 @@
       "end_char": 21854,
       "sentence_idx": 197,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or another network protocol variation that is not the main or current command and control channel.",
-      "justification": "Below threshold (0.41 < 0.35; BM25=0.99, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.16 < 0.25; combined=0.41, BM25=0.99) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1074",
@@ -91,7 +97,7 @@
       "end_char": 21364,
       "sentence_idx": 194,
       "source_sentence": "Archive Collected Data: Archive via Utility | T1560.001 | SafePay threat actors use utilities to compress or encrypt collected data prior to exfiltration to change the format of the data to one compatible for transportation.",
-      "justification": "Below threshold (0.41 < 0.35; BM25=0.90, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.20 < 0.25; combined=0.41, BM25=0.90) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1071.002",
@@ -106,7 +112,7 @@
       "end_char": 21854,
       "sentence_idx": 197,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or another network protocol variation that is not the main or current command and control channel.",
-      "justification": "Below threshold (0.40 < 0.35; BM25=0.99, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.15 < 0.25; combined=0.40, BM25=0.99) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.013",
@@ -121,7 +127,7 @@
       "end_char": 19641,
       "sentence_idx": 181,
       "source_sentence": "Obfuscated Files or Information: Software Packing | T1027.002 | SafePay threat actors use software packing to conceal malicious code by means of encrypting an executable to avoid detection.",
-      "justification": "Below threshold (0.38 < 0.35; BM25=0.84, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.18 < 0.25; combined=0.38, BM25=0.84) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1134.005",
@@ -136,7 +142,7 @@
       "end_char": 20840,
       "sentence_idx": 190,
       "source_sentence": "Remote Services: SMB/Windows Admin Shares | T1021.002 | SafePay threat actors gain access to a valid account using SMB to enable lateral movement throughout a network.",
-      "justification": "Below threshold (0.37 < 0.35; BM25=0.68, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.23 < 0.25; combined=0.37, BM25=0.68) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1668",
@@ -151,7 +157,7 @@
       "end_char": 28630,
       "sentence_idx": 246,
       "source_sentence": "- Filter network traffic by preventing unknown or untrusted origins from accessing remote services on internal systems\u2014this prevents threat actors from directly connecting to remote access services that they have established for persistence.",
-      "justification": "Below threshold (0.36 < 0.35; BM25=0.77, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.19 < 0.25; combined=0.36, BM25=0.77) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.003",
@@ -166,7 +172,7 @@
       "end_char": 20293,
       "sentence_idx": 185,
       "source_sentence": "Disable or Modify Tools | T1685 | SafePay threat actors disable security features, modify or delete registry keys or configuration files to impair functionality, and disable updates such as security patches on a system or network.",
-      "justification": "Below threshold (0.36 < 0.35; BM25=0.87, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.14 < 0.25; combined=0.36, BM25=0.87) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1563.002",
@@ -181,7 +187,7 @@
       "end_char": 20672,
       "sentence_idx": 189,
       "source_sentence": "Remote Services: Remote Desktop Protocol | T1021.001 | SafePay threat actors gain access to a valid account using RDP and typically disable cybersecurity features, such as Windows Defender, while using LOLBins.",
-      "justification": "Below threshold (0.36 < 0.35; BM25=0.74, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.19 < 0.25; combined=0.36, BM25=0.74) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1597.001",
@@ -196,7 +202,7 @@
       "end_char": 23455,
       "sentence_idx": 210,
       "source_sentence": "- Apply eviction countermeasures , including those listed below, to contain the incident and eradicate the threat actor from the network ( Note: Start applying countermeasures after collecting enough threat hunting data to inform effective countermeasure selection; this will likely overlap with threat hunting activities).",
-      "justification": "Below threshold (0.35 < 0.35; BM25=0.78, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.17 < 0.25; combined=0.35, BM25=0.78) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1570",
@@ -211,7 +217,7 @@
       "end_char": 20840,
       "sentence_idx": 190,
       "source_sentence": "Remote Services: SMB/Windows Admin Shares | T1021.002 | SafePay threat actors gain access to a valid account using SMB to enable lateral movement throughout a network.",
-      "justification": "Below threshold (0.35 < 0.35; BM25=0.64, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.35 < 0.35; BM25=0.64, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.002",
@@ -226,7 +232,7 @@
       "end_char": 12038,
       "sentence_idx": 92,
       "source_sentence": "AnyDesk and TeamViewer | Legitimate remote desktop tool used for accessing and controlling computers over the internet.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.64, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.64, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1047",
@@ -241,7 +247,7 @@
       "end_char": 21112,
       "sentence_idx": 192,
       "source_sentence": "Remote Services: Windows Remote Management | T1021.006 | SafePay threat actors use tools, such as WinRM, to execute commands on remote systems.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.69, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.69, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127",
@@ -256,7 +262,7 @@
       "end_char": 20035,
       "sentence_idx": 183,
       "source_sentence": "System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.63, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.63, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686",
@@ -271,7 +277,7 @@
       "end_char": 20293,
       "sentence_idx": 185,
       "source_sentence": "Disable or Modify Tools | T1685 | SafePay threat actors disable security features, modify or delete registry keys or configuration files to impair functionality, and disable updates such as security patches on a system or network.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.77, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.77, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.001",
@@ -286,7 +292,7 @@
       "end_char": 20293,
       "sentence_idx": 185,
       "source_sentence": "Disable or Modify Tools | T1685 | SafePay threat actors disable security features, modify or delete registry keys or configuration files to impair functionality, and disable updates such as security patches on a system or network.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.84, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.84, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1572",
@@ -301,7 +307,7 @@
       "end_char": 21854,
       "sentence_idx": 197,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or another network protocol variation that is not the main or current command and control channel.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.93, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.93, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1595.002",
@@ -316,7 +322,7 @@
       "end_char": 18132,
       "sentence_idx": 169,
       "source_sentence": "Exploit Public-Facing Application | T1190 | SafePay threat actors attempt to exploit a vulnerability within a system to gain access.",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.58, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.58, cos=0.23) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1074.002",
@@ -331,7 +337,7 @@
       "end_char": 15983,
       "sentence_idx": 141,
       "source_sentence": "winrar.exe | A legitimate archiving tool frequently used for data staging prior to exfiltration.",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.47, cos=0.27) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.47, cos=0.27) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1550.003",
@@ -346,7 +352,7 @@
       "end_char": 10573,
       "sentence_idx": 77,
       "source_sentence": "Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.58, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.58, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1201",
@@ -361,7 +367,7 @@
       "end_char": 20434,
       "sentence_idx": 187,
       "source_sentence": "Brute Force | T1110 | SafePay threat actors gain access to accounts by implementing brute force password attacks.",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.62, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.62, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.002",
@@ -376,7 +382,7 @@
       "end_char": 26355,
       "sentence_idx": 229,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST\u2019s digital identity guidelines ; require employees to use long passwords and consider not requiring recurring password changes, as these can weaken security [ CPG 3.B ].",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.82, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.82, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1559.001",
@@ -391,7 +397,7 @@
       "end_char": 7085,
       "sentence_idx": 48,
       "source_sentence": "The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified component object model, enabling the execution of malicious commands or binaries [ T1059 ].",
-      "justification": "Below threshold (0.32 < 0.35; BM25=0.64, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.32 < 0.35; BM25=0.64, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1697",
@@ -406,7 +412,7 @@
       "end_char": 1825,
       "sentence_idx": 15,
       "source_sentence": "Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).",
-      "justification": "Below threshold (0.32 < 0.35; BM25=0.54, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.32 < 0.35; BM25=0.54, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583.006",
@@ -421,7 +427,7 @@
       "end_char": 21969,
       "sentence_idx": 198,
       "source_sentence": "Exfiltration Over Web Service | T1567 | SafePay threat actors exfiltrate data over web services, such as OneDrive.",
-      "justification": "Below threshold (0.32 < 0.35; BM25=0.43, cos=0.27) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.32 < 0.35; BM25=0.43, cos=0.27) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1210",
@@ -436,7 +442,7 @@
       "end_char": 20840,
       "sentence_idx": 190,
       "source_sentence": "Remote Services: SMB/Windows Admin Shares | T1021.002 | SafePay threat actors gain access to a valid account using SMB to enable lateral movement throughout a network.",
-      "justification": "Below threshold (0.32 < 0.35; BM25=0.61, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.32 < 0.35; BM25=0.61, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1681",
@@ -451,7 +457,7 @@
       "end_char": 4862,
       "sentence_idx": 32,
       "source_sentence": "SafePay threat actors use the IP addresses of the VPN provider \u201cMullvad\u201d to attain initial access\u2014specifically, SafePay threat actors use phished account profiles to access victim networks to exploit the following known Common Vulnerabilities and Exposures (CVEs) for edge device products:",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.67, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.67, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.001",
@@ -466,7 +472,7 @@
       "end_char": 20035,
       "sentence_idx": 183,
       "source_sentence": "System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.60, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.60, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1074.001",
@@ -481,7 +487,7 @@
       "end_char": 21513,
       "sentence_idx": 195,
       "source_sentence": "Archive Collected Data: Archive via Library | T1560.002 | SafePay threat actors use credential dumpers, such as Mimikatz, for password exfiltration.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.59, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.59, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.005",
@@ -496,7 +502,7 @@
       "end_char": 1825,
       "sentence_idx": 15,
       "source_sentence": "Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.54, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.54, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.006",
@@ -511,7 +517,7 @@
       "end_char": 26355,
       "sentence_idx": 229,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST\u2019s digital identity guidelines ; require employees to use long passwords and consider not requiring recurring password changes, as these can weaken security [ CPG 3.B ].",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.76, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.76, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027",
@@ -526,7 +532,7 @@
       "end_char": 19641,
       "sentence_idx": 181,
       "source_sentence": "Obfuscated Files or Information: Software Packing | T1027.002 | SafePay threat actors use software packing to conceal malicious code by means of encrypting an executable to avoid detection.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.60, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.60, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.015",
@@ -541,7 +547,7 @@
       "end_char": 7085,
       "sentence_idx": 48,
       "source_sentence": "The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified component object model, enabling the execution of malicious commands or binaries [ T1059 ].",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.61, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.61, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1187",
@@ -556,7 +562,7 @@
       "end_char": 14327,
       "sentence_idx": 122,
       "source_sentence": "libsmb2.dll | A library associated with Server Message Block (SMB) communication; may support lateral movement or file transfer.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.51, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.51, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1587.004",
@@ -571,7 +577,7 @@
       "end_char": 18132,
       "sentence_idx": 169,
       "source_sentence": "Exploit Public-Facing Application | T1190 | SafePay threat actors attempt to exploit a vulnerability within a system to gain access.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.55, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.55, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.003",
@@ -586,7 +592,7 @@
       "end_char": 7085,
       "sentence_idx": 48,
       "source_sentence": "The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified component object model, enabling the execution of malicious commands or binaries [ T1059 ].",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.59, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.59, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.006",
@@ -601,7 +607,7 @@
       "end_char": 21969,
       "sentence_idx": 198,
       "source_sentence": "Exfiltration Over Web Service | T1567 | SafePay threat actors exfiltrate data over web services, such as OneDrive.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.41, cos=0.24) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.41, cos=0.24) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1700",
@@ -616,7 +622,7 @@
       "end_char": 21969,
       "sentence_idx": 198,
       "source_sentence": "Exfiltration Over Web Service | T1567 | SafePay threat actors exfiltrate data over web services, such as OneDrive.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.44, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.44, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204.005",
@@ -631,7 +637,7 @@
       "end_char": 4862,
       "sentence_idx": 32,
       "source_sentence": "SafePay threat actors use the IP addresses of the VPN provider \u201cMullvad\u201d to attain initial access\u2014specifically, SafePay threat actors use phished account profiles to access victim networks to exploit the following known Common Vulnerabilities and Exposures (CVEs) for edge device products:",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.63, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.63, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1039",
@@ -646,7 +652,7 @@
       "end_char": 11491,
       "sentence_idx": 86,
       "source_sentence": "ShareFinder.ps1 | A PowerShell script used to scan an Active Directory network for shared folders.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.29, cos=0.28) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.29, cos=0.28) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.005",
@@ -661,7 +667,7 @@
       "end_char": 18132,
       "sentence_idx": 169,
       "source_sentence": "Exploit Public-Facing Application | T1190 | SafePay threat actors attempt to exploit a vulnerability within a system to gain access.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.48, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.48, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.005",
@@ -676,7 +682,7 @@
       "end_char": 19834,
       "sentence_idx": 182,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | SafePay threat actors delete files associated with the intrusion activity to minimize their digital footprint and obfuscate malicious activities.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.53, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.53, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070",
@@ -691,7 +697,7 @@
       "end_char": 19834,
       "sentence_idx": 182,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | SafePay threat actors delete files associated with the intrusion activity to minimize their digital footprint and obfuscate malicious activities.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.50, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.50, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.003",
@@ -706,7 +712,7 @@
       "end_char": 26355,
       "sentence_idx": 229,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST\u2019s digital identity guidelines ; require employees to use long passwords and consider not requiring recurring password changes, as these can weaken security [ CPG 3.B ].",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.72, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.72, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518.002",
@@ -721,7 +727,7 @@
       "end_char": 8546,
       "sentence_idx": 59,
       "source_sentence": "Additionally, SafePay threat actors halt the Volume Shadow Copy Service and reset Network Attached Storage containing victim backup data to initial factory settings to inhibit system recovery attempts [ T1490 ].",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.57, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.57, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1218.004",
@@ -736,7 +742,7 @@
       "end_char": 20035,
       "sentence_idx": 183,
       "source_sentence": "System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.60, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.60, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1496.003",
@@ -751,7 +757,7 @@
       "end_char": 4862,
       "sentence_idx": 32,
       "source_sentence": "SafePay threat actors use the IP addresses of the VPN provider \u201cMullvad\u201d to attain initial access\u2014specifically, SafePay threat actors use phished account profiles to access victim networks to exploit the following known Common Vulnerabilities and Exposures (CVEs) for edge device products:",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.59, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.59, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1489",
@@ -766,7 +772,7 @@
       "end_char": 22343,
       "sentence_idx": 202,
       "source_sentence": "Inhibit System Recovery | T1490 | SafePay threat actors disable services designed to assist in recovery of a corrupted system.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.49, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.49, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1657",
@@ -781,7 +787,7 @@
       "end_char": 24357,
       "sentence_idx": 216,
       "source_sentence": "If compromise is detected and items have been encrypted, see the \u201cRansomware and Data Extortion Response Checklist\u201d in CISA\u2019s joint #StopRansomware Guide .",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1595.003",
@@ -796,7 +802,7 @@
       "end_char": 20434,
       "sentence_idx": 187,
       "source_sentence": "Brute Force | T1110 | SafePay threat actors gain access to accounts by implementing brute force password attacks.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.53, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.53, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1619",
@@ -811,7 +817,7 @@
       "end_char": 12503,
       "sentence_idx": 97,
       "source_sentence": "Backblaze | A command-line tool for file management within Backblaze B2 cloud storage.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.31, cos=0.25) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.31, cos=0.25) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1505.005",
@@ -826,7 +832,7 @@
       "end_char": 20672,
       "sentence_idx": 189,
       "source_sentence": "Remote Services: Remote Desktop Protocol | T1021.001 | SafePay threat actors gain access to a valid account using RDP and typically disable cybersecurity features, such as Windows Defender, while using LOLBins.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.57, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.57, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1202",
@@ -841,7 +847,7 @@
       "end_char": 19024,
       "sentence_idx": 175,
       "source_sentence": "Command and Scripting Interpreter | T1059 | SafePay threat actors use Windows UAC to elevate a program\u2019s privileges, enabling the execution of malicious commands or binaries.",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.50, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.50, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1218.009",
@@ -856,7 +862,7 @@
       "end_char": 7085,
       "sentence_idx": 48,
       "source_sentence": "The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified component object model, enabling the execution of malicious commands or binaries [ T1059 ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.61, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.61, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.003",
@@ -871,7 +877,7 @@
       "end_char": 8230,
       "sentence_idx": 57,
       "source_sentence": "In other instances, the SafePay threat actors installed legitimate remote desktop tools like AnyDesk or TeamViewer on the victim\u2019s systems.",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.48, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.48, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.006",
@@ -886,7 +892,7 @@
       "end_char": 1825,
       "sentence_idx": 15,
       "source_sentence": "Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.48, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.48, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1586",
@@ -901,7 +907,7 @@
       "end_char": 26355,
       "sentence_idx": 229,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST\u2019s digital identity guidelines ; require employees to use long passwords and consider not requiring recurring password changes, as these can weaken security [ CPG 3.B ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.69, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.69, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.001",
@@ -916,7 +922,7 @@
       "end_char": 10573,
       "sentence_idx": 77,
       "source_sentence": "Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.49, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.49, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.003",
@@ -931,7 +937,7 @@
       "end_char": 20434,
       "sentence_idx": 187,
       "source_sentence": "Brute Force | T1110 | SafePay threat actors gain access to accounts by implementing brute force password attacks.",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.46, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.46, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.004",
@@ -946,7 +952,7 @@
       "end_char": 18712,
       "sentence_idx": 173,
       "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | SafePay threat actors use the Windows command shell prompt to gain control of a component on a system that requires specific permissions depending on the command executed.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.65, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.65, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.005",
@@ -961,7 +967,7 @@
       "end_char": 10573,
       "sentence_idx": 77,
       "source_sentence": "Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.48, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.48, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.014",
@@ -976,7 +982,7 @@
       "end_char": 19641,
       "sentence_idx": 181,
       "source_sentence": "Obfuscated Files or Information: Software Packing | T1027.002 | SafePay threat actors use software packing to conceal malicious code by means of encrypting an executable to avoid detection.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.57, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.57, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1688",
@@ -991,7 +997,7 @@
       "end_char": 28388,
       "sentence_idx": 245,
       "source_sentence": "- Endpoint Detection and Response (EDR) tools are particularly useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.44, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.44, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036",
@@ -1006,7 +1012,7 @@
       "end_char": 14537,
       "sentence_idx": 124,
       "source_sentence": "License.txt | A benign file that may accompany tool packages or be used for masquerading.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.46, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.46, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1136.001",
@@ -1021,7 +1027,7 @@
       "end_char": 5801,
       "sentence_idx": 40,
       "source_sentence": "After SafePay threat actors gain access to a victim network, they establish persistence by gaining administrative privileges on existing accounts [ T1098 ], or on newly created accounts [ T1136 ], using built-in administrative tools consistent with living off the land (LOTL) techniques.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.54, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.54, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1677",
@@ -1036,7 +1042,7 @@
       "end_char": 23455,
       "sentence_idx": 210,
       "source_sentence": "- Apply eviction countermeasures , including those listed below, to contain the incident and eradicate the threat actor from the network ( Note: Start applying countermeasures after collecting enough threat hunting data to inform effective countermeasure selection; this will likely overlap with threat hunting activities).",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.58, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.58, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.002",
@@ -1051,7 +1057,7 @@
       "end_char": 28388,
       "sentence_idx": 245,
       "source_sentence": "- Endpoint Detection and Response (EDR) tools are particularly useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.46, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.46, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1530",
@@ -1066,7 +1072,7 @@
       "end_char": 12503,
       "sentence_idx": 97,
       "source_sentence": "Backblaze | A command-line tool for file management within Backblaze B2 cloud storage.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.30, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.30, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.003",
@@ -1081,7 +1087,7 @@
       "end_char": 18712,
       "sentence_idx": 173,
       "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | SafePay threat actors use the Windows command shell prompt to gain control of a component on a system that requires specific permissions depending on the command executed.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.63, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.63, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.001",
@@ -1096,7 +1102,7 @@
       "end_char": 26707,
       "sentence_idx": 234,
       "source_sentence": "- Implement multiple failed login attempt account lockouts [ CPG 3.E ].",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.47, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.47, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.015",
@@ -1111,7 +1117,7 @@
       "end_char": 11707,
       "sentence_idx": 88,
       "source_sentence": "WinRAR | Archive utility used to split compromised data into segments and to compress [ T1560.001 ] files into a .RAR format prior to exfiltration.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.53, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.53, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1550",
@@ -1126,7 +1132,7 @@
       "end_char": 1485,
       "sentence_idx": 11,
       "source_sentence": "Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ] CVE-2023-27532 [ CWE-306: Missing Authentication for Critical Function ] CVE-2024-40711 [ CWE-502: Deserialization of Untrusted Data ] CVE-2024-40766 [ CWE-284: Improper Access Control ]",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.54, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.54, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1056.003",
@@ -1141,7 +1147,7 @@
       "end_char": 17999,
       "sentence_idx": 168,
       "source_sentence": "External Remote Services | T1133 | SafePay threat actors use external remote services, such as VPNs or other tools, to externally connect to an internal network.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1654",
@@ -1156,7 +1162,7 @@
       "end_char": 12271,
       "sentence_idx": 95,
       "source_sentence": "SharpShares.exe | A network scanning tool used for host discovery and enumeration.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.42, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.42, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1621",
@@ -1171,7 +1177,7 @@
       "end_char": 1825,
       "sentence_idx": 15,
       "source_sentence": "Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.44, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.44, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1548.005",
@@ -1186,7 +1192,7 @@
       "end_char": 29287,
       "sentence_idx": 251,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher ; for example, the Just-in-Time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust Maturity Model ).",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.009",
@@ -1201,7 +1207,7 @@
       "end_char": 1825,
       "sentence_idx": 15,
       "source_sentence": "Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1078.004",
@@ -1216,7 +1222,7 @@
       "end_char": 20434,
       "sentence_idx": 187,
       "source_sentence": "Brute Force | T1110 | SafePay threat actors gain access to accounts by implementing brute force password attacks.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.001",
@@ -1231,7 +1237,7 @@
       "end_char": 17999,
       "sentence_idx": 168,
       "source_sentence": "External Remote Services | T1133 | SafePay threat actors use external remote services, such as VPNs or other tools, to externally connect to an internal network.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.007",
@@ -1246,7 +1252,7 @@
       "end_char": 19641,
       "sentence_idx": 181,
       "source_sentence": "Obfuscated Files or Information: Software Packing | T1027.002 | SafePay threat actors use software packing to conceal malicious code by means of encrypting an executable to avoid detection.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1485.001",
@@ -1261,7 +1267,7 @@
       "end_char": 19834,
       "sentence_idx": 182,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | SafePay threat actors delete files associated with the intrusion activity to minimize their digital footprint and obfuscate malicious activities.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.45, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.45, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1675",
@@ -1276,7 +1282,7 @@
       "end_char": 21112,
       "sentence_idx": 192,
       "source_sentence": "Remote Services: Windows Remote Management | T1021.006 | SafePay threat actors use tools, such as WinRM, to execute commands on remote systems.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.47, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.47, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600",
@@ -1291,7 +1297,7 @@
       "end_char": 2689,
       "sentence_idx": 20,
       "source_sentence": "These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1482",
@@ -1306,7 +1312,7 @@
       "end_char": 15052,
       "sentence_idx": 130,
       "source_sentence": "nltest.exe | Legitimate Windows tool used for domain trust enumeration; suspicious when used outside admin workflows.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.33, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.33, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518.001",
@@ -1321,7 +1327,7 @@
       "end_char": 30585,
       "sentence_idx": 257,
       "source_sentence": "By implementing secure by design tactics, software manufacturers can make their product lines secure \u201cout of the box\u201d without requiring customers to make additional configuration changes, purchasing product security add-in software and logs, monitoring, and making frequent security updates.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.56, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.56, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1480.001",
@@ -1336,7 +1342,7 @@
       "end_char": 2689,
       "sentence_idx": 20,
       "source_sentence": "These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.007",
@@ -1351,7 +1357,7 @@
       "end_char": 20672,
       "sentence_idx": 189,
       "source_sentence": "Remote Services: Remote Desktop Protocol | T1021.001 | SafePay threat actors gain access to a valid account using RDP and typically disable cybersecurity features, such as Windows Defender, while using LOLBins.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.48, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.48, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1030",
@@ -1366,7 +1372,7 @@
       "end_char": 8923,
       "sentence_idx": 62,
       "source_sentence": "This multilayered approach customizes encryption methods based on file type and size and enables full or partial encryption.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219",
@@ -1381,7 +1387,7 @@
       "end_char": 8230,
       "sentence_idx": 57,
       "source_sentence": "In other instances, the SafePay threat actors installed legitimate remote desktop tools like AnyDesk or TeamViewer on the victim\u2019s systems.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.38, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.38, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1137.002",
@@ -1396,7 +1402,7 @@
       "end_char": 31060,
       "sentence_idx": 263,
       "source_sentence": "- Test your technologies against the technique.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.27, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.27, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.005",
@@ -1411,7 +1417,7 @@
       "end_char": 15758,
       "sentence_idx": 139,
       "source_sentence": "svchost.exe | A legitimate Windows process; suspicious if located outside System32 or used for masquerading.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.39, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.39, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1554",
@@ -1426,7 +1432,7 @@
       "end_char": 25511,
       "sentence_idx": 224,
       "source_sentence": "- Prioritize remediating known exploited vulnerabilities (KEVs) and keep all operating systems, software, and firmware up to date , as timely patching is one of the most efficient and cost-effective steps an organization can take to minimize its exposure to cybersecurity threats; specifically, prioritize patching KEVs in internet-facing systems.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.51, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.51, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.005",
@@ -1441,7 +1447,7 @@
       "end_char": 18132,
       "sentence_idx": 169,
       "source_sentence": "Exploit Public-Facing Application | T1190 | SafePay threat actors attempt to exploit a vulnerability within a system to gain access.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.47, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.47, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.004",
@@ -1456,7 +1462,7 @@
       "end_char": 4572,
       "sentence_idx": 31,
       "source_sentence": "The FBI, USSS, and cybersecurity researchers observed SafePay threat actors obtaining initial access [ TA0001 ] to organizations through various means, including credential exposure, implementing brute force password attacks [ T1110 ], and exploiting virtual private network (VPN) access.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.51, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.51, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1689",
@@ -1471,7 +1477,7 @@
       "end_char": 18469,
       "sentence_idx": 172,
       "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | SafePay threat actors use PowerShell, an interactive command-line interface and scripting environment contained within Windows, to identify code within a targeted network.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.48, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.48, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.015",
@@ -1486,7 +1492,7 @@
       "end_char": 26596,
       "sentence_idx": 232,
       "source_sentence": "- Add password user \u201csalts\u201d to shared login credentials.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.37, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.37, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1010",
@@ -1501,7 +1507,7 @@
       "end_char": 18469,
       "sentence_idx": 172,
       "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | SafePay threat actors use PowerShell, an interactive command-line interface and scripting environment contained within Windows, to identify code within a targeted network.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.46, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.46, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070.005",
@@ -1516,7 +1522,7 @@
       "end_char": 28388,
       "sentence_idx": 245,
       "source_sentence": "- Endpoint Detection and Response (EDR) tools are particularly useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.49, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.49, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1078.001",
@@ -1531,7 +1537,7 @@
       "end_char": 4572,
       "sentence_idx": 31,
       "source_sentence": "The FBI, USSS, and cybersecurity researchers observed SafePay threat actors obtaining initial access [ TA0001 ] to organizations through various means, including credential exposure, implementing brute force password attacks [ T1110 ], and exploiting virtual private network (VPN) access.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.48, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.48, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.010",
@@ -1546,7 +1552,7 @@
       "end_char": 5801,
       "sentence_idx": 40,
       "source_sentence": "After SafePay threat actors gain access to a victim network, they establish persistence by gaining administrative privileges on existing accounts [ T1098 ], or on newly created accounts [ T1136 ], using built-in administrative tools consistent with living off the land (LOTL) techniques.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.52, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.52, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1135",
@@ -1561,7 +1567,7 @@
       "end_char": 20840,
       "sentence_idx": 190,
       "source_sentence": "Remote Services: SMB/Windows Admin Shares | T1021.002 | SafePay threat actors gain access to a valid account using SMB to enable lateral movement throughout a network.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.41, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.41, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1048.001",
@@ -1576,7 +1582,7 @@
       "end_char": 8677,
       "sentence_idx": 60,
       "source_sentence": "Following exfiltration, SafePay threat actors encrypt files [ T1486 ] using a sophisticated hybrid encryption scheme to lock data.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1020",
@@ -1591,7 +1597,7 @@
       "end_char": 13335,
       "sentence_idx": 112,
       "source_sentence": "37.10.71[.]188 | Used in exfiltration",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.16, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.16, cos=0.23) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.003",
@@ -1606,7 +1612,7 @@
       "end_char": 28753,
       "sentence_idx": 247,
       "source_sentence": "- Review domain controllers, servers, workstations, and Active Directories for new, unactive and/or unrecognized accounts.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.38, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.38, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1176.002",
@@ -1621,7 +1627,7 @@
       "end_char": 8230,
       "sentence_idx": 57,
       "source_sentence": "In other instances, the SafePay threat actors installed legitimate remote desktop tools like AnyDesk or TeamViewer on the victim\u2019s systems.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.40, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.40, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1499.004",
@@ -1636,7 +1642,7 @@
       "end_char": 25511,
       "sentence_idx": 224,
       "source_sentence": "- Prioritize remediating known exploited vulnerabilities (KEVs) and keep all operating systems, software, and firmware up to date , as timely patching is one of the most efficient and cost-effective steps an organization can take to minimize its exposure to cybersecurity threats; specifically, prioritize patching KEVs in internet-facing systems.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.50, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.50, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.003",
@@ -1651,7 +1657,7 @@
       "end_char": 33997,
       "sentence_idx": 286,
       "source_sentence": "The FBI and other authoring agencies are interested in any information, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1567.004",
@@ -1666,7 +1672,7 @@
       "end_char": 21969,
       "sentence_idx": 198,
       "source_sentence": "Exfiltration Over Web Service | T1567 | SafePay threat actors exfiltrate data over web services, such as OneDrive.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1687",
@@ -1681,7 +1687,7 @@
       "end_char": 816,
       "sentence_idx": 8,
       "source_sentence": "They then use legitimate system tools to move through the network, identify valuable files, and disable security protections to avoid detection.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1680",
@@ -1696,7 +1702,7 @@
       "end_char": 8546,
       "sentence_idx": 59,
       "source_sentence": "Additionally, SafePay threat actors halt the Volume Shadow Copy Service and reset Network Attached Storage containing victim backup data to initial factory settings to inhibit system recovery attempts [ T1490 ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.001",
@@ -1711,7 +1717,7 @@
       "end_char": 18712,
       "sentence_idx": 173,
       "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | SafePay threat actors use the Windows command shell prompt to gain control of a component on a system that requires specific permissions depending on the command executed.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.55, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.55, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1112",
@@ -1726,7 +1732,7 @@
       "end_char": 29963,
       "sentence_idx": 254,
       "source_sentence": "- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.44, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.44, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.011",
@@ -1741,7 +1747,7 @@
       "end_char": 18469,
       "sentence_idx": 172,
       "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | SafePay threat actors use PowerShell, an interactive command-line interface and scripting environment contained within Windows, to identify code within a targeted network.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.47, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.47, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1195.001",
@@ -1756,7 +1762,7 @@
       "end_char": 29963,
       "sentence_idx": 254,
       "source_sentence": "- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.48, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.48, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1114.002",
@@ -1771,7 +1777,7 @@
       "end_char": 17999,
       "sentence_idx": 168,
       "source_sentence": "External Remote Services | T1133 | SafePay threat actors use external remote services, such as VPNs or other tools, to externally connect to an internal network.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.50, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.50, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.004",
@@ -1786,7 +1792,7 @@
       "end_char": 29008,
       "sentence_idx": 250,
       "source_sentence": "- Audit user accounts with administrative privileges and configure access controls according to the principle of least privilege [ CPG 3.G ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.006",
@@ -1801,7 +1807,7 @@
       "end_char": 31990,
       "sentence_idx": 271,
       "source_sentence": "- CISA\u2019s Known Exploited Vulnerabilities Catalog is an authoritative resource for organizations to support improvement of their patch management best practices.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1590.006",
@@ -1816,7 +1822,7 @@
       "end_char": 2272,
       "sentence_idx": 17,
       "source_sentence": "Intended Audience | Organizations: Government; Federal Civilian Executive Branch (FCEB); State, Local, Tribal, and Territorial (SLTT); Critical Infrastructure Roles: Defensive cybersecurity analysts , vulnerability analysts , security systems managers , and operational technology (OT) owners and operators",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.43, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.43, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1029",
@@ -1831,7 +1837,7 @@
       "end_char": 13335,
       "sentence_idx": 112,
       "source_sentence": "37.10.71[.]188 | Used in exfiltration",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.16, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.16, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.007",
@@ -1846,7 +1852,7 @@
       "end_char": 9948,
       "sentence_idx": 70,
       "source_sentence": "Table 1 lists publicly available tools and applications used by SafePay threat actors, including legitimate tools repurposed for their operations.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.39, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.39, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1218.003",
@@ -1861,7 +1867,7 @@
       "end_char": 19424,
       "sentence_idx": 179,
       "source_sentence": "Abuse Elevation Control Mechanism: Bypass User Account Control | T1548.002 | SafePay threat actors use Windows UAC to elevate a program\u2019s privileges and execute a task on an administrator-level permission scale.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.42, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.42, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.002",
@@ -1876,7 +1882,7 @@
       "end_char": 3734,
       "sentence_idx": 24,
       "source_sentence": "SafePay ransomware was among the most active ransomware groups in 2026. The SafePay threat actors have impacted at least 600 separate victims from multiple critical infrastructure sectors.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.40, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.40, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.013",
@@ -1891,7 +1897,7 @@
       "end_char": 11013,
       "sentence_idx": 81,
       "source_sentence": "PsExec | A tool designed to run programs that SafePay threat actors use to execute commands on remote systems.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.39, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.39, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1119",
@@ -1906,7 +1912,7 @@
       "end_char": 13647,
       "sentence_idx": 116,
       "source_sentence": "1 - Copy.bat | A batch script likely used to copy, stage, or move files during lateral movement or data collection.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1092",
@@ -1921,7 +1927,7 @@
       "end_char": 27909,
       "sentence_idx": 242,
       "source_sentence": "- Segment networks to prevent the spread of ransomware, as network segmentation can help control traffic flows between, and access to, various subnetworks and restrict adversary lateral movement [ CPG 3.I ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.43, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.43, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1484.001",
@@ -1936,7 +1942,7 @@
       "end_char": 29963,
       "sentence_idx": 254,
       "source_sentence": "- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1078.003",
@@ -1951,7 +1957,7 @@
       "end_char": 19185,
       "sentence_idx": 177,
       "source_sentence": "Account Manipulation | T1098 | SafePay threat actors establish persistence by gaining administrative privileges on existing accounts.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.43, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.43, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.008",
@@ -1966,7 +1972,7 @@
       "end_char": 816,
       "sentence_idx": 8,
       "source_sentence": "They then use legitimate system tools to move through the network, identify valuable files, and disable security protections to avoid detection.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1496.002",
@@ -1981,7 +1987,7 @@
       "end_char": 34566,
       "sentence_idx": 289,
       "source_sentence": "Furthermore, payment may also embolden adversaries to target additional organizations, encourage other criminal actors to engage in the distribution of ransomware, and/or fund illicit activities.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1053.005",
@@ -1996,7 +2002,7 @@
       "end_char": 19424,
       "sentence_idx": 179,
       "source_sentence": "Abuse Elevation Control Mechanism: Bypass User Account Control | T1548.002 | SafePay threat actors use Windows UAC to elevate a program\u2019s privileges and execute a task on an administrator-level permission scale.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.42, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.42, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.003",
@@ -2011,7 +2017,7 @@
       "end_char": 29461,
       "sentence_idx": 252,
       "source_sentence": "- This is a process where a network-wide policy is set in place to automatically disable admin accounts at the Active Directory level when the account is not in direct need.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518",
@@ -2026,7 +2032,7 @@
       "end_char": 30585,
       "sentence_idx": 257,
       "source_sentence": "By implementing secure by design tactics, software manufacturers can make their product lines secure \u201cout of the box\u201d without requiring customers to make additional configuration changes, purchasing product security add-in software and logs, monitoring, and making frequent security updates.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.49, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.49, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.002",
@@ -2041,7 +2047,7 @@
       "end_char": 816,
       "sentence_idx": 8,
       "source_sentence": "They then use legitimate system tools to move through the network, identify valuable files, and disable security protections to avoid detection.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1078.002",
@@ -2056,7 +2062,7 @@
       "end_char": 19185,
       "sentence_idx": 177,
       "source_sentence": "Account Manipulation | T1098 | SafePay threat actors establish persistence by gaining administrative privileges on existing accounts.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.42, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.42, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1599.001",
@@ -2071,7 +2077,7 @@
       "end_char": 27909,
       "sentence_idx": 242,
       "source_sentence": "- Segment networks to prevent the spread of ransomware, as network segmentation can help control traffic flows between, and access to, various subnetworks and restrict adversary lateral movement [ CPG 3.I ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.45, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.45, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1612",
@@ -2086,7 +2092,7 @@
       "end_char": 14447,
       "sentence_idx": 123,
       "source_sentence": "Libwa*.dll | A suspicious library set; likely part of a custom toolset or malware framework; requires further analysis.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1569.001",
@@ -2101,7 +2107,7 @@
       "end_char": 10902,
       "sentence_idx": 80,
       "source_sentence": "It is composed of a command-line shell, a scripting language, and a configuration management framework\u2014which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.39, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.39, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1221",
@@ -2116,7 +2122,7 @@
       "end_char": 1965,
       "sentence_idx": 16,
       "source_sentence": "Indicators of Compromise | For a downloadable copy of indicators of compromise, see: AA26-293A STIX XML (40 KB) AA26-293A STIX JSON (38 KB)",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1585.003",
@@ -2131,7 +2137,7 @@
       "end_char": 11118,
       "sentence_idx": 82,
       "source_sentence": "RClone | A legitimate command-line program used to sync files with cloud storage services, such as Mega.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.25, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.25, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.005",
@@ -2146,7 +2152,7 @@
       "end_char": 11324,
       "sentence_idx": 84,
       "source_sentence": "ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1040",
@@ -2161,7 +2167,7 @@
       "end_char": 28203,
       "sentence_idx": 244,
       "source_sentence": "- To aid in detecting ransomware, implement a tool that logs and reports all network traffic, including lateral movement activity on a network.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1090.004",
@@ -2176,7 +2182,7 @@
       "end_char": 34972,
       "sentence_idx": 290,
       "source_sentence": "Regardless of whether you or your organization have decided to pay the ransom, the FBI and CISA urge you to promptly report ransomware incidents to the FBI\u2019s Internet Crime Complaint Center (IC3) , a local FBI field office , a local USSS Field Office , or CISA via the agency\u2019s Incident Reporting System or its 24/7 Operations Center ( contact@cisa.dhs.gov ) or by calling 1-844-Say-CISA (1-844-729-2472).",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.44, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.44, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1068",
@@ -2191,7 +2197,7 @@
       "end_char": 29963,
       "sentence_idx": 254,
       "source_sentence": "- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1071.004",
@@ -2206,7 +2212,7 @@
       "end_char": 15489,
       "sentence_idx": 136,
       "source_sentence": "Socks.exe | A tool used to establish SOCKS proxy for tunneling traffic.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.33, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.33, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1212",
@@ -2221,7 +2227,7 @@
       "end_char": 25511,
       "sentence_idx": 224,
       "source_sentence": "- Prioritize remediating known exploited vulnerabilities (KEVs) and keep all operating systems, software, and firmware up to date , as timely patching is one of the most efficient and cost-effective steps an organization can take to minimize its exposure to cybersecurity threats; specifically, prioritize patching KEVs in internet-facing systems.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1599",
@@ -2236,7 +2242,7 @@
       "end_char": 28630,
       "sentence_idx": 246,
       "source_sentence": "- Filter network traffic by preventing unknown or untrusted origins from accessing remote services on internal systems\u2014this prevents threat actors from directly connecting to remote access services that they have established for persistence.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.017",
@@ -2251,7 +2257,7 @@
       "end_char": 33997,
       "sentence_idx": 286,
       "source_sentence": "The FBI and other authoring agencies are interested in any information, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.012",
@@ -2266,7 +2272,7 @@
       "end_char": 34972,
       "sentence_idx": 290,
       "source_sentence": "Regardless of whether you or your organization have decided to pay the ransom, the FBI and CISA urge you to promptly report ransomware incidents to the FBI\u2019s Internet Crime Complaint Center (IC3) , a local FBI field office , a local USSS Field Office , or CISA via the agency\u2019s Incident Reporting System or its 24/7 Operations Center ( contact@cisa.dhs.gov ) or by calling 1-844-Say-CISA (1-844-729-2472).",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1593.002",
@@ -2281,7 +2287,7 @@
       "end_char": 7700,
       "sentence_idx": 53,
       "source_sentence": "As SafePay threat actors move laterally through a network, they look for credentials to gain admin access and will create accounts, if needed.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1578.004",
@@ -2296,7 +2302,7 @@
       "end_char": 8546,
       "sentence_idx": 59,
       "source_sentence": "Additionally, SafePay threat actors halt the Volume Shadow Copy Service and reset Network Attached Storage containing victim backup data to initial factory settings to inhibit system recovery attempts [ T1490 ].",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1203",
@@ -2311,7 +2317,7 @@
       "end_char": 18210,
       "sentence_idx": 170,
       "source_sentence": "Common vulnerabilities include software bugs, glitches, or misconfigurations.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1555.003",
@@ -2326,7 +2332,7 @@
       "end_char": 9048,
       "sentence_idx": 63,
       "source_sentence": "Data encrypted with the SafePay ransomware variant (appended with .SafePay ) cannot be recovered without the decryption key.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.002",
@@ -2341,7 +2347,7 @@
       "end_char": 13933,
       "sentence_idx": 118,
       "source_sentence": "CCleaner*.exe / *.dll | A file used for potential masquerading or abuse of CCleaner components for execution or persistence.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.31, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.31, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1684",
@@ -2356,7 +2362,7 @@
       "end_char": 30585,
       "sentence_idx": 257,
       "source_sentence": "By implementing secure by design tactics, software manufacturers can make their product lines secure \u201cout of the box\u201d without requiring customers to make additional configuration changes, purchasing product security add-in software and logs, monitoring, and making frequent security updates.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.004",
@@ -2371,7 +2377,7 @@
       "end_char": 3734,
       "sentence_idx": 24,
       "source_sentence": "SafePay ransomware was among the most active ransomware groups in 2026. The SafePay threat actors have impacted at least 600 separate victims from multiple critical infrastructure sectors.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1105",
@@ -2386,7 +2392,7 @@
       "end_char": 8334,
       "sentence_idx": 58,
       "source_sentence": "SafePay threat actors use these tools to transfer ransomware and other software onto a victim\u2019s system.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.32, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.32, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.005",
@@ -2401,7 +2407,7 @@
       "end_char": 10902,
       "sentence_idx": 80,
       "source_sentence": "It is composed of a command-line shell, a scripting language, and a configuration management framework\u2014which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600.001",
@@ -2416,7 +2422,7 @@
       "end_char": 8923,
       "sentence_idx": 62,
       "source_sentence": "This multilayered approach customizes encryption methods based on file type and size and enables full or partial encryption.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553.006",
@@ -2431,7 +2437,7 @@
       "end_char": 30612,
       "sentence_idx": 258,
       "source_sentence": "Validate Security Controls",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.22, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.22, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.013",
@@ -2446,7 +2452,7 @@
       "end_char": 15417,
       "sentence_idx": 135,
       "source_sentence": "sharefinder.ps1 | A PowerShell script used to enumerate network shares (reconnaissance).",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.30, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1216.002",
@@ -2461,7 +2467,7 @@
       "end_char": 6286,
       "sentence_idx": 42,
       "source_sentence": "In several instances, SafePay threat actors used ShareFinder.ps1 \u2014a PowerShell script function used for enumerating network file shares in Windows Active Directory environments\u2014to identify valuable assets for exfiltration [ T1059.001 , T1059.003 ].",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1679",
@@ -2476,7 +2482,7 @@
       "end_char": 32774,
       "sentence_idx": 276,
       "source_sentence": "- CISA\u2019s Ransomware Risk Assessment helps assess an organization\u2019s ability to counteract a ransomware infection.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1113",
@@ -2491,7 +2497,7 @@
       "end_char": 12038,
       "sentence_idx": 92,
       "source_sentence": "AnyDesk and TeamViewer | Legitimate remote desktop tool used for accessing and controlling computers over the internet.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.27, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.27, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.004",
@@ -2506,7 +2512,7 @@
       "end_char": 30585,
       "sentence_idx": 257,
       "source_sentence": "By implementing secure by design tactics, software manufacturers can make their product lines secure \u201cout of the box\u201d without requiring customers to make additional configuration changes, purchasing product security add-in software and logs, monitoring, and making frequent security updates.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.45, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.45, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1484.002",
@@ -2521,7 +2527,7 @@
       "end_char": 28753,
       "sentence_idx": 247,
       "source_sentence": "- Review domain controllers, servers, workstations, and Active Directories for new, unactive and/or unrecognized accounts.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.001",
@@ -2536,7 +2542,7 @@
       "end_char": 15489,
       "sentence_idx": 136,
       "source_sentence": "Socks.exe | A tool used to establish SOCKS proxy for tunneling traffic.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.29, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.29, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.013",
@@ -2551,7 +2557,7 @@
       "end_char": 9462,
       "sentence_idx": 65,
       "source_sentence": "SafePay threat actors leave a ransom note on the victim\u2019s system, typically on the desktop or root directory, advising them that SafePay locked their system and to reach out over a chat portal at a TOR .onion website link with a victim ID as the login.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.41, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.41, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.007",
@@ -2566,7 +2572,7 @@
       "end_char": 11491,
       "sentence_idx": 86,
       "source_sentence": "ShareFinder.ps1 | A PowerShell script used to scan an Active Directory network for shared folders.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1678",
@@ -2581,7 +2587,7 @@
       "end_char": 35974,
       "sentence_idx": 297,
       "source_sentence": "As a result, an address associated with malicious activity at one point in time may later be reassigned to benign services.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.005",
@@ -2596,7 +2602,7 @@
       "end_char": 14071,
       "sentence_idx": 119,
       "source_sentence": "dcsync.exe | A tool used to perform DCSync operations to extract Active Directory credentials; high-confidence credential theft activity.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.003",
@@ -2611,7 +2617,7 @@
       "end_char": 7421,
       "sentence_idx": 51,
       "source_sentence": "To pivot laterally through a network and identify files for exfiltration [ TA0010 ] and encryption, SafePay threat actors use legitimate tools like PsExec, WinRM, and Remote Management and Monitoring [ T1569.002 ] software.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553",
@@ -2626,7 +2632,7 @@
       "end_char": 29287,
       "sentence_idx": 251,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher ; for example, the Just-in-Time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust Maturity Model ).",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608.002",
@@ -2641,7 +2647,7 @@
       "end_char": 16159,
       "sentence_idx": 142,
       "source_sentence": "AnyDesk.exe | A legitimate remote desktop tool for accessing and controlling computers over the internet; most of the time it is used to transfer malware to a victim\u2019s system.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.39, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1564.013",
@@ -2656,7 +2662,7 @@
       "end_char": 35974,
       "sentence_idx": 297,
       "source_sentence": "As a result, an address associated with malicious activity at one point in time may later be reassigned to benign services.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1564.006",
@@ -2671,7 +2677,7 @@
       "end_char": 29963,
       "sentence_idx": 254,
       "source_sentence": "- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1543.002",
@@ -2686,7 +2692,7 @@
       "end_char": 3363,
       "sentence_idx": 22,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), United States Secret Service (USSS), Germany\u2019s Landeskriminalamt Rheinland-Pfalz, the United Kingdom\u2019s National Crime Agency, and the United Kingdom\u2019s North West Regional Organised Crime Unit\u2014hereafter referred to as the authoring agencies\u2014are releasing this joint advisory to disseminate known SafePay ransomware TTPs and IOCs identified through FBI, USSS, and Landeskriminalamt Rheinland-Pfalz investigations as recently as August 2026.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1008",
@@ -2701,7 +2707,7 @@
       "end_char": 1485,
       "sentence_idx": 11,
       "source_sentence": "Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ] CVE-2023-27532 [ CWE-306: Missing Authentication for Critical Function ] CVE-2024-40711 [ CWE-502: Deserialization of Untrusted Data ] CVE-2024-40766 [ CWE-284: Improper Access Control ]",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1696.001",
@@ -2716,7 +2722,7 @@
       "end_char": 29661,
       "sentence_idx": 253,
       "source_sentence": "- Individual users may submit their requests through an automated process that grants them access to a specified system for a set timeframe when they need to support the completion of a certain task.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.25, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1550.004",
@@ -2731,7 +2737,7 @@
       "end_char": 1485,
       "sentence_idx": 11,
       "source_sentence": "Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ] CVE-2023-27532 [ CWE-306: Missing Authentication for Critical Function ] CVE-2024-40711 [ CWE-502: Deserialization of Untrusted Data ] CVE-2024-40766 [ CWE-284: Improper Access Control ]",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.38, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.38, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1602.002",
@@ -2746,7 +2752,7 @@
       "end_char": 14850,
       "sentence_idx": 128,
       "source_sentence": "netscan.lic / netscan.xml | Output or configuration files associated with network scanning activity.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.23, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.23, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1564.011",
@@ -2761,7 +2767,7 @@
       "end_char": 2272,
       "sentence_idx": 17,
       "source_sentence": "Intended Audience | Organizations: Government; Federal Civilian Executive Branch (FCEB); State, Local, Tribal, and Territorial (SLTT); Critical Infrastructure Roles: Defensive cybersecurity analysts , vulnerability analysts , security systems managers , and operational technology (OT) owners and operators",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.004",
@@ -2776,7 +2782,7 @@
       "end_char": 10902,
       "sentence_idx": 80,
       "source_sentence": "It is composed of a command-line shell, a scripting language, and a configuration management framework\u2014which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574.012",
@@ -2791,7 +2797,7 @@
       "end_char": 14447,
       "sentence_idx": 123,
       "source_sentence": "Libwa*.dll | A suspicious library set; likely part of a custom toolset or malware framework; requires further analysis.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1555",
@@ -2806,7 +2812,7 @@
       "end_char": 26596,
       "sentence_idx": 232,
       "source_sentence": "- Add password user \u201csalts\u201d to shared login credentials.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.28, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.28, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1682",
@@ -2821,7 +2827,7 @@
       "end_char": 9948,
       "sentence_idx": 70,
       "source_sentence": "Table 1 lists publicly available tools and applications used by SafePay threat actors, including legitimate tools repurposed for their operations.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1578.003",
@@ -2836,7 +2842,7 @@
       "end_char": 14601,
       "sentence_idx": 125,
       "source_sentence": "In one instance, it accompanied the tool \u201cS.P_Network Scanner.\u201d",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.19, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.19, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608.001",
@@ -2851,7 +2857,7 @@
       "end_char": 23689,
       "sentence_idx": 211,
       "source_sentence": "- Use CISA\u2019s Eviction Strategies Tool to assemble countermeasures for a systematic eviction plan\u2014the tool comprises Playbook-NG (a web application) and COUN7ER (a database of post-compromise countermeasures mapped to adversary TTPs).",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608",
@@ -2866,7 +2872,7 @@
       "end_char": 23689,
       "sentence_idx": 211,
       "source_sentence": "- Use CISA\u2019s Eviction Strategies Tool to assemble countermeasures for a systematic eviction plan\u2014the tool comprises Playbook-NG (a web application) and COUN7ER (a database of post-compromise countermeasures mapped to adversary TTPs).",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574.009",
@@ -2881,7 +2887,7 @@
       "end_char": 29287,
       "sentence_idx": 251,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher ; for example, the Just-in-Time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust Maturity Model ).",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1072",
@@ -2896,7 +2902,7 @@
       "end_char": 7700,
       "sentence_idx": 53,
       "source_sentence": "As SafePay threat actors move laterally through a network, they look for credentials to gain admin access and will create accounts, if needed.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.34, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.34, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1090",
@@ -2911,7 +2917,7 @@
       "end_char": 27909,
       "sentence_idx": 242,
       "source_sentence": "- Segment networks to prevent the spread of ransomware, as network segmentation can help control traffic flows between, and access to, various subnetworks and restrict adversary lateral movement [ CPG 3.I ].",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1498.001",
@@ -2926,7 +2932,7 @@
       "end_char": 27909,
       "sentence_idx": 242,
       "source_sentence": "- Segment networks to prevent the spread of ransomware, as network segmentation can help control traffic flows between, and access to, various subnetworks and restrict adversary lateral movement [ CPG 3.I ].",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583",
@@ -2941,7 +2947,7 @@
       "end_char": 3545,
       "sentence_idx": 23,
       "source_sentence": "Since August 2024, SafePay ransomware group\u2019s operations have affected a wide range of businesses and critical infrastructure in North America, South America, Europe, and Australia.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.30, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.30, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.002",
@@ -2956,7 +2962,7 @@
       "end_char": 26596,
       "sentence_idx": 232,
       "source_sentence": "- Add password user \u201csalts\u201d to shared login credentials.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.002",
@@ -2971,7 +2977,7 @@
       "end_char": 34972,
       "sentence_idx": 290,
       "source_sentence": "Regardless of whether you or your organization have decided to pay the ransom, the FBI and CISA urge you to promptly report ransomware incidents to the FBI\u2019s Internet Crime Complaint Center (IC3) , a local FBI field office , a local USSS Field Office , or CISA via the agency\u2019s Incident Reporting System or its 24/7 Operations Center ( contact@cisa.dhs.gov ) or by calling 1-844-Say-CISA (1-844-729-2472).",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.005",
@@ -2986,7 +2992,7 @@
       "end_char": 8923,
       "sentence_idx": 62,
       "source_sentence": "This multilayered approach customizes encryption methods based on file type and size and enables full or partial encryption.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1499.001",
@@ -3001,7 +3007,7 @@
       "end_char": 28388,
       "sentence_idx": 245,
       "source_sentence": "- Endpoint Detection and Response (EDR) tools are particularly useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574",
@@ -3016,7 +3022,7 @@
       "end_char": 19024,
       "sentence_idx": 175,
       "source_sentence": "Command and Scripting Interpreter | T1059 | SafePay threat actors use Windows UAC to elevate a program\u2019s privileges, enabling the execution of malicious commands or binaries.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1055.001",
@@ -3031,7 +3037,7 @@
       "end_char": 14447,
       "sentence_idx": 123,
       "source_sentence": "Libwa*.dll | A suspicious library set; likely part of a custom toolset or malware framework; requires further analysis.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.008",
@@ -3046,7 +3052,7 @@
       "end_char": 11324,
       "sentence_idx": 84,
       "source_sentence": "ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.27, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.27, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1218.007",
@@ -3061,7 +3067,7 @@
       "end_char": 19424,
       "sentence_idx": 179,
       "source_sentence": "Abuse Elevation Control Mechanism: Bypass User Account Control | T1548.002 | SafePay threat actors use Windows UAC to elevate a program\u2019s privileges and execute a task on an administrator-level permission scale.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.04) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.04) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1531",
@@ -3076,7 +3082,7 @@
       "end_char": 27456,
       "sentence_idx": 240,
       "source_sentence": "- Ensure all backup data is encrypted, immutable (i.e., cannot be altered or deleted), and covers the entire organization\u2019s data infrastructure [ CPG 3.K ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1111",
@@ -3091,7 +3097,7 @@
       "end_char": 32138,
       "sentence_idx": 272,
       "source_sentence": "- CISA\u2019s Multifactor Authentication webpage provides best practices for network defenders to mitigate threats to accounts and systems that use MFA.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.26, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.26, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1597.002",
@@ -3106,7 +3112,7 @@
       "end_char": 12585,
       "sentence_idx": 98,
       "source_sentence": "SafePay threat actors executed commands via b2.exe to exfiltrate a victim\u2019s data.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1667",
@@ -3121,7 +3127,7 @@
       "end_char": 12416,
       "sentence_idx": 96,
       "source_sentence": "NetExec | A legitimate network assessment tool to enumerate systems, validate credentials, and manage remote operations across private networks.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1222.001",
@@ -3136,7 +3142,7 @@
       "end_char": 6286,
       "sentence_idx": 42,
       "source_sentence": "In several instances, SafePay threat actors used ShareFinder.ps1 \u2014a PowerShell script function used for enumerating network file shares in Windows Active Directory environments\u2014to identify valuable assets for exfiltration [ T1059.001 , T1059.003 ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.36, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.36, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1211",
@@ -3151,7 +3157,7 @@
       "end_char": 28059,
       "sentence_idx": 243,
       "source_sentence": "- Identify, detect, and investigate abnormal activity and potential traversal of the indicated ransomware with a network monitoring tool [ CPG 4.B ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.29, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.29, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1213.001",
@@ -3166,7 +3172,7 @@
       "end_char": 6286,
       "sentence_idx": 42,
       "source_sentence": "In several instances, SafePay threat actors used ShareFinder.ps1 \u2014a PowerShell script function used for enumerating network file shares in Windows Active Directory environments\u2014to identify valuable assets for exfiltration [ T1059.001 , T1059.003 ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1602",
@@ -3181,7 +3187,7 @@
       "end_char": 11863,
       "sentence_idx": 90,
       "source_sentence": "WinRM | A Windows-based protocol designed to facilitate remote management and automation.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1594",
@@ -3196,7 +3202,7 @@
       "end_char": 34254,
       "sentence_idx": 287,
       "source_sentence": "Additional details of interest include a targeted company point of contact, status and scope of infection, estimated loss, operational impact, transaction IDs, date of infection, date detected, initial attack vector, and host- and network-based indicators.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.38, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.38, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1080",
@@ -3211,7 +3217,7 @@
       "end_char": 11491,
       "sentence_idx": 86,
       "source_sentence": "ShareFinder.ps1 | A PowerShell script used to scan an Active Directory network for shared folders.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
     }
   ],
   "stix_validation": {
@@ -3226,6 +3232,8 @@
   },
   "outputs": {
     "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA26-293A_safepay_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA26-293A_safepay_report.html"
+    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA26-293A_safepay_report.html",
+    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA26-293A_safepay_navigator.json",
+    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA26-293A_safepay_graph.html"
   }
 }

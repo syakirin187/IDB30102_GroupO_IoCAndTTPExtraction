@@ -4,7 +4,10 @@
   "source_path": "05_Data_or_Sample_Input\\advisories\\AA25-203A_interlock.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "verifier": "tfidf",
-  "runtime_seconds": 5.4669,
+  "ttp_threshold": 0.35,
+  "min_cosine": 0.25,
+  "soft_flag_shared_infra": true,
+  "runtime_seconds": 5.5476,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
@@ -15,7 +18,10 @@
     "flagged_ttps": 226,
     "stix_objects": 111,
     "stix_schema_errors": 0,
-    "stix_quarantined_objects": 0
+    "stix_quarantined_objects": 0,
+    "navigator_techniques": 44,
+    "graph_nodes": 84,
+    "graph_edges": 153
   },
   "excluded_iocs": [
     {
@@ -163,7 +169,7 @@
       "end_char": 23335,
       "sentence_idx": 180,
       "source_sentence": "Remote Services: Remote Desktop Protocol | T1021.001 | Interlock actors use RDP and valid credentials to move laterally between systems.",
-      "justification": "Below threshold (0.42 < 0.35; BM25=0.89, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.22 < 0.25; combined=0.42, BM25=0.89) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1018",
@@ -178,7 +184,7 @@
       "end_char": 23046,
       "sentence_idx": 177,
       "source_sentence": "System Network Configuration Discovery | T1016 | Interlock actors execute a PowerShell command arp -a on victim systems that displays and modifies entries in the Address Resolution Protocol (ARP) cache table (which contains entries on the IPv4 and IPv6 addresses on host endpoints).",
-      "justification": "Below threshold (0.40 < 0.35; BM25=0.95, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.17 < 0.25; combined=0.40, BM25=0.95) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1567.003",
@@ -193,7 +199,7 @@
       "end_char": 24367,
       "sentence_idx": 189,
       "source_sentence": "Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.",
-      "justification": "Below threshold (0.40 < 0.35; BM25=0.96, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.16 < 0.25; combined=0.40, BM25=0.96) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1585.003",
@@ -208,7 +214,7 @@
       "end_char": 24367,
       "sentence_idx": 189,
       "source_sentence": "Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.",
-      "justification": "Below threshold (0.40 < 0.35; BM25=0.84, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.21 < 0.25; combined=0.40, BM25=0.84) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1570",
@@ -223,7 +229,7 @@
       "end_char": 12811,
       "sentence_idx": 87,
       "source_sentence": "PuTTY also supports file transfer protocols like Secure File Transfer Protocol (SFTP) and Secure Copy Protocol (SCP).",
-      "justification": "Below threshold (0.37 < 0.35; BM25=0.80, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.18 < 0.25; combined=0.37, BM25=0.80) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1659",
@@ -238,7 +244,7 @@
       "end_char": 18269,
       "sentence_idx": 145,
       "source_sentence": "Drive-By Compromise | T1189 | Interlock actors obtain initial access by compromising a legitimate website that network users visit, or by disguising malicious payloads as fake browser updates or common security software, including the following: 17 FortiClient.exe Ivanti-Secure-Access-Client.exe GlobalProtect.exe Webex.exe AnyConnectVPN.exe Cisco-Secure-Client.exe zyzoom_antimalware.exe Interlock actors also gain access via the ClickFix social engineering technique, in which users are tricked into executing a malicious payload by clicking on a fake CAPTCHA that prompts users to execute a malicious PowerShell script.",
-      "justification": "Below threshold (0.35 < 0.35; BM25=0.84, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.15 < 0.25; combined=0.35, BM25=0.84) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.005",
@@ -253,7 +259,7 @@
       "end_char": 20662,
       "sentence_idx": 162,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | Interlock actors execute a DLL binary tmp41.wasd that uses the remove() function to delete their encryption binary for defense evasion.",
-      "justification": "Below threshold (0.35 < 0.35; BM25=0.63, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.35 < 0.35; BM25=0.63, cos=0.23) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1586.003",
@@ -268,7 +274,7 @@
       "end_char": 24367,
       "sentence_idx": 189,
       "source_sentence": "Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.76, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.76, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.003",
@@ -283,7 +289,7 @@
       "end_char": 24153,
       "sentence_idx": 187,
       "source_sentence": "Remote Access Tools | T1219 | Interlock actors use legitimate remote access tools such as AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.56, cos=0.25) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.56, cos=0.25) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.002",
@@ -298,7 +304,7 @@
       "end_char": 20479,
       "sentence_idx": 161,
       "source_sentence": "System Binary Proxy Execution: Rundll32 | T1218.011 | Interlock actors use rundll32.exe to proxy execution of a malicious DLL binary tmp41.wasd .",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.62, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.62, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.014",
@@ -313,7 +319,7 @@
       "end_char": 19473,
       "sentence_idx": 153,
       "source_sentence": "Interlock actors also implement registry key modification by using a PowerShell command to add a run key value (named \u201cChrome Updater\u201d) that uses a log file as an argument every time a user logs in.",
-      "justification": "Below threshold (0.34 < 0.35; BM25=0.74, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.74, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1135",
@@ -328,7 +334,7 @@
       "end_char": 22278,
       "sentence_idx": 172,
       "source_sentence": "Interlock actors execute a PowerShell command Get-PSDrive on victim systems to discover the drives in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.78, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.78, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.006",
@@ -343,7 +349,7 @@
       "end_char": 27093,
       "sentence_idx": 211,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST password standards .",
-      "justification": "Below threshold (0.33 < 0.35; BM25=0.76, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.33 < 0.35; BM25=0.76, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1056.002",
@@ -358,7 +364,7 @@
       "end_char": 18269,
       "sentence_idx": 145,
       "source_sentence": "Drive-By Compromise | T1189 | Interlock actors obtain initial access by compromising a legitimate website that network users visit, or by disguising malicious payloads as fake browser updates or common security software, including the following: 17 FortiClient.exe Ivanti-Secure-Access-Client.exe GlobalProtect.exe Webex.exe AnyConnectVPN.exe Cisco-Secure-Client.exe zyzoom_antimalware.exe Interlock actors also gain access via the ClickFix social engineering technique, in which users are tricked into executing a malicious payload by clicking on a fake CAPTCHA that prompts users to execute a malicious PowerShell script.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.84, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.84, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.007",
@@ -373,7 +379,7 @@
       "end_char": 19635,
       "sentence_idx": 155,
       "source_sentence": "Valid Accounts: Domain Accounts | T1078.002 | Interlock actors compromise domain administrator accounts to gain additional privileges.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.76, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.76, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.017",
@@ -388,7 +394,7 @@
       "end_char": 18269,
       "sentence_idx": 145,
       "source_sentence": "Drive-By Compromise | T1189 | Interlock actors obtain initial access by compromising a legitimate website that network users visit, or by disguising malicious payloads as fake browser updates or common security software, including the following: 17 FortiClient.exe Ivanti-Secure-Access-Client.exe GlobalProtect.exe Webex.exe AnyConnectVPN.exe Cisco-Secure-Client.exe zyzoom_antimalware.exe Interlock actors also gain access via the ClickFix social engineering technique, in which users are tricked into executing a malicious payload by clicking on a fake CAPTCHA that prompts users to execute a malicious PowerShell script.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.79, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.79, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.002",
@@ -403,7 +409,7 @@
       "end_char": 12939,
       "sentence_idx": 88,
       "source_sentence": "ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.66, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.66, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1563",
@@ -418,7 +424,7 @@
       "end_char": 23335,
       "sentence_idx": 180,
       "source_sentence": "Remote Services: Remote Desktop Protocol | T1021.001 | Interlock actors use RDP and valid credentials to move laterally between systems.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.63, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.63, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1680",
@@ -433,7 +439,7 @@
       "end_char": 22278,
       "sentence_idx": 172,
       "source_sentence": "Interlock actors execute a PowerShell command Get-PSDrive on victim systems to discover the drives in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
-      "justification": "Below threshold (0.31 < 0.35; BM25=0.77, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.31 < 0.35; BM25=0.77, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1039",
@@ -448,7 +454,7 @@
       "end_char": 22278,
       "sentence_idx": 172,
       "source_sentence": "Interlock actors execute a PowerShell command Get-PSDrive on victim systems to discover the drives in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.66, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.66, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1668",
@@ -463,7 +469,7 @@
       "end_char": 28780,
       "sentence_idx": 224,
       "source_sentence": "- This prevents threat actors from directly connecting to remote access services that they have established for persistence.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.52, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.52, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1484.001",
@@ -478,7 +484,7 @@
       "end_char": 10894,
       "sentence_idx": 70,
       "source_sentence": "Encrypted files are appended with either a .interlock or .1nt3rlock file extension, alongside a ransom note titled !__README__!.txt delivered via group policy object (GPO).",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.56, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.56, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.007",
@@ -493,7 +499,7 @@
       "end_char": 19274,
       "sentence_idx": 152,
       "source_sentence": "Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.71, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.71, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.005",
@@ -508,7 +514,7 @@
       "end_char": 707,
       "sentence_idx": 5,
       "source_sentence": "Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.56, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.56, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1136.002",
@@ -523,7 +529,7 @@
       "end_char": 19635,
       "sentence_idx": 155,
       "source_sentence": "Valid Accounts: Domain Accounts | T1078.002 | Interlock actors compromise domain administrator accounts to gain additional privileges.",
-      "justification": "Below threshold (0.30 < 0.35; BM25=0.59, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.59, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.005",
@@ -538,7 +544,7 @@
       "end_char": 19274,
       "sentence_idx": 152,
       "source_sentence": "Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.71, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.71, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1078.003",
@@ -553,7 +559,7 @@
       "end_char": 8935,
       "sentence_idx": 58,
       "source_sentence": "According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes in a file named conhost.txt [ T1036.005 ]. 7 As of February 2025, private cybersecurity analysts also observed Interlock ransomware infections executing different versions of information stealers [ TA0006 ], including Lumma Stealer 8 and Berserk Stealer, to harvest credentials for lateral movement and privilege escalation [ T1078 ]. 9",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.65, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.65, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1029",
@@ -568,7 +574,7 @@
       "end_char": 24489,
       "sentence_idx": 190,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | Interlock actors use file transfer tools like WinSCP to exfiltrate data.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.42, cos=0.23) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.42, cos=0.23) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1563.001",
@@ -583,7 +589,7 @@
       "end_char": 12693,
       "sentence_idx": 86,
       "source_sentence": "PuTTY.exe | An open source file transfer application commonly used to remotely connect to systems via Secure Shell (SSH).",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.53, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.53, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204",
@@ -598,7 +604,7 @@
       "end_char": 19032,
       "sentence_idx": 150,
       "source_sentence": "User Execution: Malicious Copy and Paste | T1204.004 | Via the ClickFix social engineering technique, users are tricked into clicking a fake CAPTCHA and prompted into executing a malicious Base64-encoded PowerShell process by following instructions to open a Windows Run window (Windows Button + R), pasting clipboard contents (\u201cCTRL + V\u201d), and then executing the malicious script (\u201cEnter\u201d).",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.64, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.64, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.002",
@@ -613,7 +619,7 @@
       "end_char": 21562,
       "sentence_idx": 168,
       "source_sentence": "Steal or Forge Kerberos Tickets: Kerberoasting | T1558.003 | Interlock actors possibly use a Kerberoasting attack to compromise domain administrator accounts.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.53, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.53, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059",
@@ -628,7 +634,7 @@
       "end_char": 12490,
       "sentence_idx": 84,
       "source_sentence": "PowerShell | A cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework, which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.53, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.53, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.002",
@@ -643,7 +649,7 @@
       "end_char": 4470,
       "sentence_idx": 29,
       "source_sentence": "To counter Interlock actors\u2019 threat to VMs, enterprise defenders should implement robust endpoint detection and response (EDR) tooling and capabilities.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.55, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.55, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1566.002",
@@ -658,7 +664,7 @@
       "end_char": 19032,
       "sentence_idx": 150,
       "source_sentence": "User Execution: Malicious Copy and Paste | T1204.004 | Via the ClickFix social engineering technique, users are tricked into clicking a fake CAPTCHA and prompted into executing a malicious Base64-encoded PowerShell process by following instructions to open a Windows Run window (Windows Button + R), pasting clipboard contents (\u201cCTRL + V\u201d), and then executing the malicious script (\u201cEnter\u201d).",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.62, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.62, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1697",
@@ -673,7 +679,7 @@
       "end_char": 707,
       "sentence_idx": 5,
       "source_sentence": "Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.47, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.47, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1087.002",
@@ -688,7 +694,7 @@
       "end_char": 19635,
       "sentence_idx": 155,
       "source_sentence": "Valid Accounts: Domain Accounts | T1078.002 | Interlock actors compromise domain administrator accounts to gain additional privileges.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1555.004",
@@ -703,7 +709,7 @@
       "end_char": 21096,
       "sentence_idx": 165,
       "source_sentence": "Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.52, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.52, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583.008",
@@ -718,7 +724,7 @@
       "end_char": 36578,
       "sentence_idx": 283,
       "source_sentence": "8 International law-enforcement and Microsoft took down the Lumma Stealer malware in May 2025 by seizing internet domains the actors used to distribute the malware to actors and taking down domains that hosted the malware\u2019s infrastructure.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.55, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1681",
@@ -733,7 +739,7 @@
       "end_char": 36578,
       "sentence_idx": 283,
       "source_sentence": "8 International law-enforcement and Microsoft took down the Lumma Stealer malware in May 2025 by seizing internet domains the actors used to distribute the malware to actors and taking down domains that hosted the malware\u2019s infrastructure.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.70, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.70, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685",
@@ -748,7 +754,7 @@
       "end_char": 4470,
       "sentence_idx": 29,
       "source_sentence": "To counter Interlock actors\u2019 threat to VMs, enterprise defenders should implement robust endpoint detection and response (EDR) tooling and capabilities.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.51, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.51, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1561",
@@ -763,7 +769,7 @@
       "end_char": 24710,
       "sentence_idx": 192,
       "source_sentence": "Data Encrypted for Impact | T1486 | Interlock actors encrypt victim data using a combined AES and RSA algorithm on compromised systems to interrupt availability to system and network resources.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.58, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.58, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.001",
@@ -778,7 +784,7 @@
       "end_char": 21562,
       "sentence_idx": 168,
       "source_sentence": "Steal or Forge Kerberos Tickets: Kerberoasting | T1558.003 | Interlock actors possibly use a Kerberoasting attack to compromise domain administrator accounts.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1675",
@@ -793,7 +799,7 @@
       "end_char": 2214,
       "sentence_idx": 13,
       "source_sentence": "FBI is aware of Interlock ransomware encryptors designed for both Windows and Linux operating systems; these encryptors have been observed encrypting virtual machines (VMs) across both operating systems.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1057",
@@ -808,7 +814,7 @@
       "end_char": 22585,
       "sentence_idx": 175,
       "source_sentence": "System Service Discovery | T1007 | Interlock actors execute a PowerShell command tasklist /svc on victim systems that lists service information for each process currently running on the system.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.55, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.55, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.004",
@@ -823,7 +829,7 @@
       "end_char": 13628,
       "sentence_idx": 93,
       "source_sentence": "WinSCP | A free and open source SSH File Transfer Protocol (FTP), WebDAV, Amazon S3, and secure copy protocol client.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.63, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.63, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1137.002",
@@ -838,7 +844,7 @@
       "end_char": 19473,
       "sentence_idx": 153,
       "source_sentence": "Interlock actors also implement registry key modification by using a PowerShell command to add a run key value (named \u201cChrome Updater\u201d) that uses a log file as an argument every time a user logs in.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.62, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.62, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.001",
@@ -853,7 +859,7 @@
       "end_char": 19274,
       "sentence_idx": 152,
       "source_sentence": "Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.65, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.65, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1030",
@@ -868,7 +874,7 @@
       "end_char": 9832,
       "sentence_idx": 63,
       "source_sentence": "According to open source reporting, Interlock actors execute AzCopy to exfiltrate data by uploading it to the Azure storage blob [ T1567.002 ]. 13 Interlock actors also exfiltrate data over file transfer tools, including WinSCP [ T1048 ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.54, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.54, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1537",
@@ -883,7 +889,7 @@
       "end_char": 9832,
       "sentence_idx": 63,
       "source_sentence": "According to open source reporting, Interlock actors execute AzCopy to exfiltrate data by uploading it to the Azure storage blob [ T1567.002 ]. 13 Interlock actors also exfiltrate data over file transfer tools, including WinSCP [ T1048 ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.59, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.59, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1673",
@@ -898,7 +904,7 @@
       "end_char": 2214,
       "sentence_idx": 13,
       "source_sentence": "FBI is aware of Interlock ransomware encryptors designed for both Windows and Linux operating systems; these encryptors have been observed encrypting virtual machines (VMs) across both operating systems.",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.51, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.51, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608.005",
@@ -913,7 +919,7 @@
       "end_char": 19032,
       "sentence_idx": 150,
       "source_sentence": "User Execution: Malicious Copy and Paste | T1204.004 | Via the ClickFix social engineering technique, users are tricked into clicking a fake CAPTCHA and prompted into executing a malicious Base64-encoded PowerShell process by following instructions to open a Windows Run window (Windows Button + R), pasting clipboard contents (\u201cCTRL + V\u201d), and then executing the malicious script (\u201cEnter\u201d).",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.61, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.61, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204.001",
@@ -928,7 +934,7 @@
       "end_char": 5538,
       "sentence_idx": 34,
       "source_sentence": "In some instances, FBI has observed Interlock actors using the ClickFix social engineering technique, in which unsuspecting users are prompted to execute a malicious payload by clicking a fake Completely Automated Public Turing test to tell Computers and Humans Apart (CAPTCHA) [ T1189 ].",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.57, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.57, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1176.001",
@@ -943,7 +949,7 @@
       "end_char": 5249,
       "sentence_idx": 33,
       "source_sentence": "Interlock ransomware methods for initial access have previously disguised malicious payloads as fake Google Chrome or Microsoft Edge browser updates, though a cybersecurity company recently reported a shift to payload filenames masquerading as updates for common security software (see Table 5 for a list of filenames). 2",
-      "justification": "Below threshold (0.26 < 0.35; BM25=0.63, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.63, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1201",
@@ -958,7 +964,7 @@
       "end_char": 27093,
       "sentence_idx": 211,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST password standards .",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.60, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.60, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1115",
@@ -973,7 +979,7 @@
       "end_char": 5724,
       "sentence_idx": 35,
       "source_sentence": "The CAPTCHA contains instructions for users to open the Windows Run window, paste the clipboard contents, and then execute a malicious Base64-encoded PowerShell process [ T1204.004 ]. 3",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.41, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.41, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1700",
@@ -988,7 +994,7 @@
       "end_char": 24489,
       "sentence_idx": 190,
       "source_sentence": "Exfiltration Over Alternative Protocol | T1048 | Interlock actors use file transfer tools like WinSCP to exfiltrate data.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.51, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.51, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.005",
@@ -1003,7 +1009,7 @@
       "end_char": 19032,
       "sentence_idx": 150,
       "source_sentence": "User Execution: Malicious Copy and Paste | T1204.004 | Via the ClickFix social engineering technique, users are tricked into clicking a fake CAPTCHA and prompted into executing a malicious Base64-encoded PowerShell process by following instructions to open a Windows Run window (Windows Button + R), pasting clipboard contents (\u201cCTRL + V\u201d), and then executing the malicious script (\u201cEnter\u201d).",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.61, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.61, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1012",
@@ -1018,7 +1024,7 @@
       "end_char": 7135,
       "sentence_idx": 46,
       "source_sentence": "systeminfo | Displays detailed configuration information [ T1082 ] about a computer and its operating system, including operating system configuration, security information, product ID, and hardware properties.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.47, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.47, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.002",
@@ -1033,7 +1039,7 @@
       "end_char": 27093,
       "sentence_idx": 211,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST password standards .",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.59, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.59, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.002",
@@ -1048,7 +1054,7 @@
       "end_char": 27093,
       "sentence_idx": 211,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST password standards .",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.58, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.58, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.003",
@@ -1063,7 +1069,7 @@
       "end_char": 27093,
       "sentence_idx": 211,
       "source_sentence": "- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST password standards .",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.62, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.62, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1091",
@@ -1078,7 +1084,7 @@
       "end_char": 522,
       "sentence_idx": 4,
       "source_sentence": "Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.50, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.50, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1485",
@@ -1093,7 +1099,7 @@
       "end_char": 24710,
       "sentence_idx": 192,
       "source_sentence": "Data Encrypted for Impact | T1486 | Interlock actors encrypt victim data using a combined AES and RSA algorithm on compromised systems to interrupt availability to system and network resources.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.56, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.56, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.013",
@@ -1108,7 +1114,7 @@
       "end_char": 22278,
       "sentence_idx": 172,
       "source_sentence": "Interlock actors execute a PowerShell command Get-PSDrive on victim systems to discover the drives in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.56, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.56, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1052",
@@ -1123,7 +1129,7 @@
       "end_char": 26940,
       "sentence_idx": 210,
       "source_sentence": "- Implement a recovery plan [ CPG 5.A ] to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, the cloud) [ CPG 2.R ].",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.51, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.51, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.008",
@@ -1138,7 +1144,7 @@
       "end_char": 9400,
       "sentence_idx": 60,
       "source_sentence": "They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administrator accounts (possibly by using a Kerberoasting attack [ T1558.003 ]) 12 to gain additional privileges [ T1078.002 ].",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.001",
@@ -1153,7 +1159,7 @@
       "end_char": 20479,
       "sentence_idx": 161,
       "source_sentence": "System Binary Proxy Execution: Rundll32 | T1218.011 | Interlock actors use rundll32.exe to proxy execution of a malicious DLL binary tmp41.wasd .",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.48, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.48, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1548.005",
@@ -1168,7 +1174,7 @@
       "end_char": 29567,
       "sentence_idx": 231,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher; for example, the just-in-time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust model ):",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.005",
@@ -1183,7 +1189,7 @@
       "end_char": 12490,
       "sentence_idx": 84,
       "source_sentence": "PowerShell | A cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework, which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.47, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.47, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1071.004",
@@ -1198,7 +1204,7 @@
       "end_char": 26482,
       "sentence_idx": 207,
       "source_sentence": "- Implement domain name system (DNS) filtering to block users from accessing malicious sites and applications.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.42, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.42, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1561.001",
@@ -1213,7 +1219,7 @@
       "end_char": 24710,
       "sentence_idx": 192,
       "source_sentence": "Data Encrypted for Impact | T1486 | Interlock actors encrypt victim data using a combined AES and RSA algorithm on compromised systems to interrupt availability to system and network resources.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.002",
@@ -1228,7 +1234,7 @@
       "end_char": 6600,
       "sentence_idx": 41,
       "source_sentence": "To do so, Interlock actors used a PowerShell command [ T1059.001 ] designed to add a run key value named \u201cChrome Updater\u201d [ T1036.005 ] that uses a specific log file as an argument upon user login.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.49, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.011",
@@ -1243,7 +1249,7 @@
       "end_char": 12490,
       "sentence_idx": 84,
       "source_sentence": "PowerShell | A cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework, which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.46, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.46, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686.003",
@@ -1258,7 +1264,7 @@
       "end_char": 13510,
       "sentence_idx": 92,
       "source_sentence": "Windows Console Host | Windows Console Host ( conhost.exe ) manages the user interface for command-line applications in Windows, including Command Prompt and PowerShell.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1218.002",
@@ -1273,7 +1279,7 @@
       "end_char": 20479,
       "sentence_idx": 161,
       "source_sentence": "System Binary Proxy Execution: Rundll32 | T1218.011 | Interlock actors use rundll32.exe to proxy execution of a malicious DLL binary tmp41.wasd .",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.47, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.47, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1679",
@@ -1288,7 +1294,7 @@
       "end_char": 4730,
       "sentence_idx": 30,
       "source_sentence": "The authoring agencies are aware of emerging open-source reporting detailing similarities between the Rhysida and Interlock ransomware variants. 1 For additional information on Rhysida ransomware, see the joint advisory, #StopRansomware: Rhy sida Ransomware .",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1499.004",
@@ -1303,7 +1309,7 @@
       "end_char": 27632,
       "sentence_idx": 215,
       "source_sentence": "- Keep all operating systems, software, and firmware up to date ; prioritize patching known exploited vulnerabilities in internet-facing systems [ CPG 1.E ].",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.006",
@@ -1318,7 +1324,7 @@
       "end_char": 707,
       "sentence_idx": 5,
       "source_sentence": "Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.44, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.44, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600",
@@ -1333,7 +1339,7 @@
       "end_char": 1120,
       "sentence_idx": 8,
       "source_sentence": "These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1134.005",
@@ -1348,7 +1354,7 @@
       "end_char": 9400,
       "sentence_idx": 60,
       "source_sentence": "They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administrator accounts (possibly by using a Kerberoasting attack [ T1558.003 ]) 12 to gain additional privileges [ T1078.002 ].",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.53, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.53, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.009",
@@ -1363,7 +1369,7 @@
       "end_char": 707,
       "sentence_idx": 5,
       "source_sentence": "Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.004",
@@ -1378,7 +1384,7 @@
       "end_char": 21403,
       "sentence_idx": 167,
       "source_sentence": "Input Capture: Keylogging | T1056.001 | Interlock actors download klg.dll , a keylogger binary, onto compromised systems, where it logs users\u2019 keystrokes in a file named conhost.txt .",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1480.001",
@@ -1393,7 +1399,7 @@
       "end_char": 1120,
       "sentence_idx": 8,
       "source_sentence": "These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.012",
@@ -1408,7 +1414,7 @@
       "end_char": 13340,
       "sentence_idx": 91,
       "source_sentence": "SystemBC | Enables Interlock actors to compromise systems, run commands, download malicious payloads, and act as a proxy tool to the actors\u2019 C2 servers.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.41, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.41, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1210",
@@ -1423,7 +1429,7 @@
       "end_char": 2719,
       "sentence_idx": 16,
       "source_sentence": "Actors then use various methods for discovery, credential access, and lateral movement to spread to other systems on the network.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.49, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.49, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1090.001",
@@ -1438,7 +1444,7 @@
       "end_char": 28535,
       "sentence_idx": 222,
       "source_sentence": "- Implement EDR tools; these are useful for detecting lateral connections as they provide insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.45, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.008",
@@ -1453,7 +1459,7 @@
       "end_char": 10894,
       "sentence_idx": 70,
       "source_sentence": "Encrypted files are appended with either a .interlock or .1nt3rlock file extension, alongside a ransom note titled !__README__!.txt delivered via group policy object (GPO).",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.46, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.46, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1669",
@@ -1468,7 +1474,7 @@
       "end_char": 522,
       "sentence_idx": 4,
       "source_sentence": "Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.002",
@@ -1483,7 +1489,7 @@
       "end_char": 30018,
       "sentence_idx": 234,
       "source_sentence": "- Disable command line and scripting activities and permissions [ CPG 2.N ].",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.36, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.36, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1621",
@@ -1498,7 +1504,7 @@
       "end_char": 707,
       "sentence_idx": 5,
       "source_sentence": "Implement identity, credential, and access management (ICAM) policies across the organization and then require multifactor authentication (MFA) for all services to the extent possible.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.43, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.43, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1589.001",
@@ -1513,7 +1519,7 @@
       "end_char": 21096,
       "sentence_idx": 165,
       "source_sentence": "Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.53, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.53, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1543.005",
@@ -1528,7 +1534,7 @@
       "end_char": 30165,
       "sentence_idx": 235,
       "source_sentence": "- Disabling software utilities that run from the command line makes it more difficult for threat actors to escalate privileges and move laterally.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.39, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.39, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003",
@@ -1543,7 +1549,7 @@
       "end_char": 8935,
       "sentence_idx": 58,
       "source_sentence": "According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes in a file named conhost.txt [ T1036.005 ]. 7 As of February 2025, private cybersecurity analysts also observed Interlock ransomware infections executing different versions of information stealers [ TA0006 ], including Lumma Stealer 8 and Berserk Stealer, to harvest credentials for lateral movement and privilege escalation [ T1078 ]. 9",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518.002",
@@ -1558,7 +1564,7 @@
       "end_char": 30511,
       "sentence_idx": 237,
       "source_sentence": "- Ensure all backup data is encrypted, immutable (i.e., cannot be altered or deleted), and covers the entire organization\u2019s data infrastructure [ CPG 2.R ].",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.40, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.40, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1689",
@@ -1573,7 +1579,7 @@
       "end_char": 18460,
       "sentence_idx": 147,
       "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | Interlock actors implement PowerShell scripts to drop a malicious file into the Windows Startup folder.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.48, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.48, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1598.003",
@@ -1588,7 +1594,7 @@
       "end_char": 8935,
       "sentence_idx": 58,
       "source_sentence": "According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes in a file named conhost.txt [ T1036.005 ]. 7 As of February 2025, private cybersecurity analysts also observed Interlock ransomware infections executing different versions of information stealers [ TA0006 ], including Lumma Stealer 8 and Berserk Stealer, to harvest credentials for lateral movement and privilege escalation [ T1078 ]. 9",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.57, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.57, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070.005",
@@ -1603,7 +1609,7 @@
       "end_char": 28535,
       "sentence_idx": 222,
       "source_sentence": "- Implement EDR tools; these are useful for detecting lateral connections as they provide insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.49, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.49, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1080",
@@ -1618,7 +1624,7 @@
       "end_char": 22278,
       "sentence_idx": 172,
       "source_sentence": "Interlock actors execute a PowerShell command Get-PSDrive on victim systems to discover the drives in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1615",
@@ -1633,7 +1639,7 @@
       "end_char": 10894,
       "sentence_idx": 70,
       "source_sentence": "Encrypted files are appended with either a .interlock or .1nt3rlock file extension, alongside a ransom note titled !__README__!.txt delivered via group policy object (GPO).",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.37, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.37, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.013",
@@ -1648,7 +1654,7 @@
       "end_char": 20035,
       "sentence_idx": 158,
       "source_sentence": "Masquerading: Match Legitimate Resource Name or Location | T1036.005 | Interlock actors disguise a malicious run key value by naming it \u201cChrome Updater\u201d; the run key value uses a specific log file as an argument upon user login.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.54, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583.002",
@@ -1663,7 +1669,7 @@
       "end_char": 26482,
       "sentence_idx": 207,
       "source_sentence": "- Implement domain name system (DNS) filtering to block users from accessing malicious sites and applications.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.36, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.36, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1095",
@@ -1678,7 +1684,7 @@
       "end_char": 12811,
       "sentence_idx": 87,
       "source_sentence": "PuTTY also supports file transfer protocols like Secure File Transfer Protocol (SFTP) and Secure Copy Protocol (SCP).",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.52, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.52, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1104",
@@ -1693,7 +1699,7 @@
       "end_char": 8071,
       "sentence_idx": 55,
       "source_sentence": "Interlock actors also used Interlock RAT 5 and NodeSnake RAT (as of March 2025) 6 for C2 and executing commands.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.44, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.44, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1590.001",
@@ -1708,7 +1714,7 @@
       "end_char": 22063,
       "sentence_idx": 171,
       "source_sentence": "System Information Discovery | T1082 | Interlock actors execute a PowerShell command systeminfo on victim systems to access detailed configuration information about the system, including OS configuration, security information, product ID, and hardware properties.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.50, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.50, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557.003",
@@ -1723,7 +1729,7 @@
       "end_char": 23046,
       "sentence_idx": 177,
       "source_sentence": "System Network Configuration Discovery | T1016 | Interlock actors execute a PowerShell command arp -a on victim systems that displays and modifies entries in the Address Resolution Protocol (ARP) cache table (which contains entries on the IPv4 and IPv6 addresses on host endpoints).",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.51, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.51, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1587.001",
@@ -1738,7 +1744,7 @@
       "end_char": 36578,
       "sentence_idx": 283,
       "source_sentence": "8 International law-enforcement and Microsoft took down the Lumma Stealer malware in May 2025 by seizing internet domains the actors used to distribute the malware to actors and taking down domains that hosted the malware\u2019s infrastructure.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.52, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.52, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1688",
@@ -1753,7 +1759,7 @@
       "end_char": 4470,
       "sentence_idx": 29,
       "source_sentence": "To counter Interlock actors\u2019 threat to VMs, enterprise defenders should implement robust endpoint detection and response (EDR) tooling and capabilities.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.40, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.40, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1490",
@@ -1768,7 +1774,7 @@
       "end_char": 26940,
       "sentence_idx": 210,
       "source_sentence": "- Implement a recovery plan [ CPG 5.A ] to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, the cloud) [ CPG 2.R ].",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.005",
@@ -1783,7 +1789,7 @@
       "end_char": 19473,
       "sentence_idx": 153,
       "source_sentence": "Interlock actors also implement registry key modification by using a PowerShell command to add a run key value (named \u201cChrome Updater\u201d) that uses a log file as an argument every time a user logs in.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.49, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.49, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.006",
@@ -1798,7 +1804,7 @@
       "end_char": 10894,
       "sentence_idx": 70,
       "source_sentence": "Encrypted files are appended with either a .interlock or .1nt3rlock file extension, alongside a ransom note titled !__README__!.txt delivered via group policy object (GPO).",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.39, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.39, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.012",
@@ -1813,7 +1819,7 @@
       "end_char": 2214,
       "sentence_idx": 13,
       "source_sentence": "FBI is aware of Interlock ransomware encryptors designed for both Windows and Linux operating systems; these encryptors have been observed encrypting virtual machines (VMs) across both operating systems.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.46, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.46, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1569.002",
@@ -1828,7 +1834,7 @@
       "end_char": 12571,
       "sentence_idx": 85,
       "source_sentence": "PSExec | A tool designed to run programs and execute commands on remote systems.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.37, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.37, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1593",
@@ -1843,7 +1849,7 @@
       "end_char": 8935,
       "sentence_idx": 58,
       "source_sentence": "According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes in a file named conhost.txt [ T1036.005 ]. 7 As of February 2025, private cybersecurity analysts also observed Interlock ransomware infections executing different versions of information stealers [ TA0006 ], including Lumma Stealer 8 and Berserk Stealer, to harvest credentials for lateral movement and privilege escalation [ T1078 ]. 9",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.54, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.54, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.006",
@@ -1858,7 +1864,7 @@
       "end_char": 32032,
       "sentence_idx": 253,
       "source_sentence": "- Cyber Hygiene Services , Ransomware Readiness Assessment : CISA\u2019s no-cost cyber hygiene services.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.46, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.46, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.001",
@@ -1873,7 +1879,7 @@
       "end_char": 289,
       "sentence_idx": 2,
       "source_sentence": "Prevent initial access by implementing domain name system (DNS) filtering and web access firewalls, and training users to spot social engineering attempts.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.46, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.46, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1674",
@@ -1888,7 +1894,7 @@
       "end_char": 21403,
       "sentence_idx": 167,
       "source_sentence": "Input Capture: Keylogging | T1056.001 | Interlock actors download klg.dll , a keylogger binary, onto compromised systems, where it logs users\u2019 keystrokes in a file named conhost.txt .",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.45, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.45, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1534",
@@ -1903,7 +1909,7 @@
       "end_char": 28068,
       "sentence_idx": 219,
       "source_sentence": "- Network segmentation can help prevent the spread of ransomware by controlling traffic flows between\u2014and access to\u2014various subnetworks and by restricting adversary lateral movement.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.42, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.42, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1602.001",
@@ -1918,7 +1924,7 @@
       "end_char": 22063,
       "sentence_idx": 171,
       "source_sentence": "System Information Discovery | T1082 | Interlock actors execute a PowerShell command systeminfo on victim systems to access detailed configuration information about the system, including OS configuration, security information, product ID, and hardware properties.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.49, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.49, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.003",
@@ -1933,7 +1939,7 @@
       "end_char": 33004,
       "sentence_idx": 260,
       "source_sentence": "FBI is interested in any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1593.001",
@@ -1948,7 +1954,7 @@
       "end_char": 2589,
       "sentence_idx": 15,
       "source_sentence": "Actors were also observed using the ClickFix social engineering technique for initial access, in which victims are tricked into executing a malicious payload under the guise of fixing an issue on the victim\u2019s system.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.43, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.43, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036",
@@ -1963,7 +1969,7 @@
       "end_char": 20035,
       "sentence_idx": 158,
       "source_sentence": "Masquerading: Match Legitimate Resource Name or Location | T1036.005 | Interlock actors disguise a malicious run key value by naming it \u201cChrome Updater\u201d; the run key value uses a specific log file as an argument upon user login.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.001",
@@ -1978,7 +1984,7 @@
       "end_char": 29741,
       "sentence_idx": 232,
       "source_sentence": "- This is a process where a network-wide policy is set in place to automatically disable admin accounts at the Active Directory level when the account is not in direct need.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.44, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.44, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.003",
@@ -1993,7 +1999,7 @@
       "end_char": 28990,
       "sentence_idx": 226,
       "source_sentence": "- Review domain controllers, servers, workstations, and active directories for new and/or unrecognized accounts.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.38, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.38, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1048.001",
@@ -2008,7 +2014,7 @@
       "end_char": 24710,
       "sentence_idx": 192,
       "source_sentence": "Data Encrypted for Impact | T1486 | Interlock actors encrypt victim data using a combined AES and RSA algorithm on compromised systems to interrupt availability to system and network resources.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.50, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.50, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1622",
@@ -2023,7 +2029,7 @@
       "end_char": 19806,
       "sentence_idx": 157,
       "source_sentence": "Defense Evasion | TA0005 | Interlock actors execute the removeme function on Linux systems to delete the encryption binary for defense evasion.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1136.001",
@@ -2038,7 +2044,7 @@
       "end_char": 12133,
       "sentence_idx": 81,
       "source_sentence": "AnyDesk | A common legitimate remote monitoring and management (RMM) tool maliciously used by Interlock actors to obtain remote access and maintain persistence.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.43, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.43, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.006",
@@ -2053,7 +2059,7 @@
       "end_char": 27632,
       "sentence_idx": 215,
       "source_sentence": "- Keep all operating systems, software, and firmware up to date ; prioritize patching known exploited vulnerabilities in internet-facing systems [ CPG 1.E ].",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.42, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.42, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1558.004",
@@ -2068,7 +2074,7 @@
       "end_char": 21562,
       "sentence_idx": 168,
       "source_sentence": "Steal or Forge Kerberos Tickets: Kerberoasting | T1558.003 | Interlock actors possibly use a Kerberoasting attack to compromise domain administrator accounts.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.51, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.51, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.002",
@@ -2083,7 +2089,7 @@
       "end_char": 21096,
       "sentence_idx": 165,
       "source_sentence": "Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.48, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.48, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.013",
@@ -2098,7 +2104,7 @@
       "end_char": 13340,
       "sentence_idx": 91,
       "source_sentence": "SystemBC | Enables Interlock actors to compromise systems, run commands, download malicious payloads, and act as a proxy tool to the actors\u2019 C2 servers.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.44, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.44, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.008",
@@ -2113,7 +2119,7 @@
       "end_char": 30018,
       "sentence_idx": 234,
       "source_sentence": "- Disable command line and scripting activities and permissions [ CPG 2.N ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.33, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.33, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1566.001",
@@ -2128,7 +2134,7 @@
       "end_char": 2589,
       "sentence_idx": 15,
       "source_sentence": "Actors were also observed using the ClickFix social engineering technique for initial access, in which victims are tricked into executing a malicious payload under the guise of fixing an issue on the victim\u2019s system.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1187",
@@ -2143,7 +2149,7 @@
       "end_char": 13628,
       "sentence_idx": 93,
       "source_sentence": "WinSCP | A free and open source SSH File Transfer Protocol (FTP), WebDAV, Amazon S3, and secure copy protocol client.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1056.003",
@@ -2158,7 +2164,7 @@
       "end_char": 21219,
       "sentence_idx": 166,
       "source_sentence": "Input Capture | T1056 | Interlock actors execute Lumma Stealer and Berserk Stealer information stealers on victim systems.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.27, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.27, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.003",
@@ -2173,7 +2179,7 @@
       "end_char": 6775,
       "sentence_idx": 43,
       "source_sentence": "To facilitate reconnaissance, a PowerShell script executes a series of commands [ T1059.001 ] designed to gather information on victim machines (see Table 1 ).",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1592",
@@ -2188,7 +2194,7 @@
       "end_char": 6775,
       "sentence_idx": 43,
       "source_sentence": "To facilitate reconnaissance, a PowerShell script executes a series of commands [ T1059.001 ] designed to gather information on victim machines (see Table 1 ).",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.36, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.36, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1090",
@@ -2203,7 +2209,7 @@
       "end_char": 28535,
       "sentence_idx": 222,
       "source_sentence": "- Implement EDR tools; these are useful for detecting lateral connections as they provide insight into common and uncommon network connections for each host.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.38, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.38, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.004",
@@ -2218,7 +2224,7 @@
       "end_char": 29132,
       "sentence_idx": 227,
       "source_sentence": "- Audit user accounts with administrative privileges and configure access controls according to the principle of least privilege [ CPG 2.E ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.003",
@@ -2233,7 +2239,7 @@
       "end_char": 9400,
       "sentence_idx": 60,
       "source_sentence": "They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administrator accounts (possibly by using a Kerberoasting attack [ T1558.003 ]) 12 to gain additional privileges [ T1078.002 ].",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.48, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.48, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1566",
@@ -2248,7 +2254,7 @@
       "end_char": 2589,
       "sentence_idx": 15,
       "source_sentence": "Actors were also observed using the ClickFix social engineering technique for initial access, in which victims are tricked into executing a malicious payload under the guise of fixing an issue on the victim\u2019s system.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.37, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574.010",
@@ -2263,7 +2269,7 @@
       "end_char": 10721,
       "sentence_idx": 69,
       "source_sentence": "A cybersecurity company identified a DLL binary named tmp41.wasd \u2014executed after encryption using rundll32.exe [ T1218.011 ]\u2014which uses the remove() function to delete the encryption binary [ T1070.004 ]; 15 on Linux machines, the encryptor uses a similar technique to execute the removeme function.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.48, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.48, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1543.004",
@@ -2278,7 +2284,7 @@
       "end_char": 12490,
       "sentence_idx": 84,
       "source_sentence": "PowerShell | A cross-platform task automation solution made up of a command-line shell, a scripting language, and a configuration management framework, which runs on Windows, Linux, and macOS.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.45, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.45, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.004",
@@ -2293,7 +2299,7 @@
       "end_char": 12693,
       "sentence_idx": 86,
       "source_sentence": "PuTTY.exe | An open source file transfer application commonly used to remotely connect to systems via Secure Shell (SSH).",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542.001",
@@ -2308,7 +2314,7 @@
       "end_char": 402,
       "sentence_idx": 3,
       "source_sentence": "Mitigate known vulnerabilities by ensuring operating systems, software, and firmware are patched and up to date.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1578.003",
@@ -2323,7 +2329,7 @@
       "end_char": 20662,
       "sentence_idx": 162,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | Interlock actors execute a DLL binary tmp41.wasd that uses the remove() function to delete their encryption binary for defense evasion.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.41, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.41, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1573.001",
@@ -2338,7 +2344,7 @@
       "end_char": 10211,
       "sentence_idx": 67,
       "source_sentence": "Encryptors are designed to encrypt files using a combined Advanced Encryption Standard (AES) and Rivest-Shamir-Adleman (RSA) algorithm.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.008",
@@ -2353,7 +2359,7 @@
       "end_char": 13510,
       "sentence_idx": 92,
       "source_sentence": "Windows Console Host | Windows Console Host ( conhost.exe ) manages the user interface for command-line applications in Windows, including Command Prompt and PowerShell.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070.009",
@@ -2368,7 +2374,7 @@
       "end_char": 6402,
       "sentence_idx": 40,
       "source_sentence": "FBI also observed instances in which Interlock actors executed a PowerShell command designed to establish persistence via a Windows Registry key modification [ T1547.001 ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.44, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1212",
@@ -2383,7 +2389,7 @@
       "end_char": 27632,
       "sentence_idx": 215,
       "source_sentence": "- Keep all operating systems, software, and firmware up to date ; prioritize patching known exploited vulnerabilities in internet-facing systems [ CPG 1.E ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.36, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.36, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1496.002",
@@ -2398,7 +2404,7 @@
       "end_char": 33573,
       "sentence_idx": 263,
       "source_sentence": "Furthermore, payment may also embolden adversaries to target additional organizations, encourage other criminal actors to engage in the distribution of ransomware, and/or fund illicit activities.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.45, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1687",
@@ -2413,7 +2419,7 @@
       "end_char": 4470,
       "sentence_idx": 29,
       "source_sentence": "To counter Interlock actors\u2019 threat to VMs, enterprise defenders should implement robust endpoint detection and response (EDR) tooling and capabilities.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583.001",
@@ -2428,7 +2434,7 @@
       "end_char": 13187,
       "sentence_idx": 90,
       "source_sentence": "These versions may be standalone versions not connecting to ScreenConnect\u2019s official cloud domains (domains available upon request from ConnectWise).",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1037.003",
@@ -2443,7 +2449,7 @@
       "end_char": 29741,
       "sentence_idx": 232,
       "source_sentence": "- This is a process where a network-wide policy is set in place to automatically disable admin accounts at the Active Directory level when the account is not in direct need.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1543.001",
@@ -2458,7 +2464,7 @@
       "end_char": 5249,
       "sentence_idx": 33,
       "source_sentence": "Interlock ransomware methods for initial access have previously disguised malicious payloads as fake Google Chrome or Microsoft Edge browser updates, though a cybersecurity company recently reported a shift to payload filenames masquerading as updates for common security software (see Table 5 for a list of filenames). 2",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.46, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.46, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.005",
@@ -2473,7 +2479,7 @@
       "end_char": 33004,
       "sentence_idx": 260,
       "source_sentence": "FBI is interested in any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1068",
@@ -2488,7 +2494,7 @@
       "end_char": 27632,
       "sentence_idx": 215,
       "source_sentence": "- Keep all operating systems, software, and firmware up to date ; prioritize patching known exploited vulnerabilities in internet-facing systems [ CPG 1.E ].",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.41, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.007",
@@ -2503,7 +2509,7 @@
       "end_char": 10721,
       "sentence_idx": 69,
       "source_sentence": "A cybersecurity company identified a DLL binary named tmp41.wasd \u2014executed after encryption using rundll32.exe [ T1218.011 ]\u2014which uses the remove() function to delete the encryption binary [ T1070.004 ]; 15 on Linux machines, the encryptor uses a similar technique to execute the removeme function.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.45, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.45, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.011",
@@ -2518,7 +2524,7 @@
       "end_char": 20035,
       "sentence_idx": 158,
       "source_sentence": "Masquerading: Match Legitimate Resource Name or Location | T1036.005 | Interlock actors disguise a malicious run key value by naming it \u201cChrome Updater\u201d; the run key value uses a specific log file as an argument upon user login.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.49, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.49, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.004",
@@ -2533,7 +2539,7 @@
       "end_char": 21096,
       "sentence_idx": 165,
       "source_sentence": "Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.47, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.47, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1593.002",
@@ -2548,7 +2554,7 @@
       "end_char": 23198,
       "sentence_idx": 179,
       "source_sentence": "Valid Accounts | T1078 | Interlock actors harvest and abuse valid credentials for lateral movement and privilege escalation.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.005",
@@ -2563,7 +2569,7 @@
       "end_char": 12939,
       "sentence_idx": 88,
       "source_sentence": "ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1040",
@@ -2578,7 +2584,7 @@
       "end_char": 28377,
       "sentence_idx": 221,
       "source_sentence": "- To aid in detecting ransomware, implement a tool that logs and reports all network traffic, including lateral movement activity on a network.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.36, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.018",
@@ -2593,7 +2599,7 @@
       "end_char": 18460,
       "sentence_idx": 147,
       "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | Interlock actors implement PowerShell scripts to drop a malicious file into the Windows Startup folder.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518.001",
@@ -2608,7 +2614,7 @@
       "end_char": 5249,
       "sentence_idx": 33,
       "source_sentence": "Interlock ransomware methods for initial access have previously disguised malicious payloads as fake Google Chrome or Microsoft Edge browser updates, though a cybersecurity company recently reported a shift to payload filenames masquerading as updates for common security software (see Table 5 for a list of filenames). 2",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1591",
@@ -2623,7 +2629,7 @@
       "end_char": 6775,
       "sentence_idx": 43,
       "source_sentence": "To facilitate reconnaissance, a PowerShell script executes a series of commands [ T1059.001 ] designed to gather information on victim machines (see Table 1 ).",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.31, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.31, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.001",
@@ -2638,7 +2644,7 @@
       "end_char": 20662,
       "sentence_idx": 162,
       "source_sentence": "Indicator Removal: File Deletion | T1070.004 | Interlock actors execute a DLL binary tmp41.wasd that uses the remove() function to delete their encryption binary for defense evasion.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542.002",
@@ -2653,7 +2659,7 @@
       "end_char": 402,
       "sentence_idx": 3,
       "source_sentence": "Mitigate known vulnerabilities by ensuring operating systems, software, and firmware are patched and up to date.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.30, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.30, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.002",
@@ -2668,7 +2674,7 @@
       "end_char": 9980,
       "sentence_idx": 65,
       "source_sentence": "Following data exfiltration, Interlock actors deploy the encryption binary as a 64-bit executable named conhost.exe [ T1486 ],[ T1036.005 ].",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.30, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.30, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557.001",
@@ -2683,7 +2689,7 @@
       "end_char": 26482,
       "sentence_idx": 207,
       "source_sentence": "- Implement domain name system (DNS) filtering to block users from accessing malicious sites and applications.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.37, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.37, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1599",
@@ -2698,7 +2704,7 @@
       "end_char": 28655,
       "sentence_idx": 223,
       "source_sentence": "- Filter network traffic by preventing unknown or untrusted origins from accessing remote services on internal systems.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1665",
@@ -2713,7 +2719,7 @@
       "end_char": 36578,
       "sentence_idx": 283,
       "source_sentence": "8 International law-enforcement and Microsoft took down the Lumma Stealer malware in May 2025 by seizing internet domains the actors used to distribute the malware to actors and taking down domains that hosted the malware\u2019s infrastructure.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.51, cos=0.04) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.51, cos=0.04) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1213.006",
@@ -2728,7 +2734,7 @@
       "end_char": 9593,
       "sentence_idx": 62,
       "source_sentence": "Interlock actors leverage Azure Storage Explorer ( StorageExplorer.exe ) to navigate victims\u2019 Microsoft Azure Storage accounts [ T1530 ] prior to exfiltrating data.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.42, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.42, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542.003",
@@ -2743,7 +2749,7 @@
       "end_char": 26940,
       "sentence_idx": 210,
       "source_sentence": "- Implement a recovery plan [ CPG 5.A ] to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, the cloud) [ CPG 2.R ].",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1572",
@@ -2758,7 +2764,7 @@
       "end_char": 13628,
       "sentence_idx": 93,
       "source_sentence": "WinSCP | A free and open source SSH File Transfer Protocol (FTP), WebDAV, Amazon S3, and secure copy protocol client.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1602.002",
@@ -2773,7 +2779,7 @@
       "end_char": 7135,
       "sentence_idx": 46,
       "source_sentence": "systeminfo | Displays detailed configuration information [ T1082 ] about a computer and its operating system, including operating system configuration, security information, product ID, and hardware properties.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553.006",
@@ -2788,7 +2794,7 @@
       "end_char": 30538,
       "sentence_idx": 238,
       "source_sentence": "Validate Security Controls",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.22, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.22, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557",
@@ -2803,7 +2809,7 @@
       "end_char": 26482,
       "sentence_idx": 207,
       "source_sentence": "- Implement domain name system (DNS) filtering to block users from accessing malicious sites and applications.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1199",
@@ -2818,7 +2824,7 @@
       "end_char": 1713,
       "sentence_idx": 10,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), Department of Health and Human Services (HHS), and Multi-State Information Sharing and Analysis Center (MS-ISAC)\u2014hereafter referred to as \u201cthe authoring organizations\u201d\u2014are releasing this joint advisory to disseminate known Interlock ransomware IOCs and TTPs identified through FBI investigations (as recently as June 2025) and trusted third-party reporting.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.37, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.37, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1548.002",
@@ -2833,7 +2839,7 @@
       "end_char": 29567,
       "sentence_idx": 231,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher; for example, the just-in-time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust model ):",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.41, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.41, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1599.001",
@@ -2848,7 +2854,7 @@
       "end_char": 28655,
       "sentence_idx": 223,
       "source_sentence": "- Filter network traffic by preventing unknown or untrusted origins from accessing remote services on internal systems.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1053.005",
@@ -2863,7 +2869,7 @@
       "end_char": 29941,
       "sentence_idx": 233,
       "source_sentence": "- Individual users may submit their requests through an automated process that grants them access to a specified system for a set timeframe when they need to support the completion of a certain task.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.36, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.36, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1484.002",
@@ -2878,7 +2884,7 @@
       "end_char": 28990,
       "sentence_idx": 226,
       "source_sentence": "- Review domain controllers, servers, workstations, and active directories for new and/or unrecognized accounts.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.013",
@@ -2893,7 +2899,7 @@
       "end_char": 33004,
       "sentence_idx": 260,
       "source_sentence": "FBI is interested in any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542",
@@ -2908,7 +2914,7 @@
       "end_char": 402,
       "sentence_idx": 3,
       "source_sentence": "Mitigate known vulnerabilities by ensuring operating systems, software, and firmware are patched and up to date.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574.011",
@@ -2923,7 +2929,7 @@
       "end_char": 22585,
       "sentence_idx": 175,
       "source_sentence": "System Service Discovery | T1007 | Interlock actors execute a PowerShell command tasklist /svc on victim systems that lists service information for each process currently running on the system.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1654",
@@ -2938,7 +2944,7 @@
       "end_char": 30354,
       "sentence_idx": 236,
       "source_sentence": "- Maintain offline backups of data and regularly maintain backups and restorations [ CPG 2.R ]; this avoids severe service interruption and irretrievable data in the event of a compromise.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.37, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.37, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1052.001",
@@ -2953,7 +2959,7 @@
       "end_char": 9428,
       "sentence_idx": 61,
       "source_sentence": "Collection and Exfiltration",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.17, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.17, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552",
@@ -2968,7 +2974,7 @@
       "end_char": 20889,
       "sentence_idx": 164,
       "source_sentence": "Credential Access | TA0006 | Interlock actors download credential stealer cht.exe and execute other versions information stealers (including Lumma Stealer and Berserk Stealer) to harvest credentials.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.33, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.33, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.017",
@@ -2983,7 +2989,7 @@
       "end_char": 10721,
       "sentence_idx": 69,
       "source_sentence": "A cybersecurity company identified a DLL binary named tmp41.wasd \u2014executed after encryption using rundll32.exe [ T1218.011 ]\u2014which uses the remove() function to delete the encryption binary [ T1070.004 ]; 15 on Linux machines, the encryptor uses a similar technique to execute the removeme function.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.43, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.43, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553",
@@ -2998,7 +3004,7 @@
       "end_char": 29567,
       "sentence_idx": 231,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher; for example, the just-in-time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust model ):",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1495",
@@ -3013,7 +3019,7 @@
       "end_char": 402,
       "sentence_idx": 3,
       "source_sentence": "Mitigate known vulnerabilities by ensuring operating systems, software, and firmware are patched and up to date.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.32, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.32, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608.004",
@@ -3028,7 +3034,7 @@
       "end_char": 2372,
       "sentence_idx": 14,
       "source_sentence": "FBI observed actors obtaining initial access via drive-by download from compromised legitimate websites, which is an uncommon method among ransomware groups.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1222.001",
@@ -3043,7 +3049,7 @@
       "end_char": 21799,
       "sentence_idx": 170,
       "source_sentence": "System Owner/User Discovery | T1033 | Interlock actors execute a PowerShell command WindowsIdentity.GetCurrent() on victim systems to retrieve a WindowsIdentity object that represents the current Windows user.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1543.003",
@@ -3058,7 +3064,7 @@
       "end_char": 6099,
       "sentence_idx": 38,
       "source_sentence": "Based on FBI investigations, the fake Google Chrome browser executable functions as a remote access trojan (RAT) [ T1105 ] designed to execute a PowerShell script [ T1059.001 ] that drops a file into the Windows Startup folder.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.39, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1684",
@@ -3073,7 +3079,7 @@
       "end_char": 1120,
       "sentence_idx": 8,
       "source_sentence": "These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.28, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.28, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1568.001",
@@ -3088,7 +3094,7 @@
       "end_char": 26482,
       "sentence_idx": 207,
       "source_sentence": "- Implement domain name system (DNS) filtering to block users from accessing malicious sites and applications.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.36, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.36, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204.005",
@@ -3103,7 +3109,7 @@
       "end_char": 38443,
       "sentence_idx": 300,
       "source_sentence": "Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.31, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1564.004",
@@ -3118,7 +3124,7 @@
       "end_char": 7820,
       "sentence_idx": 52,
       "source_sentence": "arp -a | Displays and modifies entries in the Address Resolution Protocol (ARP) cache table [ T1016 ], which contains entries on the IPv4 and IPv6 addresses on host endpoints.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1200",
@@ -3133,7 +3139,7 @@
       "end_char": 28780,
       "sentence_idx": 224,
       "source_sentence": "- This prevents threat actors from directly connecting to remote access services that they have established for persistence.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1696.001",
@@ -3148,7 +3154,7 @@
       "end_char": 29941,
       "sentence_idx": 233,
       "source_sentence": "- Individual users may submit their requests through an automated process that grants them access to a specified system for a set timeframe when they need to support the completion of a certain task.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.25, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1046",
@@ -3163,7 +3169,7 @@
       "end_char": 22763,
       "sentence_idx": 176,
       "source_sentence": "Actors also execute a PowerShell command Get-Service on victim systems that retrieves objects that represent the services (including running and stopped services) on the system.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1650",
@@ -3178,7 +3184,7 @@
       "end_char": 2372,
       "sentence_idx": 14,
       "source_sentence": "FBI observed actors obtaining initial access via drive-by download from compromised legitimate websites, which is an uncommon method among ransomware groups.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.27, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.27, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1569.001",
@@ -3193,7 +3199,7 @@
       "end_char": 12571,
       "sentence_idx": 85,
       "source_sentence": "PSExec | A tool designed to run programs and execute commands on remote systems.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.27, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.27, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1074.001",
@@ -3208,7 +3214,7 @@
       "end_char": 31767,
       "sentence_idx": 250,
       "source_sentence": "- Stopransomware.gov : Whole-of-government, central location for ransomware resources and alerts.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.24, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.24, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1574.009",
@@ -3223,7 +3229,7 @@
       "end_char": 29567,
       "sentence_idx": 231,
       "source_sentence": "- Implement time-based access for accounts set at the admin level and higher; for example, the just-in-time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust model ):",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1613",
@@ -3238,7 +3244,7 @@
       "end_char": 2719,
       "sentence_idx": 16,
       "source_sentence": "Actors then use various methods for discovery, credential access, and lateral movement to spread to other systems on the network.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1014",
@@ -3253,7 +3259,7 @@
       "end_char": 24824,
       "sentence_idx": 194,
       "source_sentence": "Interlock actors use encryptors for both Windows and Linux operating systems.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1074",
@@ -3268,7 +3274,7 @@
       "end_char": 31767,
       "sentence_idx": 250,
       "source_sentence": "- Stopransomware.gov : Whole-of-government, central location for ransomware resources and alerts.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1055.011",
@@ -3283,7 +3289,7 @@
       "end_char": 5724,
       "sentence_idx": 35,
       "source_sentence": "The CAPTCHA contains instructions for users to open the Windows Run window, paste the clipboard contents, and then execute a malicious Base64-encoded PowerShell process [ T1204.004 ]. 3",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.34, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.34, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.004",
@@ -3298,7 +3304,7 @@
       "end_char": 11614,
       "sentence_idx": 75,
       "source_sentence": "The actors threaten to publish the victim\u2019s exfiltrated data to their leak site on the Tor network unless the victim pays the ransom demand; the actors have previously followed through on this threat. 16",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1010",
@@ -3313,7 +3319,7 @@
       "end_char": 5724,
       "sentence_idx": 35,
       "source_sentence": "The CAPTCHA contains instructions for users to open the Windows Run window, paste the clipboard contents, and then execute a malicious Base64-encoded PowerShell process [ T1204.004 ]. 3",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.003",
@@ -3328,7 +3334,7 @@
       "end_char": 1713,
       "sentence_idx": 10,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), Department of Health and Human Services (HHS), and Multi-State Information Sharing and Analysis Center (MS-ISAC)\u2014hereafter referred to as \u201cthe authoring organizations\u201d\u2014are releasing this joint advisory to disseminate known Interlock ransomware IOCs and TTPs identified through FBI investigations (as recently as June 2025) and trusted third-party reporting.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1497",
@@ -3343,7 +3349,7 @@
       "end_char": 19806,
       "sentence_idx": 157,
       "source_sentence": "Defense Evasion | TA0005 | Interlock actors execute the removeme function on Linux systems to delete the encryption binary for defense evasion.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.002",
@@ -3358,7 +3364,7 @@
       "end_char": 25102,
       "sentence_idx": 196,
       "source_sentence": "Financial Theft | T1657 | Interlock actors deliver a ransom note titled !__README__!.txt via a GPO which provides victims with instructions to use a .onion URL to contact the actors over the Tor network.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.003",
@@ -3373,7 +3379,7 @@
       "end_char": 6924,
       "sentence_idx": 45,
       "source_sentence": "WindowsIdentity.GetCurrent() | Returns a WindowsIdentity object that represents the current Windows user [ T1033 ].",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.22, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.22, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.004",
@@ -3388,7 +3394,7 @@
       "end_char": 12693,
       "sentence_idx": 86,
       "source_sentence": "PuTTY.exe | An open source file transfer application commonly used to remotely connect to systems via Secure Shell (SSH).",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557.004",
@@ -3403,7 +3409,7 @@
       "end_char": 522,
       "sentence_idx": 4,
       "source_sentence": "Segment networks to restrict lateral movement from initial infected devices and other devices in the same organization.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.008",
@@ -3418,7 +3424,7 @@
       "end_char": 12939,
       "sentence_idx": 88,
       "source_sentence": "ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.27, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.27, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1036.010",
@@ -3433,7 +3439,7 @@
       "end_char": 30354,
       "sentence_idx": 236,
       "source_sentence": "- Maintain offline backups of data and regularly maintain backups and restorations [ CPG 2.R ]; this avoids severe service interruption and irretrievable data in the event of a compromise.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.34, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.34, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1531",
@@ -3448,7 +3454,7 @@
       "end_char": 30511,
       "sentence_idx": 237,
       "source_sentence": "- Ensure all backup data is encrypted, immutable (i.e., cannot be altered or deleted), and covers the entire organization\u2019s data infrastructure [ CPG 2.R ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1567.004",
@@ -3463,7 +3469,7 @@
       "end_char": 34530,
       "sentence_idx": 269,
       "source_sentence": "The authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1047",
@@ -3478,7 +3484,7 @@
       "end_char": 12571,
       "sentence_idx": 85,
       "source_sentence": "PSExec | A tool designed to run programs and execute commands on remote systems.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1505.006",
@@ -3493,7 +3499,7 @@
       "end_char": 10421,
       "sentence_idx": 68,
       "source_sentence": "In addition, cybersecurity researchers have identified Interlock ransomware samples using a FreeBSD ELF encryptor [ T1486 ], a departure from usual Linux encryptors designed for VMware ESXi servers and VMs. 14",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.31, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.31, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1597.002",
@@ -3508,7 +3514,7 @@
       "end_char": 25102,
       "sentence_idx": 196,
       "source_sentence": "Financial Theft | T1657 | Interlock actors deliver a ransom note titled !__README__!.txt via a GPO which provides victims with instructions to use a .onion URL to contact the actors over the Tor network.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.37, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.37, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1594",
@@ -3523,7 +3529,7 @@
       "end_char": 33261,
       "sentence_idx": 261,
       "source_sentence": "Additional details of interest include a targeted company point of contact, status and scope of infection, estimated loss, operational impact, transaction IDs, date of infection, date detected, initial attack vector, and host- and network-based indicators.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.38, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.38, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.003",
@@ -3538,7 +3544,7 @@
       "end_char": 20889,
       "sentence_idx": 164,
       "source_sentence": "Credential Access | TA0006 | Interlock actors download credential stealer cht.exe and execute other versions information stealers (including Lumma Stealer and Berserk Stealer) to harvest credentials.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
     }
   ],
   "stix_validation": {
@@ -3553,6 +3559,8 @@
   },
   "outputs": {
     "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA25-203A_interlock_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA25-203A_interlock_report.html"
+    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA25-203A_interlock_report.html",
+    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA25-203A_interlock_navigator.json",
+    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA25-203A_interlock_graph.html"
   }
 }

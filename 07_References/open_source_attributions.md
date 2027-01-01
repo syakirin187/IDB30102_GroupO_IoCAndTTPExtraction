@@ -14,6 +14,16 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | `stix2` | OASIS Open (`oasis-open/cti-python-stix2`) | BSD-3-Clause | Stage 4 STIX 2.1 object & bundle serialization |
 | `stix2-validator` | OASIS Open (`oasis-open/cti-stix-validator`) | BSD-3-Clause | Stage 4 automated STIX 2.1 schema compliance gate |
 | `Jinja2` | Pallets Projects | BSD-3-Clause | Stage 3 explainable analyst HTML report templating |
+| `requests` | PSF / Requests Maintainers | Apache-2.0 | Fetching public CISA advisories, live URLs & ATT&CK STIX data |
+| `beautifulsoup4` | Leonard Richardson (`beautifulsoup4`) | MIT | Extracting narrative prose & table text from HTML advisories |
+| `typer` | Sebastián Ramírez (`fastapi/typer`) | MIT | Installable `cti-verify` CLI command routing (`analyze`, `batch`, `eval`, `fetch`, `ui`) |
+| `rich` | Will McGugan (`Textualize/rich`) | MIT | Styled CLI panels, KPI summary tables, spinners & color verdicts |
+| `pypdf` | pypdf Maintainers (`py-pdf/pypdf`) | BSD-3-Clause | Multi-page PDF threat report text ingestion |
+| `streamlit` | Snowflake / Streamlit (`streamlit/streamlit`) | Apache-2.0 | Local interactive CTI Analyst Workbench (`cti-verify ui`) |
+| `networkx` | NetworkX Developers (`networkx/networkx`) | BSD-3-Clause | Directed STIX 2.1 relationship graph modeling |
+| `pyvis` | WestHealth (`WestHealth/pyvis`) | BSD-3-Clause | Offline interactive HTML threat graph visualization (`cdn_resources="in_line"`) |
+| `plotly` | Plotly Technologies (`plotly/plotly.py`) | MIT | Interactive tactic coverage & RO3 benchmark charts in Streamlit |
+| `matplotlib` | Matplotlib Development Team | PSF-based (BSD-compatible) | Static `benchmark_comparison.png` publication figure export |
 | `pytest` | pytest-dev | MIT | Automated unit & integration test verification |
 
 ## 2. Public Datasets & Knowledge Bases
@@ -24,7 +34,11 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | CISA Cybersecurity Advisory `AA26-293A` (#StopRansomware: SafePay) | U.S. Cybersecurity and Infrastructure Security Agency (CISA) | https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a | Public Domain (U.S. Government work) |
 | CISA Cybersecurity Advisory `AA26-097A` (Iranian-Affiliated Cyber Actors / PLCs) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a | Public Domain (U.S. Government work) |
 | CISA Cybersecurity Advisory `AA25-203A` (#StopRansomware: Interlock) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a | Public Domain (U.S. Government work) |
+| CISA Cybersecurity Advisory `AA25-071A` (#StopRansomware: Medusa) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-071a | Public Domain (U.S. Government work) |
+| CISA Cybersecurity Advisory `AA24-109A` (#StopRansomware: Akira) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a | Public Domain (U.S. Government work) |
+| CISA Cybersecurity Advisory `AA24-131A` (#StopRansomware: Black Basta) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a | Public Domain (U.S. Government work) |
 
 ## 3. Architectural References Adapted
 - **MITRE Center for Threat-Informed Defense — TRAM:** Referenced as the architectural baseline for sentence-level MITRE ATT&CK technique mapping (https://github.com/center-for-threat-informed-defense/tram, Apache-2.0).
+- **MITRE ATT&CK Navigator (Layer v4.5 Spec):** Exported layer JSON follows the official MITRE ATT&CK Navigator v4.5 schema for direct import into https://mitre-attack.github.io/attack-navigator/ (Apache-2.0).
 - **LANCE (Froudakis et al., 2025) & GenAI-STIX (Castiglione et al., 2026):** Referenced for deterministic-first IoC parsing paired with contextual verification and STIX 2.1 validation.

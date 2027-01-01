@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cti-verify"
+version = "2.0.0"
+description = "Explainable Hybrid CTI Extraction, Verification, STIX 2.1 & ATT&CK Workbench (Mode C Offline CPU)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "UniKL MIIT IDB30102 Group O" }
+]
+dependencies = [
+  "ioc-finder",
+  "tldextract",
+  "pymispwarninglists",
+  "mitreattack-python",
+  "rank-bm25",
+  "scikit-learn",
+  "stix2",
+  "stix2-validator",
+  "Jinja2",
+  "requests",
+  "beautifulsoup4",
+  "typer",
+  "rich",
+  "pypdf",
+  "streamlit",
+  "networkx",
+  "pyvis",
+  "plotly",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+cti-verify = "cti_verify.cli:entrypoint"
+
+[tool.setuptools]
+packages = ["cti_verify"]
+
+[tool.setuptools.package-dir]
+cti_verify = "04_Source_Code"
+
+[tool.setuptools.package-data]
+cti_verify = ["templates/*.j2"]

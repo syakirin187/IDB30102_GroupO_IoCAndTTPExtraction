@@ -139,8 +139,16 @@ class BenignIoCFilter:
     def filter_iocs(
         self,
         iocs: List[ExtractedIoC],
+        soft_flag_shared_infra: bool = True,
     ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-        """Split extracted IoCs into `(verified_iocs, excluded_iocs)` with audit reasons."""
+        """Split extracted IoCs into `(verified_iocs, excluded_iocs)` with audit reasons.
+
+        Args:
+            iocs: Candidate IoCs extracted in Stage 1A.
+            soft_flag_shared_infra: When True (default), shared VPN/cloud/CDN IP
+                warninglists are retained with `verdict="retained_flagged_shared_infra"`
+                (`confidence=0.85`). When False, they are hard-excluded.
+        """
         verified: List[Dict[str, Any]] = []
         excluded: List[Dict[str, Any]] = []
 
@@ -177,8 +185,8 @@ class BenignIoCFilter:
 
                 if all_hits:
                     hard_hits = [h for h in all_hits if not _is_soft_shared_infra_list(h[0], ioc.ioc_type)]
-                    if hard_hits:
-                        wl_name, wl_desc = hard_hits[0]
+                    if hard_hits or not soft_flag_shared_infra:
+                        wl_name, wl_desc = hard_hits[0] if hard_hits else all_hits[0]
                         base.update(
                             {
                                 "verdict": "excluded_benign",
