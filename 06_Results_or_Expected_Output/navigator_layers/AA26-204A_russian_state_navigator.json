@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-204A_russian_state by CTI-Verify v4.0. Verified=36, Review=186.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-204A_russian_state by CTI-Verify v4.0. Verified=38, Review=38.",
   "filters": {
     "platforms": [
       "Windows",
@@ -411,6 +411,24 @@
       "score": 98,
       "color": "#0f766e",
       "comment": "Explicit ATT&CK ID anchor (T1560) cited in source text.\nEvidence [29263:29346]: For email exfiltration, the script sends it as a GZIP compressed archive [ T1560 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1586.002",
+      "tactic": "resource-development",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.86, conf=0.86 >= 0.82).\nEvidence [13898:14088]: Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1074",
+      "tactic": "collection",
+      "score": 85,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.85 >= 0.82).\nEvidence [10178:10302]: The collected data is almost certainly further exfiltrated to internal network resources for review and long-term retention.",
       "enabled": true,
       "showSubtechniques": false
     }

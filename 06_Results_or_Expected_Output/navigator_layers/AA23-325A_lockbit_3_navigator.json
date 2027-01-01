@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-325A_lockbit_3 by CTI-Verify v4.0. Verified=9, Review=192.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-325A_lockbit_3 by CTI-Verify v4.0. Verified=8, Review=39.",
   "filters": {
     "platforms": [
       "Windows",
@@ -91,29 +91,20 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1606.001",
-      "tactic": "credential-access",
-      "score": 86,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.84, conf=0.86 >= 0.82).\nEvidence [15226:15457]: Steal Web Session Cookie | T1539 | Threat actors with access to valid cookies can establish an authenticated session within the NetScaler appliance without a username, password, or access to multifactor authentication (M...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
       "techniqueID": "T1003.002",
       "tactic": "credential-access",
-      "score": 85,
+      "score": 88,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.89, cos=0.84, conf=0.85 >= 0.82).\nEvidence [18878:18992]: The next command it runs is reg save to save the HKLM\\SYSTEM registry hive into the C:\\Windows\\tasks\\em directory.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.89, cos=0.84, conf=0.88 >= 0.82).\nEvidence [18878:18992]: The next command it runs is reg save to save the HKLM\\SYSTEM registry hive into the C:\\Windows\\tasks\\em directory.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
       "techniqueID": "T1550",
       "tactic": "lateral-movement",
-      "score": 85,
+      "score": 88,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.73, cos=0.87, conf=0.85 >= 0.82).\nEvidence [14934:15225]: Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, ha...",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.73, cos=0.87, conf=0.88 >= 0.82).\nEvidence [14934:15225]: Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, ha...",
       "enabled": true,
       "showSubtechniques": false
     },

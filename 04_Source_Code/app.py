@@ -1,4 +1,4 @@
-"""CTI-Verify v4.1 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
+"""CTI-Verify v4.2 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from stress_test import run_stress_test
 ADVISORIES_DIR = _REPO_ROOT / "05_Data_or_Sample_Input" / "advisories"
 RESULTS_DIR = _REPO_ROOT / "06_Results_or_Expected_Output"
 
-st.set_page_config(page_title="CTI-Verify v4.1 — SOC Workbench", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="CTI-Verify v4.2 — SOC Workbench", page_icon="🛡️", layout="wide")
 
 
 @st.cache_resource(show_spinner="Loading MISP Warninglists, CIDR Index & LOLRMM...")
@@ -71,10 +71,10 @@ def _dark_css() -> str:
 
 
 def main() -> None:
-    st.title("CTI-Verify v4.1 — Explainable Hybrid CTI SOC Workbench")
+    st.title("CTI-Verify v4.2 — Explainable Hybrid CTI SOC Workbench")
     st.caption(
-        "Dark SOC Edition | Mode C Offline CPU | Section-Aware ATTACK-BERT + SecureBERT 2.0 + "
-        "STIX 2.1 + YARA-X + pySigma (Splunk & Elastic) + LOLRMM | IDB30102 Group O"
+        "Dark SOC Edition | Mode C Offline CPU Default | Optional Mode D Nemotron ($0 Free Allowlist) | "
+        "Section-Aware ATTACK-BERT + SecureBERT 2.0 + STIX 2.1 + YARA-X + pySigma | IDB30102 Group O"
     )
     benign_filter = _load_filter()
 
@@ -100,18 +100,26 @@ def main() -> None:
         st.header("Verification Controls")
         verifier_choice = st.selectbox(
             "Stage 2B Verifier",
-            ["tfidf", "minilm", "attack_bert", "rerank"],
+            ["tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"],
             index=2,
             format_func=lambda v: {
                 "tfidf": "TF-IDF (Fast <1s)",
                 "minilm": "MiniLM (Generic Bi-Encoder)",
                 "attack_bert": "ATTACK-BERT (Cybersecurity Domain)",
                 "rerank": "ATTACK-BERT + SecureBERT 2.0 Reranker",
+                "hybrid_llm": "Mode D: Hybrid + Nemotron (Optional Free API)",
             }[v],
         )
+        openrouter_key_input = ""
+        if verifier_choice == "hybrid_llm":
+            openrouter_key_input = st.text_input(
+                "OPENROUTER_API_KEY (optional)",
+                type="password",
+                help="Kept in memory only; falls back to local .env if blank. Never written to disk or logs. Restricted to $0/M NVIDIA free models only.",
+            )
         blind_mode = st.toggle("Blind Mode (Redact ATT&CK IDs & tables)", value=False, help="Strips all inline T-IDs, TA-IDs, and ATT&CK summary tables before running extraction!")
-        default_thr = {"tfidf": 0.35, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.62}[verifier_choice]
-        default_cos = {"tfidf": 0.25, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.50}[verifier_choice]
+        default_thr = {"tfidf": 0.35, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.62, "hybrid_llm": 0.65}[verifier_choice]
+        default_cos = {"tfidf": 0.25, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.50, "hybrid_llm": 0.50}[verifier_choice]
         ttp_threshold = st.slider("TTP Confidence Threshold", 0.15, 0.85, default_thr, 0.05)
         min_cosine = st.slider("Cosine / Rerank Floor", 0.05, 0.80, default_cos, 0.05)
         soft_flag = st.toggle("Soft-Flag Shared VPN/Cloud IPs", value=True)
@@ -119,6 +127,9 @@ def main() -> None:
         run_btn = st.button("Run Analysis", type="primary", use_container_width=True)
 
     mapper = _load_mapper(verifier_choice)
+    if verifier_choice == "hybrid_llm":
+        # Set optional key purely in-memory for this session call (never persisted or cached by st.cache_resource)
+        mapper._openrouter_api_key = openrouter_key_input.strip() or None
 
     if run_btn or ("cti_result" not in st.session_state and selected_file is not None):
         doc = None
@@ -194,7 +205,7 @@ def main() -> None:
         )
         st.markdown(_dark_css() + f'<div class="cti-src-box">{hl_html}</div>', unsafe_allow_html=True)
 
-        st.markdown("#### Side-by-Side Diff: Raw Regex B1 vs. CTI-Verify v4.1")
+        st.markdown("#### Side-by-Side Diff: Raw Regex B1 vs. CTI-Verify v4.2")
         dleft, dright = st.columns(2)
         with dleft:
             st.markdown("**:red[Raw Regex B1 Output (Unfiltered / Noisy)]**")
@@ -276,9 +287,11 @@ def main() -> None:
                 fig1 = go.Figure()
                 for k, lbl, clr in [
                     ("B1_Regex_Only", "B1 Regex", "#64748b"),
+                    ("B2_ZeroShot_Nemotron", "B2 Nemotron", "#ef4444"),
                     ("Mode_C_Fast_TFIDF", "TF-IDF", "#14b8a6"),
                     ("Mode_C_Semantic_MiniLM", "MiniLM", "#6366f1"),
                     ("Mode_C_ATTACK_BERT", "ATTACK-BERT", "#f97316"),
+                    ("Mode_D_Hybrid_Nemotron", "Mode D Hybrid", "#22c55e"),
                 ]:
                     if k not in agg: continue
                     s = agg[k]
@@ -299,10 +312,12 @@ def main() -> None:
                     fig2 = go.Figure()
                     for k, lbl, clr in [
                         ("B1_Blind_Regex", "B1 Blind", "#64748b"),
+                        ("B2_Blind_ZeroShot_Nemotron", "B2 Nemotron", "#ef4444"),
                         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF", "#14b8a6"),
                         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM", "#6366f1"),
                         ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT", "#f97316"),
                         ("Mode_C_SecureBERT2_Rerank_Blind", "SecureBERT2", "#f59e0b"),
+                        ("Mode_D_Hybrid_Nemotron_Blind", "Mode D Hybrid", "#22c55e"),
                     ]:
                         if k not in bagg: continue
                         s = bagg[k]
@@ -364,7 +379,7 @@ def main() -> None:
             b1 = st_data["aggregate"]["B1_Regex_Only"]; hyb = st_data["aggregate"]["CTI_Verify"]
             fig_s = go.Figure(data=[
                 go.Bar(name="B1 Regex", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[b1["avg_fp_injection_rate_pct"], b1["avg_final_stix_error_rate_pct"], b1["avg_schema_rejection_rate_pct"], b1["avg_tp_preservation_pct"]], marker_color="#f59e0b"),
-                go.Bar(name="CTI-Verify v4.1", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[hyb["avg_fp_injection_rate_pct"], hyb["avg_final_stix_error_rate_pct"], hyb["avg_schema_rejection_rate_pct"], hyb["avg_tp_preservation_pct"]], marker_color="#14b8a6"),
+                go.Bar(name="CTI-Verify v4.2", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[hyb["avg_fp_injection_rate_pct"], hyb["avg_final_stix_error_rate_pct"], hyb["avg_schema_rejection_rate_pct"], hyb["avg_tp_preservation_pct"]], marker_color="#14b8a6"),
             ])
             fig_s.update_layout(barmode="group", yaxis_range=[0, 115], template="plotly_dark", height=400)
             st.plotly_chart(fig_s, use_container_width=True)

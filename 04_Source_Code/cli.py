@@ -96,9 +96,9 @@ def run_pipeline_on_doc(
     eff_cos = min_cosine
     if blind_mode and mapper.verifier == "attack_bert":
         if eff_thr is None:
-            eff_thr = 0.65
+            eff_thr = 0.72
         if eff_cos is None:
-            eff_cos = 0.65
+            eff_cos = 0.68
     verified_ttps, flagged_ttps = mapper.map_document(
         doc,
         top_k=top_k,
@@ -305,7 +305,7 @@ def process_advisory(
 
 
 def _render_batch_table(results: List[Dict[str, Any]]) -> None:
-    table = Table(title="CTI-Verify v4.1 Pipeline Summary (Mode C — Offline CPU)", show_lines=False)
+    table = Table(title="CTI-Verify v4.2 Pipeline Summary (Mode C Default / Optional Mode D)", show_lines=False)
     table.add_column("Advisory", style="bold cyan")
     table.add_column("IoCs", justify="right")
     table.add_column("Filt.", justify="right", style="yellow")
@@ -349,7 +349,7 @@ def cmd_analyze(
     url: Optional[str] = typer.Option(None, "--url"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | hybrid_llm | llm"),
     blind: bool = typer.Option(False, "--blind", help="Redact all ATT&CK IDs & summary tables before mapping."),
     ttp_threshold: Optional[float] = typer.Option(None, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
@@ -383,7 +383,7 @@ def cmd_batch(
     input_dir: Path = typer.Option(_REPO_ROOT / "05_Data_or_Sample_Input" / "advisories", "--input-dir", "-i"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | hybrid_llm | llm"),
     blind: bool = typer.Option(False, "--blind"),
     ttp_threshold: Optional[float] = typer.Option(None, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
@@ -420,7 +420,7 @@ def cmd_eval(
     input_dir: Path = typer.Option(_REPO_ROOT / "05_Data_or_Sample_Input" / "advisories", "--input-dir", "-i"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | hybrid_llm | llm"),
     ttp_threshold: float = typer.Option(0.35, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
     top_k: int = typer.Option(3, "--top-k"),
@@ -442,7 +442,7 @@ def cmd_eval(
     t_std = Table(title=f"Standard CISA Benchmark ({summary['advisory_count']} advisories)")
     for col in ("System", "IoC P", "IoC F1", "IoC FP", "Strict F1", "Parent F1", "STIX Err %", "Ground.", "Avg Time"):
         t_std.add_column(col, justify="left" if col == "System" else "right")
-    for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT"):
+    for k in ("B1_Regex_Only", "B2_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT", "Mode_D_Hybrid_Nemotron"):
         if k not in agg: continue
         s = agg[k]
         t_std.add_row(
@@ -458,7 +458,7 @@ def cmd_eval(
         t_bl = Table(title="Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)")
         for col in ("System", "TTP P", "TTP R", "Strict F1", "Parent F1", "Ground.", "Avg Time"):
             t_bl.add_column(col, justify="left" if col == "System" else "right")
-        for k in ("B1_Blind_Regex", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind"):
+        for k in ("B1_Blind_Regex", "B2_Blind_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind", "Mode_D_Hybrid_Nemotron_Blind"):
             if k not in bagg: continue
             s = bagg[k]
             t_bl.add_row(
@@ -510,7 +510,7 @@ def cmd_stress_test(
     for col in ("System", "FP Injection", "TP Preservation", "STIX Rejection", "Final STIX Err"):
         table.add_column(col, justify="left" if col == "System" else "right")
     table.add_row("B1 Regex-Only", f"{b1['avg_fp_injection_rate_pct']:.1f}%", f"{b1['avg_tp_preservation_pct']:.1f}%", f"{b1['avg_schema_rejection_rate_pct']:.1f}%", f"{b1['avg_final_stix_error_rate_pct']:.1f}%")
-    table.add_row("[bold cyan]CTI-Verify v4.1[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
+    table.add_row("[bold cyan]CTI-Verify v4.2[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
     console.print(table)
 
 
@@ -521,7 +521,7 @@ def cmd_serve(
 ) -> None:
     """Launch the FastAPI REST microservice with live Swagger UI at /docs."""
     import uvicorn
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.1 API[/bold]\nhttp://{host}:{port}/docs", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.2 API[/bold]\nhttp://{host}:{port}/docs", border_style="cyan"))
     uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
 
 
@@ -559,6 +559,14 @@ def cmd_doctor() -> None:
             checks.append((label, "[green]OK[/green]", f"{path.stat().st_size:,} bytes"))
         else:
             checks.append((label, "[yellow]WARN[/yellow]", "missing (auto-built on first run / fetch)"))
+
+    llm_cache_dir = _REPO_ROOT / "05_Data_or_Sample_Input" / "llm_cache"
+    llm_n = len(list(llm_cache_dir.glob("*.json"))) if llm_cache_dir.exists() else 0
+    checks.append(("Cache:llm_cache (OpenRouter $0)", "[green]OK[/green]", f"{llm_n} sanitized responses"))
+
+    from openrouter_client import ALLOWED_FREE_MODELS, load_openrouter_api_key
+    checks.append(("Guard:OpenRouter Allowlist", "[green]OK[/green]", f"{len(ALLOWED_FREE_MODELS)} NVIDIA :free models locked"))
+    checks.append(("Env:OPENROUTER_API_KEY", "[green]SET[/green]" if load_openrouter_api_key() else "[dim]UNSET (optional)[/dim]", "masked (never logged)"))
 
     # HuggingFace domain model caches
     hf_hub = Path.home() / ".cache" / "huggingface" / "hub"
@@ -598,7 +606,7 @@ def cmd_doctor() -> None:
     except Exception as exc:
         checks.append(("Gate:stix2-validator", "[red]FAIL[/red]", str(exc))); missing += 1
 
-    table = Table(title="CTI-Verify v4.1 Environment Doctor")
+    table = Table(title="CTI-Verify v4.2 Environment Doctor")
     table.add_column("Component", style="bold")
     table.add_column("Status")
     table.add_column("Details", style="dim")
@@ -623,7 +631,7 @@ def cmd_fetch(force: bool = typer.Option(False, "--force"), skip_kb: bool = type
 @app.command("ui")
 def cmd_ui(port: int = typer.Option(8501, "--port")) -> None:
     app_script = _THIS_DIR / "app.py"
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.1 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.2 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
     proc = subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_script), "--server.port", str(port)], check=False)
     raise typer.Exit(code=proc.returncode)
 

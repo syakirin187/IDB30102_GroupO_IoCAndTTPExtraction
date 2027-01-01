@@ -25,11 +25,11 @@ from ingest import load_advisory, load_advisory_blind, load_pdf_bytes, load_raw_
 from misp_filter import BenignIoCFilter
 
 api_app = FastAPI(
-    title="CTI-Verify v4.1 API",
-    version="4.1.0",
+    title="CTI-Verify v4.2 API",
+    version="4.2.0",
     description=(
         "Offline CPU-only Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping "
-        "(ATTACK-BERT + SecureBERT 2.0), STIX 2.1 Validation, YARA-X & pySigma Compilation API (IDB30102 Group O)."
+        "(ATTACK-BERT + SecureBERT 2.0), Optional Mode D Nemotron Verifier, STIX 2.1, YARA-X & pySigma API (IDB30102 Group O)."
     ),
 )
 
@@ -73,13 +73,13 @@ def health_check() -> Dict[str, Any]:
 
     return {
         "status": "ok",
-        "version": "4.1.0",
+        "version": "4.2.0",
         "mode": "Mode C (Offline CPU Default)",
         "attack_techniques_loaded": len(mapper.techniques),
         "attack_procedures_loaded": mapper.procedure_count,
         "lolrmm_domains_loaded": len(flt.lolrmm_domains),
         "misp_warninglists_loaded": len(flt._fast.warninglists),
-        "available_verifiers": ["tfidf", "minilm", "attack_bert", "rerank"],
+        "available_verifiers": ["tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"],
         "yara_x_available": yarax_ok,
         "pysigma_available": pysigma_ok,
     }
@@ -109,8 +109,8 @@ def _format_api_response(res: Dict[str, Any]) -> Dict[str, Any]:
 def analyze_payload(req: AnalyzeRequest) -> Dict[str, Any]:
     if not req.text and not req.url:
         raise HTTPException(status_code=400, detail="Provide either 'text' or 'url'.")
-    if req.verifier not in {"tfidf", "minilm", "attack_bert", "rerank"}:
-        raise HTTPException(status_code=400, detail="verifier must be one of: tfidf, minilm, attack_bert, rerank.")
+    if req.verifier not in {"tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"}:
+        raise HTTPException(status_code=400, detail="verifier must be one of: tfidf, minilm, attack_bert, rerank, hybrid_llm.")
 
     flt, mapper = _get_engines(req.verifier)
     doc = load_advisory(req.url, doc_id=req.doc_id) if req.url else load_raw_text(req.text or "", doc_id=req.doc_id)
@@ -138,8 +138,8 @@ async def analyze_file(
     blind_mode: bool = Form(False),
     return_case_pack: bool = Form(False),
 ) -> Any:
-    if verifier not in {"tfidf", "minilm", "attack_bert", "rerank"}:
-        raise HTTPException(status_code=400, detail="verifier must be one of: tfidf, minilm, attack_bert, rerank.")
+    if verifier not in {"tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"}:
+        raise HTTPException(status_code=400, detail="verifier must be one of: tfidf, minilm, attack_bert, rerank, hybrid_llm.")
     raw = await file.read()
     filename = file.filename or "upload.txt"
     stem = Path(filename).stem

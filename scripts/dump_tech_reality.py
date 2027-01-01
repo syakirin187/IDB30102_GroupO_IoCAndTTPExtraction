@@ -1,4 +1,4 @@
-"""Generate TECH_REALITY.md snapshot for CTI-Verify v4.1."""
+"""Generate TECH_REALITY.md snapshot for CTI-Verify v4.2 (with secret-leak guard)."""
 
 from __future__ import annotations
 
@@ -77,17 +77,17 @@ def main() -> int:
     batch_out = run_cmd([cti_bin, "batch", "--verifier", "attack_bert"])
     corr_out = run_cmd([cti_bin, "correlate"])
     stress_out = run_cmd([cti_bin, "stress-test"])
-    eval_out = run_cmd([cti_bin, "eval", "--ablation", "--blind"])
+    eval_out = run_cmd([cti_bin, "eval", "--ablation", "--blind", "--llm-baseline"])
 
     eval_data = json.loads((RESULTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "evaluation_summary.json").exists() else {}
     corr_data = json.loads((RESULTS_DIR / "campaign_correlation" / "correlation_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "campaign_correlation" / "correlation_summary.json").exists() else {}
     stress_data = json.loads((RESULTS_DIR / "stress_test_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "stress_test_summary.json").exists() else {}
 
     lines: List[str] = [
-        "# TECH_REALITY.md — CTI-Verify v4.1 Executed Repository Snapshot",
+        "# TECH_REALITY.md — CTI-Verify v4.2 Executed Repository Snapshot",
         "",
         f"> **Generated:** {now}  ",
-        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v4.1` (Mode C — Offline CPU Default)  ",
+        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v4.2` (Mode C Offline CPU Default + Optional Mode D `$0/M` NVIDIA Free Allowlist)  ",
         "> **Status Label:** Preliminary Proof-of-Concept / Expected Outputs",
         "",
         "## 1. Environment & Installed Package Versions",
@@ -110,7 +110,7 @@ def main() -> int:
         "## 3. Executed Verification Commands",
         "### 3.1 Environment Doctor (`cti-verify doctor`)",
         "```text", doctor_out, "```", "",
-        "### 3.2 Offline Test Suite (`pytest`)",
+        "### 3.2 Offline Test Suite + Live HTTP/Streamlit Smoke Tests (`pytest`)",
         "```text", pytest_out, "```", "",
         "### 3.3 Batch Pipeline (`cti-verify batch --verifier attack_bert`)",
         "```text", batch_out, "```", "",
@@ -118,22 +118,22 @@ def main() -> int:
         "```text", corr_out, "```", "",
         "### 3.5 Adversarial Noise Stress Test (`cti-verify stress-test`)",
         "```text", stress_out, "```", "",
-        "### 3.6 Dual Benchmark & Executive Scorecard (`cti-verify eval --ablation --blind`)",
+        "### 3.6 Full Head-to-Head Dual Benchmark (`cti-verify eval --ablation --blind --llm-baseline`)",
         "```text", eval_out, "```", "",
     ]
 
     if eval_data:
         agg = eval_data["aggregate"]
         lines.extend([
-            "## 4. Standard & Blind-Prose Domain-Model Progression (`evaluation_summary.json`)",
-            f"- **Paired CISA Advisories:** `{eval_data['advisory_count']}` | **ATT&CK Techniques:** `{eval_data['kb_technique_count']}` | **STIX Procedures Indexed:** `{eval_data.get('procedure_count', 0)}` | **Tool Priors:** `{eval_data.get('tool_prior_count', 0)}` | **LOLRMM Recovered:** `{eval_data.get('total_lolrmm_recovered', 0)}`",
-            f"- **Effective Verifiers:** MiniLM=`{eval_data.get('minilm_effective_verifier')}` | ATTACK-BERT=`{eval_data.get('attack_bert_effective_verifier')}` | Rerank=`{eval_data.get('rerank_effective_verifier')}`",
+            "## 4. Standard & Blind-Prose Head-to-Head Results (`evaluation_summary.json`)",
+            f"- **Paired CISA Advisories:** `{eval_data['advisory_count']}` | **ATT&CK Techniques:** `{eval_data['kb_technique_count']}` | **STIX Procedures:** `{eval_data.get('procedure_count', 0)}` | **Tool Priors:** `{eval_data.get('tool_prior_count', 0)}` | **LOLRMM Recovered:** `{eval_data.get('total_lolrmm_recovered', 0)}`",
+            f"- **B2 Status:** `{eval_data.get('b2_llm_status')}` | **Mode D Status:** `{eval_data.get('mode_d_llm_status')}` | **B2 Hallucinated TTPs:** `{eval_data.get('b2_hallucinated_ttps_total', 0)}` | **Mode D Hallucinations Rejected:** `{eval_data.get('mode_d_hallucinations_rejected_total', 0)}`",
             "",
             "### 4.1 Standard CISA Benchmark (With Explicit IDs)",
             "| System | IoC TP | IoC FP | IoC Precision | IoC F1 | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | STIX Err % | Grounding % | Avg Time (s) |",
             "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ])
-        for key in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT"):
+        for key in ("B1_Regex_Only", "B2_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT", "Mode_D_Hybrid_Nemotron"):
             if key not in agg:
                 continue
             s = agg[key]
@@ -152,7 +152,7 @@ def main() -> int:
                 "| System | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | Grounding % | Avg Time (s) |",
                 "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
             ])
-            for key in ("B1_Blind_Regex", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind"):
+            for key in ("B1_Blind_Regex", "B2_Blind_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind", "Mode_D_Hybrid_Nemotron_Blind"):
                 if key not in bagg:
                     continue
                 s = bagg[key]
@@ -186,7 +186,6 @@ def main() -> int:
         lines.extend([
             "## 5. Cross-Campaign Correlation Summary",
             f"- **Advisories Linked:** `{corr_data['advisory_count']}` | **Shared CVEs:** `{corr_data['shared_cve_count']}` | **Shared TTPs:** `{corr_data['shared_ttp_count']}` | **Shared IoCs:** `{corr_data['shared_ioc_count']}`",
-            f"- **Graph:** `{corr_data['outputs']['correlation_graph']}` | **Heatmap:** `{corr_data['outputs']['heatmap_navigator']}`",
             "",
         ])
 
@@ -197,13 +196,18 @@ def main() -> int:
             "## 6. Adversarial Noise Robustness Stress Test",
             f"- **Tested:** `{stress_data['advisories_tested']}` advisories × `{stress_data['noise_per_advisory']}` decoys + `{stress_data['malformed_stix_per_advisory']}` malformed STIX objects",
             f"- **B1 Regex-Only:** FP Injection `{b1s['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{b1s['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{b1s['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{b1s['avg_final_stix_error_rate_pct']:.1f}%`",
-            f"- **CTI-Verify v4.1:** FP Injection `{hybs['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{hybs['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{hybs['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{hybs['avg_final_stix_error_rate_pct']:.1f}%`",
+            f"- **CTI-Verify v4.2:** FP Injection `{hybs['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{hybs['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{hybs['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{hybs['avg_final_stix_error_rate_pct']:.1f}%`",
             "",
         ])
 
+    content = "\n".join(lines)
+    # Secret-leak hard gate: NEVER write API keys to TECH_REALITY.md
+    if "sk-or-" in content:
+        raise RuntimeError("SECRET LEAK BLOCKED: Detected 'sk-or-' pattern in TECH_REALITY.md output!")
+
     out_path = REPO_ROOT / "TECH_REALITY.md"
-    out_path.write_text("\n".join(lines), encoding="utf-8")
-    print(f"[OK] Wrote {out_path} ({out_path.stat().st_size:,} bytes)")
+    out_path.write_text(content, encoding="utf-8")
+    print(f"[OK] Wrote {out_path} ({out_path.stat().st_size:,} bytes) — 0 secrets detected.")
     return 0
 
 
