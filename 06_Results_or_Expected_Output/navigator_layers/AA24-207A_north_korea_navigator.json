@@ -1,0 +1,495 @@
+{
+  "name": "CTI-Verify \u2014 AA24-207A_north_korea",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-207A_north_korea by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=44, Flagged for review=197.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1592",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1592) cited in source text.\nEvidence [6029:6311]: While there is limited available information on the group\u2019s initial reconnaissance methods, the actors likely identify vulnerable systems using publicly available internet scanning tools that reveal information such as v...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1595",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1595) cited in source text.\nEvidence [6029:6311]: While there is limited available information on the group\u2019s initial reconnaissance methods, the actors likely identify vulnerable systems using publicly available internet scanning tools that reveal information such as v...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1591",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1591) cited in source text.\nEvidence [6312:6580]: The actors gather open source information about their victims for use in targeting [ T1591 ] and research Common Vulnerabilities and Exposures (CVEs) when published to the National Institute of Standards and Technology (...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1596",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1596) cited in source text.\nEvidence [6312:6580]: The actors gather open source information about their victims for use in targeting [ T1591 ] and research Common Vulnerabilities and Exposures (CVEs) when published to the National Institute of Standards and Technology (...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1587.001",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1587.001) cited in source text.\nEvidence [8932:9239]: These tools include functionality for executing arbitrary commands, keylogging, screenshots, listing files and directories, browser history retrieval, process snooping, creating and writing to files, capturing network co...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1587.004",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1587.004) cited in source text.\nEvidence [8932:9239]: These tools include functionality for executing arbitrary commands, keylogging, screenshots, listing files and directories, browser history retrieval, process snooping, creating and writing to files, capturing network co...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1090",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1090) cited in source text.\nEvidence [10536:10554]: - 3Proxy [ T1090 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1040",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1040) cited in source text.\nEvidence [10617:10639]: - Juggernaut [ T1040 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1040",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1040) cited in source text.\nEvidence [10617:10639]: - Juggernaut [ T1040 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1572",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1572) cited in source text.\nEvidence [10691:10708]: - PLINK [ T1572 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003) cited in source text.\nEvidence [10709:10729]: - ProcDump [ T1003 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1560",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1560) cited in source text.\nEvidence [10812:10830]: - WinRAR [ T1560 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1048",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1048) cited in source text.\nEvidence [10831:10849]: - WinSCP [ T1048 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1190) cited in source text.\nEvidence [11204:11422]: The actors continue to breach organizations by exploiting web server vulnerabilities in public-facing devices and have conducted widespread activity against a number of different organizations simultaneously [ T1190 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059) cited in source text.\nEvidence [11706:11863]: While individual commands typically vary, the authoring agencies assess the actors prefer netstat commands, such as netstat \u2013naop and netstat \u2013noa [ T1059 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1027) cited in source text.\nEvidence [12777:12978]: These files are typically multiple megabytes in size and often contain unusual file section names such as vmp0 and vmp1 for VMProtect and Themida or randomized file section names for Themida [ T1027 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1083) cited in source text.\nEvidence [14005:14214]: The tool collects the following information for each drive targeted on a system: depth relative to starting path, name, last write time, last access time, creation time, size, and attributes [ T1087 , T1083 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1087",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1087) cited in source text.\nEvidence [14005:14214]: The tool collects the following information for each drive targeted on a system: depth relative to starting path, name, last write time, last access time, creation time, size, and attributes [ T1087 , T1083 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1021.002",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1021.002) cited in source text.\nEvidence [14215:14440]: The actors also enumerate directories and files of connected devices using Server Message Block (SMB) protocol, which enables network file sharing and the ability to request services and programs from a network [ T1021.0...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1021) cited in source text.\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1071",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1071) cited in source text.\nEvidence [15173:15408]: Tunneling enables the actors to perform C2 operations despite network configurations that would typically pose a challenge, such as the use of Network Address Translation (NAT) or traffic funneled through a web proxy [ T...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1039",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1039) cited in source text.\nEvidence [15841:16019]: The actors collect the relevant files into RAR archives, sometimes using a version of WinRAR brought into the victim\u2019s environment with other malicious tooling [ T1560 , T1039 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1567",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1567) cited in source text.\nEvidence [16144:16309]: Notably, the actors have been observed logging into actor-controlled cloud-based storage service accounts directly from victim networks to exfiltrate data [ T1567 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1560.002",
+      "tactic": "collection",
+      "score": 60,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.43, conf=0.60 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1593",
+      "tactic": "reconnaissance",
+      "score": 57,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.39, conf=0.57 >= 0.35).\nEvidence [53480:53641]: Search Open Technical Databases | T1596 | The actors search freely available technical databases for information about victims that can be used during targeting.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1090.002",
+      "tactic": "command-and-control",
+      "score": 57,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.38, conf=0.57 >= 0.35).\nEvidence [54057:54283]: Proxy | T1090 | The actors use a connection proxy to direct network traffic between systems or act as intermediary for network communications to a command and control server to avoid direct connections to their infrastru...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1041",
+      "tactic": "exfiltration",
+      "score": 56,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.37, conf=0.56 >= 0.35).\nEvidence [53886:54056]: Exfiltration Over Alternative Protocol | T1048 | The actors steal data by exfiltrating it over a different protocol than that of the existing command and control channel.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1560.001",
+      "tactic": "collection",
+      "score": 55,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.36, conf=0.55 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.003",
+      "tactic": "collection",
+      "score": 54,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.93, cos=0.37, conf=0.54 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1599.001",
+      "tactic": "defense-impairment",
+      "score": 51,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.97, cos=0.31, conf=0.51 >= 0.35).\nEvidence [15173:15408]: Tunneling enables the actors to perform C2 operations despite network configurations that would typically pose a challenge, such as the use of Network Address Translation (NAT) or traffic funneled through a web proxy [ T...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 49,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.45, conf=0.49 >= 0.35).\nEvidence [45923:46030]: Web shell malware is deployed by adversaries on a victim\u2019s web server to execute arbitrary system commands.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 47,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.55, cos=0.43, conf=0.47 >= 0.35).\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.003",
+      "tactic": "exfiltration",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.90, cos=0.27, conf=0.46 >= 0.35).\nEvidence [53886:54056]: Exfiltration Over Alternative Protocol | T1048 | The actors steal data by exfiltrating it over a different protocol than that of the existing command and control channel.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1095",
+      "tactic": "command-and-control",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.72, cos=0.35, conf=0.46 >= 0.35).\nEvidence [56760:56945]: Application Layer Protocol | T1071 | The actors establish command and control capabilities over commonly used application layer protocols such as HTTP(S), OPC, telnet, DNP3, and Modbus.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1563",
+      "tactic": "lateral-movement",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.78, cos=0.32, conf=0.46 >= 0.35).\nEvidence [56079:56219]: Remote Services | T1021 | The actors use valid accounts to log into a service that accepts remote connections, such as telnet, SSH, and VNC.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003.003",
+      "tactic": "credential-access",
+      "score": 45,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.81, cos=0.30, conf=0.45 >= 0.35).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1563.002",
+      "tactic": "lateral-movement",
+      "score": 42,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.68, cos=0.30, conf=0.42 >= 0.35).\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 38,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.30, conf=0.38 >= 0.35).\nEvidence [16020:16143]: The actors typically exfiltrate data to web services such as cloud storage or servers not associated with their primary C2.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1568.003",
+      "tactic": "command-and-control",
+      "score": 38,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.33, conf=0.38 >= 0.35).\nEvidence [11954:12043]: - pvhost.exe -N -R [IP Address]:[Port] -P [Port] -l [username] -pw [password] <Remote_IP>",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1087.003",
+      "tactic": "discovery",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.63, cos=0.26, conf=0.37 >= 0.35).\nEvidence [56571:56732]: Account Discovery | T1087 | The actors attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1115",
+      "tactic": "collection",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.39, cos=0.36, conf=0.37 >= 0.35).\nEvidence [14526:14663]: The group logs active window changes, clipboard data, and keystrokes and saves the collected logging information to the %Temp% directory.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1548",
+      "tactic": "privilege-escalation",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.38, cos=0.36, conf=0.37 >= 0.35).\nEvidence [7638:7686]: - CVE-2022-21882 \u2013 Win32k Elevation of Privilege",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "execution",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "privilege-escalation",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 35,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.26, conf=0.35 >= 0.35).\nEvidence [56760:56945]: Application Layer Protocol | T1071 | The actors establish command and control capabilities over commonly used application layer protocols such as HTTP(S), OPC, telnet, DNP3, and Modbus.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 35,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.26, conf=0.35 >= 0.35).\nEvidence [11545:11705]: They use Windows command line, PowerShell, Windows Management Instrumentation command line (WMIC), and Linux bash, for system, network, and account enumeration.",
+      "enabled": true,
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA24-207A_north_korea"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v3.0"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

@@ -1,38 +1,37 @@
-# CTI-Verify (`IDB30102_GroupO_ExplainableHybridCTI`)
+# CTI-Verify v3.0 (`IDB30102_GroupO_ExplainableHybridCTI`)
 
 **An Explainable Hybrid Framework for Automated IoC and MITRE ATT&CK TTP Extraction and Verification from Open-Source Cyber Threat Intelligence Reports**
 
 - **Institution:** Universiti Kuala Lumpur — Malaysian Institute of Information Technology (UniKL MIIT)
 - **Course:** IDB30102 Research Methodology (October 2026) — Group O (Cyber Threat Intelligence)
 - **Execution Mode:** **Mode C (Offline CPU Default)** — 100% local on standard CPU hardware; zero paid API keys and zero GPU required.
-- **Standards:** OASIS STIX 2.1, MITRE ATT&CK Enterprise (Navigator v4.5), Design Science Research Methodology (Peffers et al., 2007).
+- **Standards:** OASIS STIX 2.1, MITRE ATT&CK Enterprise (Navigator v4.5), Sigma YAML, YARA, MISP Event JSON, LOLRMM, Peffers DSRM.
 
-> **Note:** All outputs inside `06_Results_or_Expected_Output/` generated at the proposal stage are **Preliminary Proof-of-Concept / Expected Outcomes**.
-
-## Quick Start (`cti-verify` CLI & Workbench)
+## Quick Start (`cti-verify` v3.0)
 ```powershell
-# 1. Create virtual environment, install dependencies & editable package
-py -3.12 -m venv .venv
+# 1. Install dependencies (CPU-only PyTorch wheel first for lean install)
+.venv\Scripts\pip.exe install torch --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\pip.exe install -r requirements.txt
-.venv\Scripts\pip.exe install -e .
+.venv\Scripts\pip.exe install -e . --no-deps
 
-# 2. Fetch MITRE ATT&CK Enterprise KB and paired public CISA advisories
+# 2. Fetch ATT&CK Enterprise KB, LOLRMM catalog & 15-20 paired CISA advisories
 .venv\Scripts\cti-verify.exe fetch
 
-# 3. Analyze any PDF, TXT, MD, HTML, or live advisory URL
-.venv\Scripts\cti-verify.exe analyze 05_Data_or_Sample_Input/advisories/AA26-293A_safepay.txt
-
-# 4. Run batch extraction across all advisories
+# 3. Run full batch extraction (STIX 2.1, Navigator v4.5, Sigma, YARA, MISP, Graph, HTML)
 .venv\Scripts\cti-verify.exe batch
 
-# 5. Run RO3 benchmark (B1 Regex-Only vs. Proposed Hybrid + benchmark_comparison.png)
-.venv\Scripts\cti-verify.exe eval
+# 4. Run 3-way semantic ablation + Wilcoxon stats + PR curve
+.venv\Scripts\cti-verify.exe eval --ablation
 
-# 6. Launch interactive Streamlit SOC Analyst Workbench
+# 5. Run cross-campaign correlation & adversarial robustness stress test
+.venv\Scripts\cti-verify.exe correlate
+.venv\Scripts\cti-verify.exe stress-test
+
+# 6. Launch 6-tab Streamlit SOC Analyst Workbench
 .venv\Scripts\cti-verify.exe ui
 
-# 7. Run offline test suite
+# 7. Run 17-test offline suite
 .venv\Scripts\pytest.exe -v 04_Source_Code/tests/test_pipeline.py
 ```
 
-See [SSOT.md](SSOT.md), [TECH_REALITY.md](TECH_REALITY.md), and [07_References/open_source_attributions.md](07_References/open_source_attributions.md) for frozen contracts, live verification results, and open-source attributions.
+See [SSOT.md](SSOT.md), [TECH_REALITY.md](TECH_REALITY.md), and [07_References/open_source_attributions.md](07_References/open_source_attributions.md).

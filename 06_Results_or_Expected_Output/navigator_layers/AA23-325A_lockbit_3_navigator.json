@@ -1,0 +1,225 @@
+{
+  "name": "CTI-Verify \u2014 AA23-325A_lockbit_3",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-325A_lockbit_3 by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=13, Flagged for review=184.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1556.006",
+      "tactic": "defense-impairment",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1556.006) cited in source text.\nEvidence [3646:3991]: CVE-2023-4966 is a software vulnerability found in Citrix NetScaler ADC and NetScaler Gateway appliances with exploitation activity identified as early as August 2023. This vulnerability provides threat actors, including...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1556.006",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1556.006) cited in source text.\nEvidence [3646:3991]: CVE-2023-4966 is a software vulnerability found in Citrix NetScaler ADC and NetScaler Gateway appliances with exploitation activity identified as early as August 2023. This vulnerability provides threat actors, including...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1556.006",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1556.006) cited in source text.\nEvidence [3646:3991]: CVE-2023-4966 is a software vulnerability found in Citrix NetScaler ADC and NetScaler Gateway appliances with exploitation activity identified as early as August 2023. This vulnerability provides threat actors, including...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1563",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1563) cited in source text.\nEvidence [3646:3991]: CVE-2023-4966 is a software vulnerability found in Citrix NetScaler ADC and NetScaler Gateway appliances with exploitation activity identified as early as August 2023. This vulnerability provides threat actors, including...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1539",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1539) cited in source text.\nEvidence [3992:4186]: After acquiring access to valid cookies, LockBit 3.0 affiliates establish an authenticated session within the NetScaler appliance without a username, password, or access to MFA tokens [ T1539 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1082) cited in source text.\nEvidence [4187:4355]: Affiliates acquire this by sending an HTTP GET request with a crafted HTTP Host header, leading to a vulnerable appliance returning system memory information [ T1082 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1550.004",
+      "tactic": "lateral-movement",
+      "score": 54,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.34, conf=0.54 >= 0.35).\nEvidence [15226:15457]: Steal Web Session Cookie | T1539 | Threat actors with access to valid cookies can establish an authenticated session within the NetScaler appliance without a username, password, or access to multifactor authentication (M...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 49,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.98, cos=0.27, conf=0.49 >= 0.35).\nEvidence [17354:17599]: CISA received four files for analysis that show files being used to save registry hives, dump the Local Security Authority Subsystem Service (LSASS) process memory to disk, and attempt to establish sessions via Windows R...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "tactic": "credential-access",
+      "score": 47,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.87, cos=0.29, conf=0.47 >= 0.35).\nEvidence [18993:19172]: Again, a.bat pings the loop back address 127.0.0[.]1 one time before executing another reg save command and saves the HKLM\\SAM registry hive into the C:\\Windows\\Task\\am directory.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.005",
+      "tactic": "defense-impairment",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.85, cos=0.29, conf=0.46 >= 0.35).\nEvidence [29424:29543]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 43,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.40, conf=0.43 >= 0.35).\nEvidence [28134:28201]: - Strictly limit the use of RDP and other remote desktop services .",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1218.005",
+      "tactic": "stealth",
+      "score": 42,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.74, cos=0.28, conf=0.42 >= 0.35).\nEvidence [6732:7034]: For example, LockBit 3.0 affiliates have been observed using AnyDesk and Splashtop remote management and monitoring (RMM), Batch and PowerShell scripts, the execution of HTA files using the Windows native utility mshta.e...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.001",
+      "tactic": "defense-impairment",
+      "score": 40,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.29, conf=0.40 >= 0.35).\nEvidence [29424:29543]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.006",
+      "tactic": "lateral-movement",
+      "score": 38,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.26, conf=0.38 >= 0.35).\nEvidence [17354:17599]: CISA received four files for analysis that show files being used to save registry hives, dump the Local Security Authority Subsystem Service (LSASS) process memory to disk, and attempt to establish sessions via Windows R...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "execution",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.43, cos=0.33, conf=0.36 >= 0.35).\nEvidence [10005:10055]: Scheduled task: \\MEGA\\MEGAcmd | Persistence | High",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.43, cos=0.33, conf=0.36 >= 0.35).\nEvidence [10005:10055]: Scheduled task: \\MEGA\\MEGAcmd | Persistence | High",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "privilege-escalation",
+      "score": 36,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.43, cos=0.33, conf=0.36 >= 0.35).\nEvidence [10005:10055]: Scheduled task: \\MEGA\\MEGAcmd | Persistence | High",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA23-325A_lockbit_3"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v3.0"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cti-verify"
-version = "2.0.0"
+version = "3.0.0"
 description = "Explainable Hybrid CTI Extraction, Verification, STIX 2.1 & ATT&CK Workbench (Mode C Offline CPU)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,8 @@ dependencies = [
   "mitreattack-python",
   "rank-bm25",
   "scikit-learn",
+  "scipy",
+  "PyYAML",
   "stix2",
   "stix2-validator",
   "Jinja2",
@@ -32,6 +34,7 @@ dependencies = [
   "pyvis",
   "plotly",
   "matplotlib",
+  "sentence-transformers",
 ]
 
 [project.optional-dependencies]

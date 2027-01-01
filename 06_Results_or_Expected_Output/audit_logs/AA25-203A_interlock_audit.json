@@ -1,18 +1,21 @@
 {
   "status": "preliminary_proof_of_concept",
   "doc_id": "AA25-203A_interlock",
-  "source_path": "05_Data_or_Sample_Input\\advisories\\AA25-203A_interlock.txt",
+  "source_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\advisories\\AA25-203A_interlock.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
+  "lolrmm_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\rmm_tools.json",
   "verifier": "tfidf",
   "ttp_threshold": 0.35,
-  "min_cosine": 0.25,
+  "min_cosine": null,
   "soft_flag_shared_infra": true,
-  "runtime_seconds": 5.5476,
+  "enable_lolrmm_recovery": true,
+  "runtime_seconds": 5.7762,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
     "raw_iocs": 48,
     "verified_iocs": 38,
+    "lolrmm_recovered_iocs": 0,
     "excluded_benign_iocs": 10,
     "verified_ttps": 33,
     "flagged_ttps": 226,
@@ -3558,9 +3561,12 @@
     "quarantined_objects": []
   },
   "outputs": {
-    "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA25-203A_interlock_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA25-203A_interlock_report.html",
-    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA25-203A_interlock_navigator.json",
-    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA25-203A_interlock_graph.html"
+    "stix_bundle": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\stix_bundles\\AA25-203A_interlock_stix21.json",
+    "html_report": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\html_reports\\AA25-203A_interlock_report.html",
+    "navigator_layer": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\navigator_layers\\AA25-203A_interlock_navigator.json",
+    "threat_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\threat_graphs\\AA25-203A_interlock_graph.html",
+    "sigma_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\sigma_rules\\AA25-203A_interlock_sigma.yml",
+    "yara_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\yara_rules\\AA25-203A_interlock.yar",
+    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA25-203A_interlock_misp.json"
   }
 }

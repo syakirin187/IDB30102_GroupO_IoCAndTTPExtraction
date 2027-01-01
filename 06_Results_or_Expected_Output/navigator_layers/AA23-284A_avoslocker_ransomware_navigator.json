@@ -1,0 +1,180 @@
+{
+  "name": "CTI-Verify \u2014 AA23-284A_avoslocker_ransomware",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-284A_avoslocker_ransomware by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=11, Flagged for review=136.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1133",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1133) cited in source text.\nEvidence [3007:3159]: - Remote system administration tools\u2014Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent\u2014as backdoor access vectors [ T1133 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1133",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1133) cited in source text.\nEvidence [3007:3159]: - Remote system administration tools\u2014Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent\u2014as backdoor access vectors [ T1133 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1047) cited in source text.\nEvidence [3160:3250]: - Scripts to execute legitimate native Windows tools [ T1047 ], such as PsExec and Nltest.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1572",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1572) cited in source text.\nEvidence [3251:3330]: - Open-source networking tunneling tools [ T1572 ] Ligolo[ 1 ] and Chisel[ 2 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555) cited in source text.\nEvidence [3393:3453]: - Lazagne and Mimikatz for harvesting credentials [ T1555 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.001) cited in source text.\nEvidence [3581:3737]: - Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.003) cited in source text.\nEvidence [3581:3737]: - Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1505.003) cited in source text.\nEvidence [3738:3811]: - Upload and use custom webshells to enable network access [ T1505.003 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.005",
+      "tactic": "defense-impairment",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.85, cos=0.29, conf=0.46 >= 0.35).\nEvidence [12058:12177]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 43,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.40, conf=0.43 >= 0.35).\nEvidence [10690:10757]: - Strictly limit the use of RDP and other remote desktop services .",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685.001",
+      "tactic": "defense-impairment",
+      "score": 40,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.29, conf=0.40 >= 0.35).\nEvidence [12058:12177]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1563.002",
+      "tactic": "lateral-movement",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.48, cos=0.32, conf=0.37 >= 0.35).\nEvidence [153:202]: Restricting RDP and other remote desktop services",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA23-284A_avoslocker_ransomware"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v3.0"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

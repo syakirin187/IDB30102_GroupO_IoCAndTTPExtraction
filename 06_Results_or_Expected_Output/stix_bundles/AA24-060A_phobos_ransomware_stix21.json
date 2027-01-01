@@ -1,0 +1,2189 @@
+{
+  "type": "bundle",
+  "id": "bundle--7467c3de-e841-5ba9-8adc-8c2d0b77bd8e",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "IDB30102 Group O \u2014 Explainable Hybrid CTI Framework",
+      "description": "Offline CPU-only reuse-first hybrid CTI extraction and verification pipeline.",
+      "identity_class": "system"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7b9caecb-afac-51d9-976f-252055988a0c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "DOMAIN: mega.io",
+      "description": "Verified domain indicator from AA24-060A_phobos_ransomware [7441:7448]: Phobos actors have been observed using WinSCP and Mega.io for file exfiltration.[ 11 ] They use WinSCP to connect directly from a victim network to an FTP server [ T1071.002 ] they control [ TA0010 ].",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'mega.io']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 80,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7441,
+        "end_char": 7448,
+        "sentence_idx": 52,
+        "raw_match": "Mega.io",
+        "confidence": 0.8,
+        "verdict": "retained_flagged_dual_use_rmm"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d6acf29c-8ccc-500d-95c8-31846bb2b06d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "DOMAIN: adstat477d.xyz",
+      "description": "Verified domain indicator from AA24-060A_phobos_ransomware [9337:9353]: adstat477d[.]xyz",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'adstat477d.xyz']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 9337,
+        "end_char": 9353,
+        "sentence_idx": 70,
+        "raw_match": "adstat477d[.]xyz",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--874fedb2-a7d3-551c-9db9-d607b12ea598",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "DOMAIN: demstat577d.xyz",
+      "description": "Verified domain indicator from AA24-060A_phobos_ransomware [9354:9371]: demstat577d[.]xyz\u00a0[ 12 ]",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'demstat577d.xyz']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 9354,
+        "end_char": 9371,
+        "sentence_idx": 71,
+        "raw_match": "demstat577d[.]xyz",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--604eff7e-6d9e-5727-9367-a19730c87457",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "DOMAIN: serverxlogs21.xyz",
+      "description": "Verified domain indicator from AA24-060A_phobos_ransomware [9379:9398]: serverxlogs21[.]xyz",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'serverxlogs21.xyz']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 9379,
+        "end_char": 9398,
+        "sentence_idx": 72,
+        "raw_match": "serverxlogs21[.]xyz",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2df8f52c-b141-5f09-bae6-0701d0d917cf",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "IPV4: 194.165.16.4",
+      "description": "Verified ipv4 indicator from AA24-060A_phobos_ransomware [12580:12594]: 194.165.16[.]4 (October 2023) | Win32.exe | Ahpdate.exe\u00a0[ 13 ] | 0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '194.165.16.4']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12580,
+        "end_char": 12594,
+        "sentence_idx": 132,
+        "raw_match": "194.165.16[.]4",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f1065db3-0f34-52c1-b420-c7e253865fa2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [12645:12709]: 194.165.16[.]4 (October 2023) | Win32.exe | Ahpdate.exe\u00a0[ 13 ] | 0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12645,
+        "end_char": 12709,
+        "sentence_idx": 132,
+        "raw_match": "0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--085ccbc9-090a-584c-8f34-b856a3b6d1a2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "IPV4: 45.9.74.14",
+      "description": "Verified ipv4 indicator from AA24-060A_phobos_ransomware [12710:12722]: 45.9.74[.]14 (December 2023) 147.78.47[.]224 (December 2023) | Executable and Linkable Format (ELF)\u00a0[ 14 ] | 1570442295 (Trojan Linux Mirai) | 7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.9.74.14']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12710,
+        "end_char": 12722,
+        "sentence_idx": 133,
+        "raw_match": "45.9.74[.]14",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8e39af99-77e9-5655-ab0f-ef125a299691",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "IPV4: 147.78.47.224",
+      "description": "Verified ipv4 indicator from AA24-060A_phobos_ransomware [12739:12754]: 45.9.74[.]14 (December 2023) 147.78.47[.]224 (December 2023) | Executable and Linkable Format (ELF)\u00a0[ 14 ] | 1570442295 (Trojan Linux Mirai) | 7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '147.78.47.224']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12739,
+        "end_char": 12754,
+        "sentence_idx": 133,
+        "raw_match": "147.78.47[.]224",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--550ab384-1e3b-5a00-82e0-cf090884aece",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [12853:12917]: 45.9.74[.]14 (December 2023) 147.78.47[.]224 (December 2023) | Executable and Linkable Format (ELF)\u00a0[ 14 ] | 1570442295 (Trojan Linux Mirai) | 7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12853,
+        "end_char": 12917,
+        "sentence_idx": 133,
+        "raw_match": "7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0ba04dcd-0d80-5221-a461-9406674496ad",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "IPV4: 185.202.0.111",
+      "description": "Verified ipv4 indicator from AA24-060A_phobos_ransomware [12918:12933]: 185.202.0[.]111 (September 2023) | Win32.exe\u00a0[ 15 ] | cobaltstrike_shellcode[.]exe (C2 activity)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.202.0.111']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 12918,
+        "end_char": 12933,
+        "sentence_idx": 134,
+        "raw_match": "185.202.0[.]111",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b769336e-6559-56bf-9695-e08995b1664b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: f1425cff3d28afe5245459afa6d7985081bc6a62f86dce64c63daeb2136d7d2c",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13063:13127]: 185.202.0[.]111 (December 2023) | .txt\u00a0[ 16 ] | f1425cff3d28afe5245459afa6d7985081bc6a62f86dce64c63daeb2136d7d2c.bin (Trojan)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'f1425cff3d28afe5245459afa6d7985081bc6a62f86dce64c63daeb2136d7d2c']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13063,
+        "end_char": 13127,
+        "sentence_idx": 135,
+        "raw_match": "f1425cff3d28afe5245459afa6d7985081bc6a62f86dce64c63daeb2136d7d2c",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7eb379bb-2611-529a-95c9-f5d22689aa06",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 518544e56e8ccee401ffa1b0a01a10ce23e49ec21ec441c6c7c3951b01c1b19c",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13381:13445]: 518544e56e8ccee401ffa1b0a01a10ce23e49ec21ec441c6c7c3951b01c1b19c",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '518544e56e8ccee401ffa1b0a01a10ce23e49ec21ec441c6c7c3951b01c1b19c']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13381,
+        "end_char": 13445,
+        "sentence_idx": 138,
+        "raw_match": "518544e56e8ccee401ffa1b0a01a10ce23e49ec21ec441c6c7c3951b01c1b19c",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--debba7de-41a1-5980-83b3-5637b93307ba",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 9215550ce3b164972413a329ab697012e909d543e8ac05d9901095016dd3fc6c",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13446:13510]: 9215550ce3b164972413a329ab697012e909d543e8ac05d9901095016dd3fc6c",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '9215550ce3b164972413a329ab697012e909d543e8ac05d9901095016dd3fc6c']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13446,
+        "end_char": 13510,
+        "sentence_idx": 139,
+        "raw_match": "9215550ce3b164972413a329ab697012e909d543e8ac05d9901095016dd3fc6c",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ec557bf5-32fd-5afb-9a9c-344517dd57f6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 482754d66d01aa3579f007c2b3c3d0591865eb60ba60b9c28c66fe6f4ac53c52",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13511:13575]: 482754d66d01aa3579f007c2b3c3d0591865eb60ba60b9c28c66fe6f4ac53c52",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '482754d66d01aa3579f007c2b3c3d0591865eb60ba60b9c28c66fe6f4ac53c52']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13511,
+        "end_char": 13575,
+        "sentence_idx": 140,
+        "raw_match": "482754d66d01aa3579f007c2b3c3d0591865eb60ba60b9c28c66fe6f4ac53c52",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6b403cf2-297c-5738-afc1-c4ecf7207cc2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: c0539fd02ca0184925a932a9e926c681dc9c81b5de4624250f2dd885ca5c4763",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13576:13640]: c0539fd02ca0184925a932a9e926c681dc9c81b5de4624250f2dd885ca5c4763",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'c0539fd02ca0184925a932a9e926c681dc9c81b5de4624250f2dd885ca5c4763']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13576,
+        "end_char": 13640,
+        "sentence_idx": 141,
+        "raw_match": "c0539fd02ca0184925a932a9e926c681dc9c81b5de4624250f2dd885ca5c4763",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--238e3f66-0ac7-5733-9f79-0f953bf74687",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 58626a9bfb48cd30acd0d95debcaefd188ae794e1e0072c5bde8adae9bccafa6",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13679:13743]: 58626a9bfb48cd30acd0d95debcaefd188ae794e1e0072c5bde8adae9bccafa6",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '58626a9bfb48cd30acd0d95debcaefd188ae794e1e0072c5bde8adae9bccafa6']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13679,
+        "end_char": 13743,
+        "sentence_idx": 143,
+        "raw_match": "58626a9bfb48cd30acd0d95debcaefd188ae794e1e0072c5bde8adae9bccafa6",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--803afe0c-e14a-5962-b163-3059671fd6f7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: f3be35f8b8301e39dd3dffc9325553516a085c12dc15494a5e2fce73c77069ed",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13744:13808]: f3be35f8b8301e39dd3dffc9325553516a085c12dc15494a5e2fce73c77069ed",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'f3be35f8b8301e39dd3dffc9325553516a085c12dc15494a5e2fce73c77069ed']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13744,
+        "end_char": 13808,
+        "sentence_idx": 144,
+        "raw_match": "f3be35f8b8301e39dd3dffc9325553516a085c12dc15494a5e2fce73c77069ed",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b896eb4b-85fe-5451-83b5-53e63181fd66",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 32a674b59c3f9a45efde48368b4de7e0e76c19e06b2f18afb6638d1a080b2eb3",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13874:13938]: 32a674b59c3f9a45efde48368b4de7e0e76c19e06b2f18afb6638d1a080b2eb3",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '32a674b59c3f9a45efde48368b4de7e0e76c19e06b2f18afb6638d1a080b2eb3']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13874,
+        "end_char": 13938,
+        "sentence_idx": 146,
+        "raw_match": "32a674b59c3f9a45efde48368b4de7e0e76c19e06b2f18afb6638d1a080b2eb3",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9962a9a6-fe92-5db4-ac9d-d1e32c0c2432",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: 2704e269fb5cf9a02070a0ea07d82dc9d87f2cb95e60cb71d6c6d38b01869f66",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [13939:14003]: 2704e269fb5cf9a02070a0ea07d82dc9d87f2cb95e60cb71d6c6d38b01869f66",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '2704e269fb5cf9a02070a0ea07d82dc9d87f2cb95e60cb71d6c6d38b01869f66']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 13939,
+        "end_char": 14003,
+        "sentence_idx": 147,
+        "raw_match": "2704e269fb5cf9a02070a0ea07d82dc9d87f2cb95e60cb71d6c6d38b01869f66",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--12bf4381-4542-5bf0-8eed-ae828afa7837",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: fc4b14250db7f66107820ecc56026e6be3e8e0eb2d428719156cf1c53ae139c6",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [14004:14068]: fc4b14250db7f66107820ecc56026e6be3e8e0eb2d428719156cf1c53ae139c6",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'fc4b14250db7f66107820ecc56026e6be3e8e0eb2d428719156cf1c53ae139c6']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 14004,
+        "end_char": 14068,
+        "sentence_idx": 148,
+        "raw_match": "fc4b14250db7f66107820ecc56026e6be3e8e0eb2d428719156cf1c53ae139c6",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fcdaddcc-1600-530b-b41d-3f34698bd524",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "SHA256: a91491f45b851a07f91ba5a200967921bf796d38677786de51a4a8fe5ddeafd2",
+      "description": "Verified sha256 indicator from AA24-060A_phobos_ransomware [14069:14133]: a91491f45b851a07f91ba5a200967921bf796d38677786de51a4a8fe5ddeafd2",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'a91491f45b851a07f91ba5a200967921bf796d38677786de51a4a8fe5ddeafd2']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T11:06:55.028323Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 14069,
+        "end_char": 14133,
+        "sentence_idx": 149,
+        "raw_match": "a91491f45b851a07f91ba5a200967921bf796d38677786de51a4a8fe5ddeafd2",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Scanning IP Blocks [T1595.001]",
+      "description": "Explicit ATT&CK ID anchor (T1595.001) cited in source text. | Evidence [2905:3254]: Phobos actors typically gain initial access to vulnerable networks by leveraging phishing campaigns [ T1598 ] to drop hidden payloads or using internet protocol (IP) scanning tools, such as Angry IP Scanner, to search for vulnerable Remote Desktop Protocol (RD",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1595/001/",
+          "external_id": "T1595.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 2905,
+        "end_char": 3254,
+        "sentence_idx": 23,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1595.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--14d838ef-7213-59cf-8d96-1729ddfbca52",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Phishing for Information [T1598]",
+      "description": "Explicit ATT&CK ID anchor (T1598) cited in source text. | Evidence [2905:3254]: Phobos actors typically gain initial access to vulnerable networks by leveraging phishing campaigns [ T1598 ] to drop hidden payloads or using internet protocol (IP) scanning tools, such as Angry IP Scanner, to search for vulnerable Remote Desktop Protocol (RD",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1598/",
+          "external_id": "T1598"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 2905,
+        "end_char": 3254,
+        "sentence_idx": 23,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1598) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--049be262-26ca-5d18-b4c5-fe4b0d9fb700",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Brute Force [T1110]",
+      "description": "Explicit ATT&CK ID anchor (T1110) cited in source text. | Evidence [3255:3368]: Once they discover an exposed RDP service, the actors use open source brute force tools to gain access [ T1110 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1110/",
+          "external_id": "T1110"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3255,
+        "end_char": 3368,
+        "sentence_idx": 24,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1110) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--08143964-9ea4-5f10-b44d-b7765bbf9948",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Valid Accounts [T1078]",
+      "description": "Explicit ATT&CK ID anchor (T1078) cited in source text. | Evidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated companies [ T1593 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1078/",
+          "external_id": "T1078"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3369,
+        "end_char": 3608,
+        "sentence_idx": 25,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1078) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b20e01aa-2d66-5e11-98e0-9cc1db79ce50",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "External Remote Services [T1133]",
+      "description": "Explicit ATT&CK ID anchor (T1133) cited in source text. | Evidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated companies [ T1593 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1133/",
+          "external_id": "T1133"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3369,
+        "end_char": 3608,
+        "sentence_idx": 25,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1133) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--20acefca-0d6b-5ba3-b0b6-4106228ec64d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Search Open Websites/Domains [T1593]",
+      "description": "Explicit ATT&CK ID anchor (T1593) cited in source text. | Evidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated companies [ T1593 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1593/",
+          "external_id": "T1593"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3369,
+        "end_char": 3608,
+        "sentence_idx": 25,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1593) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8ac87ec4-98c1-5342-9e6f-ff587ac56fca",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Remote Access Tools [T1219]",
+      "description": "Explicit ATT&CK ID anchor (T1219) cited in source text. | Evidence [3609:3762]: Threat actors leveraging Phobos have notably deployed remote access tools to establish a remote connection within the compromised network [ T1219 ].[ 7 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1219/",
+          "external_id": "T1219"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3609,
+        "end_char": 3762,
+        "sentence_idx": 26,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1219) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1e07a735-dbac-513a-aa38-25d99be92629",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Malicious File [T1204.002]",
+      "description": "Explicit ATT&CK ID anchor (T1204.002) cited in source text. | Evidence [3763:3975]: Alternatively, threat actors send spoofed email attachments [ T1566.001 ] that are embedded with hidden payloads [ T1204.002 ] such as SmokeLoader, a backdoor trojan that is often used in conjunction with Phobos.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1204/002/",
+          "external_id": "T1204.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3763,
+        "end_char": 3975,
+        "sentence_idx": 27,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1204.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1c8e1607-6a58-5497-89b4-a279d49dbeff",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Spearphishing Attachment [T1566.001]",
+      "description": "Explicit ATT&CK ID anchor (T1566.001) cited in source text. | Evidence [3763:3975]: Alternatively, threat actors send spoofed email attachments [ T1566.001 ] that are embedded with hidden payloads [ T1204.002 ] such as SmokeLoader, a backdoor trojan that is often used in conjunction with Phobos.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1566/001/",
+          "external_id": "T1566.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 3763,
+        "end_char": 3975,
+        "sentence_idx": 27,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1566.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--114c4dee-cdb4-55e5-94f9-7bf4bd105636",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Windows Command Shell [T1059.003]",
+      "description": "Explicit ATT&CK ID anchor (T1059.003) cited in source text. | Evidence [4457:4648]: The Windows command shell enables threat actors to control various aspects of a system, with multiple permission levels required for different subsets of commands [ T1059.003 ][ T1105 ].[ 8 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1059/003/",
+          "external_id": "T1059.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 4457,
+        "end_char": 4648,
+        "sentence_idx": 32,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1059.003) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--42e4d4b5-84e0-53c8-8cd0-f6f4ab06c05d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Ingress Tool Transfer [T1105]",
+      "description": "Explicit ATT&CK ID anchor (T1105) cited in source text. | Evidence [4457:4648]: The Windows command shell enables threat actors to control various aspects of a system, with multiple permission levels required for different subsets of commands [ T1059.003 ][ T1105 ].[ 8 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1105/",
+          "external_id": "T1105"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 4457,
+        "end_char": 4648,
+        "sentence_idx": 32,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1105) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1d919d23-f4fc-56f5-abad-cf652b992e73",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Portable Executable Injection [T1055.002]",
+      "description": "Explicit ATT&CK ID anchor (T1055.002) cited in source text. | Evidence [4827:5074]: For the first phase, Smokeloader manipulates either VirtualAlloc or VirtualProtect API functions\u2014which opens an entry point, enabling code to be injected into running processes and allowing the malware to evade network defense tools [ T1055.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1055/002/",
+          "external_id": "T1055.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 4827,
+        "end_char": 5074,
+        "sentence_idx": 35,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1055.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f5d1034d-32a8-5f4d-977b-9d5cf33ab727",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Protocol or Service Impersonation [T1001.003]",
+      "description": "Explicit ATT&CK ID anchor (T1001.003) cited in source text. | Evidence [5075:5234]: In the second phase, a stealth process is used to obfuscate command and control (C2) activity by producing requests to legitimate websites [ T1001.003 ].[ 10 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1001/003/",
+          "external_id": "T1001.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 5075,
+        "end_char": 5234,
+        "sentence_idx": 36,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1001.003) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1a3b37df-5ab9-5dc5-8aa0-e3078365385b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Software Packing [T1027.002]",
+      "description": "Explicit ATT&CK ID anchor (T1027.002) cited in source text. | Evidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/002/",
+          "external_id": "T1027.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 5235,
+        "end_char": 5444,
+        "sentence_idx": 37,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1027.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--81fcf18e-eef6-5585-8932-f663f68fcad3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Asynchronous Procedure Call [T1055.004]",
+      "description": "Explicit ATT&CK ID anchor (T1055.004) cited in source text. | Evidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1055/004/",
+          "external_id": "T1055.004"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 5235,
+        "end_char": 5444,
+        "sentence_idx": 37,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1055.004) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c608a40c-7ebe-5cc1-9305-7334492cfc99",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Deobfuscate/Decode Files or Information [T1140]",
+      "description": "Explicit ATT&CK ID anchor (T1140) cited in source text. | Evidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1140/",
+          "external_id": "T1140"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 5235,
+        "end_char": 5444,
+        "sentence_idx": 37,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1140) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--20814928-9105-5e59-bb1f-fad24e566fce",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Inhibit System Recovery [T1490]",
+      "description": "Explicit ATT&CK ID anchor (T1490) cited in source text. | Evidence [6290:6503]: Phobos has also been observed using Windows Startup folders and Run Registry Keys such as C:/Users\\Admin\\AppData\\Local\\directory [ T1490 ][ T1547.001 ] to maintain persistence within compromised environments.[ 5 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1490/",
+          "external_id": "T1490"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6290,
+        "end_char": 6503,
+        "sentence_idx": 44,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1490) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--36a8f5a8-dbdb-5ef0-aa53-679a5b927d84",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Registry Run Keys / Startup Folder [T1547.001]",
+      "description": "Explicit ATT&CK ID anchor (T1547.001) cited in source text. | Evidence [6290:6503]: Phobos has also been observed using Windows Startup folders and Run Registry Keys such as C:/Users\\Admin\\AppData\\Local\\directory [ T1490 ][ T1547.001 ] to maintain persistence within compromised environments.[ 5 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1547/001/",
+          "external_id": "T1547.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6290,
+        "end_char": 6503,
+        "sentence_idx": 44,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1547.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b1507898-6ca6-57de-9de0-d740b7083047",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Native API [T1106]",
+      "description": "Explicit ATT&CK ID anchor (T1106) cited in source text. | Evidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDebugPrivilege process [ T1134.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1106/",
+          "external_id": "T1106"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6504,
+        "end_char": 6758,
+        "sentence_idx": 45,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1106) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1da4d538-43b3-56a2-ac97-a3c38b7d6917",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Token Impersonation/Theft [T1134.001]",
+      "description": "Explicit ATT&CK ID anchor (T1134.001) cited in source text. | Evidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDebugPrivilege process [ T1134.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1134/001/",
+          "external_id": "T1134.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6504,
+        "end_char": 6758,
+        "sentence_idx": 45,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1134.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f0a8de11-a213-5d42-8c1c-17b01059aa41",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Create Process with Token [T1134.002]",
+      "description": "Explicit ATT&CK ID anchor (T1134.002) cited in source text. | Evidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDebugPrivilege process [ T1134.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1134/002/",
+          "external_id": "T1134.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6504,
+        "end_char": 6758,
+        "sentence_idx": 45,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1134.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--315d146d-08b0-59b9-ad10-6a20283c8de6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Cached Domain Credentials [T1003.005]",
+      "description": "Explicit ATT&CK ID anchor (T1003.005) cited in source text. | Evidence [6759:6904]: Phobos actors attempt to authenticate using cached password hashes on victim machines until they reach domain administrator access [ T1003.005 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1003/005/",
+          "external_id": "T1003.005"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6759,
+        "end_char": 6904,
+        "sentence_idx": 46,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1003.005) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8969ac32-0979-597c-b0ba-f2b236517243",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Domain Account [T1087.002]",
+      "description": "Explicit ATT&CK ID anchor (T1087.002) cited in source text. | Evidence [6937:7082]: Phobos actors additionally use open source tools [ T1588.002 ] such as Bloodhound and Sharphound to enumerate the active directory [ T1087.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1087/002/",
+          "external_id": "T1087.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6937,
+        "end_char": 7082,
+        "sentence_idx": 48,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1087.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--44573851-8daf-578b-8cd4-b5577abc4d9e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Tool [T1588.002]",
+      "description": "Explicit ATT&CK ID anchor (T1588.002) cited in source text. | Evidence [6937:7082]: Phobos actors additionally use open source tools [ T1588.002 ] such as Bloodhound and Sharphound to enumerate the active directory [ T1087.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1588/002/",
+          "external_id": "T1588.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 6937,
+        "end_char": 7082,
+        "sentence_idx": 48,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1588.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--dc04f7cb-c555-5a20-b44c-1920ac559e0d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "LSASS Memory [T1003.001]",
+      "description": "Explicit ATT&CK ID anchor (T1003.001) cited in source text. | Evidence [7083:7225]: Mimikatz and NirSoft, as well as Remote Desktop Passview to export browser client credentials [ T1003.001 ][ T1555.003 ], have also been used.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1003/001/",
+          "external_id": "T1003.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7083,
+        "end_char": 7225,
+        "sentence_idx": 49,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1003.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--bf36566c-8d63-58c5-a784-118b7d360a71",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Credentials from Web Browsers [T1555.003]",
+      "description": "Explicit ATT&CK ID anchor (T1555.003) cited in source text. | Evidence [7083:7225]: Mimikatz and NirSoft, as well as Remote Desktop Passview to export browser client credentials [ T1003.001 ][ T1555.003 ], have also been used.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1555/003/",
+          "external_id": "T1555.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7083,
+        "end_char": 7225,
+        "sentence_idx": 49,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1555.003) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--9ae76b44-4565-5846-b615-f50c9f73d00d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Process Discovery [T1057]",
+      "description": "Explicit ATT&CK ID anchor (T1057) cited in source text. | Evidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1057/",
+          "external_id": "T1057"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7226,
+        "end_char": 7377,
+        "sentence_idx": 50,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1057) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c77c90ca-dbf1-5c4b-aefe-5c5f7b76c17c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "System Information Discovery [T1082]",
+      "description": "Explicit ATT&CK ID anchor (T1082) cited in source text. | Evidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1082/",
+          "external_id": "T1082"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7226,
+        "end_char": 7377,
+        "sentence_idx": 50,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1082) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--519324b4-0bab-5ca6-896a-b2e1e3805b08",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "File and Directory Discovery [T1083]",
+      "description": "Explicit ATT&CK ID anchor (T1083) cited in source text. | Evidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1083/",
+          "external_id": "T1083"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7226,
+        "end_char": 7377,
+        "sentence_idx": 50,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1083) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1869cd93-32b7-5a0c-9dce-a943ba64dfae",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "File Transfer Protocols [T1071.002]",
+      "description": "Explicit ATT&CK ID anchor (T1071.002) cited in source text. | Evidence [7391:7591]: Phobos actors have been observed using WinSCP and Mega.io for file exfiltration.[ 11 ] They use WinSCP to connect directly from a victim network to an FTP server [ T1071.002 ] they control [ TA0010 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1071/002/",
+          "external_id": "T1071.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7391,
+        "end_char": 7591,
+        "sentence_idx": 52,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1071.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--48b902a3-bed5-5b17-8f43-ef713ea92016",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Exfiltration Over Alternative Protocol [T1048]",
+      "description": "Explicit ATT&CK ID anchor (T1048) cited in source text. | Evidence [7592:7717]: Phobos actors install Mega.io [ T1048 ] and use it to export victim files directly to a cloud storage provider [ T1567.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1048/",
+          "external_id": "T1048"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7592,
+        "end_char": 7717,
+        "sentence_idx": 53,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1048) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c5706bf1-22ef-5d4f-a172-d6571c891959",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Exfiltration to Cloud Storage [T1567.002]",
+      "description": "Explicit ATT&CK ID anchor (T1567.002) cited in source text. | Evidence [7592:7717]: Phobos actors install Mega.io [ T1048 ] and use it to export victim files directly to a cloud storage provider [ T1567.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1567/002/",
+          "external_id": "T1567.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7592,
+        "end_char": 7717,
+        "sentence_idx": 53,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1567.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b1ada7e4-f177-54c7-8b80-5ded837a1769",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Archive Collected Data [T1560]",
+      "description": "Explicit ATT&CK ID anchor (T1560) cited in source text. | Evidence [7718:7809]: Data is typically archived as either a .rar or .zip file [ T1560 ] to be later exfiltrated.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1560/",
+          "external_id": "T1560"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7718,
+        "end_char": 7809,
+        "sentence_idx": 54,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1560) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f7d4b9e8-b1a9-5f23-8633-3c0ba51ef930",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Password Managers [T1555.005]",
+      "description": "Explicit ATT&CK ID anchor (T1555.005) cited in source text. | Evidence [7810:7991]: They target legal documentation, financial records, technical documents (including network architecture), and databases for commonly used password management software [ T1555.005 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1555/005/",
+          "external_id": "T1555.005"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 7810,
+        "end_char": 7991,
+        "sentence_idx": 55,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1555.005) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a3802aa9-cd61-5de2-9d9f-63307fb220da",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Windows Management Instrumentation [T1047]",
+      "description": "Explicit ATT&CK ID anchor (T1047) cited in source text. | Evidence [8224:8320]: This prevents victims from recovering files after encryption has taken place [ T1047 ][ T1490 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1047/",
+          "external_id": "T1047"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 8224,
+        "end_char": 8320,
+        "sentence_idx": 59,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1047) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--59ed86db-350b-5adf-aff7-3a1d783f987b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Data Encrypted for Impact [T1486]",
+      "description": "Explicit ATT&CK ID anchor (T1486) cited in source text. | Evidence [8321:8424]: Phobos.exe contains functionality to encrypt all connected logical drives on the target host [ T1486 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1486/",
+          "external_id": "T1486"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 8321,
+        "end_char": 8424,
+        "sentence_idx": 60,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1486) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a04c97c9-aa45-562e-829d-839abc7e5ac2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Financial Theft [T1657]",
+      "description": "Explicit ATT&CK ID anchor (T1657) cited in source text. | Evidence [8713:8828]: Most extortion [ T1657 ] occurs via email; however, some affiliate groups have used voice calls to contact victims.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1657/",
+          "external_id": "T1657"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 8713,
+        "end_char": 8828,
+        "sentence_idx": 63,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1657) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--db9c1767-b7a7-5124-bf10-8c8f612dfbfe",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Establish Accounts [T1585]",
+      "description": "Explicit ATT&CK ID anchor (T1585) cited in source text. | Evidence [8925:9035]: Phobos actors use various instant messaging applications such as ICQ, Jabber, and QQ to communicate [ T1585 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1585/",
+          "external_id": "T1585"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 8925,
+        "end_char": 9035,
+        "sentence_idx": 65,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1585) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--44336d79-8593-5b5f-8896-180b8ff43258",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Mshta [T1218.005]",
+      "description": "Explicit ATT&CK ID anchor (T1218.005) cited in source text. | Evidence [9737:9790]: mshta C:\\%USERPROFILE%\\Desktop\\info.hta [ T1218.005 ]",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1218/005/",
+          "external_id": "T1218.005"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 9737,
+        "end_char": 9790,
+        "sentence_idx": 81,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1218.005) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--da8da458-332a-5488-a2a7-c27f78b52914",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Embedded Payloads [T1027.009]",
+      "description": "Explicit ATT&CK ID anchor (T1027.009) cited in source text. | Evidence [17072:17183]: Embedded Payloads | T1027.009 | Phobos actors embedded the ransomware as a hidden payload by using Smokeloader.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/009/",
+          "external_id": "T1027.009"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 17072,
+        "end_char": 17183,
+        "sentence_idx": 178,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1027.009) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a33e1d5a-5fc1-5b78-b3bc-e122f8c74766",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Credentials from Password Stores [T1555]",
+      "description": "Explicit ATT&CK ID anchor (T1555) cited in source text. | Evidence [18220:18353]: Credentials from Password Stores | T1555 | Phobos actors may search for common password storage locations to obtain user credentials.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1555/",
+          "external_id": "T1555"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 18220,
+        "end_char": 18353,
+        "sentence_idx": 187,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1555) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--820641e2-007b-552b-b3d6-454b39a1b51d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Access Token Manipulation [T1134]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.88, cos=0.35, conf=0.51 >= 0.35). | Evidence [16800:16946]: Create Process with Token | T1134.002 | Phobos actors used Windows API functions to steal tokens, bypass access controls and create new processes.",
+      "confidence": 51,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1134/",
+          "external_id": "T1134"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 16800,
+        "end_char": 16946,
+        "sentence_idx": 175,
+        "confidence": 0.5096,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.88, cos=0.35, conf=0.51 >= 0.35)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a1bc39f5-ff94-5b08-9860-e0b3d9eb9968",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Disable or Modify System Firewall [T1686]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.82, cos=0.32, conf=0.47 >= 0.35). | Evidence [17548:17732]: Disable or Modify System Firewall | T1562.004 | Phobos ransomware has been observed bypassing organizational network defense protocols through modifying system firewall configurations.",
+      "confidence": 47,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1686/",
+          "external_id": "T1686"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 17548,
+        "end_char": 17732,
+        "sentence_idx": 182,
+        "confidence": 0.4679,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.82, cos=0.32, conf=0.47 >= 0.35)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f886f118-c70c-59c3-8ae9-da625df49904",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Remote Desktop Protocol [T1021.001]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.90, cos=0.26, conf=0.45 >= 0.35). | Evidence [2905:3254]: Phobos actors typically gain initial access to vulnerable networks by leveraging phishing campaigns [ T1598 ] to drop hidden payloads or using internet protocol (IP) scanning tools, such as Angry IP Scanner, to search for vulnerable Remote Desktop Protocol (RD",
+      "confidence": 45,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1021/001/",
+          "external_id": "T1021.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 2905,
+        "end_char": 3254,
+        "sentence_idx": 23,
+        "confidence": 0.4513,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.90, cos=0.26, conf=0.45 >= 0.35)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--274ce4ac-0637-59ac-bc69-63b7b0a7adb1",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Windows Management Instrumentation Event Subscription [T1546.003]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.76, cos=0.30, conf=0.44 >= 0.35). | Evidence [15440:15608]: Windows Management Instrumentation | T1047 | Phobos actors used Windows Management Instrumentation command-line utility (WMIC) to prevent victims from recovering files.",
+      "confidence": 44,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1546/003/",
+          "external_id": "T1546.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 15440,
+        "end_char": 15608,
+        "sentence_idx": 164,
+        "confidence": 0.4399,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.76, cos=0.30, conf=0.44 >= 0.35)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--f6a0f000-608c-53a5-b3b7-d1d2af0142e1",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Search Open Technical Databases [T1596]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.30, conf=0.38 >= 0.35). | Evidence [14282:14459]: Search Open Websites/Domains | T1593 | Phobos actors perform open source research to find information about victims that can be used during targeting to create a victim profile.",
+      "confidence": 38,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1596/",
+          "external_id": "T1596"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 14282,
+        "end_char": 14459,
+        "sentence_idx": 153,
+        "confidence": 0.3785,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.30, conf=0.38 >= 0.35)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6a43292a-98be-564e-b421-5ab250e47a38",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Remote Access Hardware [T1219.003]",
+      "description": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.26, conf=0.38 >= 0.35). | Evidence [19676:19812]: Remote Access Software | T1219 | Phobos threat actors used remote access tools to establish a remote connection within victim\u2019s network.",
+      "confidence": 38,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1219/003/",
+          "external_id": "T1219.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA24-060A_phobos_ransomware",
+        "start_char": 19676,
+        "end_char": 19812,
+        "sentence_idx": 202,
+        "confidence": 0.3756,
+        "match_method": "hybrid_bm25_tfidf",
+        "justification": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.26, conf=0.38 >= 0.35)."
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7bfd7309-fa05-5e3c-bc94-65aca861d7f7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7b9caecb-afac-51d9-976f-252055988a0c",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--646c28da-4534-5900-b279-dcc2f8090bbb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d6acf29c-8ccc-500d-95c8-31846bb2b06d",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8b3dae3f-8465-576a-816f-09dbf1b0c88f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--874fedb2-a7d3-551c-9db9-d607b12ea598",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d168fdbb-dbef-5b2c-8c22-9b470e1c250f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--604eff7e-6d9e-5727-9367-a19730c87457",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c0486eed-d47e-56cb-8d53-e8d85a48aa86",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2df8f52c-b141-5f09-bae6-0701d0d917cf",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b0db48b0-5c61-52c4-89e1-b09d27511a5d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f1065db3-0f34-52c1-b420-c7e253865fa2",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a07e8126-41ca-5bcc-a99f-958dbe4d3899",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--085ccbc9-090a-584c-8f34-b856a3b6d1a2",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b2f3bba6-2038-55a0-a68c-dfa75feca7d7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8e39af99-77e9-5655-ab0f-ef125a299691",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eeba0846-ed60-581a-b0df-cd739b6b4279",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--550ab384-1e3b-5a00-82e0-cf090884aece",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9ad089a2-2556-550b-8055-59defecf77e2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0ba04dcd-0d80-5221-a461-9406674496ad",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d0eb5f0f-b38b-55f7-a831-da0f5583cf26",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b769336e-6559-56bf-9695-e08995b1664b",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--500ae77d-4ed9-58f0-94a7-70b7b5ef2b72",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7eb379bb-2611-529a-95c9-f5d22689aa06",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--434be708-ce28-529f-9d56-60ccbbff2087",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--debba7de-41a1-5980-83b3-5637b93307ba",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--81fb0bd4-ce9e-560f-a56c-d5cab34e27c8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ec557bf5-32fd-5afb-9a9c-344517dd57f6",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--27509613-ce3a-5343-9ad0-21d218e45889",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6b403cf2-297c-5738-afc1-c4ecf7207cc2",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fe076edd-e182-5cf1-9e7f-89e92eb0d5bd",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--238e3f66-0ac7-5733-9f79-0f953bf74687",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c8188aed-70f1-54c8-901a-13cadceb31a0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--803afe0c-e14a-5962-b163-3059671fd6f7",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c114a5f2-989f-5c5d-87e3-b0001ed51749",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b896eb4b-85fe-5451-83b5-53e63181fd66",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0cc27fa5-6b9f-511e-a3e8-ab74b8348e04",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9962a9a6-fe92-5db4-ac9d-d1e32c0c2432",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--567e47ad-5557-577d-9236-8522797856cc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--12bf4381-4542-5bf0-8eed-ae828afa7837",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f5142bf3-d9c9-5cdd-8043-4a08152c8a0f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fcdaddcc-1600-530b-b41d-3f34698bd524",
+      "target_ref": "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--1874e361-4b4e-5619-a39d-f4cf3735ccf2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T11:06:55.028323Z",
+      "modified": "2027-01-01T11:06:55.028323Z",
+      "name": "Explainable Hybrid CTI Report: AA24-060A_phobos_ransomware",
+      "description": "Preliminary Proof-of-Concept STIX 2.1 bundle generated from C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\advisories\\AA24-060A_phobos_ransomware.txt.",
+      "report_types": [
+        "threat-report"
+      ],
+      "published": "2027-01-01T11:06:55.028323Z",
+      "object_refs": [
+        "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+        "indicator--7b9caecb-afac-51d9-976f-252055988a0c",
+        "indicator--d6acf29c-8ccc-500d-95c8-31846bb2b06d",
+        "indicator--874fedb2-a7d3-551c-9db9-d607b12ea598",
+        "indicator--604eff7e-6d9e-5727-9367-a19730c87457",
+        "indicator--2df8f52c-b141-5f09-bae6-0701d0d917cf",
+        "indicator--f1065db3-0f34-52c1-b420-c7e253865fa2",
+        "indicator--085ccbc9-090a-584c-8f34-b856a3b6d1a2",
+        "indicator--8e39af99-77e9-5655-ab0f-ef125a299691",
+        "indicator--550ab384-1e3b-5a00-82e0-cf090884aece",
+        "indicator--0ba04dcd-0d80-5221-a461-9406674496ad",
+        "indicator--b769336e-6559-56bf-9695-e08995b1664b",
+        "indicator--7eb379bb-2611-529a-95c9-f5d22689aa06",
+        "indicator--debba7de-41a1-5980-83b3-5637b93307ba",
+        "indicator--ec557bf5-32fd-5afb-9a9c-344517dd57f6",
+        "indicator--6b403cf2-297c-5738-afc1-c4ecf7207cc2",
+        "indicator--238e3f66-0ac7-5733-9f79-0f953bf74687",
+        "indicator--803afe0c-e14a-5962-b163-3059671fd6f7",
+        "indicator--b896eb4b-85fe-5451-83b5-53e63181fd66",
+        "indicator--9962a9a6-fe92-5db4-ac9d-d1e32c0c2432",
+        "indicator--12bf4381-4542-5bf0-8eed-ae828afa7837",
+        "indicator--fcdaddcc-1600-530b-b41d-3f34698bd524",
+        "attack-pattern--d9cec713-8267-5736-b9dc-6b4f022a0ca2",
+        "attack-pattern--14d838ef-7213-59cf-8d96-1729ddfbca52",
+        "attack-pattern--049be262-26ca-5d18-b4c5-fe4b0d9fb700",
+        "attack-pattern--08143964-9ea4-5f10-b44d-b7765bbf9948",
+        "attack-pattern--b20e01aa-2d66-5e11-98e0-9cc1db79ce50",
+        "attack-pattern--20acefca-0d6b-5ba3-b0b6-4106228ec64d",
+        "attack-pattern--8ac87ec4-98c1-5342-9e6f-ff587ac56fca",
+        "attack-pattern--1e07a735-dbac-513a-aa38-25d99be92629",
+        "attack-pattern--1c8e1607-6a58-5497-89b4-a279d49dbeff",
+        "attack-pattern--114c4dee-cdb4-55e5-94f9-7bf4bd105636",
+        "attack-pattern--42e4d4b5-84e0-53c8-8cd0-f6f4ab06c05d",
+        "attack-pattern--1d919d23-f4fc-56f5-abad-cf652b992e73",
+        "attack-pattern--f5d1034d-32a8-5f4d-977b-9d5cf33ab727",
+        "attack-pattern--1a3b37df-5ab9-5dc5-8aa0-e3078365385b",
+        "attack-pattern--81fcf18e-eef6-5585-8932-f663f68fcad3",
+        "attack-pattern--c608a40c-7ebe-5cc1-9305-7334492cfc99",
+        "attack-pattern--20814928-9105-5e59-bb1f-fad24e566fce",
+        "attack-pattern--36a8f5a8-dbdb-5ef0-aa53-679a5b927d84",
+        "attack-pattern--b1507898-6ca6-57de-9de0-d740b7083047",
+        "attack-pattern--1da4d538-43b3-56a2-ac97-a3c38b7d6917",
+        "attack-pattern--f0a8de11-a213-5d42-8c1c-17b01059aa41",
+        "attack-pattern--315d146d-08b0-59b9-ad10-6a20283c8de6",
+        "attack-pattern--8969ac32-0979-597c-b0ba-f2b236517243",
+        "attack-pattern--44573851-8daf-578b-8cd4-b5577abc4d9e",
+        "attack-pattern--dc04f7cb-c555-5a20-b44c-1920ac559e0d",
+        "attack-pattern--bf36566c-8d63-58c5-a784-118b7d360a71",
+        "attack-pattern--9ae76b44-4565-5846-b615-f50c9f73d00d",
+        "attack-pattern--c77c90ca-dbf1-5c4b-aefe-5c5f7b76c17c",
+        "attack-pattern--519324b4-0bab-5ca6-896a-b2e1e3805b08",
+        "attack-pattern--1869cd93-32b7-5a0c-9dce-a943ba64dfae",
+        "attack-pattern--48b902a3-bed5-5b17-8f43-ef713ea92016",
+        "attack-pattern--c5706bf1-22ef-5d4f-a172-d6571c891959",
+        "attack-pattern--b1ada7e4-f177-54c7-8b80-5ded837a1769",
+        "attack-pattern--f7d4b9e8-b1a9-5f23-8633-3c0ba51ef930",
+        "attack-pattern--a3802aa9-cd61-5de2-9d9f-63307fb220da",
+        "attack-pattern--59ed86db-350b-5adf-aff7-3a1d783f987b",
+        "attack-pattern--a04c97c9-aa45-562e-829d-839abc7e5ac2",
+        "attack-pattern--db9c1767-b7a7-5124-bf10-8c8f612dfbfe",
+        "attack-pattern--44336d79-8593-5b5f-8896-180b8ff43258",
+        "attack-pattern--da8da458-332a-5488-a2a7-c27f78b52914",
+        "attack-pattern--a33e1d5a-5fc1-5b78-b3bc-e122f8c74766",
+        "attack-pattern--820641e2-007b-552b-b3d6-454b39a1b51d",
+        "attack-pattern--a1bc39f5-ff94-5b08-9860-e0b3d9eb9968",
+        "attack-pattern--f886f118-c70c-59c3-8ae9-da625df49904",
+        "attack-pattern--274ce4ac-0637-59ac-bc69-63b7b0a7adb1",
+        "attack-pattern--f6a0f000-608c-53a5-b3b7-d1d2af0142e1",
+        "attack-pattern--6a43292a-98be-564e-b421-5ab250e47a38",
+        "relationship--7bfd7309-fa05-5e3c-bc94-65aca861d7f7",
+        "relationship--646c28da-4534-5900-b279-dcc2f8090bbb",
+        "relationship--8b3dae3f-8465-576a-816f-09dbf1b0c88f",
+        "relationship--d168fdbb-dbef-5b2c-8c22-9b470e1c250f",
+        "relationship--c0486eed-d47e-56cb-8d53-e8d85a48aa86",
+        "relationship--b0db48b0-5c61-52c4-89e1-b09d27511a5d",
+        "relationship--a07e8126-41ca-5bcc-a99f-958dbe4d3899",
+        "relationship--b2f3bba6-2038-55a0-a68c-dfa75feca7d7",
+        "relationship--eeba0846-ed60-581a-b0df-cd739b6b4279",
+        "relationship--9ad089a2-2556-550b-8055-59defecf77e2",
+        "relationship--d0eb5f0f-b38b-55f7-a831-da0f5583cf26",
+        "relationship--500ae77d-4ed9-58f0-94a7-70b7b5ef2b72",
+        "relationship--434be708-ce28-529f-9d56-60ccbbff2087",
+        "relationship--81fb0bd4-ce9e-560f-a56c-d5cab34e27c8",
+        "relationship--27509613-ce3a-5343-9ad0-21d218e45889",
+        "relationship--fe076edd-e182-5cf1-9e7f-89e92eb0d5bd",
+        "relationship--c8188aed-70f1-54c8-901a-13cadceb31a0",
+        "relationship--c114a5f2-989f-5c5d-87e3-b0001ed51749",
+        "relationship--0cc27fa5-6b9f-511e-a3e8-ab74b8348e04",
+        "relationship--567e47ad-5557-577d-9236-8522797856cc",
+        "relationship--f5142bf3-d9c9-5cdd-8043-4a08152c8a0f"
+      ]
+    }
+  ]
+}

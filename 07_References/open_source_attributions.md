@@ -23,7 +23,11 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | `networkx` | NetworkX Developers (`networkx/networkx`) | BSD-3-Clause | Directed STIX 2.1 relationship graph modeling |
 | `pyvis` | WestHealth (`WestHealth/pyvis`) | BSD-3-Clause | Offline interactive HTML threat graph visualization (`cdn_resources="in_line"`) |
 | `plotly` | Plotly Technologies (`plotly/plotly.py`) | MIT | Interactive tactic coverage & RO3 benchmark charts in Streamlit |
-| `matplotlib` | Matplotlib Development Team | PSF-based (BSD-compatible) | Static `benchmark_comparison.png` publication figure export |
+| `matplotlib` | Matplotlib Development Team | PSF-based (BSD-compatible) | Static `benchmark_comparison.png`, `ablation_and_pr_curve.png` & `stress_test_chart.png` export |
+| `sentence-transformers` | UKP Lab / Hugging Face (`UKPLab/sentence-transformers`) | Apache-2.0 | Stage 2B Mode C-Semantic CPU verifier (`all-MiniLM-L6-v2`) |
+| `torch` (CPU wheel) | PyTorch Team (`pytorch/pytorch`) | BSD-3-Clause | Lean CPU-only inference backend for `sentence-transformers` |
+| `scipy` | SciPy Developers (`scipy/scipy`) | BSD-3-Clause | Paired Wilcoxon signed-rank & statistical ablation testing |
+| `PyYAML` | Kirill Simonov / YAML Maintainers (`yaml/pyyaml`) | MIT | Validation & serialization of exported Sigma YAML detection rules |
 | `pytest` | pytest-dev | MIT | Automated unit & integration test verification |
 
 ## 2. Public Datasets & Knowledge Bases
@@ -31,6 +35,7 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | :--- | :--- | :--- | :--- |
 | MITRE ATT&CK Enterprise STIX Data | The MITRE Corporation | https://github.com/mitre-attack/attack-stix-data | Apache-2.0 (Public open knowledge base) |
 | CIRCL MISP Warninglists | CIRCL (Computer Incident Response Center Luxembourg) | https://github.com/MISP/misp-warninglists | CC0-1.0 / BSD-3-Clause |
+| LOLRMM Catalog (`magicsword-io/LOLRMM`) | Magic Sword / LOLRMM Contributors | https://lolrmm.io/api/rmm_tools.json | Apache-2.0 (Dual-use RMM recall recovery catalog) |
 | CISA Cybersecurity Advisory `AA26-293A` (#StopRansomware: SafePay) | U.S. Cybersecurity and Infrastructure Security Agency (CISA) | https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a | Public Domain (U.S. Government work) |
 | CISA Cybersecurity Advisory `AA26-097A` (Iranian-Affiliated Cyber Actors / PLCs) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a | Public Domain (U.S. Government work) |
 | CISA Cybersecurity Advisory `AA25-203A` (#StopRansomware: Interlock) | CISA | https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a | Public Domain (U.S. Government work) |

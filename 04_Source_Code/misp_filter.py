@@ -1,20 +1,19 @@
-"""Stage 1B: Benign-IoC Verification Filter (`pymispwarninglists`).
+"""Stage 1B: Benign-IoC Verification Filter (`pymispwarninglists` + LOLRMM recovery).
 
-Reuses CIRCL's `pymispwarninglists.WarningLists` to flag RFC1918 private IPs,
-public DNS resolvers, known false-positive hashes, and popular benign domains,
-plus an explicit transparent allowlist for official advisory self-references
-(`cisa.gov`, `stopransomware.gov`, `mitre.org`, `nvd.nist.gov`, etc.).
-
-Crucial SOC nuance discovered on real CISA advisories (`AA26-293A`, `AA26-097A`):
-threat actors routinely route C2 traffic through VPN/VPS/cloud/CDN providers.
-Warninglists describing **shared hosting / VPN / cloud / CDN IP ranges** are
-therefore treated as *soft contextual annotations* (`verdict="retained_flagged_shared_infra"`,
-retained with lower confidence + audit rationale) rather than hard exclusions,
-preventing silent recall collapse on real-world threat actor infrastructure.
+Reuses:
+- CIRCL's `pymispwarninglists.WarningLists` for RFC1918/RFC5735 CIDRs, public DNS
+  resolvers, empty/false-positive hashes, and popular benign domains (Tranco/CrUX/Alexa).
+- `magicsword-io/LOLRMM` catalog (`kb/rmm_tools.json`, offline fallback
+  `fixtures/lolrmm_fallback.json`) to recover legitimate dual-use RMM domains
+  (e.g., `level.io`, `anydesk.com`, `screenconnect.com`) ONLY when their source
+  sentence contains explicit adversarial/payload context cues — recovering recall
+  without reintroducing benign vendor-blog or reference-portal noise.
 """
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
@@ -23,9 +22,13 @@ from pymispwarninglists import WarningLists
 
 from ioc_extractor import ExtractedIoC
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_LOLRMM_PATH = _REPO_ROOT / "05_Data_or_Sample_Input" / "kb" / "rmm_tools.json"
+FALLBACK_LOLRMM_PATH = _REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures" / "lolrmm_fallback.json"
+
 _TLD_EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
 
-# Transparent advisory self-reference allowlist (explicitly tagged in audit logs)
+# Transparent advisory self-reference allowlist (never overridden by LOLRMM)
 ADVISORY_REFERENCE_DOMAINS = {
     "cisa.gov",
     "stopransomware.gov",
@@ -46,7 +49,7 @@ ADVISORY_REFERENCE_DOMAINS = {
     "oasis-open.org",
 }
 
-# Soft/contextual shared-infrastructure IP warninglists (retain + annotate, do NOT drop)
+# Soft/contextual shared-infrastructure IP warninglists (retain + annotate by default)
 _SOFT_SHARED_INFRA_KEYWORDS = (
     "vpn-ipv4",
     "vpn providers",
@@ -71,35 +74,128 @@ _SOFT_SHARED_INFRA_KEYWORDS = (
     "stackpath",
 )
 
+# Popular Top-1M domain lists eligible for LOLRMM dual-use context recovery
+_TOP1M_LIST_KEYWORDS = (
+    "tranco",
+    "crux",
+    "alexa",
+    "cisco umbrella",
+    "majestic",
+    "builtwith",
+)
+
+# Adversarial context cues required to recover a LOLRMM dual-use domain
+_ADVERSARIAL_RMM_CUES = (
+    "trojanized",
+    "malicious",
+    "payload",
+    "ransomware",
+    "exfiltration",
+    "exfiltrat",
+    "c2",
+    "c&c",
+    "command and control",
+    "abused",
+    "abuse",
+    "compromised",
+    "persistence",
+    "backdoor",
+    "dropper",
+    "loader",
+    "implant",
+    "threat actor",
+    "adversar",
+    "exploit",
+    "lateral movement",
+    "unauthorized",
+    "hijack",
+)
+
+# Never treat vendor/research blog URLs as LOLRMM payloads
+_BLOG_PATH_CUES = ("/blog", "/blogs/", "/news/", "/advisories/", "/research/", "/articles/")
+
 
 def _is_soft_shared_infra_list(list_name: str, ioc_type: str) -> bool:
-    """Return True if an IP warninglist denotes shared VPS/VPN/CDN/cloud space."""
     if ioc_type != "ipv4":
         return False
     low = list_name.lower()
     return any(kw in low for kw in _SOFT_SHARED_INFRA_KEYWORDS)
 
 
-class BenignIoCFilter:
-    """Filters extracted IoCs against CIRCL MISP Warninglists + advisory allowlist."""
+def _is_top1m_list(list_name: str) -> bool:
+    low = list_name.lower()
+    return any(kw in low for kw in _TOP1M_LIST_KEYWORDS)
 
-    def __init__(self) -> None:
-        # `slow_search=True` enables CIDR/subnet & regex/substring warninglist checks
-        # (needed for RFC1918 10.0.0.0/8, 192.168.0.0/16, RFC5735, etc.).
+
+def _has_adversarial_context(sentence: str) -> bool:
+    low = sentence.lower()
+    return any(cue in low for cue in _ADVERSARIAL_RMM_CUES)
+
+
+def load_lolrmm_domains(lolrmm_path: Optional[str | Path] = None) -> Tuple[Dict[str, str], Path]:
+    """Load `{normalized_domain: tool_name}` from LOLRMM JSON (with offline fallback)."""
+    candidates: List[Path] = []
+    if lolrmm_path is not None:
+        candidates.append(Path(lolrmm_path))
+    candidates.extend([DEFAULT_LOLRMM_PATH, FALLBACK_LOLRMM_PATH])
+
+    chosen: Optional[Path] = next((p for p in candidates if p.exists()), None)
+    if chosen is None:
+        return {}, FALLBACK_LOLRMM_PATH
+
+    try:
+        entries = json.loads(chosen.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return {}, chosen
+
+    domain_map: Dict[str, str] = {}
+    for entry in entries if isinstance(entries, list) else []:
+        tool_name = str(entry.get("Name", "")).strip()
+        if not tool_name:
+            continue
+        raw_domains: List[str] = []
+        website = str((entry.get("Details") or {}).get("Website", "") or "").strip()
+        if website:
+            parsed = urlparse(website if "://" in website else f"https://{website}")
+            if parsed.hostname:
+                raw_domains.append(parsed.hostname)
+        for net_item in ((entry.get("Artifacts") or {}).get("Network") or []):
+            for dom in (net_item.get("Domains") or []):
+                if isinstance(dom, str) and dom.strip():
+                    raw_domains.append(dom.strip().lstrip("*.").rstrip("/"))
+
+        for d in raw_domains:
+            d_low = d.lower().strip(".")
+            if not d_low or "." not in d_low or " " in d_low:
+                continue
+            # Ignore generic infra/CDN hosts sometimes listed in RMM entries
+            ext = _TLD_EXTRACT(d_low)
+            top = (ext.top_domain_under_public_suffix or "").lower()
+            if top in {"github.com", "microsoft.com", "google.com", "amazonaws.com", "cloudfront.net", "zoho.com"}:
+                if d_low != "assist.zoho.com":
+                    continue
+            domain_map.setdefault(d_low, tool_name)
+            if top and top != d_low and top not in {"zoho.com", "github.com", "microsoft.com", "google.com"}:
+                domain_map.setdefault(top, tool_name)
+
+    return domain_map, chosen
+
+
+class BenignIoCFilter:
+    """Filters extracted IoCs against CIRCL MISP Warninglists + LOLRMM recovery + advisory allowlist."""
+
+    def __init__(self, lolrmm_path: Optional[str | Path] = None) -> None:
         self._fast = WarningLists(slow_search=False)
         self._slow = WarningLists(slow_search=True)
+        self.lolrmm_domains, self.lolrmm_path = load_lolrmm_domains(lolrmm_path)
 
     def _lookup_all_warninglists(self, candidate: str) -> List[Tuple[str, str]]:
-        """Return list of `(list_name, description)` hits for `candidate`."""
         if not candidate:
             return []
         val = candidate.strip().lower()
         hits = self._fast.search(val) or []
         if not hits:
             hits = self._slow.search(val) or []
-        else:
-            # Also check CIDR lists via slow_search if candidate is IP-like
-            pass
         out: List[Tuple[str, str]] = []
         seen = set()
         for wl in hits:
@@ -118,6 +214,13 @@ class BenignIoCFilter:
             if h == ref or h.endswith(f".{ref}"):
                 return True
         return False
+
+    def _match_lolrmm(self, candidates: List[str]) -> Optional[str]:
+        for cand in candidates:
+            low = cand.lower().strip(".")
+            if low in self.lolrmm_domains:
+                return self.lolrmm_domains[low]
+        return None
 
     def _extract_host_candidates(self, ioc: ExtractedIoC) -> List[str]:
         candidates: List[str] = [ioc.value]
@@ -140,15 +243,9 @@ class BenignIoCFilter:
         self,
         iocs: List[ExtractedIoC],
         soft_flag_shared_infra: bool = True,
+        enable_lolrmm_recovery: bool = True,
     ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-        """Split extracted IoCs into `(verified_iocs, excluded_iocs)` with audit reasons.
-
-        Args:
-            iocs: Candidate IoCs extracted in Stage 1A.
-            soft_flag_shared_infra: When True (default), shared VPN/cloud/CDN IP
-                warninglists are retained with `verdict="retained_flagged_shared_infra"`
-                (`confidence=0.85`). When False, they are hard-excluded.
-        """
+        """Split extracted IoCs into `(verified_iocs, excluded_iocs)` with audit reasons."""
         verified: List[Dict[str, Any]] = []
         excluded: List[Dict[str, Any]] = []
 
@@ -175,7 +272,7 @@ class BenignIoCFilter:
                     excluded.append(base)
                     continue
 
-                # 2. CIRCL MISP Warninglists lookup (hard benign vs. soft shared-infra annotation)
+                # 2. CIRCL MISP Warninglists lookup
                 all_hits: List[Tuple[str, str]] = []
                 for cand in candidates:
                     hits = self._lookup_all_warninglists(cand)
@@ -186,7 +283,34 @@ class BenignIoCFilter:
                 if all_hits:
                     hard_hits = [h for h in all_hits if not _is_soft_shared_infra_list(h[0], ioc.ioc_type)]
                     if hard_hits or not soft_flag_shared_infra:
-                        wl_name, wl_desc = hard_hits[0] if hard_hits else all_hits[0]
+                        effective = hard_hits if hard_hits else all_hits
+                        wl_name, wl_desc = effective[0]
+
+                        # 2b. Dual-use LOLRMM recall recovery (Top-1M domains/non-blog URLs ONLY)
+                        is_blog_url = ioc.ioc_type == "url" and any(bp in ioc.value.lower() for bp in _BLOG_PATH_CUES)
+                        only_top1m = all(_is_top1m_list(h[0]) for h in effective)
+                        if (
+                            enable_lolrmm_recovery
+                            and ioc.ioc_type in {"domain", "url"}
+                            and not is_blog_url
+                            and only_top1m
+                        ):
+                            rmm_tool = self._match_lolrmm(candidates)
+                            if rmm_tool and _has_adversarial_context(ioc.source_sentence):
+                                base.update(
+                                    {
+                                        "verdict": "retained_flagged_dual_use_rmm",
+                                        "confidence": 0.80,
+                                        "warninglist_name": f"LOLRMM_dual_use_recovery ({rmm_tool})",
+                                        "reason": (
+                                            f"Recovered from '{wl_name}': domain matches LOLRMM tool "
+                                            f"'{rmm_tool}' with adversarial/payload context in source sentence."
+                                        ),
+                                    }
+                                )
+                                verified.append(base)
+                                continue
+
                         base.update(
                             {
                                 "verdict": "excluded_benign",
@@ -197,7 +321,8 @@ class BenignIoCFilter:
                         )
                         excluded.append(base)
                         continue
-                    # Only soft shared-infrastructure lists matched: retain + annotate
+
+                    # Only soft shared-infrastructure IP lists matched: retain + annotate
                     wl_name, wl_desc = all_hits[0]
                     base.update(
                         {
