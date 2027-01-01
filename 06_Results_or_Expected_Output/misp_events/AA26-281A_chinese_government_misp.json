@@ -1,7 +1,7 @@
 {
   "Event": {
     "uuid": "61e56860-2b2f-55e9-8efa-b7e5dad8e269",
-    "info": "CTI-Verify v3.0 \u2014 AA26-281A_chinese_government (Filtered 30 benign IoCs)",
+    "info": "CTI-Verify v4.0 \u2014 AA26-281A_chinese_government (Filtered 21 benign IoCs)",
     "date": "2027-01-01",
     "threat_level_id": "2",
     "analysis": "2",
@@ -297,6 +297,33 @@
         "disable_correlation": false
       },
       {
+        "uuid": "cd917402-62a6-5359-9a75-7132ec46b75d",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "154-119-131-252-103-58-216-162-36.m.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[34916:34965]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "8eac52f1-a919-51c3-afac-4021b36d4695",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "m.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[34950:34965]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "a2547b60-03c3-513d-9a86-dd3bf43293ec",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[34952:34965]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
         "uuid": "99ffe8aa-35be-5e2d-b7db-19d1c5a1e2eb",
         "category": "Network activity",
         "type": "domain",
@@ -339,6 +366,24 @@
         "value": "hus3.ptps.tk",
         "to_ids": true,
         "comment": "verdict=retained; conf=1.00; span=[35042:35056]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "174243ff-f744-5e69-b58d-6577e90c128a",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "2-12-44-140-78-81-211-109-241.h.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[35081:35126]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "bdc2e105-7b28-50e5-bc68-85a10fef39a9",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "h.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[35111:35126]; note=DDNS_recall_protection",
         "disable_correlation": false
       },
       {
@@ -648,12 +693,30 @@
         "disable_correlation": false
       },
       {
+        "uuid": "d4290db4-d132-5c4c-8e6d-d923fa4f48b6",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "54-2-32-236-208-2-40-107-38.h.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[36686:36729]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
         "uuid": "98c429df-f6e0-563e-a642-78dc24adccfe",
         "category": "Network activity",
         "type": "domain",
         "value": "60928.hus1.ptps.tk",
         "to_ids": true,
         "comment": "verdict=retained; conf=1.00; span=[36755:36775]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "2a9f38af-b23f-5de3-8eba-f534936efea3",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "66-37-178-96-110-2-40-107-38.h.secshow.net",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[36800:36844]; note=DDNS_recall_protection",
         "disable_correlation": false
       },
       {
@@ -7106,7 +7169,7 @@
         "name": "tlp:clear"
       },
       {
-        "name": "source:cti-verify-v3"
+        "name": "source:cti-verify-v4"
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Vulnerability Scanning - T1595.002\""

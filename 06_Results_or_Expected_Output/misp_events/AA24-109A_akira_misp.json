@@ -1,7 +1,7 @@
 {
   "Event": {
     "uuid": "a2e83434-4e12-51cc-a4a2-0bf45b033c3b",
-    "info": "CTI-Verify v3.0 \u2014 AA24-109A_akira (Filtered 15 benign IoCs)",
+    "info": "CTI-Verify v4.0 \u2014 AA24-109A_akira (Filtered 18 benign IoCs)",
     "date": "2027-01-01",
     "threat_level_id": "2",
     "analysis": "2",
@@ -549,33 +549,6 @@
         "disable_correlation": false
       },
       {
-        "uuid": "78a4c19d-30e9-5613-a2c7-5e1d2e703500",
-        "category": "Network activity",
-        "type": "url",
-        "value": "https://news.sophos.com/en-us/2025/04/16/the-sophos-annual-threat-report-cybercrime-on-main-street-2025/",
-        "to_ids": true,
-        "comment": "verdict=retained_flagged_dual_use_rmm; conf=0.80; span=[52535:52639]; note=LOLRMM_dual_use_recovery (Sophos-Remote Management System)",
-        "disable_correlation": false
-      },
-      {
-        "uuid": "b874e66e-8cfb-5053-80ab-d7deb2246a25",
-        "category": "Network activity",
-        "type": "url",
-        "value": "https://news.sophos.com/en-us/2023/12/21/akira-again-the-ransomware-that-keeps-on-taking",
-        "to_ids": true,
-        "comment": "verdict=retained_flagged_dual_use_rmm; conf=0.80; span=[53245:53333]; note=LOLRMM_dual_use_recovery (Sophos-Remote Management System)",
-        "disable_correlation": false
-      },
-      {
-        "uuid": "910a9727-713c-5a65-9093-7f6fcb7194e6",
-        "category": "Network activity",
-        "type": "url",
-        "value": "https://news.sophos.com/en-us/2023/05/09/akira-ransomware-is-bringin-88-back/",
-        "to_ids": true,
-        "comment": "verdict=retained_flagged_dual_use_rmm; conf=0.80; span=[54277:54354]; note=LOLRMM_dual_use_recovery (Sophos-Remote Management System)",
-        "disable_correlation": false
-      },
-      {
         "uuid": "3c9324ff-316a-5fe2-9ef1-0fa66222a57a",
         "category": "Network activity",
         "type": "url",
@@ -590,7 +563,7 @@
         "name": "tlp:clear"
       },
       {
-        "name": "source:cti-verify-v3"
+        "name": "source:cti-verify-v4"
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Exploit Public-Facing Application - T1190\""

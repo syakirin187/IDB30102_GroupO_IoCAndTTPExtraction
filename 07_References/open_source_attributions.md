@@ -24,10 +24,18 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | `pyvis` | WestHealth (`WestHealth/pyvis`) | BSD-3-Clause | Offline interactive HTML threat graph visualization (`cdn_resources="in_line"`) |
 | `plotly` | Plotly Technologies (`plotly/plotly.py`) | MIT | Interactive tactic coverage & RO3 benchmark charts in Streamlit |
 | `matplotlib` | Matplotlib Development Team | PSF-based (BSD-compatible) | Static `benchmark_comparison.png`, `ablation_and_pr_curve.png` & `stress_test_chart.png` export |
-| `sentence-transformers` | UKP Lab / Hugging Face (`UKPLab/sentence-transformers`) | Apache-2.0 | Stage 2B Mode C-Semantic CPU verifier (`all-MiniLM-L6-v2`) |
+| `sentence-transformers` | UKP Lab / Hugging Face (`UKPLab/sentence-transformers`) | Apache-2.0 | Stage 2B Mode C-Semantic (`all-MiniLM-L6-v2`) & Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) |
 | `torch` (CPU wheel) | PyTorch Team (`pytorch/pytorch`) | BSD-3-Clause | Lean CPU-only inference backend for `sentence-transformers` |
 | `scipy` | SciPy Developers (`scipy/scipy`) | BSD-3-Clause | Paired Wilcoxon signed-rank & statistical ablation testing |
 | `PyYAML` | Kirill Simonov / YAML Maintainers (`yaml/pyyaml`) | MIT | Validation & serialization of exported Sigma YAML detection rules |
+| `yara-x` | VirusTotal (`VirusTotal/yara-x`) | BSD-3-Clause | Mandatory YARA-X compiler gate validating exported `.yar` rules |
+| `pysigma` | SigmaHQ (`SigmaHQ/pySigma`) | LGPL-2.1 | Sigma rule schema parsing & processing pipeline compiler |
+| `pysigma-backend-splunk` | SigmaHQ (`SigmaHQ/pySigma-backend-splunk`) | LGPL-2.1 | Compiling Sigma rules into executable Splunk SPL queries |
+| `pysigma-backend-elasticsearch` | SigmaHQ (`SigmaHQ/pySigma-backend-elasticsearch`) | LGPL-2.1 | Compiling Sigma rules into executable Elasticsearch Lucene queries |
+| `fastapi` | Sebastián Ramírez (`fastapi/fastapi`) | MIT | REST microservice exposing `/api/v1/health`, `/analyze`, `/analyze/file` |
+| `uvicorn` | Kludex / Encode (`encode/uvicorn`) | BSD-3-Clause | ASGI server powering `cti-verify serve` |
+| `python-multipart` | Kludex (`Kludex/python-multipart`) | Apache-2.0 | Multipart PDF/TXT/HTML uploads in FastAPI microservice |
+| `httpx` | Encode (`encode/httpx`) | BSD-3-Clause | Async/sync HTTP client required by FastAPI `TestClient` |
 | `pytest` | pytest-dev | MIT | Automated unit & integration test verification |
 
 ## 2. Public Datasets & Knowledge Bases

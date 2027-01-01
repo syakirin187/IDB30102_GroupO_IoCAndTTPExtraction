@@ -1,7 +1,7 @@
 {
   "Event": {
     "uuid": "dcdfb715-ba7c-598a-b044-80574fb68e17",
-    "info": "CTI-Verify v3.0 \u2014 AA25-071A_medusa (Filtered 10 benign IoCs)",
+    "info": "CTI-Verify v4.0 \u2014 AA25-071A_medusa (Filtered 8 benign IoCs)",
     "date": "2027-01-01",
     "threat_level_id": "2",
     "analysis": "2",
@@ -45,15 +45,6 @@
         "disable_correlation": false
       },
       {
-        "uuid": "3977cc6c-7ff8-5cb2-bb8d-3cb9fc5c3702",
-        "category": "Network activity",
-        "type": "domain",
-        "value": "system.io",
-        "to_ids": true,
-        "comment": "verdict=retained; conf=1.00; span=[10518:10527]",
-        "disable_correlation": false
-      },
-      {
         "uuid": "b28c74f6-deac-5b1c-819b-65e7ea47f8bc",
         "category": "Network activity",
         "type": "ip-dst",
@@ -78,6 +69,15 @@
         "value": "167.88.166.173",
         "to_ids": false,
         "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21424:21440]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "63ffc82d-bed2-58ee-9ca1-86ca8c127459",
+        "category": "Network activity",
+        "type": "url",
+        "value": "https://3324.requestcatcher.com/hihi",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[21472:21510]; note=DDNS_recall_protection",
         "disable_correlation": false
       },
       {
@@ -304,6 +304,15 @@
         "to_ids": true,
         "comment": "verdict=retained; conf=1.00; span=[23867:23907]",
         "disable_correlation": false
+      },
+      {
+        "uuid": "751cfc6e-8a7c-528a-8590-6bb0f2bb1fac",
+        "category": "Network activity",
+        "type": "url",
+        "value": "http://45.61.150.94:8000/storm.exe",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[45248:45284]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
       }
     ],
     "Tag": [
@@ -311,7 +320,7 @@
         "name": "tlp:clear"
       },
       {
-        "name": "source:cti-verify-v3"
+        "name": "source:cti-verify-v4"
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""
@@ -465,6 +474,9 @@
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Create Account - T1136\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Non-Application Layer Protocol - T1095\""
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Web Service - T1567\""

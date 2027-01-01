@@ -1,12 +1,12 @@
 {
-  "name": "CTI-Verify \u2014 AA26-293A_safepay",
+  "name": "CTI-Verify v4.0 \u2014 AA26-293A_safepay",
   "versions": {
     "attack": "16",
     "navigator": "4.5",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-293A_safepay by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=31, Flagged for review=212.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-293A_safepay by CTI-Verify v4.0. Verified=33, Review=186.",
   "filters": {
     "platforms": [
       "Windows",
@@ -307,11 +307,29 @@
       "showSubtechniques": false
     },
     {
+      "techniqueID": "T1020",
+      "tactic": "exfiltration",
+      "score": 46,
+      "color": "#2dd4bf",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.91, cos=0.27, conf=0.46 >= 0.35).\nEvidence [21541:21854]: Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or an...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
       "techniqueID": "T1216",
       "tactic": "stealth",
       "score": 45,
       "color": "#99f6e4",
       "comment": "Stage 2A/2B TFIDF match (BM25=0.66, cos=0.36, conf=0.45 >= 0.35).\nEvidence [19835:20035]: System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1029",
+      "tactic": "exfiltration",
+      "score": 40,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.75, cos=0.25, conf=0.40 >= 0.35).\nEvidence [21541:21854]: Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or an...",
       "enabled": true,
       "showSubtechniques": false
     },
@@ -368,7 +386,7 @@
     },
     {
       "name": "tool",
-      "value": "CTI-Verify v3.0"
+      "value": "CTI-Verify v4.0"
     }
   ],
   "showTacticRowBackground": true,

@@ -1,10 +1,10 @@
 rule CTI_Verify_AA24_109A_akira
 {
     meta:
-        description = "Verified indicators extracted from AA24-109A_akira by CTI-Verify v3.0"
-        author = "CTI-Verify v3.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_109A_akira by CTI-Verify v4.0"
+        author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
-        source_advisory = "AA24-109A_akira"
+        source_advisory = "AA24_109A_akira"
         mitre_attack = "T1003, T1003.001, T1003.002, T1003.003, T1016, T1018, T1021, T1021.001, T1021.004, T1027, T1027.015, T1036, T1046, T1047, T1048, T1057, T1059, T1059.001, T1059.003, T1059.005, T1068, T1069, T1069.001, T1069.002, T1078"
         status = "preliminary_proof_of_concept"
     strings:
@@ -60,10 +60,7 @@ rule CTI_Verify_AA24_109A_akira
         $sha256_50 = "e1321a4b2b104f31aceaf4b19c5559e40ba35b73a754d3ae13d8e90c53146c0f" ascii wide nocase
         $sha256_51 = "74f497088b49b745e6377b32ed5d9dfaef3c84c7c0bb50fabf30363ad2e0bfb1" ascii wide nocase
         $sha256_52 = "3d2b58ef6df743ce58669d7387ff94740ceb0122c4fc1c4ffd81af00e72e60a4" ascii wide nocase
-        $url_53 = "https://news.sophos.com/en-us/2025/04/16/the-sophos-annual-threat-report-cybercrime-on-main-street-2025/" ascii wide nocase
-        $url_54 = "https://news.sophos.com/en-us/2023/12/21/akira-again-the-ransomware-that-keeps-on-taking" ascii wide nocase
-        $url_55 = "https://news.sophos.com/en-us/2023/05/09/akira-ransomware-is-bringin-88-back/" ascii wide nocase
-        $url_56 = "https://www.netscantools.com/nstpromain.html" ascii wide nocase
+        $url_53 = "https://www.netscantools.com/nstpromain.html" ascii wide nocase
     condition:
         any of them
 }

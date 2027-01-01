@@ -1,10 +1,10 @@
 rule CTI_Verify_AA24_249A_russian_military
 {
     meta:
-        description = "Verified indicators extracted from AA24-249A_russian_military by CTI-Verify v3.0"
-        author = "CTI-Verify v3.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_249A_russian_military by CTI-Verify v4.0"
+        author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
-        source_advisory = "AA24-249A_russian_military"
+        source_advisory = "AA24_249A_russian_military"
         mitre_attack = "T1003, T1003.001, T1003.002, T1046, T1059.001, T1071, T1071.001, T1071.004, T1078.001, T1090.003, T1095, T1105, T1110.003, T1114, T1125, T1190, T1195, T1195.002, T1195.003, T1213.001, T1216.002, T1218.004, T1485, T1505, T1505.003"
         status = "preliminary_proof_of_concept"
     strings:

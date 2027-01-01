@@ -1,12 +1,12 @@
 {
-  "name": "CTI-Verify \u2014 AA25-203A_interlock",
+  "name": "CTI-Verify v4.0 \u2014 AA25-203A_interlock",
   "versions": {
     "attack": "16",
     "navigator": "4.5",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-203A_interlock by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=33, Flagged for review=226.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-203A_interlock by CTI-Verify v4.0. Verified=35, Review=217.",
   "filters": {
     "platforms": [
       "Windows",
@@ -379,6 +379,15 @@
       "showSubtechniques": false
     },
     {
+      "techniqueID": "T1567",
+      "tactic": "exfiltration",
+      "score": 43,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.35, conf=0.43 >= 0.35).\nEvidence [24181:24367]: Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
       "techniqueID": "T1619",
       "tactic": "discovery",
       "score": 43,
@@ -402,6 +411,15 @@
       "score": 38,
       "color": "#99f6e4",
       "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.26, conf=0.38 >= 0.35).\nEvidence [20334:20479]: System Binary Proxy Execution: Rundll32 | T1218.011 | Interlock actors use rundll32.exe to proxy execution of a malicious DLL binary tmp41.wasd .",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555",
+      "tactic": "credential-access",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.36, cos=0.37, conf=0.37 >= 0.35).\nEvidence [20890:21096]: Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
       "enabled": true,
       "showSubtechniques": false
     },
@@ -458,7 +476,7 @@
     },
     {
       "name": "tool",
-      "value": "CTI-Verify v3.0"
+      "value": "CTI-Verify v4.0"
     }
   ],
   "showTacticRowBackground": true,

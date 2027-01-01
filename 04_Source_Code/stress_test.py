@@ -140,8 +140,8 @@ def run_stress_test(
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
-    txt_files = sorted(in_path.glob("*.txt"))[:sample_count]
-    if not txt_files:
+    txt_files_all = sorted(in_path.glob("*.txt"))
+    if not txt_files_all:
         raise FileNotFoundError(f"No advisory .txt files found in {in_path}")
 
     decoys = DECOY_POOL[: max(1, min(noise_per_advisory, len(DECOY_POOL)))]
@@ -153,13 +153,24 @@ def run_stress_test(
     benign_filter = BenignIoCFilter()
     mapper = AttackMapper(kb_path=kb_path, verifier="tfidf")
 
-    per_doc: List[Dict[str, Any]] = []
-    for txt_path in txt_files:
-        clean_doc = load_advisory(txt_path)
-        noisy_doc = load_raw_text(clean_doc.raw_text + noise_block, doc_id=f"{clean_doc.doc_id}_noisy")
+    # Prefer IoC-bearing advisories so TP preservation isn't distorted by 0-IoC reports
+    selected_docs: List[Tuple[Path, Any, List[Dict[str, Any]]]] = []
+    fallback_docs: List[Tuple[Path, Any, List[Dict[str, Any]]]] = []
+    for txt_path in txt_files_all:
+        if len(selected_docs) >= sample_count:
+            break
+        c_doc = load_advisory(txt_path)
+        c_ver, _ = benign_filter.filter_iocs(extract_iocs(c_doc))
+        if c_ver:
+            selected_docs.append((txt_path, c_doc, c_ver))
+        else:
+            fallback_docs.append((txt_path, c_doc, c_ver))
+    while len(selected_docs) < sample_count and fallback_docs:
+        selected_docs.append(fallback_docs.pop(0))
 
-        # Clean baseline IoCs to measure TP preservation
-        clean_verified, _ = benign_filter.filter_iocs(extract_iocs(clean_doc))
+    per_doc: List[Dict[str, Any]] = []
+    for txt_path, clean_doc, clean_verified in selected_docs:
+        noisy_doc = load_raw_text(clean_doc.raw_text + noise_block, doc_id=f"{clean_doc.doc_id}_noisy")
         clean_keys = {(i["ioc_type"], i["value"].lower()) for i in clean_verified}
 
         # --- B1 Regex-Only on noisy doc ---
@@ -167,7 +178,7 @@ def run_stress_test(
         b1_keys = {(i["ioc_type"], i["value"].lower()) for i in b1_res["iocs"]}
         b1_leaked = len(b1_keys & decoy_keys)
         b1_fp_rate = (b1_leaked / len(decoys)) * 100.0
-        b1_tp_pres = (len(b1_keys & clean_keys) / max(1, len(clean_keys))) * 100.0
+        b1_tp_pres = round((len(b1_keys & clean_keys) / len(clean_keys)) * 100.0, 2) if clean_keys else None
 
         # --- CTI-Verify on noisy doc ---
         noisy_raw = extract_iocs(noisy_doc)
@@ -175,7 +186,7 @@ def run_stress_test(
         hyb_keys = {(i["ioc_type"], i["value"].lower()) for i in hyb_ver}
         hyb_leaked = len(hyb_keys & decoy_keys)
         hyb_fp_rate = (hyb_leaked / len(decoys)) * 100.0
-        hyb_tp_pres = (len(hyb_keys & clean_keys) / max(1, len(clean_keys))) * 100.0
+        hyb_tp_pres = round((len(hyb_keys & clean_keys) / len(clean_keys)) * 100.0, 2) if clean_keys else None
 
         # Inject malformed STIX 2.1 objects into Stage 4 compliance gate
         clean_ttps, _ = mapper.map_document(clean_doc)
@@ -187,27 +198,26 @@ def run_stress_test(
         )
         mixed_objs = base_stix.bundle_dict["objects"] + MALFORMED_STIX_DECOYS
         q_res = validate_and_quarantine_bundle(mixed_objs)
-        rej_rate = (
-            min(100.0, (len(q_res.quarantined_objects) / len(MALFORMED_STIX_DECOYS)) * 100.0)
-        )
+        rej_rate = min(100.0, (len(q_res.quarantined_objects) / len(MALFORMED_STIX_DECOYS)) * 100.0)
         final_stix_err_rate = 0.0 if q_res.schema_error_count == 0 else 100.0
 
         per_doc.append(
             {
                 "advisory": clean_doc.doc_id,
+                "baseline_ioc_count": len(clean_keys),
                 "decoys_injected": len(decoys),
                 "malformed_stix_injected": len(MALFORMED_STIX_DECOYS),
                 "B1_Regex_Only": {
                     "decoys_leaked": b1_leaked,
                     "fp_injection_rate_pct": round(b1_fp_rate, 2),
-                    "tp_preservation_pct": round(b1_tp_pres, 2),
+                    "tp_preservation_pct": b1_tp_pres,
                     "schema_rejection_rate_pct": 0.0,
                     "final_stix_error_rate_pct": b1_res["schema_error_rate_pct"],
                 },
                 "CTI_Verify": {
                     "decoys_leaked": hyb_leaked,
                     "fp_injection_rate_pct": round(hyb_fp_rate, 2),
-                    "tp_preservation_pct": round(hyb_tp_pres, 2),
+                    "tp_preservation_pct": hyb_tp_pres,
                     "quarantined_stix_objects": len(q_res.quarantined_objects),
                     "schema_rejection_rate_pct": round(rej_rate, 2),
                     "final_stix_errors": q_res.schema_error_count,
@@ -217,7 +227,8 @@ def run_stress_test(
         )
 
     def _avg(sys_key: str, field: str) -> float:
-        return round(sum(d[sys_key][field] for d in per_doc) / len(per_doc), 2)
+        vals = [d[sys_key][field] for d in per_doc if d[sys_key][field] is not None]
+        return round(sum(vals) / len(vals), 2) if vals else 0.0
 
     summary: Dict[str, Any] = {
         "status": "preliminary_proof_of_concept",
