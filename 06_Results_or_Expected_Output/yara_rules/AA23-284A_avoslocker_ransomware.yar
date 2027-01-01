@@ -5,7 +5,7 @@ rule CTI_Verify_AA23_284A_avoslocker_ransomware
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA23_284A_avoslocker_ransomware"
-        mitre_attack = "T1021.001, T1047, T1059.001, T1059.003, T1133, T1505.003, T1555, T1563.002, T1572, T1685.001, T1685.005"
+        mitre_attack = "T1003.005, T1047, T1059.001, T1059.003, T1133, T1505.003, T1552.001, T1555, T1555.004, T1572"
         status = "preliminary_proof_of_concept"
     strings:
         $md5_1 = "829f2233a1cd77e9ec7de98596cd8165" ascii wide nocase

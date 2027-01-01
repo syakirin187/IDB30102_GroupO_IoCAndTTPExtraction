@@ -5,7 +5,7 @@ rule CTI_Verify_AA26_293A_safepay
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_293A_safepay"
-        mitre_attack = "T1020, T1021, T1021.001, T1021.002, T1021.006, T1027.002, T1029, T1048, T1059, T1059.001, T1059.003, T1070.004, T1098, T1110, T1133, T1134.001, T1136, T1190, T1216, T1218, T1486, T1490, T1548, T1548.002, T1550.002"
+        mitre_attack = "T1003.001, T1003.004, T1011, T1021, T1021.001, T1021.002, T1021.006, T1027, T1027.002, T1041, T1048, T1059, T1059.001, T1059.003, T1070.004, T1098, T1110, T1133, T1134.001, T1136, T1190, T1218, T1219.002, T1486, T1490"
         status = "preliminary_proof_of_concept"
     strings:
         $ipv4_1 = "104.26.2.223" ascii wide nocase

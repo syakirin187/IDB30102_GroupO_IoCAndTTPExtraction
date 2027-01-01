@@ -5,7 +5,7 @@ rule CTI_Verify_AA24_241A_iran_based
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_241A_iran_based"
-        mitre_attack = "T1012, T1053, T1053.005, T1056, T1059.001, T1078.002, T1078.003, T1098, T1133, T1136.001, T1190, T1219, T1482, T1505, T1505.003, T1572, T1596, T1657, T1689"
+        mitre_attack = "T1012, T1053, T1056, T1059.001, T1078.002, T1078.003, T1098, T1133, T1136.001, T1190, T1219, T1482, T1505, T1505.003, T1572, T1596, T1657, T1685"
         status = "preliminary_proof_of_concept"
     strings:
         $ipv4_1 = "138.68.90.19" ascii wide nocase

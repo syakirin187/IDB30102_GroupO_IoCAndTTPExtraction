@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-207A_north_korea by CTI-Verify v4.0. Verified=44, Review=183.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-207A_north_korea by CTI-Verify v4.0. Verified=27, Review=200.",
   "filters": {
     "platforms": [
       "Windows",
@@ -235,220 +235,49 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1560.002",
-      "tactic": "collection",
-      "score": 60,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.43, conf=0.60 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1593",
-      "tactic": "reconnaissance",
-      "score": 57,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.39, conf=0.57 >= 0.35).\nEvidence [53480:53641]: Search Open Technical Databases | T1596 | The actors search freely available technical databases for information about victims that can be used during targeting.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1090.002",
-      "tactic": "command-and-control",
-      "score": 57,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.38, conf=0.57 >= 0.35).\nEvidence [54057:54283]: Proxy | T1090 | The actors use a connection proxy to direct network traffic between systems or act as intermediary for network communications to a command and control server to avoid direct connections to their infrastru...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1041",
-      "tactic": "exfiltration",
-      "score": 56,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.37, conf=0.56 >= 0.35).\nEvidence [53886:54056]: Exfiltration Over Alternative Protocol | T1048 | The actors steal data by exfiltrating it over a different protocol than that of the existing command and control channel.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1560.001",
-      "tactic": "collection",
-      "score": 55,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.36, conf=0.55 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1560.003",
-      "tactic": "collection",
-      "score": 54,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.93, cos=0.37, conf=0.54 >= 0.35).\nEvidence [54284:54397]: Archive Collected Data | T1560 | The actors compress and/or encrypt data that is collected prior to exfiltration.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1599.001",
-      "tactic": "defense-impairment",
-      "score": 51,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.97, cos=0.31, conf=0.51 >= 0.35).\nEvidence [15173:15408]: Tunneling enables the actors to perform C2 operations despite network configurations that would typically pose a challenge, such as the use of Network Address Translation (NAT) or traffic funneled through a web proxy [ T...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1505.003",
-      "tactic": "persistence",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.45, conf=0.49 >= 0.35).\nEvidence [45923:46030]: Web shell malware is deployed by adversaries on a victim\u2019s web server to execute arbitrary system commands.",
+      "techniqueID": "T1003.003",
+      "tactic": "credential-access",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.86, conf=0.88 >= 0.82).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
       "enabled": true,
       "showSubtechniques": true
     },
     {
       "techniqueID": "T1021.001",
       "tactic": "lateral-movement",
-      "score": 47,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.55, cos=0.43, conf=0.47 >= 0.35).\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.75, cos=0.90, conf=0.88 >= 0.82).\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1048.003",
-      "tactic": "exfiltration",
-      "score": 46,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.90, cos=0.27, conf=0.46 >= 0.35).\nEvidence [53886:54056]: Exfiltration Over Alternative Protocol | T1048 | The actors steal data by exfiltrating it over a different protocol than that of the existing command and control channel.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1095",
+      "techniqueID": "T1071.004",
       "tactic": "command-and-control",
-      "score": 46,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.72, cos=0.35, conf=0.46 >= 0.35).\nEvidence [56760:56945]: Application Layer Protocol | T1071 | The actors establish command and control capabilities over commonly used application layer protocols such as HTTP(S), OPC, telnet, DNP3, and Modbus.",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.64, cos=0.87, conf=0.83 >= 0.82).\nEvidence [14979:15172]: They also use tunneling tools such as 3Proxy, PLINK, and Stunnel as well as custom proxy tunneling tools to tunnel traffic over a variety of protocols from inside a network back to a C2 server.",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": true
     },
     {
-      "techniqueID": "T1563",
-      "tactic": "lateral-movement",
-      "score": 46,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.78, cos=0.32, conf=0.46 >= 0.35).\nEvidence [56079:56219]: Remote Services | T1021 | The actors use valid accounts to log into a service that accepts remote connections, such as telnet, SSH, and VNC.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1003.003",
+      "techniqueID": "T1003.006",
       "tactic": "credential-access",
-      "score": 45,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.81, cos=0.30, conf=0.45 >= 0.35).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.61, cos=0.82, conf=0.83 >= 0.82).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1563.002",
-      "tactic": "lateral-movement",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.68, cos=0.30, conf=0.42 >= 0.35).\nEvidence [14664:14748]: The actors have also used Remote Desktop Protocol (RDP) to move laterally [ T1021 ].",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1567.002",
-      "tactic": "exfiltration",
-      "score": 38,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.30, conf=0.38 >= 0.35).\nEvidence [16020:16143]: The actors typically exfiltrate data to web services such as cloud storage or servers not associated with their primary C2.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1568.003",
+      "techniqueID": "T1090.002",
       "tactic": "command-and-control",
-      "score": 38,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.33, conf=0.38 >= 0.35).\nEvidence [11954:12043]: - pvhost.exe -N -R [IP Address]:[Port] -P [Port] -l [username] -pw [password] <Remote_IP>",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.46, cos=0.89, conf=0.82 >= 0.82).\nEvidence [14979:15172]: They also use tunneling tools such as 3Proxy, PLINK, and Stunnel as well as custom proxy tunneling tools to tunnel traffic over a variety of protocols from inside a network back to a C2 server.",
       "enabled": true,
       "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1087.003",
-      "tactic": "discovery",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.63, cos=0.26, conf=0.37 >= 0.35).\nEvidence [56571:56732]: Account Discovery | T1087 | The actors attempt to get a listing of valid accounts, usernames, or email addresses on a system or within a compromised environment.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1115",
-      "tactic": "collection",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.39, cos=0.36, conf=0.37 >= 0.35).\nEvidence [14526:14663]: The group logs active window changes, clipboard data, and keystrokes and saves the collected logging information to the %Temp% directory.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1548",
-      "tactic": "privilege-escalation",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.38, cos=0.36, conf=0.37 >= 0.35).\nEvidence [7638:7686]: - CVE-2022-21882 \u2013 Win32k Elevation of Privilege",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1053.005",
-      "tactic": "execution",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1053.005",
-      "tactic": "persistence",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1053.005",
-      "tactic": "privilege-escalation",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.40, cos=0.35, conf=0.36 >= 0.35).\nEvidence [8704:8737]: - Andariel Scheduled Task Malware",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1071.001",
-      "tactic": "command-and-control",
-      "score": 35,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.26, conf=0.35 >= 0.35).\nEvidence [56760:56945]: Application Layer Protocol | T1071 | The actors establish command and control capabilities over commonly used application layer protocols such as HTTP(S), OPC, telnet, DNP3, and Modbus.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1047",
-      "tactic": "execution",
-      "score": 35,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.26, conf=0.35 >= 0.35).\nEvidence [11545:11705]: They use Windows command line, PowerShell, Windows Management Instrumentation command line (WMIC), and Linux bash, for system, network, and account enumeration.",
-      "enabled": true,
-      "showSubtechniques": false
     }
   ],
   "gradient": {

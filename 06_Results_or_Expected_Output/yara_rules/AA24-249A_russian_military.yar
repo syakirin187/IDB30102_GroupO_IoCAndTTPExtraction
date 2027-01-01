@@ -5,7 +5,7 @@ rule CTI_Verify_AA24_249A_russian_military
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_249A_russian_military"
-        mitre_attack = "T1003, T1003.001, T1003.002, T1046, T1059.001, T1071, T1071.001, T1071.004, T1078.001, T1090.003, T1095, T1105, T1110.003, T1114, T1125, T1190, T1195, T1195.002, T1195.003, T1213.001, T1216.002, T1218.004, T1485, T1505, T1505.003"
+        mitre_attack = "T1003, T1003.001, T1003.002, T1046, T1059.001, T1071.001, T1071.004, T1078.001, T1090, T1090.001, T1090.002, T1090.003, T1095, T1105, T1110.003, T1114, T1125, T1190, T1213.001, T1485, T1505.003, T1550.002, T1552.001, T1560, T1560.001"
         status = "preliminary_proof_of_concept"
     strings:
         $ipv4_1 = "179.43.175.38" ascii wide nocase

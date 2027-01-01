@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-353A_alphv_blackcat by CTI-Verify v4.0. Verified=5, Review=103.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-353A_alphv_blackcat by CTI-Verify v4.0. Verified=6, Review=112.",
   "filters": {
     "platforms": [
       "Windows",
@@ -80,6 +80,15 @@
       "comment": "Explicit ATT&CK ID anchor (T1555) cited in source text.\nEvidence [4417:4571]: The actors also obtain passwords from the domain controller, local network, and deleted backup servers to move laterally throughout the network [ T1555 ].",
       "enabled": true,
       "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1110.002",
+      "tactic": "credential-access",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.46, cos=0.89, conf=0.83 >= 0.82).\nEvidence [9434:9589]: Obtain Credentials from Passwords Stores | T1555 | ALPHV Blackcat affiliates obtain passwords from local networks, deleted servers, and domain controllers.",
+      "enabled": true,
+      "showSubtechniques": true
     }
   ],
   "gradient": {

@@ -1,12 +1,12 @@
 {
   "status": "preliminary_proof_of_concept",
   "advisory_count": 17,
-  "total_unique_ttps": 233,
+  "total_unique_ttps": 214,
   "total_unique_cves": 86,
   "total_unique_iocs": 1531,
   "shared_cve_count": 8,
   "shared_ioc_count": 0,
-  "shared_ttp_count": 116,
+  "shared_ttp_count": 103,
   "shared_cves": [
     {
       "cve": "CVE-2020-1472",
@@ -76,29 +76,10 @@
   "shared_iocs": [],
   "top_shared_ttps": [
     {
-      "attack_id": "T1021.001",
-      "name": "Remote Desktop Protocol",
-      "count": 11,
-      "coverage_pct": 64.7,
-      "advisories": [
-        "AA23-284A_avoslocker_ransomware",
-        "AA23-325A_lockbit_3",
-        "AA24-060A_phobos_ransomware",
-        "AA24-109A_akira",
-        "AA24-131A_blackbasta",
-        "AA24-207A_north_korea",
-        "AA25-071A_medusa",
-        "AA25-203A_interlock",
-        "AA26-097A_plc",
-        "AA26-222A_gunra_ransomware",
-        "AA26-293A_safepay"
-      ]
-    },
-    {
       "attack_id": "T1059.001",
       "name": "PowerShell",
-      "count": 9,
-      "coverage_pct": 52.9,
+      "count": 10,
+      "coverage_pct": 58.8,
       "advisories": [
         "AA23-284A_avoslocker_ransomware",
         "AA24-109A_akira",
@@ -107,6 +88,7 @@
         "AA24-249A_russian_military",
         "AA25-071A_medusa",
         "AA25-203A_interlock",
+        "AA26-222A_gunra_ransomware",
         "AA26-281A_chinese_government",
         "AA26-293A_safepay"
       ]
@@ -128,31 +110,14 @@
       ]
     },
     {
-      "attack_id": "T1560",
-      "name": "Archive Collected Data",
-      "count": 8,
-      "coverage_pct": 47.1,
+      "attack_id": "T1021.001",
+      "name": "Remote Desktop Protocol",
+      "count": 7,
+      "coverage_pct": 41.2,
       "advisories": [
-        "AA24-060A_phobos_ransomware",
         "AA24-109A_akira",
+        "AA24-131A_blackbasta",
         "AA24-207A_north_korea",
-        "AA24-249A_russian_military",
-        "AA26-204A_russian_state",
-        "AA26-222A_gunra_ransomware",
-        "AA26-281A_chinese_government",
-        "AA26-293A_safepay"
-      ]
-    },
-    {
-      "attack_id": "T1567.002",
-      "name": "Exfiltration to Cloud Storage",
-      "count": 8,
-      "coverage_pct": 47.1,
-      "advisories": [
-        "AA24-060A_phobos_ransomware",
-        "AA24-109A_akira",
-        "AA24-207A_north_korea",
-        "AA24-249A_russian_military",
         "AA25-071A_medusa",
         "AA25-203A_interlock",
         "AA26-222A_gunra_ransomware",
@@ -205,32 +170,18 @@
       ]
     },
     {
-      "attack_id": "T1567",
-      "name": "Exfiltration Over Web Service",
+      "attack_id": "T1560",
+      "name": "Archive Collected Data",
       "count": 7,
       "coverage_pct": 41.2,
       "advisories": [
-        "AA24-109A_akira",
-        "AA24-207A_north_korea",
-        "AA24-249A_russian_military",
-        "AA25-071A_medusa",
-        "AA25-203A_interlock",
-        "AA26-222A_gunra_ransomware",
-        "AA26-293A_safepay"
-      ]
-    },
-    {
-      "attack_id": "T1047",
-      "name": "Windows Management Instrumentation",
-      "count": 6,
-      "coverage_pct": 35.3,
-      "advisories": [
-        "AA23-284A_avoslocker_ransomware",
         "AA24-060A_phobos_ransomware",
         "AA24-109A_akira",
         "AA24-207A_north_korea",
-        "AA25-071A_medusa",
-        "AA26-222A_gunra_ransomware"
+        "AA24-249A_russian_military",
+        "AA26-204A_russian_state",
+        "AA26-222A_gunra_ransomware",
+        "AA26-293A_safepay"
       ]
     },
     {
@@ -290,17 +241,17 @@
       ]
     },
     {
-      "attack_id": "T1555",
-      "name": "Credentials from Password Stores",
+      "attack_id": "T1560.001",
+      "name": "Archive via Utility",
       "count": 6,
       "coverage_pct": 35.3,
       "advisories": [
-        "AA23-284A_avoslocker_ransomware",
-        "AA23-353A_alphv_blackcat",
         "AA24-060A_phobos_ransomware",
         "AA24-109A_akira",
-        "AA25-203A_interlock",
-        "AA26-222A_gunra_ransomware"
+        "AA24-249A_russian_military",
+        "AA26-222A_gunra_ransomware",
+        "AA26-281A_chinese_government",
+        "AA26-293A_safepay"
       ]
     },
     {
@@ -337,11 +288,11 @@
       "count": 5,
       "coverage_pct": 29.4,
       "advisories": [
-        "AA23-325A_lockbit_3",
         "AA24-060A_phobos_ransomware",
         "AA24-109A_akira",
         "AA24-249A_russian_military",
-        "AA25-071A_medusa"
+        "AA25-071A_medusa",
+        "AA26-293A_safepay"
       ]
     },
     {
@@ -384,16 +335,29 @@
       ]
     },
     {
-      "attack_id": "T1558",
-      "name": "Steal or Forge Kerberos Tickets",
+      "attack_id": "T1555",
+      "name": "Credentials from Password Stores",
       "count": 5,
       "coverage_pct": 29.4,
       "advisories": [
+        "AA23-284A_avoslocker_ransomware",
         "AA23-353A_alphv_blackcat",
+        "AA24-060A_phobos_ransomware",
         "AA24-109A_akira",
+        "AA26-222A_gunra_ransomware"
+      ]
+    },
+    {
+      "attack_id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "count": 5,
+      "coverage_pct": 29.4,
+      "advisories": [
+        "AA24-060A_phobos_ransomware",
+        "AA24-109A_akira",
+        "AA24-249A_russian_military",
         "AA25-071A_medusa",
-        "AA25-203A_interlock",
-        "AA26-293A_safepay"
+        "AA25-203A_interlock"
       ]
     },
     {
@@ -416,32 +380,8 @@
       "advisories": [
         "AA24-109A_akira",
         "AA24-207A_north_korea",
-        "AA25-071A_medusa",
-        "AA26-222A_gunra_ransomware"
-      ]
-    },
-    {
-      "attack_id": "T1020",
-      "name": "Automated Exfiltration",
-      "count": 4,
-      "coverage_pct": 23.5,
-      "advisories": [
-        "AA25-203A_interlock",
         "AA26-222A_gunra_ransomware",
-        "AA26-281A_chinese_government",
-        "AA26-293A_safepay"
-      ]
-    },
-    {
-      "attack_id": "T1021",
-      "name": "Remote Services",
-      "count": 4,
-      "coverage_pct": 23.5,
-      "advisories": [
-        "AA24-109A_akira",
-        "AA24-207A_north_korea",
-        "AA25-203A_interlock",
-        "AA26-293A_safepay"
+        "AA26-281A_chinese_government"
       ]
     },
     {
@@ -453,7 +393,19 @@
         "AA24-109A_akira",
         "AA24-207A_north_korea",
         "AA25-071A_medusa",
-        "AA26-204A_russian_state"
+        "AA26-293A_safepay"
+      ]
+    },
+    {
+      "attack_id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "count": 4,
+      "coverage_pct": 23.5,
+      "advisories": [
+        "AA23-284A_avoslocker_ransomware",
+        "AA24-060A_phobos_ransomware",
+        "AA25-071A_medusa",
+        "AA26-222A_gunra_ransomware"
       ]
     },
     {
@@ -481,52 +433,74 @@
       ]
     },
     {
-      "attack_id": "T1505.003",
-      "name": "Web Shell",
+      "attack_id": "T1550.002",
+      "name": "Pass the Hash",
       "count": 4,
       "coverage_pct": 23.5,
       "advisories": [
-        "AA23-284A_avoslocker_ransomware",
-        "AA24-207A_north_korea",
+        "AA24-109A_akira",
+        "AA24-249A_russian_military",
+        "AA26-222A_gunra_ransomware",
+        "AA26-293A_safepay"
+      ]
+    },
+    {
+      "attack_id": "T1560.002",
+      "name": "Archive via Library",
+      "count": 4,
+      "coverage_pct": 23.5,
+      "advisories": [
+        "AA24-109A_akira",
+        "AA24-249A_russian_military",
+        "AA26-281A_chinese_government",
+        "AA26-293A_safepay"
+      ]
+    },
+    {
+      "attack_id": "T1566",
+      "name": "Phishing",
+      "count": 4,
+      "coverage_pct": 23.5,
+      "advisories": [
+        "AA24-109A_akira",
+        "AA24-131A_blackbasta",
+        "AA25-071A_medusa",
+        "AA26-204A_russian_state"
+      ]
+    },
+    {
+      "attack_id": "T1685",
+      "name": "Disable or Modify Tools",
+      "count": 4,
+      "coverage_pct": 23.5,
+      "advisories": [
         "AA24-241A_iran_based",
-        "AA24-249A_russian_military"
+        "AA25-071A_medusa",
+        "AA26-222A_gunra_ransomware",
+        "AA26-293A_safepay"
       ]
     }
   ],
   "top_advisory_pairs": [
     {
+      "advisory_a": "AA24-060A_phobos_ransomware",
+      "advisory_b": "AA24-109A_akira",
+      "ttp_jaccard": 0.2556,
+      "shared_ttp_count": 23,
+      "shared_cves": []
+    },
+    {
       "advisory_a": "AA24-109A_akira",
       "advisory_b": "AA25-071A_medusa",
-      "ttp_jaccard": 0.2604,
-      "shared_ttp_count": 25,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA26-222A_gunra_ransomware",
-      "advisory_b": "AA26-293A_safepay",
-      "ttp_jaccard": 0.254,
-      "shared_ttp_count": 16,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-109A_akira",
-      "advisory_b": "AA26-222A_gunra_ransomware",
       "ttp_jaccard": 0.2529,
       "shared_ttp_count": 22,
       "shared_cves": []
     },
     {
-      "advisory_a": "AA24-060A_phobos_ransomware",
-      "advisory_b": "AA24-109A_akira",
-      "ttp_jaccard": 0.2472,
-      "shared_ttp_count": 22,
-      "shared_cves": []
-    },
-    {
       "advisory_a": "AA24-109A_akira",
       "advisory_b": "AA26-293A_safepay",
-      "ttp_jaccard": 0.2468,
-      "shared_ttp_count": 19,
+      "ttp_jaccard": 0.25,
+      "shared_ttp_count": 20,
       "shared_cves": [
         "CVE-2020-3259",
         "CVE-2023-20269",
@@ -536,113 +510,127 @@
       ]
     },
     {
-      "advisory_a": "AA24-060A_phobos_ransomware",
-      "advisory_b": "AA25-203A_interlock",
-      "ttp_jaccard": 0.2029,
-      "shared_ttp_count": 14,
+      "advisory_a": "AA26-222A_gunra_ransomware",
+      "advisory_b": "AA26-293A_safepay",
+      "ttp_jaccard": 0.25,
+      "shared_ttp_count": 15,
       "shared_cves": []
     },
     {
       "advisory_a": "AA24-109A_akira",
-      "advisory_b": "AA25-203A_interlock",
-      "ttp_jaccard": 0.1951,
-      "shared_ttp_count": 16,
+      "advisory_b": "AA26-222A_gunra_ransomware",
+      "ttp_jaccard": 0.1978,
+      "shared_ttp_count": 18,
       "shared_cves": []
     },
     {
-      "advisory_a": "AA25-203A_interlock",
-      "advisory_b": "AA26-293A_safepay",
-      "ttp_jaccard": 0.193,
+      "advisory_a": "AA24-207A_north_korea",
+      "advisory_b": "AA26-222A_gunra_ransomware",
+      "ttp_jaccard": 0.1897,
       "shared_ttp_count": 11,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-060A_phobos_ransomware",
-      "advisory_b": "AA26-222A_gunra_ransomware",
-      "ttp_jaccard": 0.1899,
-      "shared_ttp_count": 15,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-207A_north_korea",
-      "advisory_b": "AA26-293A_safepay",
-      "ttp_jaccard": 0.1846,
-      "shared_ttp_count": 12,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-207A_north_korea",
-      "advisory_b": "AA26-222A_gunra_ransomware",
-      "ttp_jaccard": 0.1842,
-      "shared_ttp_count": 14,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-060A_phobos_ransomware",
-      "advisory_b": "AA25-071A_medusa",
-      "ttp_jaccard": 0.1778,
-      "shared_ttp_count": 16,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA25-071A_medusa",
-      "advisory_b": "AA25-203A_interlock",
-      "ttp_jaccard": 0.1772,
-      "shared_ttp_count": 14,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA25-071A_medusa",
-      "advisory_b": "AA26-222A_gunra_ransomware",
-      "ttp_jaccard": 0.1685,
-      "shared_ttp_count": 15,
       "shared_cves": []
     },
     {
       "advisory_a": "AA24-109A_akira",
       "advisory_b": "AA24-249A_russian_military",
-      "ttp_jaccard": 0.1667,
-      "shared_ttp_count": 15,
+      "ttp_jaccard": 0.1889,
+      "shared_ttp_count": 17,
       "shared_cves": []
     },
     {
-      "advisory_a": "AA24-131A_blackbasta",
+      "advisory_a": "AA25-071A_medusa",
       "advisory_b": "AA26-222A_gunra_ransomware",
-      "ttp_jaccard": 0.1636,
-      "shared_ttp_count": 9,
-      "shared_cves": []
-    },
-    {
-      "advisory_a": "AA24-109A_akira",
-      "advisory_b": "AA24-207A_north_korea",
-      "ttp_jaccard": 0.163,
-      "shared_ttp_count": 15,
+      "ttp_jaccard": 0.1831,
+      "shared_ttp_count": 13,
       "shared_cves": []
     },
     {
       "advisory_a": "AA24-060A_phobos_ransomware",
       "advisory_b": "AA26-293A_safepay",
-      "ttp_jaccard": 0.1571,
-      "shared_ttp_count": 11,
+      "ttp_jaccard": 0.1791,
+      "shared_ttp_count": 12,
       "shared_cves": []
     },
     {
-      "advisory_a": "AA25-203A_interlock",
+      "advisory_a": "AA24-207A_north_korea",
+      "advisory_b": "AA26-293A_safepay",
+      "ttp_jaccard": 0.1765,
+      "shared_ttp_count": 9,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-060A_phobos_ransomware",
       "advisory_b": "AA26-222A_gunra_ransomware",
-      "ttp_jaccard": 0.1571,
-      "shared_ttp_count": 11,
+      "ttp_jaccard": 0.1733,
+      "shared_ttp_count": 13,
       "shared_cves": []
     },
     {
       "advisory_a": "AA23-284A_avoslocker_ransomware",
       "advisory_b": "AA24-241A_iran_based",
-      "ttp_jaccard": 0.1538,
+      "ttp_jaccard": 0.1667,
       "shared_ttp_count": 4,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA25-071A_medusa",
+      "advisory_b": "AA25-203A_interlock",
+      "ttp_jaccard": 0.1667,
+      "shared_ttp_count": 10,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-060A_phobos_ransomware",
+      "advisory_b": "AA25-203A_interlock",
+      "ttp_jaccard": 0.1562,
+      "shared_ttp_count": 10,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-241A_iran_based",
+      "advisory_b": "AA26-222A_gunra_ransomware",
+      "ttp_jaccard": 0.1538,
+      "shared_ttp_count": 8,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA25-071A_medusa",
+      "advisory_b": "AA26-293A_safepay",
+      "ttp_jaccard": 0.1538,
+      "shared_ttp_count": 10,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-109A_akira",
+      "advisory_b": "AA25-203A_interlock",
+      "ttp_jaccard": 0.1446,
+      "shared_ttp_count": 12,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-060A_phobos_ransomware",
+      "advisory_b": "AA25-071A_medusa",
+      "ttp_jaccard": 0.1429,
+      "shared_ttp_count": 11,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-249A_russian_military",
+      "advisory_b": "AA26-222A_gunra_ransomware",
+      "ttp_jaccard": 0.1389,
+      "shared_ttp_count": 10,
+      "shared_cves": []
+    },
+    {
+      "advisory_a": "AA24-207A_north_korea",
+      "advisory_b": "AA24-249A_russian_military",
+      "ttp_jaccard": 0.1356,
+      "shared_ttp_count": 8,
       "shared_cves": []
     }
   ],
   "graph_nodes": 50,
-  "graph_edges": 173,
+  "graph_edges": 161,
   "outputs": {
     "summary_json": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\campaign_correlation\\correlation_summary.json",
     "correlation_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\campaign_correlation\\campaign_correlation_graph.html",

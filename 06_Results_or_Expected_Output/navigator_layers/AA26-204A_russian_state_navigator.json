@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-204A_russian_state by CTI-Verify v4.0. Verified=45, Review=214.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-204A_russian_state by CTI-Verify v4.0. Verified=36, Review=186.",
   "filters": {
     "platforms": [
       "Windows",
@@ -411,87 +411,6 @@
       "score": 98,
       "color": "#0f766e",
       "comment": "Explicit ATT&CK ID anchor (T1560) cited in source text.\nEvidence [29263:29346]: For email exfiltration, the script sends it as a GZIP compressed archive [ T1560 ].",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1048.001",
-      "tactic": "exfiltration",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.91, cos=0.31, conf=0.49 >= 0.35).\nEvidence [55514:55710]: Exfiltration Over Alternative Protocol: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol | T1048.002 | Some payloads, especially ones with large amounts of data, were exfiltrated over HTTPS.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1606.001",
-      "tactic": "credential-access",
-      "score": 44,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.85, cos=0.26, conf=0.44 >= 0.35).\nEvidence [53929:54104]: Use Alternate Authentication Material: Web Session Cookie | T1550.004 | Previous campaigns using AiTM leveraged stealing and use of a victim\u2019s session cookies to authenticate.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1596",
-      "tactic": "reconnaissance",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.76, cos=0.29, conf=0.43 >= 0.35).\nEvidence [50775:50929]: Search Open Technical Databases: Scan Databases | T1596.005 | Various public datasets can provide information to support discovery of exploitable targets.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1550",
-      "tactic": "lateral-movement",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.63, cos=0.34, conf=0.43 >= 0.35).\nEvidence [53929:54104]: Use Alternate Authentication Material: Web Session Cookie | T1550.004 | Previous campaigns using AiTM leveraged stealing and use of a victim\u2019s session cookies to authenticate.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1539",
-      "tactic": "credential-access",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.73, cos=0.30, conf=0.43 >= 0.35).\nEvidence [53929:54104]: Use Alternate Authentication Material: Web Session Cookie | T1550.004 | Previous campaigns using AiTM leveraged stealing and use of a victim\u2019s session cookies to authenticate.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1589",
-      "tactic": "reconnaissance",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.71, cos=0.31, conf=0.43 >= 0.35).\nEvidence [50379:50526]: Gather Victim Identity Information: Email Addresses | T1589.002 | The payload attempts to grab the victim\u2019s email address from various data stores.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1584.003",
-      "tactic": "resource-development",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.68, cos=0.31, conf=0.42 >= 0.35).\nEvidence [51323:51442]: Acquire Infrastructure: Virtual Private Server | T1583.003 | This group procured VPS servers from a variety of vendors.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1111",
-      "tactic": "credential-access",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.59, cos=0.27, conf=0.36 >= 0.35).\nEvidence [53058:53256]: Modify Authentication Process: Multi-Factor Authentication | T1556.006 | Creating Application Passcodes to bypass 2FA and stealing a user\u2019s \u201cScratch Keys,\u201d which can be used in place of a 2FA token.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1027",
-      "tactic": "stealth",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.56, cos=0.28, conf=0.36 >= 0.35).\nEvidence [53460:53606]: Obfuscated Files or Information: Command Obfuscation | T1027.010 | Obfuscated JavaScript payload sent to targets to exploit the XSS vulnerability.",
       "enabled": true,
       "showSubtechniques": false
     }

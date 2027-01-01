@@ -1,4 +1,4 @@
-"""Generate TECH_REALITY.md snapshot for CTI-Verify v3.0."""
+"""Generate TECH_REALITY.md snapshot for CTI-Verify v4.1."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def get_installed_versions() -> List[str]:
         for line in (REPO_ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
-    req_norm = {r.replace("-", "_") for r in req_lines} | {"torch"}
+    req_norm = {r.replace("-", "_") for r in req_lines} | {"torch", "transformers"}
     proc = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True, check=False)
     matched: List[str] = []
     for line in proc.stdout.splitlines():
@@ -72,21 +72,22 @@ def main() -> int:
     if not Path(cti_bin).exists():
         cti_bin = shutil.which("cti-verify") or "cti-verify"
 
+    doctor_out = run_cmd([cti_bin, "doctor"])
     pytest_out = run_cmd([sys.executable, "-m", "pytest", "-v", "04_Source_Code/tests/test_pipeline.py"])
-    batch_out = run_cmd([cti_bin, "batch"])
-    eval_out = run_cmd([cti_bin, "eval", "--ablation"])
+    batch_out = run_cmd([cti_bin, "batch", "--verifier", "attack_bert"])
     corr_out = run_cmd([cti_bin, "correlate"])
     stress_out = run_cmd([cti_bin, "stress-test"])
+    eval_out = run_cmd([cti_bin, "eval", "--ablation", "--blind"])
 
     eval_data = json.loads((RESULTS_DIR / "evaluation_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "evaluation_summary.json").exists() else {}
     corr_data = json.loads((RESULTS_DIR / "campaign_correlation" / "correlation_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "campaign_correlation" / "correlation_summary.json").exists() else {}
     stress_data = json.loads((RESULTS_DIR / "stress_test_summary.json").read_text(encoding="utf-8")) if (RESULTS_DIR / "stress_test_summary.json").exists() else {}
 
     lines: List[str] = [
-        "# TECH_REALITY.md — CTI-Verify v3.0 Executed Repository Snapshot",
+        "# TECH_REALITY.md — CTI-Verify v4.1 Executed Repository Snapshot",
         "",
         f"> **Generated:** {now}  ",
-        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v3.0` (Mode C — Offline CPU Default)  ",
+        "> **Project:** `IDB30102_GroupO_ExplainableHybridCTI` / `CTI-Verify v4.1` (Mode C — Offline CPU Default)  ",
         "> **Status Label:** Preliminary Proof-of-Concept / Expected Outputs",
         "",
         "## 1. Environment & Installed Package Versions",
@@ -107,42 +108,77 @@ def main() -> int:
         "```",
         "",
         "## 3. Executed Verification Commands",
-        "### 3.1 Offline Test Suite (`pytest`)",
+        "### 3.1 Environment Doctor (`cti-verify doctor`)",
+        "```text", doctor_out, "```", "",
+        "### 3.2 Offline Test Suite (`pytest`)",
         "```text", pytest_out, "```", "",
-        "### 3.2 Batch Pipeline (`cti-verify batch`)",
+        "### 3.3 Batch Pipeline (`cti-verify batch --verifier attack_bert`)",
         "```text", batch_out, "```", "",
-        "### 3.3 3-Way Semantic Ablation (`cti-verify eval --ablation`)",
-        "```text", eval_out, "```", "",
         "### 3.4 Cross-Campaign Correlation (`cti-verify correlate`)",
         "```text", corr_out, "```", "",
         "### 3.5 Adversarial Noise Stress Test (`cti-verify stress-test`)",
         "```text", stress_out, "```", "",
+        "### 3.6 Dual Benchmark & Executive Scorecard (`cti-verify eval --ablation --blind`)",
+        "```text", eval_out, "```", "",
     ]
 
     if eval_data:
         agg = eval_data["aggregate"]
         lines.extend([
-            "## 4. 3-Way Ablation Metrics & Statistical Tests (`evaluation_summary.json`)",
-            f"- **Paired CISA Advisories:** `{eval_data['advisory_count']}` | **ATT&CK Techniques:** `{eval_data['kb_technique_count']}` | **LOLRMM Domains:** `{eval_data.get('lolrmm_domain_count', 0)}` | **LOLRMM Recovered:** `{eval_data.get('total_lolrmm_recovered', 0)}`",
-            f"- **Effective MiniLM Verifier:** `{eval_data.get('minilm_effective_verifier')}`",
+            "## 4. Standard & Blind-Prose Domain-Model Progression (`evaluation_summary.json`)",
+            f"- **Paired CISA Advisories:** `{eval_data['advisory_count']}` | **ATT&CK Techniques:** `{eval_data['kb_technique_count']}` | **STIX Procedures Indexed:** `{eval_data.get('procedure_count', 0)}` | **Tool Priors:** `{eval_data.get('tool_prior_count', 0)}` | **LOLRMM Recovered:** `{eval_data.get('total_lolrmm_recovered', 0)}`",
+            f"- **Effective Verifiers:** MiniLM=`{eval_data.get('minilm_effective_verifier')}` | ATTACK-BERT=`{eval_data.get('attack_bert_effective_verifier')}` | Rerank=`{eval_data.get('rerank_effective_verifier')}`",
             "",
-            "| System | IoC TP | IoC FP | IoC FN | IoC Precision | IoC Recall | IoC F1 | TTP Precision | TTP Recall | TTP Macro-F1 | STIX Err % | Grounding % | Avg Time (s) |",
-            "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            "### 4.1 Standard CISA Benchmark (With Explicit IDs)",
+            "| System | IoC TP | IoC FP | IoC Precision | IoC F1 | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | STIX Err % | Grounding % | Avg Time (s) |",
+            "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
         ])
-        for key in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM"):
+        for key in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT"):
             if key not in agg:
                 continue
             s = agg[key]
             lines.append(
-                f"| **{key}** | {s['ioc_tp']} | {s['ioc_fp']} | {s['ioc_fn']} | {s['ioc_precision']:.4f} | "
-                f"{s['ioc_recall']:.4f} | {s['ioc_f1']:.4f} | {s['ttp_precision']:.4f} | {s['ttp_recall']:.4f} | "
-                f"{s['ttp_macro_f1']:.4f} | {s['avg_schema_error_rate_pct']:.2f}% | "
+                f"| **{key}** | {s['ioc_tp']} | {s['ioc_fp']} | {s['ioc_precision']:.4f} | {s['ioc_f1']:.4f} | "
+                f"{s['ttp_precision']:.4f} | {s['ttp_recall']:.4f} | {s['ttp_macro_f1']:.4f} | "
+                f"{s.get('parent_ttp_macro_f1', s['ttp_macro_f1']):.4f} | {s['avg_schema_error_rate_pct']:.2f}% | "
                 f"{s['avg_evidence_grounding_rate_pct']:.2f}% | {s['avg_runtime_seconds']:.4f} |"
             )
-        lines.extend(["", "### Paired Wilcoxon Signed-Rank & Bootstrap 95% CI"])
+
+        bagg = eval_data.get("blind_benchmark", {}).get("aggregate", {})
+        if bagg:
+            lines.extend([
+                "",
+                "### 4.2 Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)",
+                "| System | TTP P | TTP R | Strict Macro-F1 | Parent Macro-F1 | Grounding % | Avg Time (s) |",
+                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ])
+            for key in ("B1_Blind_Regex", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind"):
+                if key not in bagg:
+                    continue
+                s = bagg[key]
+                lines.append(
+                    f"| **{key}** | {s['ttp_precision']:.4f} | {s['ttp_recall']:.4f} | {s['ttp_macro_f1']:.4f} | "
+                    f"{s.get('parent_ttp_macro_f1', s['ttp_macro_f1']):.4f} | {s['avg_evidence_grounding_rate_pct']:.2f}% | {s['avg_runtime_seconds']:.4f} |"
+                )
+
+        tax = eval_data.get("ioc_fp_taxonomy", {})
+        if tax:
+            lines.extend([
+                "",
+                "### 4.3 IoC False-Positive Taxonomy Audit",
+                f"- **Strict STIX TP:** `{tax.get('ioc_tp')}` | **Total Strict FPs:** `{tax.get('total_strict_fps')}`",
+                f"- **Unlisted Narrative CVEs:** `{tax.get('unlisted_narrative_cves_count')}` | **Unlisted Narrative Hashes:** `{tax.get('unlisted_narrative_hashes_count')}` | **True Residual Noise FPs:** `{tax.get('true_residual_noise_fps_count')}` (`{tax.get('true_residual_noise_by_type')}`)",
+                f"- **Strict STIX Precision:** `{tax.get('strict_stix_precision'):.4f}` | **Effective Noise-Only Precision (strict TP):** `{tax.get('effective_noise_only_precision_strict_tp'):.4f}` | **Effective Noise-Only Precision (incl. narrative CVEs/hashes):** `{tax.get('effective_noise_only_precision_incl_narrative'):.4f}`",
+            ])
+
+        lines.extend(["", "### 4.4 Paired Wilcoxon Signed-Rank & Bootstrap 95% CI"])
         lines.append("| Comparison | n | Mean Diff | 95% CI Low | 95% CI High | Wilcoxon p | Sig (p<0.05) |")
         lines.append("| :--- | ---: | ---: | ---: | ---: | ---: | :--- |")
-        for k, v in eval_data.get("statistical_tests", {}).items():
+        all_stats = {
+            **eval_data.get("statistical_tests", {}),
+            **eval_data.get("blind_benchmark", {}).get("statistical_tests", {}),
+        }
+        for k, v in all_stats.items():
             lines.append(f"| `{k}` | {v['n']} | {v['mean_diff']:+.4f} | {v['ci95_low']:+.4f} | {v['ci95_high']:+.4f} | {v['p_value']:.6f} | {v['significant_p05']} |")
         lines.append("")
 
@@ -161,7 +197,7 @@ def main() -> int:
             "## 6. Adversarial Noise Robustness Stress Test",
             f"- **Tested:** `{stress_data['advisories_tested']}` advisories × `{stress_data['noise_per_advisory']}` decoys + `{stress_data['malformed_stix_per_advisory']}` malformed STIX objects",
             f"- **B1 Regex-Only:** FP Injection `{b1s['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{b1s['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{b1s['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{b1s['avg_final_stix_error_rate_pct']:.1f}%`",
-            f"- **CTI-Verify v3.0:** FP Injection `{hybs['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{hybs['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{hybs['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{hybs['avg_final_stix_error_rate_pct']:.1f}%`",
+            f"- **CTI-Verify v4.1:** FP Injection `{hybs['avg_fp_injection_rate_pct']:.1f}%` | TP Preservation `{hybs['avg_tp_preservation_pct']:.1f}%` | STIX Rejection `{hybs['avg_schema_rejection_rate_pct']:.1f}%` | Final STIX Err `{hybs['avg_final_stix_error_rate_pct']:.1f}%`",
             "",
         ])
 

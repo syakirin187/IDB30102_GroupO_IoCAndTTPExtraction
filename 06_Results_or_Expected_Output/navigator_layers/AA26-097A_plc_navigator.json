@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-097A_plc by CTI-Verify v4.0. Verified=5, Review=110.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-097A_plc by CTI-Verify v4.0. Verified=3, Review=70.",
   "filters": {
     "platforms": [
       "Windows",
@@ -51,24 +51,6 @@
       "score": 98,
       "color": "#0f766e",
       "comment": "Explicit ATT&CK ID anchor (T1565) cited in source text.\nEvidence [10835:11086]: (Updated, July 22, 2026) After the actors extracted device project files, the FBI and CISA identified the modification and deletion of project file logic, to include Add-On Instructions (AOIs) and data manipulation on HM...",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1021.001",
-      "tactic": "lateral-movement",
-      "score": 41,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.76, cos=0.26, conf=0.41 >= 0.35).\nEvidence [22180:22479]: - Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Re...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1029",
-      "tactic": "exfiltration",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.25, conf=0.37 >= 0.35).\nEvidence [14105:14278]: Exfiltration Over C2 Channel | T1041 | The actors used remote, third-party hosted infrastructure as a C2 channel to transfer device project files out of victim environments.",
       "enabled": true,
       "showSubtechniques": false
     }

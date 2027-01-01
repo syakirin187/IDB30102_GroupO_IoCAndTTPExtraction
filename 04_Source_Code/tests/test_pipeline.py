@@ -22,22 +22,23 @@ from typer.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from api import api_app
-from attack_mapper import AttackMapper
+from attack_mapper import AttackMapper, load_attack_procedure_graph
 from baselines import run_llm_baseline, run_regex_baseline
 from cli import app as cli_app
 from correlator import correlate_bundles
-from evaluate import evaluate_corpus, load_cisa_ground_truth
+from evaluate import audit_ioc_fp_taxonomy, collapse_to_parent, compute_ttp_metrics, evaluate_corpus, load_cisa_ground_truth
 from explainer import render_html_report, verify_grounding
 from exporters import (
     build_stix_graph,
     export_attack_navigator_layer,
     export_case_pack_zip,
+    export_executive_scorecard,
     export_misp_event,
     export_pyvis_graph,
     export_sigma_rule,
     export_yara_rule,
 )
-from ingest import load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
+from ingest import classify_section_roles, load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
 from stix_builder import build_stix_bundle, validate_and_quarantine_bundle
@@ -494,7 +495,8 @@ def test_v4_fastapi_health_and_analyze() -> None:
     h = client.get("/api/v1/health")
     assert h.status_code == 200
     hj = h.json()
-    assert hj["version"] == "4.0.0"
+    assert hj["version"] == "4.1.0"
+    assert "attack_bert" in hj["available_verifiers"]
     assert hj["yara_x_available"] is True
     assert hj["pysigma_available"] is True
 
@@ -538,3 +540,139 @@ def test_v4_doctor_and_stress_test_tp_preservation(tmp_path: Path) -> None:
     assert st["aggregate"]["CTI_Verify"]["avg_tp_preservation_pct"] == 100.0
     assert st["aggregate"]["CTI_Verify"]["avg_schema_rejection_rate_pct"] == 100.0
     assert st["aggregate"]["CTI_Verify"]["avg_final_stix_error_rate_pct"] == 0.0
+
+
+# --- CTI-Verify v4.1 Tests ---
+
+def test_v41_section_role_classifier() -> None:
+    text = (
+        "Summary\n"
+        "Threat actors abused PowerShell to encrypt network shares.\n"
+        "Mitigations\n"
+        "Organizations should enforce MFA and patch VPN appliances.\n"
+        "References\n"
+        "See vendor bulletin at https://www.microsoft.com/en-us/security.\n"
+        "Technical Details\n"
+        "The operator deleted volume shadow copies using vssadmin.\n"
+    )
+    doc = load_raw_text(text, doc_id="sec_role_test")
+    by_substr = {s.text: s.section_role for s in doc.sentences}
+    assert any(role == "threat_narrative" and "PowerShell" in txt for txt, role in by_substr.items())
+    assert any(role == "defensive_boilerplate" and "enforce MFA" in txt for txt, role in by_substr.items())
+    assert any(role == "defensive_boilerplate" and "microsoft.com" in txt for txt, role in by_substr.items())
+    assert any(role == "threat_narrative" and "shadow copies" in txt for txt, role in by_substr.items())
+
+    # Headerless raw pasted prose MUST stay `threat_narrative`
+    raw_doc = load_raw_text("Threat actors dumped LSASS memory via Mimikatz.", doc_id="headerless")
+    assert all(s.section_role == "threat_narrative" for s in raw_doc.sentences)
+
+    # IoC scanning remains full-document (benign footnote URL still seen & filtered by Stage 1B)
+    raw_iocs = extract_iocs(doc)
+    assert any("microsoft.com" in i.value for i in raw_iocs)
+    _ver, exc = BenignIoCFilter().filter_iocs(raw_iocs)
+    assert any("microsoft.com" in i["value"] for i in exc)
+
+
+def test_v41_procedure_graph_and_tool_priors(tmp_path: Path) -> None:
+    synth = {
+        "type": "bundle",
+        "id": "bundle--11111111-1111-4111-8111-111111111111",
+        "objects": [
+            {
+                "type": "attack-pattern",
+                "id": "attack-pattern--aaaa",
+                "name": "OS Credential Dumping",
+                "external_references": [{"source_name": "mitre-attack", "external_id": "T1003"}],
+            },
+            {
+                "type": "tool",
+                "id": "tool--bbbb",
+                "name": "Mimikatz",
+                "x_mitre_aliases": ["Mimikatz"],
+            },
+            {
+                "type": "tool",
+                "id": "tool--cccc",
+                "name": "Net",
+                "x_mitre_aliases": ["Net", "ping"],
+            },
+            {
+                "type": "relationship",
+                "id": "relationship--dddd",
+                "relationship_type": "uses",
+                "source_ref": "tool--bbbb",
+                "target_ref": "attack-pattern--aaaa",
+                "description": "Mimikatz dumps plaintext passwords and Kerberos tickets from LSASS memory (Citation: Vendor).",
+            },
+            {
+                "type": "relationship",
+                "id": "relationship--eeee",
+                "relationship_type": "uses",
+                "source_ref": "tool--cccc",
+                "target_ref": "attack-pattern--aaaa",
+                "description": "Generic tool relationship referencing short ambiguous name.",
+            },
+        ],
+    }
+    p = tmp_path / "synth_attack.json"
+    p.write_text(json.dumps(synth), encoding="utf-8")
+    procs, tool_priors = load_attack_procedure_graph(p, {"T1003"})
+    assert "T1003" in procs
+    assert any("LSASS memory" in s and "(Citation:" not in s for s in procs["T1003"])
+    assert "mimikatz" in tool_priors and "T1003" in tool_priors["mimikatz"]
+    # Generic stopwords / short names MUST be excluded
+    assert "net" not in tool_priors
+    assert "ping" not in tool_priors
+
+
+def test_v41_attack_bert_cached_verifier() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="attack_bert")
+    assert mapper.verifier in {"attack_bert", "minilm", "tfidf"}
+    ver, _flg = mapper.map_document(doc, top_k=5, threshold=0.45, min_cosine=0.40)
+    for t in ver:
+        assert t.match_method != "explicit_id"
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+
+
+def test_v41_hierarchical_parent_ttp_metrics() -> None:
+    assert collapse_to_parent("T1059.001") == "T1059"
+    assert collapse_to_parent("T1486") == "T1486"
+    m = compute_ttp_metrics({"T1059.001", "T1486"}, {"T1059.003", "T1486"})
+    assert m["tp"] == 1 and m["f1"] == 0.5  # Strict sub-technique mismatch
+    assert m["parent_tp"] == 2 and m["parent_f1"] == 1.0  # Parent-technique match!
+
+
+def test_v41_ioc_fp_taxonomy_audit() -> None:
+    fps = [
+        ("ADV_1", "cve", "CVE-2024-1111"),
+        ("ADV_1", "cve", "CVE-2024-2222"),
+        ("ADV_1", "sha256", "a" * 64),
+        ("ADV_2", "domain", "noisy-blog.example"),
+    ]
+    tax = audit_ioc_fp_taxonomy(fps, total_ioc_tp=96)
+    assert tax["total_strict_fps"] == 4
+    assert tax["unlisted_narrative_cves_count"] == 2
+    assert tax["unlisted_narrative_hashes_count"] == 1
+    assert tax["true_residual_noise_fps_count"] == 1
+    assert tax["strict_stix_precision"] == 0.96
+    assert tax["effective_noise_only_precision_strict_tp"] == round(96 / 97, 4)
+    assert tax["effective_noise_only_precision_incl_narrative"] == round(99 / 100, 4)
+
+
+def test_v41_executive_scorecard_generation(tmp_path: Path) -> None:
+    summary = evaluate_corpus(
+        input_dir=FIXTURES_DIR,
+        output_dir=tmp_path,
+        kb_path=MINI_ATTACK_KB,
+        verifier="tfidf",
+        ttp_threshold=0.35,
+    )
+    sc_path = tmp_path / "executive_scorecard.html"
+    assert sc_path.exists()
+    assert summary["executive_scorecard"] == str(sc_path)
+    html = sc_path.read_text(encoding="utf-8")
+    assert "CTI-Verify" in html
+    assert "Executive SOC Scorecard" in html
+    assert "IoC False-Positive Taxonomy Audit" in html
+    assert "https://cdn." not in html.lower()  # 100% self-contained offline

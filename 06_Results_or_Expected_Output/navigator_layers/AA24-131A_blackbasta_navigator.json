@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-131A_blackbasta by CTI-Verify v4.0. Verified=18, Review=117.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-131A_blackbasta by CTI-Verify v4.0. Verified=12, Review=146.",
   "filters": {
     "platforms": [
       "Windows",
@@ -145,92 +145,20 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1685",
-      "tactic": "defense-impairment",
-      "score": 53,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.34, conf=0.53 >= 0.35).\nEvidence [15314:15486]: Impair Defenses: Disable or Modify Tools | T1562.001 | Black Basta affiliates have deployed a tool called Backstab to disable endpoint detection and response (EDR) tooling.",
+      "techniqueID": "T1598.004",
+      "tactic": "reconnaissance",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.96, cos=0.85, conf=0.87 >= 0.82).\nEvidence [14597:14765]: Phishing: Spearphishing Voice | T1566.004 | Black Basta affiliates have used spearphishing phone and Microsoft Teams calls to trick users into providing initial access.",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": true
     },
     {
       "techniqueID": "T1021.001",
       "tactic": "lateral-movement",
-      "score": 52,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.71, cos=0.44, conf=0.52 >= 0.35).\nEvidence [6368:6494]: Black Basta affiliates use tools such as BITSAdmin and PsExec, along with Remote Desktop Protocol (RDP), for lateral movement.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1219.002",
-      "tactic": "command-and-control",
-      "score": 44,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.60, cos=0.37, conf=0.44 >= 0.35).\nEvidence [9455:9567]: Splashtop | Remote desktop software that allows remote access to devices for support, access, and collaboration.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1621",
-      "tactic": "credential-access",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.54, cos=0.37, conf=0.42 >= 0.35).\nEvidence [18181:18289]: - Require phishing-resistant multi-factor authentication (MFA) [ CPG 2.H ] for as many services as possible.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1556.006",
-      "tactic": "defense-impairment",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.38, conf=0.42 >= 0.35).\nEvidence [18181:18289]: - Require phishing-resistant multi-factor authentication (MFA) [ CPG 2.H ] for as many services as possible.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1556.006",
-      "tactic": "persistence",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.38, conf=0.42 >= 0.35).\nEvidence [18181:18289]: - Require phishing-resistant multi-factor authentication (MFA) [ CPG 2.H ] for as many services as possible.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1556.006",
-      "tactic": "credential-access",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.38, conf=0.42 >= 0.35).\nEvidence [18181:18289]: - Require phishing-resistant multi-factor authentication (MFA) [ CPG 2.H ] for as many services as possible.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1563.002",
-      "tactic": "lateral-movement",
-      "score": 40,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.30, conf=0.40 >= 0.35).\nEvidence [6368:6494]: Black Basta affiliates use tools such as BITSAdmin and PsExec, along with Remote Desktop Protocol (RDP), for lateral movement.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1111",
-      "tactic": "credential-access",
-      "score": 40,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.47, cos=0.37, conf=0.40 >= 0.35).\nEvidence [18181:18289]: - Require phishing-resistant multi-factor authentication (MFA) [ CPG 2.H ] for as many services as possible.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1595.002",
-      "tactic": "reconnaissance",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.27, conf=0.36 >= 0.35).\nEvidence [14766:14913]: Exploit Public-Facing Application | T1190 | Black Basta affiliates have exploited ConnectWise vulnerability CVE-2024-1709 to obtain initial access.",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.85, conf=0.83 >= 0.82).\nEvidence [6368:6494]: Black Basta affiliates use tools such as BITSAdmin and PsExec, along with Remote Desktop Protocol (RDP), for lateral movement.",
       "enabled": true,
       "showSubtechniques": true
     }

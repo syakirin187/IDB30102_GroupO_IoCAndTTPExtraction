@@ -5,7 +5,7 @@ rule CTI_Verify_AA24_060A_phobos_ransomware
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_060A_phobos_ransomware"
-        mitre_attack = "T1001.003, T1003.001, T1003.005, T1021.001, T1027.002, T1027.009, T1047, T1048, T1055.002, T1055.004, T1057, T1059.003, T1071.002, T1078, T1082, T1083, T1087.002, T1105, T1106, T1110, T1133, T1134, T1134.001, T1134.002, T1140"
+        mitre_attack = "T1001.003, T1003.001, T1003.004, T1003.005, T1027.002, T1027.009, T1047, T1048, T1055.002, T1055.004, T1057, T1059.003, T1071.002, T1078, T1082, T1083, T1087.002, T1105, T1106, T1110, T1110.001, T1133, T1134.001, T1134.002, T1140"
         status = "preliminary_proof_of_concept"
     strings:
         $domain_1 = "mega.io" ascii wide nocase

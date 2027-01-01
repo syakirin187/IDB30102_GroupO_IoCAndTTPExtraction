@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-222A_gunra_ransomware by CTI-Verify v4.0. Verified=46, Review=216.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA26-222A_gunra_ransomware by CTI-Verify v4.0. Verified=42, Review=164.",
   "filters": {
     "platforms": [
       "Windows",
@@ -460,94 +460,58 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1550.004",
-      "tactic": "lateral-movement",
-      "score": 53,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.33, conf=0.53 >= 0.35).\nEvidence [25394:25637]: Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legitimate users on the i...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
       "techniqueID": "T1560.001",
       "tactic": "collection",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.28, conf=0.49 >= 0.35).\nEvidence [27653:27820]: Archive Collected Data | T1560 | Gunra actors were observed utilizing tools such as 7-Zip, WinRAR, RClone, and others to copy and archive victim data for exfiltration.",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.83, conf=0.89 >= 0.82).\nEvidence [27653:27820]: Archive Collected Data | T1560 | Gunra actors were observed utilizing tools such as 7-Zip, WinRAR, RClone, and others to copy and archive victim data for exfiltration.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1111",
-      "tactic": "credential-access",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.26, conf=0.49 >= 0.35).\nEvidence [10315:10646]: For the same victim, the Gunra actors modified authentication processing files on the corporate VDI authentication portal server to allow successful authentication when a specific, Gunra-designated one time password (OTP...",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1219.002",
-      "tactic": "command-and-control",
-      "score": 48,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.85, cos=0.33, conf=0.48 >= 0.35).\nEvidence [18771:18897]: Google Remote Desktop | Web-based remote desktop software tool developed by Google that runs on a proprietary Google protocol.",
+      "techniqueID": "T1550.004",
+      "tactic": "lateral-movement",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.85, conf=0.88 >= 0.82).\nEvidence [25394:25637]: Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legitimate users on the i...",
       "enabled": true,
       "showSubtechniques": true
     },
     {
       "techniqueID": "T1606.001",
       "tactic": "credential-access",
-      "score": 48,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.26, conf=0.48 >= 0.35).\nEvidence [25394:25637]: Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legitimate users on the i...",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.85, conf=0.88 >= 0.82).\nEvidence [25394:25637]: Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legitimate users on the i...",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1621",
-      "tactic": "credential-access",
-      "score": 47,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.97, cos=0.26, conf=0.47 >= 0.35).\nEvidence [10315:10646]: For the same victim, the Gunra actors modified authentication processing files on the corporate VDI authentication portal server to allow successful authentication when a specific, Gunra-designated one time password (OTP...",
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.44, cos=0.93, conf=0.86 >= 0.82).\nEvidence [22654:22809]: Windows Management Instrumentation | T1047 | The Gunra ransomware binary contained specific WMI commands to delete volume shadow copies on victim machines.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1690",
+      "tactic": "defense-impairment",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.80, cos=0.84, conf=0.83 >= 0.82).\nEvidence [24129:24295]: Indicator Removal: Clear Command History | T1070.003 | Gunra actors cleared command history files on victim machines to prevent detection of their malicious activity.",
       "enabled": true,
       "showSubtechniques": false
     },
     {
       "techniqueID": "T1550",
       "tactic": "lateral-movement",
-      "score": 47,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.71, cos=0.36, conf=0.47 >= 0.35).\nEvidence [27334:27485]: Use Alternate Authentication Material: Pass the Ticket | T1550.003 | Gunra actors used pass-the-ticket methods to move laterally to privileged systems.",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.83 >= 0.82).\nEvidence [27186:27333]: Use Alternate Authentication Material: Pass the Hash | T1550.002 | Gunra actors used pass-the-hash methods to move laterally to privileged systems.",
       "enabled": true,
       "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1020",
-      "tactic": "exfiltration",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.48, cos=0.33, conf=0.37 >= 0.35).\nEvidence [29099:29213]: Exfiltration Over Alternative Protocol | T1048 | Gunra actors used Filezilla software to exfiltrate data over FTP.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1567.002",
-      "tactic": "exfiltration",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.59, cos=0.26, conf=0.36 >= 0.35).\nEvidence [27821:28014]: Data from Cloud Storage | T1530 | Gunra actors launched a malicious application ( main.exe ) that specifically targeted Microsoft Cloud Services (OneDrive and SharePoint) for data exfiltration.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1573.001",
-      "tactic": "command-and-control",
-      "score": 35,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.56, cos=0.26, conf=0.35 >= 0.35).\nEvidence [10647:10820]: Additionally, the actors accessed a Hiware system access control server via SSH from a compromised virtual desktop and stole a symmetric encryption key stored on the server.",
-      "enabled": true,
-      "showSubtechniques": true
     }
   ],
   "gradient": {

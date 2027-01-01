@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-203A_interlock by CTI-Verify v4.0. Verified=35, Review=217.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-203A_interlock by CTI-Verify v4.0. Verified=28, Review=169.",
   "filters": {
     "platforms": [
       "Windows",
@@ -334,112 +334,58 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1557.002",
-      "tactic": "credential-access",
-      "score": 53,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.32, conf=0.53 >= 0.35).\nEvidence [7645:7820]: arp -a | Displays and modifies entries in the Address Resolution Protocol (ARP) cache table [ T1016 ], which contains entries on the IPv4 and IPv6 addresses on host endpoints.",
+      "techniqueID": "T1547.009",
+      "tactic": "persistence",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.87, conf=0.89 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1557.002",
-      "tactic": "collection",
-      "score": 53,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=1.00, cos=0.32, conf=0.53 >= 0.35).\nEvidence [7645:7820]: arp -a | Displays and modifies entries in the Address Resolution Protocol (ARP) cache table [ T1016 ], which contains entries on the IPv4 and IPv6 addresses on host endpoints.",
+      "techniqueID": "T1547.009",
+      "tactic": "privilege-escalation",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.87, conf=0.89 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
       "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1558",
-      "tactic": "credential-access",
-      "score": 48,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.77, cos=0.35, conf=0.48 >= 0.35).\nEvidence [21404:21562]: Steal or Forge Kerberos Tickets: Kerberoasting | T1558.003 | Interlock actors possibly use a Kerberoasting attack to compromise domain administrator accounts.",
-      "enabled": true,
-      "showSubtechniques": false
     },
     {
       "techniqueID": "T1547",
       "tactic": "persistence",
-      "score": 45,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.75, cos=0.31, conf=0.45 >= 0.35).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.86, conf=0.88 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
       "showSubtechniques": false
     },
     {
       "techniqueID": "T1547",
       "tactic": "privilege-escalation",
-      "score": 45,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.75, cos=0.31, conf=0.45 >= 0.35).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.86, conf=0.88 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1567",
-      "tactic": "exfiltration",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.64, cos=0.35, conf=0.43 >= 0.35).\nEvidence [24181:24367]: Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Interlock actors exfiltrate data to cloud storage by executing AzCopy to upload data to the Azure storage blob.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1619",
-      "tactic": "discovery",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.77, cos=0.28, conf=0.43 >= 0.35).\nEvidence [23363:23535]: Data from Cloud Storage | T1530 | Interlock actors use StorageExplorer.exe , the cloud storage solution Azure Storage Explorer, to explore Microsoft Azure Storage accounts.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1071.002",
-      "tactic": "command-and-control",
-      "score": 42,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.71, cos=0.30, conf=0.42 >= 0.35).\nEvidence [12694:12811]: PuTTY also supports file transfer protocols like Secure File Transfer Protocol (SFTP) and Secure Copy Protocol (SCP).",
+      "techniqueID": "T1037.001",
+      "tactic": "persistence",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.70, cos=0.89, conf=0.86 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1218",
-      "tactic": "stealth",
-      "score": 38,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.26, conf=0.38 >= 0.35).\nEvidence [20334:20479]: System Binary Proxy Execution: Rundll32 | T1218.011 | Interlock actors use rundll32.exe to proxy execution of a malicious DLL binary tmp41.wasd .",
+      "techniqueID": "T1037.001",
+      "tactic": "privilege-escalation",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.70, cos=0.89, conf=0.86 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
       "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1555",
-      "tactic": "credential-access",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.36, cos=0.37, conf=0.37 >= 0.35).\nEvidence [20890:21096]: Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Interlock actors download a credential stealer that collects login information and associated URLs for victims\u2019 online accounts.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1021",
-      "tactic": "lateral-movement",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.61, cos=0.26, conf=0.36 >= 0.35).\nEvidence [23199:23335]: Remote Services: Remote Desktop Protocol | T1021.001 | Interlock actors use RDP and valid credentials to move laterally between systems.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1020",
-      "tactic": "exfiltration",
-      "score": 36,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.57, cos=0.27, conf=0.36 >= 0.35).\nEvidence [24368:24489]: Exfiltration Over Alternative Protocol | T1048 | Interlock actors use file transfer tools like WinSCP to exfiltrate data.",
-      "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": true
     }
   ],
   "gradient": {

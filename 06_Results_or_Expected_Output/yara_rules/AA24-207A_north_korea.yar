@@ -5,7 +5,7 @@ rule CTI_Verify_AA24_207A_north_korea
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_207A_north_korea"
-        mitre_attack = "T1003, T1003.003, T1021, T1021.001, T1021.002, T1027, T1039, T1040, T1041, T1047, T1048, T1048.003, T1053.005, T1059, T1071, T1071.001, T1083, T1087, T1087.003, T1090, T1090.002, T1095, T1115, T1190, T1505.003"
+        mitre_attack = "T1003, T1003.003, T1003.006, T1021, T1021.001, T1021.002, T1027, T1039, T1040, T1048, T1059, T1071, T1071.004, T1083, T1087, T1090, T1090.002, T1190, T1560, T1567, T1572, T1587.001, T1587.004, T1591, T1592"
         status = "preliminary_proof_of_concept"
     strings:
         $md5_1 = "88a7c84ac7f7ed310b5ee791ec8bd6c5" ascii wide nocase
