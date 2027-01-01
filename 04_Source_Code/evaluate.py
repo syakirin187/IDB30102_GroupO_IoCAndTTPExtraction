@@ -351,20 +351,41 @@ def evaluate_corpus(
     minilm_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="minilm") if (run_domain or verifier == "minilm") else None
     ab_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="attack_bert") if (run_domain or verifier == "attack_bert") else None
     rerank_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="rerank") if (blind or verifier == "rerank") else None
+    mode_d_mapper: Optional[AttackMapper] = None
+    if run_llm or verifier == "hybrid_llm":
+        mode_d_mapper = AttackMapper(kb_path=kb_path, verifier="hybrid_llm")
+        # Share initialized ATTACK-BERT bi-encoder weights to save RAM and load time
+        if ab_mapper is not None and ab_mapper._ab_model is not None:
+            mode_d_mapper._ab_model = ab_mapper._ab_model
+            mode_d_mapper._ab_desc_embeddings = ab_mapper._ab_desc_embeddings
+            mode_d_mapper._ab_proc_embeddings = ab_mapper._ab_proc_embeddings
+            mode_d_mapper._ab_proc_slices = ab_mapper._ab_proc_slices
 
     eff_tf_cos = 0.25 if min_cosine is None else min_cosine
     eff_ml_cos = default_min_cosine_for("minilm") if min_cosine is None else min_cosine
+    kb_ids_set = {t.attack_id for t in tfidf_mapper.techniques}
 
     agg_b1 = _new_tracker()
+    agg_b2 = _new_tracker() if run_llm else None
     agg_tf = _new_tracker()
     agg_ml = _new_tracker() if minilm_mapper is not None else None
     agg_ab = _new_tracker() if ab_mapper is not None else None
+    agg_md = _new_tracker() if mode_d_mapper is not None else None
 
     agg_bl_b1 = _new_tracker() if blind else None
+    agg_bl_b2 = _new_tracker() if (blind and run_llm) else None
     agg_bl_tf = _new_tracker() if blind else None
     agg_bl_ml = _new_tracker() if blind else None
     agg_bl_ab = _new_tracker() if blind else None
     agg_bl_rr = _new_tracker() if blind else None
+    agg_bl_md = _new_tracker() if (blind and mode_d_mapper is not None) else None
+
+    b2_std_completed = 0
+    b2_blind_completed = 0
+    mode_d_std_completed = 0
+    mode_d_blind_completed = 0
+    b2_hallucinated_total = 0
+    mode_d_rejected_total = 0
 
     tf_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
     ml_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
@@ -494,8 +515,8 @@ def evaluate_corpus(
             bl_ab_exp, bl_ab_imp = ab_mapper.score_document_candidates(bdoc, top_k=top_k)
             bl_ab_ver, _ = ab_mapper.apply_thresholds(
                 bl_ab_exp, bl_ab_imp,
-                threshold=0.65,
-                min_cosine=0.65,
+                threshold=0.72,
+                min_cosine=0.68,
             )
             bl_ab_rt = round(time.perf_counter() - ba0, 4)
             bl_ab_g, _ = verify_grounding(bdoc.raw_text, [], bl_ab_ver)
@@ -525,9 +546,90 @@ def evaluate_corpus(
             }
 
         if run_llm:
-            b2 = run_llm_baseline(doc)
+            b2 = run_llm_baseline(doc, cache_tag="b2_std", kb_ids=kb_ids_set)
             b2_status = b2.get("status", "skipped")
-            row["B2_ZeroShot_LLM"] = {"status": b2_status, "reason": b2.get("reason")}
+            row["B2_ZeroShot_LLM"] = {
+                "status": b2_status,
+                "reason": b2.get("reason"),
+                "returned_model": b2.get("returned_model"),
+                "hallucinated_ttp_count": b2.get("hallucinated_ttp_count", 0),
+                "schema_error_count": b2.get("schema_error_count"),
+                "schema_error_rate_pct": b2.get("schema_error_rate_pct"),
+            }
+            if b2_status.startswith("completed") and agg_b2 is not None:
+                b2_std_completed += 1
+                b2_hallucinated_total += int(b2.get("hallucinated_ttp_count", 0) or 0)
+                b2_iocs = {_normalize_ioc_pair(i["ioc_type"], i["value"]) for i in b2.get("iocs", [])}
+                b2_ioc_m = compute_set_metrics(b2_iocs, gt["iocs"])
+                b2_ttp_m = compute_ttp_metrics(set(b2.get("ttps", [])), gt["enterprise_ttps"])
+                _accumulate(
+                    agg_b2, b2_ioc_m, b2_ttp_m,
+                    int(b2.get("schema_error_count", 0) or 0),
+                    float(b2.get("schema_error_rate_pct", 0.0) or 0.0),
+                    0.0,
+                    float(b2.get("runtime_seconds", 0.0) or 0.0),
+                )
+                row["B2_ZeroShot_Nemotron"] = {
+                    "ioc": b2_ioc_m, "ttp_enterprise": b2_ttp_m,
+                    "schema_error_count": b2.get("schema_error_count", 0),
+                    "schema_error_rate_pct": b2.get("schema_error_rate_pct", 0.0),
+                    "evidence_grounding_rate_pct": 0.0,
+                    "runtime_seconds": b2.get("runtime_seconds", 0.0),
+                }
+
+        # --- Standard Mode D (Constrained Hybrid + Nemotron Verifier) ---
+        if mode_d_mapper is not None and agg_md is not None:
+            td0 = time.perf_counter()
+            md_ver, _ = mode_d_mapper.map_document(doc, top_k=top_k)
+            md_rt = round(time.perf_counter() - td0, 4)
+            md_meta = mode_d_mapper.last_llm_meta or {}
+            if str(md_meta.get("status", "")).startswith("completed"):
+                mode_d_std_completed += 1
+                mode_d_rejected_total += int(md_meta.get("hallucinations_rejected", 0) or 0)
+                md_stix = build_stix_bundle(doc.doc_id, str(txt_path), verified_iocs, md_ver)
+                md_ground, _ = verify_grounding(doc.raw_text, verified_iocs, md_ver)
+                md_ttp_m = compute_ttp_metrics({t.attack_id for t in md_ver}, gt["enterprise_ttps"])
+                _accumulate(agg_md, tf_ioc_m, md_ttp_m, md_stix.schema_error_count, 0.0 if md_stix.schema_error_count == 0 else 100.0, md_ground, float(md_meta.get("latency_seconds", md_rt) or md_rt))
+                row["Mode_D_Hybrid_Nemotron"] = {
+                    "ioc": tf_ioc_m, "ttp_enterprise": md_ttp_m,
+                    "schema_error_count": md_stix.schema_error_count,
+                    "schema_error_rate_pct": 0.0 if md_stix.schema_error_count == 0 else 100.0,
+                    "evidence_grounding_rate_pct": md_ground,
+                    "returned_model": md_meta.get("returned_model"),
+                    "hallucinations_rejected": md_meta.get("hallucinations_rejected", 0),
+                    "runtime_seconds": md_meta.get("latency_seconds", md_rt),
+                }
+
+        # --- Blind-Prose B2 & Mode D ---
+        if blind and "blind_prose" in row:
+            bdoc = load_advisory_blind(doc)
+            if run_llm and agg_bl_b2 is not None:
+                bl_b2 = run_llm_baseline(bdoc, cache_tag="b2_blind", kb_ids=kb_ids_set)
+                if str(bl_b2.get("status", "")).startswith("completed"):
+                    b2_blind_completed += 1
+                    b2_hallucinated_total += int(bl_b2.get("hallucinated_ttp_count", 0) or 0)
+                    bl_b2_m = compute_ttp_metrics(set(bl_b2.get("ttps", [])), gt["enterprise_ttps"])
+                    _accumulate(
+                        agg_bl_b2, empty_ioc_m, bl_b2_m,
+                        int(bl_b2.get("schema_error_count", 0) or 0),
+                        float(bl_b2.get("schema_error_rate_pct", 0.0) or 0.0),
+                        0.0,
+                        float(bl_b2.get("runtime_seconds", 0.0) or 0.0),
+                    )
+                    row["blind_prose"]["B2_Blind_ZeroShot_Nemotron"] = bl_b2_m
+
+            if mode_d_mapper is not None and agg_bl_md is not None:
+                tbd0 = time.perf_counter()
+                bl_md_ver, _ = mode_d_mapper.map_document(bdoc, top_k=top_k)
+                bl_md_rt = round(time.perf_counter() - tbd0, 4)
+                bl_md_meta = mode_d_mapper.last_llm_meta or {}
+                if str(bl_md_meta.get("status", "")).startswith("completed"):
+                    mode_d_blind_completed += 1
+                    mode_d_rejected_total += int(bl_md_meta.get("hallucinations_rejected", 0) or 0)
+                    bl_md_g, _ = verify_grounding(bdoc.raw_text, [], bl_md_ver)
+                    bl_md_m = compute_ttp_metrics({t.attack_id for t in bl_md_ver}, gt["enterprise_ttps"])
+                    _accumulate(agg_bl_md, empty_ioc_m, bl_md_m, 0, 0.0, bl_md_g, float(bl_md_meta.get("latency_seconds", bl_md_rt) or bl_md_rt))
+                    row["blind_prose"]["Mode_D_Hybrid_Nemotron_Blind"] = bl_md_m
 
         per_advisory.append(row)
 
@@ -577,31 +679,51 @@ def evaluate_corpus(
         aggregate_dict["Mode_C_Semantic_MiniLM"] = ml_sum
     if ab_sum is not None:
         aggregate_dict["Mode_C_ATTACK_BERT"] = ab_sum
+    if agg_b2 is not None and b2_std_completed > 0:
+        aggregate_dict["B2_ZeroShot_Nemotron"] = _finalize(agg_b2)
+        stats_tests["mode_c_vs_b2_ioc_f1"] = _paired_stats(agg_tf["ioc_f1s"], agg_b2["ioc_f1s"])
+        stats_tests["mode_c_vs_b2_stix_error_rate"] = _paired_stats(agg_tf["schema_rates"], agg_b2["schema_rates"])
+    if agg_md is not None and mode_d_std_completed > 0:
+        aggregate_dict["Mode_D_Hybrid_Nemotron"] = _finalize(agg_md)
+        if agg_b2 is not None and b2_std_completed == mode_d_std_completed:
+            stats_tests["mode_d_vs_b2_ioc_f1"] = _paired_stats(agg_md["ioc_f1s"], agg_b2["ioc_f1s"])
+            stats_tests["mode_d_vs_b2_stix_error_rate"] = _paired_stats(agg_md["schema_rates"], agg_b2["schema_rates"])
+            stats_tests["mode_d_vs_b2_std_ttp_macro_f1"] = _paired_stats(agg_md["ttp_f1s"], agg_b2["ttp_f1s"])
 
     blind_section: Optional[Dict[str, Any]] = None
     blind_pr_curves: Optional[Dict[str, Any]] = None
     if blind and agg_bl_b1 and agg_bl_tf and agg_bl_ml and agg_bl_ab and agg_bl_rr:
-        blind_section = {
-            "aggregate": {
-                "B1_Blind_Regex": _finalize(agg_bl_b1),
-                "Mode_C_Fast_TFIDF_Blind": _finalize(agg_bl_tf),
-                "Mode_C_Semantic_MiniLM_Blind": _finalize(agg_bl_ml),
-                "Mode_C_ATTACK_BERT_Blind": _finalize(agg_bl_ab),
-                "Mode_C_SecureBERT2_Rerank_Blind": _finalize(agg_bl_rr),
-            },
-            "statistical_tests": {
-                "blind_tfidf_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_tf["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
-                "blind_minilm_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ml["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
-                "blind_attack_bert_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
-                "blind_attack_bert_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
-                "blind_attack_bert_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
-                "blind_attack_bert_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
-                "blind_rerank_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
-                "blind_rerank_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
-                "blind_rerank_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
-                "blind_rerank_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
-            },
+        bl_agg: Dict[str, Any] = {
+            "B1_Blind_Regex": _finalize(agg_bl_b1),
+            "Mode_C_Fast_TFIDF_Blind": _finalize(agg_bl_tf),
+            "Mode_C_Semantic_MiniLM_Blind": _finalize(agg_bl_ml),
+            "Mode_C_ATTACK_BERT_Blind": _finalize(agg_bl_ab),
+            "Mode_C_SecureBERT2_Rerank_Blind": _finalize(agg_bl_rr),
         }
+        bl_stats: Dict[str, Any] = {
+            "blind_tfidf_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_tf["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+            "blind_minilm_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ml["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+            "blind_attack_bert_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+            "blind_attack_bert_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
+            "blind_attack_bert_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
+            "blind_attack_bert_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
+            "blind_rerank_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+            "blind_rerank_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
+            "blind_rerank_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
+            "blind_rerank_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
+        }
+        if agg_bl_b2 is not None and b2_blind_completed > 0:
+            bl_agg["B2_Blind_ZeroShot_Nemotron"] = _finalize(agg_bl_b2)
+        if agg_bl_md is not None and mode_d_blind_completed > 0:
+            bl_agg["Mode_D_Hybrid_Nemotron_Blind"] = _finalize(agg_bl_md)
+            bl_stats["blind_mode_d_vs_b1_ttp_macro_f1"] = _paired_stats(agg_bl_md["ttp_f1s"], agg_bl_b1["ttp_f1s"])
+            bl_stats["blind_mode_d_vs_b1_parent_ttp_macro_f1"] = _paired_stats(agg_bl_md["pttp_f1s"], agg_bl_b1["pttp_f1s"])
+            bl_stats["blind_mode_d_vs_minilm_ttp_macro_f1"] = _paired_stats(agg_bl_md["ttp_f1s"], agg_bl_ml["ttp_f1s"])
+            if agg_bl_b2 is not None and b2_blind_completed == mode_d_blind_completed:
+                bl_stats["blind_mode_d_vs_b2_ttp_macro_f1"] = _paired_stats(agg_bl_md["ttp_f1s"], agg_bl_b2["ttp_f1s"])
+                bl_stats["blind_mode_d_vs_b2_parent_ttp_macro_f1"] = _paired_stats(agg_bl_md["pttp_f1s"], agg_bl_b2["pttp_f1s"])
+
+        blind_section = {"aggregate": bl_agg, "statistical_tests": bl_stats}
         blind_pr_curves = {
             "tfidf": _compute_pr_curve(tfidf_mapper, bl_tf_pr_cache, [0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.55], cos_offset=0.06),
             "minilm": _compute_pr_curve(minilm_mapper, bl_ml_pr_cache, [0.35, 0.42, 0.48, 0.50, 0.55, 0.60, 0.65], cos_offset=0.02) if minilm_mapper else [],
@@ -610,7 +732,7 @@ def evaluate_corpus(
 
     summary: Dict[str, Any] = {
         "status": "preliminary_proof_of_concept",
-        "version": "4.1.0",
+        "version": "4.2.0",
         "label": "Preliminary Proof-of-Concept / Expected Outputs (RO3)",
         "kb_path": str(tfidf_mapper.kb_path),
         "kb_technique_count": len(tfidf_mapper.techniques),
@@ -623,9 +745,13 @@ def evaluate_corpus(
         "minilm_effective_verifier": minilm_mapper.verifier if minilm_mapper else None,
         "attack_bert_effective_verifier": ab_mapper.verifier if ab_mapper else None,
         "rerank_effective_verifier": rerank_mapper.verifier if rerank_mapper else None,
+        "mode_d_effective_verifier": mode_d_mapper.verifier if mode_d_mapper else None,
         "advisory_count": len(pairs),
         "total_lolrmm_recovered": sum(r["lolrmm_dual_use_recovered"] for r in per_advisory),
-        "b2_llm_status": b2_status,
+        "b2_llm_status": f"completed ({b2_std_completed}/{len(pairs)} std, {b2_blind_completed}/{len(pairs)} blind)" if b2_std_completed > 0 else b2_status,
+        "mode_d_llm_status": f"completed ({mode_d_std_completed}/{len(pairs)} std, {mode_d_blind_completed}/{len(pairs)} blind)" if mode_d_std_completed > 0 else "not_requested_or_skipped",
+        "b2_hallucinated_ttps_total": b2_hallucinated_total,
+        "mode_d_hallucinations_rejected_total": mode_d_rejected_total,
         "aggregate": aggregate_dict,
         "ioc_fp_taxonomy": ioc_fp_taxonomy,
         "statistical_tests": stats_tests,
@@ -643,7 +769,7 @@ def evaluate_corpus(
             "TTP_Precision", "TTP_Recall", "TTP_Strict_Macro_F1", "TTP_Parent_Macro_F1",
             "STIX_Err_Pct", "Grounding_Pct", "Avg_Runtime_Sec",
         ])
-        for lbl, s in [(k, aggregate_dict[k]) for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT") if k in aggregate_dict]:
+        for lbl, s in [(k, aggregate_dict[k]) for k in ("B1_Regex_Only", "B2_ZeroShot_Nemotron", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT", "Mode_D_Hybrid_Nemotron") if k in aggregate_dict]:
             w.writerow([
                 lbl, s["ioc_tp"], s["ioc_fp"], s["ioc_fn"], s["ioc_precision"], s["ioc_recall"], s["ioc_f1"],
                 s["ttp_precision"], s["ttp_recall"], s["ttp_macro_f1"], s["parent_ttp_macro_f1"],

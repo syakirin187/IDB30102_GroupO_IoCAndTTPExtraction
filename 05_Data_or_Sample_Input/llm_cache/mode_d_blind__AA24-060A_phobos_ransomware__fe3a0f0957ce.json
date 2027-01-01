@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"verified_ttps\": [\n    {\n      \"attack_id\": \"T1486\",\n      \"sentence_idx\": 58,\n      \"reason\": \"Phobos actors use vssadmin.exe and WMIC to delete volume shadow copies, directly enabling data destruction and hindering recovery, which constitutes Data Encrypted for Impact (Impact).\"\n    },\n    {\n      \"attack_id\": \"T1546\",\n      \"sentence_idx\": 44,\n      \"reason\": \"Phobos actors use Windows Startup folders and Run Registry Keys to maintain persistence within compromised environments.\"\n    },\n    {\n      \"attack_id\": \"T1546\",\n      \"sentence_idx\": 45,\n      \"reason\": \"Phobos actors use built-in Windows API functions to steal tokens, bypass access controls, and create new processes to escalate privileges.\"\n    },\n    {\n      \"attack_id\": \"T1068\",\n      \"sentence_idx\": 30,\n      \"reason\": \"Phobos actors run executables like 1saas.exe or cmd.exe to deploy additional payloads with elevated privileges, directly performing Exploitation for Privilege Escalation.\"\n    },\n    {\n      \"attack_id\": \"T1059.001\",\n      \"sentence_idx\": 30,\n      \"reason\": \"Phobos actors run executables like 1saas.exe or cmd.exe via PowerShell to deploy payloads, evidenced by command execution.\"\n    },\n    {\n      \"attack_id\": \"T1071.002\",\n      \"sentence_idx\": 52,\n      \"reason\": \"Phobos actors use WinSCP for file exfiltration, connecting from victim network to an FTP server they control, which constitutes File Transfer Protocols (Command And Control).\"\n    },\n    {\n      \"attack_id\": \"T1003.006\",\n      \"sentence_idx\": 49,\n      \"reason\": \"Phobos actors use Mimikatz and NirSoft to export browser client credentials, directly enabling Credential Access via DCSync-equivalent credential dumping techniques.\"\n    },\n    {\n      \"attack_id\": \"T1555.003\",\n      \"sentence_idx\": 49,\n      \"reason\": \"Phobos actors use Mimikatz and NirSoft to export browser client credentials, directly accessing Credentials from Web Browsers.\"\n    },\n    {\n      \"attack_id\": \"T1686\",\n      \"sentence_idx\": 40,\n      \"reason\": \"Phobos actors modify system firewall configurations using commands like netsh firewall set opmode mode=disable to bypass network defense protocols, constituting Defense Impairment.\"\n    },\n    {\n      \"attack_id\": \"T1686.003\",\n      \"sentence_idx\": 75,\n      \"reason\": \"Phobos actors set Windows Firewall to off state using netsh advfirewall set currentprofile state off, directly disabling the host firewall.\"\n    },\n    {\n      \"attack_id\": \"T1490\",\n      \"sentence_idx\": 58,\n      \"reason\": \"Phobos actors use vssadmin.exe and WMIC to delete volume shadow copies, inhibiting system recovery as part of the ransomware impact.\"\n    },\n    {\n      \"attack_id\": \"T1560\",\n      \"sentence_idx\": 54,\n      \"reason\": \"Phobos actors archive data as .rar or .zip files for later exfiltration, constituting Collection via Archive Collected Data.\"\n    }\n  ]\n}",
+  "latency_seconds": 15.6644,
+  "usage": {
+    "prompt_tokens": 4174,
+    "completion_tokens": 772,
+    "total_tokens": 4946,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:34:35Z"
+}

@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-071A_medusa by CTI-Verify v4.0. Verified=42, Review=219.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-071A_medusa by CTI-Verify v4.0. Verified=44, Review=60.",
   "filters": {
     "platforms": [
       "Windows",
@@ -397,13 +397,13 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1069",
-      "tactic": "discovery",
-      "score": 89,
+      "techniqueID": "T1555.004",
+      "tactic": "credential-access",
+      "score": 90,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.87, conf=0.89 >= 0.82).\nEvidence [26463:26593]: Permission Groups Discovery: Domain Groups | T1069.002 | Medusa actors attempt to find domain-level group and permission settings.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.40, cos=0.83, conf=0.90 >= 0.82).\nEvidence [15498:15746]: (Updated Aug. 18, 2026) Additionally, they use Mimikatz\u2019s tool mimilib.dll to steal credentials directly from the LSA authentication mechanism, which allows them to record plaintext passwords to a log file saved in C:\\Wi...",
       "enabled": true,
-      "showSubtechniques": false
+      "showSubtechniques": true
     },
     {
       "techniqueID": "T1069.001",
@@ -413,6 +413,24 @@
       "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.96, cos=0.87, conf=0.89 >= 0.82).\nEvidence [26463:26593]: Permission Groups Discovery: Domain Groups | T1069.002 | Medusa actors attempt to find domain-level group and permission settings.",
       "enabled": true,
       "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "stealth",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.23, cos=0.85, conf=0.84 >= 0.82).\nEvidence [29272:29446]: Inhibit System Recovery | T1490 | The process gaze.exe terminates all services and then deletes shadow copies and encrypts files with AES-256 before dropping the ransom note.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1679",
+      "tactic": "stealth",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.19, cos=0.85, conf=0.84 >= 0.82).\nEvidence [18586:18632]: Encrypted files have a .medusa file extension.",
+      "enabled": true,
+      "showSubtechniques": false
     },
     {
       "techniqueID": "T1558.005",

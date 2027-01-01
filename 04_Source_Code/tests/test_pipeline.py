@@ -22,7 +22,7 @@ from typer.testing import CliRunner
 from fastapi.testclient import TestClient
 
 from api import api_app
-from attack_mapper import AttackMapper, load_attack_procedure_graph
+from attack_mapper import AttackMapper, load_attack_procedure_graph, verify_hybrid_llm_selections
 from baselines import run_llm_baseline, run_regex_baseline
 from cli import app as cli_app
 from correlator import correlate_bundles
@@ -39,6 +39,11 @@ from exporters import (
     export_yara_rule,
 )
 from ingest import classify_section_roles, load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
+from openrouter_client import (
+    ALLOWED_FREE_MODELS,
+    validate_free_model,
+    validate_request_payload,
+)
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
 from stix_builder import build_stix_bundle, validate_and_quarantine_bundle
@@ -191,8 +196,8 @@ def test_i4_evaluation_harness_and_baselines(tmp_path: Path) -> None:
     assert (tmp_path / "ablation_and_pr_curve.png").exists()
 
     doc = load_advisory(MINI_ADVISORY)
-    b2_skip = run_llm_baseline(doc)
-    assert b2_skip["status"] in {"skipped", "completed_ollama"}
+    b2_skip = run_llm_baseline(doc, allow_live=False)
+    assert b2_skip["status"] in {"skipped", "completed_cached", "completed_ollama"}
     b2_mock = run_llm_baseline(
         doc,
         mock_response={"iocs": [{"ioc_type": "ipv4", "value": "45.142.212.100"}], "ttps": ["T1486"]},
@@ -495,8 +500,9 @@ def test_v4_fastapi_health_and_analyze() -> None:
     h = client.get("/api/v1/health")
     assert h.status_code == 200
     hj = h.json()
-    assert hj["version"] == "4.1.0"
+    assert hj["version"] == "4.2.0"
     assert "attack_bert" in hj["available_verifiers"]
+    assert "hybrid_llm" in hj["available_verifiers"]
     assert hj["yara_x_available"] is True
     assert hj["pysigma_available"] is True
 
@@ -676,3 +682,177 @@ def test_v41_executive_scorecard_generation(tmp_path: Path) -> None:
     assert "Executive SOC Scorecard" in html
     assert "IoC False-Positive Taxonomy Audit" in html
     assert "https://cdn." not in html.lower()  # 100% self-contained offline
+
+
+# --- CTI-Verify v4.2 Tests ---
+
+def test_v42_openrouter_free_model_allowlist_guard() -> None:
+    import pytest
+
+    # All 3 allowlisted NVIDIA $0/M endpoints MUST pass
+    for allowed in ALLOWED_FREE_MODELS:
+        assert validate_free_model(allowed) == allowed
+        validate_request_payload({"model": allowed, "messages": []})
+
+    # Paid models, random router, missing :free, and :online MUST raise ValueError BEFORE any network call
+    for forbidden in (
+        "openai/gpt-4o",
+        "anthropic/claude-3.5-sonnet",
+        "openrouter/free",
+        "nvidia/nemotron-3.5-lightning",
+        "nvidia/nemotron-3.5-lightning:free:online",
+        "meta-llama/llama-3-8b-instruct:free",
+        "",
+    ):
+        with pytest.raises(ValueError):
+            validate_free_model(forbidden)
+
+    # Paid add-ons / plugins / web search MUST raise ValueError
+    for bad_key in ("plugins", "web_search_options", "tools"):
+        with pytest.raises(ValueError):
+            validate_request_payload({"model": ALLOWED_FREE_MODELS[0], bad_key: [{"id": "web"}]})
+
+
+def test_v42_blind_precision_margin_and_aggregation() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="attack_bert")
+    _exp, imp = mapper.score_document_candidates(doc, top_k=3)
+    # Aggregation guarantees at most 1 candidate per unique attack_id in attack_bert mode
+    if mapper.verifier == "attack_bert":
+        tids = [c.attack_id for c in imp]
+        assert len(tids) == len(set(tids))
+    for c in imp:
+        assert 0 <= c.start_char < c.end_char <= len(doc.raw_text)
+
+
+def test_v42_b2_and_mode_d_offline_anti_hallucination() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    kb_ids = set(mapper.by_id.keys())
+
+    # Test B2 offline adapter parsing + STIX error detection + hallucination counting
+    def _fake_b2(_prompt: str) -> str:
+        return json.dumps({
+            "iocs": [{"ioc_type": "ipv4", "value": "45.142.212[.]100"}],
+            "ttps": ["T1486", "T9999"],  # T9999 is hallucinated
+            "stix_bundle": {"type": "bundle", "id": "bundle--bad-id", "objects": [{"type": "indicator", "pattern": "BAD"}]},
+        })
+
+    b2 = run_llm_baseline(doc, adapter_fn=_fake_b2, kb_ids=kb_ids)
+    assert b2["status"] == "completed_adapter"
+    assert b2["hallucinated_ttp_count"] == 1
+    assert b2["schema_error_count"] > 0
+    assert b2["evidence_grounding_rate_pct"] == 0.0
+
+    # Test Mode D Hard Anti-Hallucination Guard: reject fake T9999, off-shortlist T1059.001, out-of-bounds sentence_idx
+    sent_by_idx = {s.sent_idx: s for s in doc.sentences}
+    valid_sent_idx = doc.sentences[0].sent_idx
+    from attack_mapper import MappedTTP
+    shortlist = {
+        "T1486": MappedTTP(
+            attack_id="T1486", name="Data Encrypted for Impact", tactic="Impact",
+            confidence=0.80, bm25_score=0.5, semantic_score=0.80, verdict="pending",
+            match_method="mode_d_shortlist_attack_bert",
+            start_char=doc.sentences[0].start_char, end_char=doc.sentences[0].end_char,
+            sentence_idx=valid_sent_idx, source_sentence=doc.sentences[0].text, justification="",
+        )
+    }
+    parsed_md = {
+        "verified_ttps": [
+            {"attack_id": "T1486", "sentence_idx": valid_sent_idx, "reason": "Confirmed encryption."},
+            {"attack_id": "T9999", "sentence_idx": valid_sent_idx, "reason": "Hallucinated ID."},
+            {"attack_id": "T1059.001", "sentence_idx": valid_sent_idx, "reason": "Not in shortlist."},
+            {"attack_id": "T1486", "sentence_idx": 999999, "reason": "Out-of-bounds index."},
+        ]
+    }
+    accepted, rejected = verify_hybrid_llm_selections(parsed_md, shortlist, sent_by_idx, mapper.by_id)
+    assert [t.attack_id for t in accepted] == ["T1486"]
+    assert rejected == 3
+    rate, errs = verify_grounding(doc.raw_text, [], accepted)
+    assert rate == 100.0 and errs == []
+
+
+def _get_free_port() -> int:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
+
+
+def test_v42_live_uvicorn_http_smoke() -> None:
+    import subprocess, time, httpx
+
+    port = _get_free_port()
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "cti_verify.api:api_app", "--host", "127.0.0.1", "--port", str(port)],
+        cwd=str(REPO_ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        base = f"http://127.0.0.1:{port}"
+        healthy = False
+        with httpx.Client(timeout=5.0) as client:
+            for _ in range(40):
+                try:
+                    r = client.get(f"{base}/api/v1/health")
+                    if r.status_code == 200:
+                        assert r.json()["version"] == "4.2.0"
+                        healthy = True
+                        break
+                except Exception:
+                    time.sleep(0.4)
+            assert healthy, "Live uvicorn server failed to respond on /api/v1/health"
+            assert client.get(f"{base}/docs").status_code == 200
+            ra = client.post(
+                f"{base}/api/v1/analyze",
+                json={"text": "Actors ran T1486 ransomware via 45.142.212.100 and checked cisa.gov.", "verifier": "tfidf"},
+            )
+            assert ra.status_code == 200
+            rj = ra.json()
+            assert rj["kpis"]["stix_schema_errors"] == 0
+            assert rj["evidence_grounding_rate_pct"] == 100.0
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=8)
+        except Exception:
+            proc.kill()
+
+
+def test_v42_live_streamlit_headless_boot_smoke() -> None:
+    import subprocess, time, httpx
+
+    port = _get_free_port()
+    proc = subprocess.Popen(
+        [
+            sys.executable, "-m", "streamlit", "run",
+            str(SRC_DIR / "app.py"),
+            "--server.headless", "true",
+            "--server.address", "127.0.0.1",
+            "--server.port", str(port),
+            "--browser.gatherUsageStats", "false",
+        ],
+        cwd=str(REPO_ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        url = f"http://127.0.0.1:{port}"
+        ok = False
+        with httpx.Client(timeout=5.0) as client:
+            for _ in range(50):
+                try:
+                    r = client.get(url)
+                    if r.status_code == 200 and "streamlit" in r.text.lower():
+                        ok = True
+                        break
+                except Exception:
+                    time.sleep(0.5)
+        assert ok, f"Headless Streamlit failed to return HTTP 200 on {url}"
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=8)
+        except Exception:
+            proc.kill()

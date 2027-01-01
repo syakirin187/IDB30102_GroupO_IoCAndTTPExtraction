@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-207A_north_korea by CTI-Verify v4.0. Verified=27, Review=200.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-207A_north_korea by CTI-Verify v4.0. Verified=28, Review=39.",
   "filters": {
     "platforms": [
       "Windows",
@@ -237,9 +237,9 @@
     {
       "techniqueID": "T1003.003",
       "tactic": "credential-access",
-      "score": 88,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.86, conf=0.88 >= 0.82).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
+      "score": 91,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.86, conf=0.91 >= 0.82).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
       "enabled": true,
       "showSubtechniques": true
     },
@@ -255,9 +255,9 @@
     {
       "techniqueID": "T1071.004",
       "tactic": "command-and-control",
-      "score": 83,
+      "score": 86,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.64, cos=0.87, conf=0.83 >= 0.82).\nEvidence [14979:15172]: They also use tunneling tools such as 3Proxy, PLINK, and Stunnel as well as custom proxy tunneling tools to tunnel traffic over a variety of protocols from inside a network back to a C2 server.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.64, cos=0.87, conf=0.86 >= 0.82).\nEvidence [14979:15172]: They also use tunneling tools such as 3Proxy, PLINK, and Stunnel as well as custom proxy tunneling tools to tunnel traffic over a variety of protocols from inside a network back to a C2 server.",
       "enabled": true,
       "showSubtechniques": true
     },
@@ -269,6 +269,15 @@
       "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.61, cos=0.82, conf=0.83 >= 0.82).\nEvidence [12997:13319]: The actors employ a multi-pronged approach to stealing credentials to gain additional access to systems, including the use of publicly available credential theft utilities and dual-use tools such as Mimikatz, Dumpert, an...",
       "enabled": true,
       "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1593",
+      "tactic": "reconnaissance",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.86, conf=0.83 >= 0.82).\nEvidence [6312:6580]: The actors gather open source information about their victims for use in targeting [ T1591 ] and research Common Vulnerabilities and Exposures (CVEs) when published to the National Institute of Standards and Technology (...",
+      "enabled": true,
+      "showSubtechniques": false
     },
     {
       "techniqueID": "T1090.002",

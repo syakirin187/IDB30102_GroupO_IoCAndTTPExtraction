@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"github.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"northkorea-cyber-group.example\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"103.102.113.235\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"117.103.113.45\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"203.0.113.5\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"http://103.102.113.235:8080/shell.jsp\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"https://example.com/download/malware.exe\"\n    },\n    {\n      \"ioc_type\": \"md5\",\n      \"value\": \"d41d8cd98f00b204e9800998ecf8427e\"\n    },\n    {\n      \"ioc_type\": \"sha256\",\n      \"value\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    {\n      \"ioc_type\": \"cve\",\n      \"value\": \"CVE-2021-44228\"\n    },\n    {\n      \"ioc_type\": \"cve\",\n      \"value\": \"CVE-2023-46604\"\n    },\n    {\n      \"ioc_type\": \"cve\",\n      \"value\": \"CVE-2023-2868\"\n    },\n    {\n      \"ioc_type\": \"cve\",\n      \"value\": \"CVE-2021-41773\"\n    }\n  ],\n  \"ttps\": [\n    \"T1595\",\n    \"T1592\",\n    \"T1591\",\n    \"T1596\",\n    \"T1190\",\n    \"T1059\",\n    \"T1027\",\n    \"S0002\",\n    \"T1087\",\n    \"T1083\",\n    \"T1021.002\",\n    \"T1021\",\n    \"T1090\",\n    \"T1071\",\n    \"T1003\",\n    \"T1572\",\n    \"T1560\",\n    \"T1048\",\n    \"T1040\"\n  ],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"objects\": [\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--d4e5f6a7-b8c9-0123-4567-89abcd012345\",\n        \"pattern\": \"[file:hashes.MD5='d41d8cd98f00b204e9800998ecf8427e']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2024-01-01T00:00:00Z\",\n        \"created_by_ref\": \"identity--c2f3e4d5-b6a9-8765-4321-098765432109\",\n        \"labels\": [\"malicious-activity\"],\n        \"confidence\": 85\n      },\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--f6e5d4c7-b8a9-0123-4567-89abcd012346\",\n        \"pattern\": \"[file:hashes.SHA256='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2024-01-01T00:00:00Z\",\n        \"created_by_ref\": \"identity--c2f3e4d5-b6a9-8765-4321-098765432109\",\n        \"labels\": [\"malicious-activity\"],\n        \"confidence\": 85\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--d4e5f6a7-b8c9-0123-4567-89abcd012345\",\n        \"name\": \"Exploitation for Privilege Escalation\",\n        \"external_references\": [\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1068\"\n          }\n        ],\n        \"description\": \"Exploiting a vulnerability to gain higher-level permissions on the system.\"\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--f6e5d4c7-b8a9-0123-4567-89abcd012346\",\n        \"name\": \"Command Shell\",\n        \"external_references\": [\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1059.001\"\n          }\n        ],\n        \"description\": \"The adversary is using the command shell to execute commands.\"\n      }\n    ]\n  }\n}",
+  "latency_seconds": 19.0598,
+  "usage": {
+    "prompt_tokens": 4227,
+    "completion_tokens": 1392,
+    "total_tokens": 5619,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:39:09Z"
+}

@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-109A_akira by CTI-Verify v4.0. Verified=67, Review=208.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-109A_akira by CTI-Verify v4.0. Verified=69, Review=58.",
   "filters": {
     "platforms": [
       "Windows",
@@ -541,11 +541,29 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1027.013",
-      "tactic": "stealth",
-      "score": 92,
+      "techniqueID": "T1003.004",
+      "tactic": "credential-access",
+      "score": 96,
       "color": "#0f766e",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.96, cos=0.91, conf=0.92 >= 0.82).\nEvidence [31218:31486]: Update Nov. 13, 2025 Obfuscated Files or Information | T1027 | Akira threat actors obfuscate or encrypt malware, scripts, and network payloads (e.g., packers, Base64/XOR encoding, script obfuscation, or custom encryption...",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.90, conf=0.96 >= 0.82).\nEvidence [32801:32909]: OS Credential Dumping | T1003 | Akira threat actors use tools like Mimikatz and LaZagne to dump credentials.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.002",
+      "tactic": "collection",
+      "score": 95,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.86, cos=0.89, conf=0.95 >= 0.82).\nEvidence [37325:37443]: Archive Collected Data: Archive via Utility | T1560.001 | Akira threat actors use tools like WinRAR to compress files.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1552.002",
+      "tactic": "credential-access",
+      "score": 90,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.90, conf=0.90 >= 0.82).\nEvidence [34315:34633]: Credentials from Password Stores: Windows Credential Manager | T1555.004 | Akira threat actors leverage tools such as NetExec or Mimikatz with the \u2013dpapi option to dump credentials stored in the Windows Credential Manage...",
       "enabled": true,
       "showSubtechniques": true
     },
@@ -559,13 +577,31 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1560.002",
-      "tactic": "collection",
+      "techniqueID": "T1552.001",
+      "tactic": "credential-access",
       "score": 89,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.86, cos=0.89, conf=0.89 >= 0.82).\nEvidence [37325:37443]: Archive Collected Data: Archive via Utility | T1560.001 | Akira threat actors use tools like WinRAR to compress files.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.41, cos=0.86, conf=0.89 >= 0.82).\nEvidence [34009:34106]: Akira threat actors use LaZagne to recover stored passwords on Windows, Linux, and macOS systems.",
       "enabled": true,
       "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "stealth",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.93, conf=0.89 >= 0.82).\nEvidence [31218:31486]: Update Nov. 13, 2025 Obfuscated Files or Information | T1027 | Akira threat actors obfuscate or encrypt malware, scripts, and network payloads (e.g., packers, Base64/XOR encoding, script obfuscation, or custom encryption...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1566",
+      "tactic": "initial-access",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.64, cos=0.89, conf=0.88 >= 0.82).\nEvidence [28740:28871]: Phishing: Spearphishing Link | T1566.002 | Akira threat actors use phishing emails with malicious links to gain access to networks.",
+      "enabled": true,
+      "showSubtechniques": false
     },
     {
       "techniqueID": "T1003.006",
@@ -577,20 +613,20 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1003.004",
-      "tactic": "credential-access",
-      "score": 87,
+      "techniqueID": "T1550",
+      "tactic": "lateral-movement",
+      "score": 88,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.90, conf=0.87 >= 0.82).\nEvidence [32801:32909]: OS Credential Dumping | T1003 | Akira threat actors use tools like Mimikatz and LaZagne to dump credentials.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.79, cos=0.82, conf=0.88 >= 0.82).\nEvidence [37116:37286]: Use Alternate Authentication Material: Pass the Hash | T1550.002 | Akira threat actors use Mimikatz to view and save authentication credentials, such as Kerberos tickets.",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": false
     },
     {
-      "techniqueID": "T1552.002",
-      "tactic": "credential-access",
+      "techniqueID": "T1048.003",
+      "tactic": "exfiltration",
       "score": 87,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.90, conf=0.87 >= 0.82).\nEvidence [34315:34633]: Credentials from Password Stores: Windows Credential Manager | T1555.004 | Akira threat actors leverage tools such as NetExec or Mimikatz with the \u2013dpapi option to dump credentials stored in the Windows Credential Manage...",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.18, cos=0.84, conf=0.87 >= 0.82).\nEvidence [11874:12019]: Akira threat actors leverage tools such as FileZilla and WinRAR to collect data [ T1560.001 ] and WinSCP and RClone to exfiltrate data [ T1048 ].",
       "enabled": true,
       "showSubtechniques": true
     },
@@ -604,56 +640,38 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1003.008",
-      "tactic": "credential-access",
+      "techniqueID": "T1543",
+      "tactic": "persistence",
       "score": 87,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.84, cos=0.87, conf=0.87 >= 0.82).\nEvidence [33057:33380]: Update Nov. 13, 2025 OS Credential Dumping: Security Account Manager | T1003.002 | Akira threat actors dump the Windows security account manager (SAM) database to extract local account password hashes for offline crackin...",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1560",
-      "tactic": "collection",
-      "score": 87,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.80, cos=0.88, conf=0.87 >= 0.82).\nEvidence [37325:37443]: Archive Collected Data: Archive via Utility | T1560.001 | Akira threat actors use tools like WinRAR to compress files.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.24, cos=0.87, conf=0.87 >= 0.82).\nEvidence [15258:15307]: - --fork (create a child process for encryption).",
       "enabled": true,
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1140",
+      "techniqueID": "T1543",
+      "tactic": "privilege-escalation",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.24, cos=0.87, conf=0.87 >= 0.82).\nEvidence [15258:15307]: - --fork (create a child process for encryption).",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1090.002",
+      "tactic": "command-and-control",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.83, conf=0.87 >= 0.82).\nEvidence [32574:32762]: Proxy Through Victim | T1604 | Akira threat actors use a compromised device as a proxy server to conceal their malicious C2 infrastructure and associated IP address from network defenders.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1679",
       "tactic": "stealth",
       "score": 86,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.93, conf=0.86 >= 0.82).\nEvidence [31218:31486]: Update Nov. 13, 2025 Obfuscated Files or Information | T1027 | Akira threat actors obfuscate or encrypt malware, scripts, and network payloads (e.g., packers, Base64/XOR encoding, script obfuscation, or custom encryption...",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1566",
-      "tactic": "initial-access",
-      "score": 85,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.64, cos=0.89, conf=0.85 >= 0.82).\nEvidence [28740:28871]: Phishing: Spearphishing Link | T1566.002 | Akira threat actors use phishing emails with malicious links to gain access to networks.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1552.001",
-      "tactic": "credential-access",
-      "score": 83,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.41, cos=0.86, conf=0.83 >= 0.82).\nEvidence [34009:34106]: Akira threat actors use LaZagne to recover stored passwords on Windows, Linux, and macOS systems.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1136",
-      "tactic": "persistence",
-      "score": 83,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.75, cos=0.84, conf=0.83 >= 0.82).\nEvidence [30543:30718]: Create Account: Domain Account | T1136.002 | Akira threat actors attempt to abuse the functions of domain controllers by creating new domain accounts to establish persistence.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.83, conf=0.86 >= 0.82).\nEvidence [15779:15981]: After encryption, the Linux ESXi variant may include the file extension akiranew or an added file named akiranew.txt as a ransom note in directories where files were encrypted with the new nomenclature.",
       "enabled": true,
       "showSubtechniques": false
     },
@@ -681,6 +699,15 @@
       "score": 83,
       "color": "#14b8a6",
       "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.51, cos=0.84, conf=0.83 >= 0.82).\nEvidence [37678:37899]: Update Nov. 13, 2025 Ingress Tool Transfer | T1105 | Akira threat actors download tools, many of which are staged in the PerfLogs\u00a0directory, and use the WebClient.DownloadString() method to download Cobalt Strike beacons...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1020",
+      "tactic": "exfiltration",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.49, cos=0.85, conf=0.83 >= 0.82).\nEvidence [12151:12368]: These tools enable exfiltration through various protocols such as File Transfer Protocol (FTP), Secure File Transfer Protocol (SFTP), and cloud storage services like Mega [ T1537 ], to connect to exfiltration servers.",
       "enabled": true,
       "showSubtechniques": false
     },

@@ -5,7 +5,7 @@ rule CTI_Verify_AA26_222A_gunra_ransomware
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_222A_gunra_ransomware"
-        mitre_attack = "T1003, T1003.003, T1005, T1021.001, T1021.002, T1040, T1047, T1048, T1049, T1059.001, T1059.003, T1070.003, T1078.001, T1078.002, T1083, T1098, T1105, T1106, T1114, T1133, T1190, T1486, T1490, T1530, T1539"
+        mitre_attack = "T1003, T1003.003, T1005, T1021.001, T1021.002, T1027, T1040, T1047, T1048, T1049, T1059.001, T1059.003, T1070.003, T1078.001, T1078.002, T1083, T1098, T1105, T1106, T1114, T1114.001, T1114.002, T1133, T1190, T1486"
         status = "preliminary_proof_of_concept"
     strings:
         $domain_1 = "datapub.news" ascii wide nocase

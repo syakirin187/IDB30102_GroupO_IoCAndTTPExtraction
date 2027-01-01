@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-249A_russian_military by CTI-Verify v4.0. Verified=40, Review=231.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-249A_russian_military by CTI-Verify v4.0. Verified=46, Review=53.",
   "filters": {
     "platforms": [
       "Windows",
@@ -343,6 +343,42 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1090",
+      "tactic": "command-and-control",
+      "score": 96,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.79, cos=0.88, conf=0.96 >= 0.82).\nEvidence [17998:18244]: ProxyChains\u2014a tool used to route internal traffic through a series of proxies [ T1090.003 ]\u2014has been used to provide further anonymity and modify system configuration to force network traffic through chains of SOCKS5 pro...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1090.002",
+      "tactic": "command-and-control",
+      "score": 95,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.49, cos=0.93, conf=0.95 >= 0.82).\nEvidence [25749:25910]: Proxy: Multi-hop Proxy | T1090.003 | Unit 29155 cyber actors executed commands via ProxyChains\u2014a tool used to route internal traffic through a series of proxies.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.001",
+      "tactic": "collection",
+      "score": 91,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.68, cos=0.88, conf=0.91 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.002",
+      "tactic": "collection",
+      "score": 90,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.87, conf=0.90 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
       "techniqueID": "T1596.001",
       "tactic": "reconnaissance",
       "score": 90,
@@ -352,49 +388,49 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1090",
+      "techniqueID": "T1048.002",
+      "tactic": "exfiltration",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.19, cos=0.88, conf=0.88 >= 0.82).\nEvidence [20194:20325]: These cyber actors commonly use the command-line program Rclone to exfiltrate data to a remote location from victim infrastructure.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071",
       "tactic": "command-and-control",
       "score": 87,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.79, cos=0.88, conf=0.87 >= 0.82).\nEvidence [17998:18244]: ProxyChains\u2014a tool used to route internal traffic through a series of proxies [ T1090.003 ]\u2014has been used to provide further anonymity and modify system configuration to force network traffic through chains of SOCKS5 pro...",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.41, cos=0.84, conf=0.87 >= 0.82).\nEvidence [26372:26527]: Non-Application Layer Protocol | T1095 | Unit 29155 cyber actors commonly use a reverse TCP connection to initiate communication with their infrastructure.",
       "enabled": true,
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1090.002",
-      "tactic": "command-and-control",
+      "techniqueID": "T1048.003",
+      "tactic": "exfiltration",
       "score": 86,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.49, cos=0.93, conf=0.86 >= 0.82).\nEvidence [25749:25910]: Proxy: Multi-hop Proxy | T1090.003 | Unit 29155 cyber actors executed commands via ProxyChains\u2014a tool used to route internal traffic through a series of proxies.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.22, cos=0.86, conf=0.86 >= 0.82).\nEvidence [20194:20325]: These cyber actors commonly use the command-line program Rclone to exfiltrate data to a remote location from victim infrastructure.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1090.001",
-      "tactic": "command-and-control",
-      "score": 86,
-      "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.52, cos=0.92, conf=0.86 >= 0.82).\nEvidence [25749:25910]: Proxy: Multi-hop Proxy | T1090.003 | Unit 29155 cyber actors executed commands via ProxyChains\u2014a tool used to route internal traffic through a series of proxies.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1560.001",
-      "tactic": "collection",
+      "techniqueID": "T1590.005",
+      "tactic": "reconnaissance",
       "score": 85,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.68, cos=0.88, conf=0.85 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.85 >= 0.82).\nEvidence [21636:21778]: Active Scanning: Scanning IP Blocks | T1595.001 | Unit 29155 cyber actors use various open source scanning tools to scan for victim IP ranges.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1560.002",
-      "tactic": "collection",
+      "techniqueID": "T1027",
+      "tactic": "stealth",
       "score": 84,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.87, conf=0.84 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.23, cos=0.84, conf=0.84 >= 0.82).\nEvidence [46167:46396]: \\u2005 \\u2005 \\u2009 \\u2008 \\u2001 \\u2007 \\u2009 \\u200b \\u200a \\u2005 Note: This format annotates action taken by EazFuscator to obfuscate items, making it difficult for malware analysts to review. | Main - ClassLibrary1...",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": false
     },
     {
       "techniqueID": "T1621",
@@ -406,13 +442,31 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1590.005",
+      "techniqueID": "T1681",
       "tactic": "reconnaissance",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.08, cos=0.86, conf=0.83 >= 0.82).\nEvidence [21500:21635]: Active Scanning | T1595 | Unit 29155 cyber actors use publicly available tools to gather information for possible use during targeting.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "stealth",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.13, cos=0.85, conf=0.83 >= 0.82).\nEvidence [46167:46396]: \\u2005 \\u2005 \\u2009 \\u2008 \\u2001 \\u2007 \\u2009 \\u200b \\u200a \\u2005 Note: This format annotates action taken by EazFuscator to obfuscate items, making it difficult for malware analysts to review. | Main - ClassLibrary1...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1567",
+      "tactic": "exfiltration",
       "score": 82,
       "color": "#14b8a6",
-      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.82 >= 0.82).\nEvidence [21636:21778]: Active Scanning: Scanning IP Blocks | T1595.001 | Unit 29155 cyber actors use various open source scanning tools to scan for victim IP ranges.",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.61, cos=0.82, conf=0.82 >= 0.82).\nEvidence [26996:27190]: Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Unit 29155 cyber actors exfiltrated data to the cloud storage and file hosting service, MEGA (mega[.]nz), using Rclone.",
       "enabled": true,
-      "showSubtechniques": true
+      "showSubtechniques": false
     }
   ],
   "gradient": {

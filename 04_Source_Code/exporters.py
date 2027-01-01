@@ -671,9 +671,11 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
     # Panel 1: Standard (with explicit CISA IDs & tables)
     std_order = [
         ("B1_Regex_Only", "B1\nRegex"),
+        ("B2_ZeroShot_Nemotron", "B2 Zero-Shot\nNemotron"),
         ("Mode_C_Fast_TFIDF", "TF-IDF\nFast"),
         ("Mode_C_Semantic_MiniLM", "MiniLM\nBi-Enc"),
         ("Mode_C_ATTACK_BERT", "ATTACK-\nBERT"),
+        ("Mode_D_Hybrid_Nemotron", "Mode D\nHybrid+LLM"),
     ]
     std_items = [(label, std[k]) for k, label in std_order if k in std]
     sx = list(range(len(std_items)))
@@ -685,8 +687,8 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
     ]):
         vals = [it[1].get(mkey, it[1]["ttp_macro_f1"]) * 100 for it in std_items]
         bars = ax1.bar([i + (mi - 1) * sw for i in sx], vals, width=sw, label=mlabel, color=clr)
-        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.0)
-    ax1.set_xticks(sx); ax1.set_xticklabels([it[0] for it in std_items], fontsize=8.5)
+        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=5.5)
+    ax1.set_xticks(sx); ax1.set_xticklabels([it[0] for it in std_items], fontsize=7.8)
     ax1.set_ylim(0, 114); ax1.set_ylabel("ATT&CK Score (%)")
     ax1.set_title("Standard CISA Advisories (With IDs)", fontweight="bold", color="#0f2942")
     ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, fontsize=8, loc="upper left")
@@ -694,10 +696,12 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
     # Panel 2: Blind-Prose (ALL ATT&CK IDs & summary tables stripped)
     bl_order = [
         ("B1_Blind_Regex", "B1 Blind\nRegex"),
+        ("B2_Blind_ZeroShot_Nemotron", "B2 Blind\nNemotron"),
         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF\nBlind"),
         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM\nBlind"),
         ("Mode_C_ATTACK_BERT_Blind", "ATTACK-\nBERT"),
         ("Mode_C_SecureBERT2_Rerank_Blind", "SecureBERT2\nRerank"),
+        ("Mode_D_Hybrid_Nemotron_Blind", "Mode D\nHybrid+LLM"),
     ]
     bl_items = [(label, blind[k]) for k, label in bl_order if k in blind]
     if bl_items:
@@ -709,8 +713,8 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
         ]):
             vals = [it[1].get(mkey, it[1]["ttp_macro_f1"]) * 100 for it in bl_items]
             bars = ax2.bar([i + (mi - 1) * sw for i in bx], vals, width=sw, label=mlabel, color=clr)
-            for b in bars: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.0)
-        ax2.set_xticks(bx); ax2.set_xticklabels([it[0] for it in bl_items], fontsize=8.5)
+            for b in bars: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=5.5)
+        ax2.set_xticks(bx); ax2.set_xticklabels([it[0] for it in bl_items], fontsize=7.5)
         ax2.set_ylim(0, max(65, max(max(it[1].get("parent_ttp_macro_f1", 0), it[1]["ttp_precision"]) * 100 for it in bl_items) * 1.28))
         ax2.set_ylabel("ATT&CK Score (%)")
         ax2.set_title("Blind-Prose Benchmark (ZERO ATT&CK IDs / Tables)", fontweight="bold", color="#b91c1c")
@@ -719,8 +723,8 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
         ax2.text(0.5, 0.5, "Run `cti-verify eval --ablation --blind`", ha="center", va="center", transform=ax2.transAxes)
 
     fig.suptitle(
-        f"CTI-Verify v4.1 Domain Progression: Standard vs. Blind-Prose ({eval_summary.get('advisory_count', 0)} CISA Advisories)",
-        fontsize=12.5, fontweight="bold", color="#0f2942", y=0.99,
+        f"CTI-Verify v4.2 Head-to-Head: B1 vs. B2 Nemotron vs. Mode C vs. Mode D ({eval_summary.get('advisory_count', 0)} CISA Advisories)",
+        fontsize=12.0, fontweight="bold", color="#0f2942", y=0.99,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.94]); fig.savefig(out, dpi=160); plt.close(fig)
     return out
@@ -806,16 +810,20 @@ def export_executive_scorecard(
 
     std_rows = _rows_html(agg, [
         ("B1_Regex_Only", "B1 Regex-Only"),
+        ("B2_ZeroShot_Nemotron", "B2 Zero-Shot Nemotron (Free API)"),
         ("Mode_C_Fast_TFIDF", "Mode C-Fast (BM25 + TF-IDF)"),
         ("Mode_C_Semantic_MiniLM", "Mode C-Semantic (MiniLM)"),
         ("Mode_C_ATTACK_BERT", "Mode C-Domain (ATTACK-BERT + Proc-Graph)"),
+        ("Mode_D_Hybrid_Nemotron", "Mode D Hybrid + Nemotron (Anti-Hallucination)"),
     ])
     bl_rows = _rows_html(blind, [
         ("B1_Blind_Regex", "B1 Blind Regex (IDs stripped)"),
+        ("B2_Blind_ZeroShot_Nemotron", "B2 Blind Zero-Shot Nemotron"),
         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF Blind"),
         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM Blind"),
-        ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT + Proc-Graph Blind"),
+        ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT + Margin Gate Blind"),
         ("Mode_C_SecureBERT2_Rerank_Blind", "ATTACK-BERT + SecureBERT 2.0 Rerank"),
+        ("Mode_D_Hybrid_Nemotron_Blind", "Mode D Hybrid + Nemotron Blind"),
     ])
 
     all_stats = {
@@ -886,7 +894,7 @@ def export_executive_scorecard(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>CTI-Verify v4.1 — Executive SOC Scorecard</title>
+<title>CTI-Verify v4.2 — Executive SOC Scorecard</title>
 <style>
   :root {{
     --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
@@ -936,8 +944,8 @@ def export_executive_scorecard(
 <body>
 <header>
   <div>
-    <h1>CTI-Verify <span>v4.1</span> — Executive SOC Scorecard</h1>
-    <div class="sub">Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping &amp; Compiler-Gated Verification | Mode C Offline CPU</div>
+    <h1>CTI-Verify <span>v4.2</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Mode C Offline CPU Default &bull; Optional Mode D Nemotron ($0 Free Allowlist) &bull; Head-to-Head vs. B1 &amp; B2</div>
   </div>
   <div class="badge">Preliminary PoC (RO3) &bull; Generated {_esc(gen_ts)}</div>
 </header>
@@ -1013,7 +1021,7 @@ def export_executive_scorecard(
   </table>
 </div>
 
-<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.1 (Offline CPU Mode C) &bull; Self-contained report (zero external CDN requests)</footer>
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.2 (Offline CPU Mode C / Optional Free Mode D) &bull; Self-contained report (zero external CDN requests)</footer>
 </body>
 </html>
 """

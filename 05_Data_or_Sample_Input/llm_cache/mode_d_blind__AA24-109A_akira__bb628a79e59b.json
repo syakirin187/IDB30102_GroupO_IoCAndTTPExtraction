@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"verified_ttps\": [\n    {\n      \"attack_id\": \"T1486\",\n      \"sentence_idx\": 79,\n      \"reason\": \"Akira threat actors bypassed VMDK file protection to extract NTDS.dit and SYSTEM hive, compromising a domain administrator account, which constitutes data encrypted for impact (data destruction/encryption for ransom).\"\n    },\n    {\n      \"attack_id\": \"T1059.001\",\n      \"sentence_idx\": 56,\n      \"reason\": \"Akira threat actors frequently execute malicious commands using Visual Basic (VB) scripts, which are a form of PowerShell/scripting execution.\"\n    },\n    {\n      \"attack_id\": \"T1003.001\",\n      \"sentence_idx\": 61,\n      \"reason\": \"Akira threat actors leverage Kerberoasting to extract credentials from LSASS process memory, directly mapping to credential access via LSASS Memory.\"\n    },\n    {\n      \"attack_id\": \"T1020\",\n      \"sentence_idx\": 109,\n      \"reason\": \"Akira threat actors exfiltrated data in just over two hours from initial access, indicating automated exfiltration activity.\"\n    },\n    {\n      \"attack_id\": \"T1567\",\n      \"sentence_idx\": 97,\n      \"reason\": \"Akira threat actors leverage tools such as FileZilla and WinRAR to collect data and WinSCP and RClone to exfiltrate data, consistent with exfiltration over web services.\"\n    },\n    {\n      \"attack_id\": \"T1490\",\n      \"sentence_idx\": 119,\n      \"reason\": \"Akira's encryptor (w.exe) uses PowerShell commands to delete Volume Shadow Copy Service (VSS) copies on Windows systems, directly inhibiting system recovery.\"\n    },\n    {\n      \"attack_id\": \"T1078.002\",\n      \"sentence_idx\": 59,\n      \"reason\": \"Akira threat actors attempt to establish persistence by creating new domain accounts to abuse the functions of domain controllers, mapping to domain accounts for persistence.\"\n    },\n    {\n      \"attack_id\": \"T1136\",\n      \"sentence_idx\": 77,\n      \"reason\": \"Akira threat actors create new user accounts and add them to the administrator group to establish a foothold, consistent with creating accounts for persistence.\"\n    },\n    {\n      \"attack_id\": \"T1537\",\n      \"sentence_idx\": 97,\n      \"reason\": \"Akira threat actors use WinRAR to collect data, which involves transferring data to cloud accounts as part of exfiltration.\"\n    },\n    {\n      \"attack_id\": \"T1048.003\",\n      \"sentence_idx\": 100,\n      \"reason\": \"Akira threat actors use Ngrok to create secure tunnels for data exfiltration, which can occur over unencrypted non-C2 protocols.\"\n    }\n  ]\n}",
+  "latency_seconds": 6.2596,
+  "usage": {
+    "prompt_tokens": 4049,
+    "completion_tokens": 654,
+    "total_tokens": 4703,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:36:49Z"
+}

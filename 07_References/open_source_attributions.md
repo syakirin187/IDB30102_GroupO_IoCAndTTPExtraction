@@ -24,7 +24,10 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | `pyvis` | WestHealth (`WestHealth/pyvis`) | BSD-3-Clause | Offline interactive HTML threat graph visualization (`cdn_resources="in_line"`) |
 | `plotly` | Plotly Technologies (`plotly/plotly.py`) | MIT | Interactive tactic coverage & RO3 benchmark charts in Streamlit |
 | `matplotlib` | Matplotlib Development Team | PSF-based (BSD-compatible) | Static `benchmark_comparison.png`, `ablation_and_pr_curve.png` & `stress_test_chart.png` export |
-| `sentence-transformers` | UKP Lab / Hugging Face (`UKPLab/sentence-transformers`) | Apache-2.0 | Stage 2B Mode C-Semantic (`all-MiniLM-L6-v2`) & Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) |
+| `sentence-transformers` | UKP Lab / Hugging Face (`UKPLab/sentence-transformers`) | Apache-2.0 | Stage 2B Mode C-Semantic (`all-MiniLM-L6-v2`), `basel/ATTACK-BERT` & `cisco-ai/SecureBERT2.0-cross_encoder` |
+| `basel/ATTACK-BERT` | Abdeen et al. (Hugging Face `basel/ATTACK-BERT`) | Academic / Public HF Model (MPNet; license field unset on HF card) | Stage 2B cybersecurity-domain bi-encoder for ATT&CK description + STIX `uses` procedure matching |
+| `cisco-ai/SecureBERT2.0-cross_encoder` | Cisco AI (`cisco-ai/SecureBERT2.0-cross_encoder`) | Apache-2.0 | Stage 2B-2 cybersecurity-domain ModernBERT cross-encoder reranker over ATTACK-BERT candidates |
+| OpenRouter Free Tier (`nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3.5-super-vl:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`) | NVIDIA / OpenRouter (Strict `$0/M` allowlist) | NVIDIA Open Model License / OpenRouter ToS (`$0/M` free endpoints only) | Optional head-to-head B2 standalone baseline & Mode D constrained anti-hallucination verifier (`OPENROUTER_API_KEY`, cached offline in `05_Data_or_Sample_Input/llm_cache/`) |
 | `torch` (CPU wheel) | PyTorch Team (`pytorch/pytorch`) | BSD-3-Clause | Lean CPU-only inference backend for `sentence-transformers` |
 | `scipy` | SciPy Developers (`scipy/scipy`) | BSD-3-Clause | Paired Wilcoxon signed-rank & statistical ablation testing |
 | `PyYAML` | Kirill Simonov / YAML Maintainers (`yaml/pyyaml`) | MIT | Validation & serialization of exported Sigma YAML detection rules |

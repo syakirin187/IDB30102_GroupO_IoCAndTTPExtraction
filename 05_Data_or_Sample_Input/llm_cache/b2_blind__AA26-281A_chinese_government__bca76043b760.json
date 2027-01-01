@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"dns.studiocloud.xyz\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"natcloudservice.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"upl.natcloudservice.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"98aiblog.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"hmbcloud.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"hmbcloud.net\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"hmbiplc-01.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"javacheck.ooguy.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"javaupdate.giize.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"sexytube0.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"twimg.co.uk\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"149.28.132.137\"\n    }\n  ],\n  \"ttps\": [\n    \"T1566.001\",\n    \"T1059.001\",\n    \"T1486\",\n    \"T1078\",\n    \"T1059.005\",\n    \"T1059.006\",\n    \"T1059.004\",\n    \"T1059.003\",\n    \"T1059.002\",\n    \"T1059.007\",\n    \"T1071.001\",\n    \"T1071.004\",\n    \"T1055\",\n    \"T1005\",\n    \"T1114\",\n    \"T1078.004\",\n    \"T1059.008\"\n  ],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--f8a1c2e0-5e3a-4b1c-9d8b-7c2a6e5f3b1d\",\n    \"objects\": [\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--3a7f5c2e-1b4d-4a9c-8e6f-2c1d5b3a4f6e\",\n        \"created\": \"2026-10-08T00:00:00Z\",\n        \"modified\": \"2026-10-08T00:00:00Z\",\n        \"name\": \"Chinese Government-linked Threat Actor IOCs\",\n        \"description\": \"Indicators associated with Chinese government-linked threat actors combining automated and hands-on hacking tools\",\n        \"labels\": [\"malicious-activity\"],\n        \"pattern\": \"any\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2026-10-08T00:00:00Z\",\n        \"objects\": [\n          {\n            \"type\": \"domain-name\",\n            \"value\": \"dns.studiocloud.xyz\"\n          },\n          {\n            \"type\": \"domain-name\",\n            \"value\": \"natcloudservice.com\"\n          },\n          {\n            \"type\": \"domain-name\",\n            \"value\": \"upl.natcloudservice.com\"\n          },\n          {\n            \"type\": \"ipv4-addr\",\n            \"value\": \"149.28.132.137\"\n          }\n        ]\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--d4c3b2a1-0f9e-4c7a-8b5d-6e4f3a2b1c0d\",\n        \"created\": \"2026-10-08T00:00:00Z\",\n        \"modified\": \"2026-10-08T00:00:00Z\",\n        \"name\": \"Chinese Government-linked Threat Actor TTPs\",\n        \"description\": \"Tactics and techniques used by Chinese government-linked threat actors as described in AA26-281A\",\n        \"kill_chain_phases\": [\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"reconnaissance\"\n          },\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"initial-access\"\n          },\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"execution\"\n          },\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"persistence\"\n          },\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"collection\"\n          },\n          {\n            \"kill_chain_name\": \"mitre-attack\",\n            \"phase_name\": \"exfiltration\"\n          }\n        ],\n        \"objects\": [\n          {\n            \"type\": \"course-of-action\",\n            \"name\": \"Disable unused services and ports\",\n            \"description\": \"Disable unused services and ports, such as automatic configuration, remote access, or file sharing protocols.\"\n          },\n          {\n            \"type\": \"course-of-action\",\n            \"name\": \"Implement MFA\",\n            \"description\": \"Require multifactor authentication for all services to the extent possible.\"\n          },\n          {\n            \"type\": \"course-of-action\",\n            \"name\": \"Sanitize web application inputs\",\n            \"description\": \"Sanitize user input in web applications to prevent possible cross-site scripting (XSS) payload injection.\"\n          },\n          {\n            \"type\": \"course-of-action\",\n            \"name\": \"Apply timely patches\",\n            \"description\": \"Apply timely patches to reduce risks of compromise.\"\n          }\n        ]\n      }\n    ]\n  }\n}",
+  "latency_seconds": 18.2574,
+  "usage": {
+    "prompt_tokens": 3779,
+    "completion_tokens": 1397,
+    "total_tokens": 5176,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:53:04Z"
+}

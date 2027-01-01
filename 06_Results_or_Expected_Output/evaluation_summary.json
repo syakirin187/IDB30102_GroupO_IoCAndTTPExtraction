@@ -1,6 +1,6 @@
 {
   "status": "preliminary_proof_of_concept",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "label": "Preliminary Proof-of-Concept / Expected Outputs (RO3)",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "kb_technique_count": 706,
@@ -13,9 +13,13 @@
   "minilm_effective_verifier": "minilm",
   "attack_bert_effective_verifier": "attack_bert",
   "rerank_effective_verifier": "rerank",
+  "mode_d_effective_verifier": "hybrid_llm",
   "advisory_count": 17,
   "total_lolrmm_recovered": 3,
-  "b2_llm_status": "not_requested",
+  "b2_llm_status": "completed (17/17 std, 17/17 blind)",
+  "mode_d_llm_status": "completed (17/17 std, 17/17 blind)",
+  "b2_hallucinated_ttps_total": 13,
+  "mode_d_hallucinations_rejected_total": 206,
   "aggregate": {
     "B1_Regex_Only": {
       "ioc_tp": 1485,
@@ -39,7 +43,7 @@
       "total_schema_errors": 9027,
       "avg_schema_error_rate_pct": 100.0,
       "avg_evidence_grounding_rate_pct": 0.0,
-      "avg_runtime_seconds": 0.1769
+      "avg_runtime_seconds": 0.1546
     },
     "Mode_C_Fast_TFIDF": {
       "ioc_tp": 1461,
@@ -63,7 +67,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 0.9477
+      "avg_runtime_seconds": 1.0036
     },
     "Proposed_Hybrid": {
       "ioc_tp": 1461,
@@ -87,7 +91,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 0.9477
+      "avg_runtime_seconds": 1.0036
     },
     "comparison": {
       "ioc_precision_gain_abs_pct": 7.5,
@@ -116,7 +120,7 @@
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 0.8883
+      "avg_runtime_seconds": 0.8726
     },
     "Mode_C_ATTACK_BERT": {
       "ioc_tp": 1461,
@@ -127,20 +131,68 @@
       "ioc_f1": 0.844,
       "ioc_macro_f1": 0.7381,
       "ttp_tp": 347,
-      "ttp_fp": 96,
+      "ttp_fp": 131,
       "ttp_fn": 39,
-      "ttp_precision": 0.7833,
+      "ttp_precision": 0.7259,
       "ttp_recall": 0.899,
-      "ttp_f1": 0.8372,
-      "ttp_macro_f1": 0.7955,
-      "parent_ttp_precision": 0.8567,
+      "ttp_f1": 0.8032,
+      "ttp_macro_f1": 0.7624,
+      "parent_ttp_precision": 0.8017,
       "parent_ttp_recall": 0.9199,
-      "parent_ttp_f1": 0.8872,
-      "parent_ttp_macro_f1": 0.8419,
+      "parent_ttp_f1": 0.8567,
+      "parent_ttp_macro_f1": 0.8134,
       "total_schema_errors": 0,
       "avg_schema_error_rate_pct": 0.0,
       "avg_evidence_grounding_rate_pct": 100.0,
-      "avg_runtime_seconds": 5.3058
+      "avg_runtime_seconds": 5.1183
+    },
+    "B2_ZeroShot_Nemotron": {
+      "ioc_tp": 92,
+      "ioc_fp": 95,
+      "ioc_fn": 1745,
+      "ioc_precision": 0.492,
+      "ioc_recall": 0.0501,
+      "ioc_f1": 0.0909,
+      "ioc_macro_f1": 0.2044,
+      "ttp_tp": 236,
+      "ttp_fp": 24,
+      "ttp_fn": 150,
+      "ttp_precision": 0.9077,
+      "ttp_recall": 0.6114,
+      "ttp_f1": 0.7307,
+      "ttp_macro_f1": 0.6959,
+      "parent_ttp_precision": 0.9217,
+      "parent_ttp_recall": 0.6795,
+      "parent_ttp_f1": 0.7823,
+      "parent_ttp_macro_f1": 0.7347,
+      "total_schema_errors": 223,
+      "avg_schema_error_rate_pct": 100.0,
+      "avg_evidence_grounding_rate_pct": 0.0,
+      "avg_runtime_seconds": 20.1279
+    },
+    "Mode_D_Hybrid_Nemotron": {
+      "ioc_tp": 1461,
+      "ioc_fp": 164,
+      "ioc_fn": 376,
+      "ioc_precision": 0.8991,
+      "ioc_recall": 0.7953,
+      "ioc_f1": 0.844,
+      "ioc_macro_f1": 0.7381,
+      "ttp_tp": 348,
+      "ttp_fp": 60,
+      "ttp_fn": 38,
+      "ttp_precision": 0.8529,
+      "ttp_recall": 0.9016,
+      "ttp_f1": 0.8766,
+      "ttp_macro_f1": 0.8062,
+      "parent_ttp_precision": 0.8723,
+      "parent_ttp_recall": 0.9199,
+      "parent_ttp_f1": 0.8955,
+      "parent_ttp_macro_f1": 0.8333,
+      "total_schema_errors": 0,
+      "avg_schema_error_rate_pct": 0.0,
+      "avg_evidence_grounding_rate_pct": 100.0,
+      "avg_runtime_seconds": 14.7768
     }
   },
   "ioc_fp_taxonomy": {
@@ -387,30 +439,75 @@
     },
     "attack_bert_vs_b1_ttp_macro_f1": {
       "n": 17,
-      "mean_diff": 0.2349,
-      "ci95_low": 0.1744,
-      "ci95_high": 0.305,
-      "wilcoxon_stat": 0.0,
-      "p_value": 1.5e-05,
+      "mean_diff": 0.2019,
+      "ci95_low": 0.14,
+      "ci95_high": 0.2776,
+      "wilcoxon_stat": 1.0,
+      "p_value": 3.1e-05,
       "significant_p05": true
     },
     "attack_bert_vs_b1_parent_ttp_macro_f1": {
       "n": 17,
-      "mean_diff": 0.2088,
-      "ci95_low": 0.1484,
-      "ci95_high": 0.2786,
+      "mean_diff": 0.1803,
+      "ci95_low": 0.1156,
+      "ci95_high": 0.256,
       "wilcoxon_stat": 0.0,
       "p_value": 1.5e-05,
       "significant_p05": true
     },
     "attack_bert_vs_minilm_ttp_macro_f1": {
       "n": 17,
-      "mean_diff": -0.0533,
-      "ci95_low": -0.1008,
-      "ci95_high": -0.0218,
-      "wilcoxon_stat": 5.0,
-      "p_value": 0.004649,
+      "mean_diff": -0.0864,
+      "ci95_low": -0.1263,
+      "ci95_high": -0.053,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.000655,
       "significant_p05": true
+    },
+    "mode_c_vs_b2_ioc_f1": {
+      "n": 17,
+      "mean_diff": 0.5337,
+      "ci95_low": 0.3614,
+      "ci95_high": 0.6803,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.000655,
+      "significant_p05": true
+    },
+    "mode_c_vs_b2_stix_error_rate": {
+      "n": 17,
+      "mean_diff": -100.0,
+      "ci95_low": -100.0,
+      "ci95_high": -100.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 3.7e-05,
+      "significant_p05": true
+    },
+    "mode_d_vs_b2_ioc_f1": {
+      "n": 17,
+      "mean_diff": 0.5337,
+      "ci95_low": 0.3614,
+      "ci95_high": 0.6803,
+      "wilcoxon_stat": 0.0,
+      "p_value": 0.000655,
+      "significant_p05": true
+    },
+    "mode_d_vs_b2_stix_error_rate": {
+      "n": 17,
+      "mean_diff": -100.0,
+      "ci95_low": -100.0,
+      "ci95_high": -100.0,
+      "wilcoxon_stat": 0.0,
+      "p_value": 3.7e-05,
+      "significant_p05": true
+    },
+    "mode_d_vs_b2_std_ttp_macro_f1": {
+      "n": 17,
+      "mean_diff": 0.1103,
+      "ci95_low": 0.0092,
+      "ci95_high": 0.2125,
+      "wilcoxon_stat": 22.0,
+      "p_value": 0.055533,
+      "significant_p05": false
     }
   },
   "pr_curves": {
@@ -473,15 +570,15 @@
       },
       {
         "threshold": 0.4,
-        "precision": 0.2166,
-        "recall": 0.9352,
-        "f1": 0.3517
+        "precision": 0.2161,
+        "recall": 0.9301,
+        "f1": 0.3508
       },
       {
         "threshold": 0.5,
-        "precision": 0.4258,
+        "precision": 0.4269,
         "recall": 0.9223,
-        "f1": 0.5827
+        "f1": 0.5836
       },
       {
         "threshold": 0.55,
@@ -517,51 +614,51 @@
     "attack_bert": [
       {
         "threshold": 0.38,
-        "precision": 0.1182,
-        "recall": 0.9456,
-        "f1": 0.2101
+        "precision": 0.3252,
+        "recall": 0.9301,
+        "f1": 0.4819
       },
       {
         "threshold": 0.44,
-        "precision": 0.1235,
-        "recall": 0.9404,
-        "f1": 0.2183
+        "precision": 0.3252,
+        "recall": 0.9301,
+        "f1": 0.4819
       },
       {
         "threshold": 0.48,
-        "precision": 0.1317,
-        "recall": 0.9378,
-        "f1": 0.2309
+        "precision": 0.3255,
+        "recall": 0.9301,
+        "f1": 0.4822
       },
       {
         "threshold": 0.52,
-        "precision": 0.1491,
-        "recall": 0.9378,
-        "f1": 0.2573
+        "precision": 0.3261,
+        "recall": 0.9301,
+        "f1": 0.4829
       },
       {
         "threshold": 0.56,
-        "precision": 0.1696,
-        "recall": 0.9326,
-        "f1": 0.287
+        "precision": 0.33,
+        "recall": 0.9275,
+        "f1": 0.4867
       },
       {
         "threshold": 0.6,
-        "precision": 0.2026,
-        "recall": 0.9301,
-        "f1": 0.3327
+        "precision": 0.3377,
+        "recall": 0.9275,
+        "f1": 0.4952
       },
       {
         "threshold": 0.64,
-        "precision": 0.2471,
-        "recall": 0.9301,
-        "f1": 0.3904
+        "precision": 0.349,
+        "recall": 0.9249,
+        "f1": 0.5067
       },
       {
         "threshold": 0.7,
-        "precision": 0.3572,
+        "precision": 0.4092,
         "recall": 0.9171,
-        "f1": 0.5142
+        "f1": 0.5659
       }
     ]
   },
@@ -619,15 +716,15 @@
       },
       {
         "threshold": 0.42,
-        "precision": 0.1685,
-        "recall": 0.4301,
-        "f1": 0.2422
+        "precision": 0.1684,
+        "recall": 0.4275,
+        "f1": 0.2416
       },
       {
         "threshold": 0.48,
-        "precision": 0.2314,
+        "precision": 0.2319,
         "recall": 0.2979,
-        "f1": 0.2605
+        "f1": 0.2608
       },
       {
         "threshold": 0.5,
@@ -657,57 +754,57 @@
     "attack_bert": [
       {
         "threshold": 0.5,
-        "precision": 0.116,
-        "recall": 0.6373,
-        "f1": 0.1963
+        "precision": 0.1983,
+        "recall": 0.3549,
+        "f1": 0.2544
       },
       {
         "threshold": 0.55,
-        "precision": 0.1346,
-        "recall": 0.5933,
-        "f1": 0.2195
+        "precision": 0.2,
+        "recall": 0.3523,
+        "f1": 0.2552
       },
       {
         "threshold": 0.6,
-        "precision": 0.1613,
-        "recall": 0.5363,
-        "f1": 0.2481
+        "precision": 0.208,
+        "recall": 0.3523,
+        "f1": 0.2615
       },
       {
         "threshold": 0.62,
-        "precision": 0.1731,
-        "recall": 0.5026,
-        "f1": 0.2575
+        "precision": 0.2094,
+        "recall": 0.3446,
+        "f1": 0.2605
       },
       {
         "threshold": 0.65,
-        "precision": 0.188,
-        "recall": 0.4378,
-        "f1": 0.263
+        "precision": 0.2131,
+        "recall": 0.329,
+        "f1": 0.2587
       },
       {
         "threshold": 0.68,
-        "precision": 0.2162,
-        "recall": 0.3731,
-        "f1": 0.2738
+        "precision": 0.2302,
+        "recall": 0.3083,
+        "f1": 0.2636
       },
       {
         "threshold": 0.7,
-        "precision": 0.2409,
-        "recall": 0.3264,
-        "f1": 0.2772
+        "precision": 0.2562,
+        "recall": 0.2953,
+        "f1": 0.2744
       },
       {
         "threshold": 0.74,
-        "precision": 0.308,
-        "recall": 0.1995,
-        "f1": 0.2421
+        "precision": 0.3333,
+        "recall": 0.228,
+        "f1": 0.2708
       },
       {
         "threshold": 0.78,
-        "precision": 0.3977,
-        "recall": 0.0907,
-        "f1": 0.1477
+        "precision": 0.3741,
+        "recall": 0.1347,
+        "f1": 0.1981
       }
     ]
   },
@@ -735,7 +832,7 @@
         "total_schema_errors": 9022,
         "avg_schema_error_rate_pct": 100.0,
         "avg_evidence_grounding_rate_pct": 0.0,
-        "avg_runtime_seconds": 0.1474
+        "avg_runtime_seconds": 0.159
       },
       "Mode_C_Fast_TFIDF_Blind": {
         "ioc_tp": 0,
@@ -759,7 +856,7 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 0.1763
+        "avg_runtime_seconds": 0.1695
       },
       "Mode_C_Semantic_MiniLM_Blind": {
         "ioc_tp": 0,
@@ -783,7 +880,7 @@
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 0.7433
+        "avg_runtime_seconds": 0.7285
       },
       "Mode_C_ATTACK_BERT_Blind": {
         "ioc_tp": 0,
@@ -793,21 +890,21 @@
         "ioc_recall": 0.0,
         "ioc_f1": 0.0,
         "ioc_macro_f1": 0.0,
-        "ttp_tp": 169,
-        "ttp_fp": 730,
-        "ttp_fn": 217,
-        "ttp_precision": 0.188,
-        "ttp_recall": 0.4378,
-        "ttp_f1": 0.263,
-        "ttp_macro_f1": 0.2089,
-        "parent_ttp_precision": 0.2968,
-        "parent_ttp_recall": 0.5994,
-        "parent_ttp_f1": 0.397,
-        "parent_ttp_macro_f1": 0.3201,
+        "ttp_tp": 107,
+        "ttp_fp": 262,
+        "ttp_fn": 279,
+        "ttp_precision": 0.29,
+        "ttp_recall": 0.2772,
+        "ttp_f1": 0.2834,
+        "ttp_macro_f1": 0.2134,
+        "parent_ttp_precision": 0.4224,
+        "parent_ttp_recall": 0.4103,
+        "parent_ttp_f1": 0.4163,
+        "parent_ttp_macro_f1": 0.3198,
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 4.4178
+        "avg_runtime_seconds": 4.2641
       },
       "Mode_C_SecureBERT2_Rerank_Blind": {
         "ioc_tp": 0,
@@ -817,21 +914,69 @@
         "ioc_recall": 0.0,
         "ioc_f1": 0.0,
         "ioc_macro_f1": 0.0,
-        "ttp_tp": 175,
-        "ttp_fp": 726,
-        "ttp_fn": 211,
-        "ttp_precision": 0.1942,
-        "ttp_recall": 0.4534,
-        "ttp_f1": 0.272,
-        "ttp_macro_f1": 0.2162,
-        "parent_ttp_precision": 0.3006,
-        "parent_ttp_recall": 0.609,
-        "parent_ttp_f1": 0.4025,
-        "parent_ttp_macro_f1": 0.3248,
+        "ttp_tp": 125,
+        "ttp_fp": 411,
+        "ttp_fn": 261,
+        "ttp_precision": 0.2332,
+        "ttp_recall": 0.3238,
+        "ttp_f1": 0.2711,
+        "ttp_macro_f1": 0.2072,
+        "parent_ttp_precision": 0.3585,
+        "parent_ttp_recall": 0.4872,
+        "parent_ttp_f1": 0.413,
+        "parent_ttp_macro_f1": 0.3259,
         "total_schema_errors": 0,
         "avg_schema_error_rate_pct": 0.0,
         "avg_evidence_grounding_rate_pct": 100.0,
-        "avg_runtime_seconds": 6.5714
+        "avg_runtime_seconds": 5.6735
+      },
+      "B2_Blind_ZeroShot_Nemotron": {
+        "ioc_tp": 0,
+        "ioc_fp": 0,
+        "ioc_fn": 0,
+        "ioc_precision": 0.0,
+        "ioc_recall": 0.0,
+        "ioc_f1": 0.0,
+        "ioc_macro_f1": 0.0,
+        "ttp_tp": 22,
+        "ttp_fp": 142,
+        "ttp_fn": 364,
+        "ttp_precision": 0.1341,
+        "ttp_recall": 0.057,
+        "ttp_f1": 0.08,
+        "ttp_macro_f1": 0.0646,
+        "parent_ttp_precision": 0.2553,
+        "parent_ttp_recall": 0.0769,
+        "parent_ttp_f1": 0.1182,
+        "parent_ttp_macro_f1": 0.1044,
+        "total_schema_errors": 123,
+        "avg_schema_error_rate_pct": 100.0,
+        "avg_evidence_grounding_rate_pct": 0.0,
+        "avg_runtime_seconds": 28.6405
+      },
+      "Mode_D_Hybrid_Nemotron_Blind": {
+        "ioc_tp": 0,
+        "ioc_fp": 0,
+        "ioc_fn": 0,
+        "ioc_precision": 0.0,
+        "ioc_recall": 0.0,
+        "ioc_f1": 0.0,
+        "ioc_macro_f1": 0.0,
+        "ttp_tp": 38,
+        "ttp_fp": 119,
+        "ttp_fn": 348,
+        "ttp_precision": 0.242,
+        "ttp_recall": 0.0984,
+        "ttp_f1": 0.14,
+        "ttp_macro_f1": 0.1082,
+        "parent_ttp_precision": 0.4069,
+        "parent_ttp_recall": 0.1891,
+        "parent_ttp_f1": 0.2582,
+        "parent_ttp_macro_f1": 0.2009,
+        "total_schema_errors": 0,
+        "avg_schema_error_rate_pct": 0.0,
+        "avg_evidence_grounding_rate_pct": 100.0,
+        "avg_runtime_seconds": 12.7498
       }
     },
     "statistical_tests": {
@@ -855,74 +1000,119 @@
       },
       "blind_attack_bert_vs_b1_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.035,
-        "ci95_low": -0.0156,
-        "ci95_high": 0.0854,
-        "wilcoxon_stat": 49.0,
-        "p_value": 0.206894,
+        "mean_diff": 0.0396,
+        "ci95_low": -0.0155,
+        "ci95_high": 0.0916,
+        "wilcoxon_stat": 43.0,
+        "p_value": 0.196033,
         "significant_p05": false
       },
       "blind_attack_bert_vs_minilm_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.02,
-        "ci95_low": -0.0177,
-        "ci95_high": 0.0529,
-        "wilcoxon_stat": 41.0,
-        "p_value": 0.280531,
+        "mean_diff": 0.0245,
+        "ci95_low": -0.0282,
+        "ci95_high": 0.0743,
+        "wilcoxon_stat": 37.0,
+        "p_value": 0.330536,
         "significant_p05": false
       },
       "blind_attack_bert_vs_b1_parent_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0682,
-        "ci95_low": 0.0034,
-        "ci95_high": 0.1343,
-        "wilcoxon_stat": 38.0,
-        "p_value": 0.071411,
+        "mean_diff": 0.0678,
+        "ci95_low": -0.0052,
+        "ci95_high": 0.1352,
+        "wilcoxon_stat": 29.0,
+        "p_value": 0.078232,
         "significant_p05": false
       },
       "blind_attack_bert_vs_minilm_parent_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0488,
-        "ci95_low": 0.0058,
-        "ci95_high": 0.0927,
-        "wilcoxon_stat": 26.0,
-        "p_value": 0.053474,
+        "mean_diff": 0.0484,
+        "ci95_low": -0.0093,
+        "ci95_high": 0.1029,
+        "wilcoxon_stat": 29.0,
+        "p_value": 0.140146,
         "significant_p05": false
       },
       "blind_rerank_vs_b1_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0424,
-        "ci95_low": -0.0076,
-        "ci95_high": 0.0902,
-        "wilcoxon_stat": 37.0,
-        "p_value": 0.108941,
+        "mean_diff": 0.0334,
+        "ci95_low": -0.0185,
+        "ci95_high": 0.0813,
+        "wilcoxon_stat": 46.0,
+        "p_value": 0.255291,
         "significant_p05": false
       },
       "blind_rerank_vs_b1_parent_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0728,
-        "ci95_low": 0.0065,
-        "ci95_high": 0.1356,
+        "mean_diff": 0.074,
+        "ci95_low": 0.008,
+        "ci95_high": 0.1386,
         "wilcoxon_stat": 30.0,
         "p_value": 0.049422,
         "significant_p05": true
       },
       "blind_rerank_vs_minilm_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0273,
-        "ci95_low": -0.0162,
-        "ci95_high": 0.0642,
-        "wilcoxon_stat": 30.0,
-        "p_value": 0.278707,
+        "mean_diff": 0.0183,
+        "ci95_low": -0.0323,
+        "ci95_high": 0.0634,
+        "wilcoxon_stat": 44.0,
+        "p_value": 0.363488,
         "significant_p05": false
       },
       "blind_rerank_vs_minilm_parent_ttp_macro_f1": {
         "n": 17,
-        "mean_diff": 0.0534,
-        "ci95_low": 0.0001,
-        "ci95_high": 0.1044,
-        "wilcoxon_stat": 32.0,
-        "p_value": 0.111769,
+        "mean_diff": 0.0546,
+        "ci95_low": -0.0002,
+        "ci95_high": 0.104,
+        "wilcoxon_stat": 21.0,
+        "p_value": 0.04799,
+        "significant_p05": true
+      },
+      "blind_mode_d_vs_b1_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": -0.0657,
+        "ci95_low": -0.1178,
+        "ci95_high": -0.0108,
+        "wilcoxon_stat": 28.0,
+        "p_value": 0.038575,
+        "significant_p05": true
+      },
+      "blind_mode_d_vs_b1_parent_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": -0.0511,
+        "ci95_low": -0.1317,
+        "ci95_high": 0.0315,
+        "wilcoxon_stat": 50.0,
+        "p_value": 0.351898,
+        "significant_p05": false
+      },
+      "blind_mode_d_vs_minilm_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": -0.0808,
+        "ci95_low": -0.1248,
+        "ci95_high": -0.0382,
+        "wilcoxon_stat": 10.0,
+        "p_value": 0.00763,
+        "significant_p05": true
+      },
+      "blind_mode_d_vs_b2_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.0436,
+        "ci95_low": -0.0301,
+        "ci95_high": 0.1057,
+        "wilcoxon_stat": 16.0,
+        "p_value": 0.130665,
+        "significant_p05": false
+      },
+      "blind_mode_d_vs_b2_parent_ttp_macro_f1": {
+        "n": 17,
+        "mean_diff": 0.0965,
+        "ci95_low": -0.0225,
+        "ci95_high": 0.1946,
+        "wilcoxon_stat": 11.0,
+        "p_value": 0.050461,
         "significant_p05": false
       }
     }
@@ -965,7 +1155,7 @@
         "schema_error_count": 136,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0633
+        "runtime_seconds": 0.0582
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -993,7 +1183,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2713
+        "runtime_seconds": 0.2606
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1021,7 +1211,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.2713
+        "runtime_seconds": 0.2606
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1049,7 +1239,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5339
+        "runtime_seconds": 0.5375
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1062,22 +1252,22 @@
         },
         "ttp_enterprise": {
           "tp": 6,
-          "fp": 4,
+          "fp": 5,
           "fn": 6,
-          "precision": 0.6,
+          "precision": 0.5455,
           "recall": 0.5,
-          "f1": 0.5455,
+          "f1": 0.5217,
           "parent_tp": 5,
-          "parent_fp": 3,
+          "parent_fp": 4,
           "parent_fn": 3,
-          "parent_precision": 0.625,
+          "parent_precision": 0.5556,
           "parent_recall": 0.625,
-          "parent_f1": 0.625
+          "parent_f1": 0.5882
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.3281
+        "runtime_seconds": 3.2449
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1124,32 +1314,126 @@
         },
         "Mode_C_ATTACK_BERT_Blind": {
           "tp": 3,
-          "fp": 20,
+          "fp": 8,
           "fn": 9,
-          "precision": 0.1304,
+          "precision": 0.2727,
           "recall": 0.25,
-          "f1": 0.1714,
+          "f1": 0.2609,
           "parent_tp": 3,
-          "parent_fp": 14,
+          "parent_fp": 7,
           "parent_fn": 5,
-          "parent_precision": 0.1765,
+          "parent_precision": 0.3,
           "parent_recall": 0.375,
-          "parent_f1": 0.24
+          "parent_f1": 0.3333
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
           "tp": 3,
-          "fp": 21,
+          "fp": 11,
           "fn": 9,
-          "precision": 0.125,
+          "precision": 0.2143,
           "recall": 0.25,
-          "f1": 0.1667,
+          "f1": 0.2308,
           "parent_tp": 3,
-          "parent_fp": 14,
+          "parent_fp": 9,
           "parent_fn": 5,
-          "parent_precision": 0.1765,
+          "parent_precision": 0.25,
           "parent_recall": 0.375,
-          "parent_f1": 0.24
+          "parent_f1": 0.3
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 8,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 2,
+          "fp": 10,
+          "fn": 10,
+          "precision": 0.1667,
+          "recall": 0.1667,
+          "f1": 0.1667,
+          "parent_tp": 2,
+          "parent_fp": 9,
+          "parent_fn": 6,
+          "parent_precision": 0.1818,
+          "parent_recall": 0.25,
+          "parent_f1": 0.2105
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 20,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.8333,
+          "recall": 0.9524,
+          "f1": 0.8889
+        },
+        "ttp_enterprise": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316,
+          "parent_tp": 5,
+          "parent_fp": 1,
+          "parent_fn": 3,
+          "parent_precision": 0.8333,
+          "parent_recall": 0.625,
+          "parent_f1": 0.7143
+        },
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 19.7751
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 20,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.8333,
+          "recall": 0.9524,
+          "f1": 0.8889
+        },
+        "ttp_enterprise": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.8571,
+          "recall": 0.5,
+          "f1": 0.6316,
+          "parent_tp": 5,
+          "parent_fp": 1,
+          "parent_fn": 3,
+          "parent_precision": 0.8333,
+          "parent_recall": 0.625,
+          "parent_f1": 0.7143
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 15,
+        "runtime_seconds": 7.941
       }
     },
     {
@@ -1189,7 +1473,7 @@
         "schema_error_count": 261,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1538
+        "runtime_seconds": 0.1553
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1217,7 +1501,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6094
+        "runtime_seconds": 0.5763
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1245,7 +1529,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6094
+        "runtime_seconds": 0.5763
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1273,7 +1557,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.2286
+        "runtime_seconds": 1.1857
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1286,22 +1570,22 @@
         },
         "ttp_enterprise": {
           "tp": 3,
-          "fp": 6,
+          "fp": 5,
           "fn": 0,
-          "precision": 0.3333,
+          "precision": 0.375,
           "recall": 1.0,
-          "f1": 0.5,
+          "f1": 0.5455,
           "parent_tp": 3,
-          "parent_fp": 4,
+          "parent_fp": 3,
           "parent_fn": 0,
-          "parent_precision": 0.4286,
+          "parent_precision": 0.5,
           "parent_recall": 1.0,
-          "parent_f1": 0.6
+          "parent_f1": 0.6667
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 9.7075
+        "runtime_seconds": 9.0394
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1347,33 +1631,127 @@
           "parent_f1": 0.2222
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 2,
-          "fp": 35,
-          "fn": 1,
-          "precision": 0.0541,
-          "recall": 0.6667,
-          "f1": 0.1,
-          "parent_tp": 2,
-          "parent_fp": 23,
-          "parent_fn": 1,
-          "parent_precision": 0.08,
-          "parent_recall": 0.6667,
-          "parent_f1": 0.1429
+          "tp": 0,
+          "fp": 14,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 11,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 1,
-          "fp": 37,
-          "fn": 2,
-          "precision": 0.0263,
-          "recall": 0.3333,
-          "f1": 0.0488,
-          "parent_tp": 1,
-          "parent_fp": 26,
-          "parent_fn": 2,
-          "parent_precision": 0.037,
-          "parent_recall": 0.3333,
-          "parent_f1": 0.0667
+          "tp": 0,
+          "fp": 20,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 16,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 16,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 10,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 5,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 11,
+          "fp": 18,
+          "fn": 7,
+          "precision": 0.3793,
+          "recall": 0.6111,
+          "f1": 0.4681
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "parent_tp": 3,
+          "parent_fp": 1,
+          "parent_fn": 0,
+          "parent_precision": 0.75,
+          "parent_recall": 1.0,
+          "parent_f1": 0.8571
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 24.9874
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 17,
+          "fp": 16,
+          "fn": 1,
+          "precision": 0.5152,
+          "recall": 0.9444,
+          "f1": 0.6667
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "parent_tp": 3,
+          "parent_fp": 1,
+          "parent_fn": 0,
+          "parent_precision": 0.75,
+          "parent_recall": 1.0,
+          "parent_f1": 0.8571
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 6,
+        "runtime_seconds": 5.7337
       }
     },
     {
@@ -1413,7 +1791,7 @@
         "schema_error_count": 6,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0374
+        "runtime_seconds": 0.0304
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1441,7 +1819,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.1378
+        "runtime_seconds": 0.1535
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1469,7 +1847,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.1378
+        "runtime_seconds": 0.1535
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1497,7 +1875,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5017
+        "runtime_seconds": 0.5061
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1525,7 +1903,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 2.8998
+        "runtime_seconds": 2.6869
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1572,7 +1950,21 @@
         },
         "Mode_C_ATTACK_BERT_Blind": {
           "tp": 0,
-          "fp": 5,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_C_SecureBERT2_Rerank_Blind": {
+          "tp": 0,
+          "fp": 3,
           "fn": 1,
           "precision": 0.0,
           "recall": 0.0,
@@ -1584,7 +1976,21 @@
           "parent_recall": 0.0,
           "parent_f1": 0.0
         },
-        "Mode_C_SecureBERT2_Rerank_Blind": {
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 9,
+          "parent_fn": 1,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
           "tp": 0,
           "fp": 7,
           "fn": 1,
@@ -1598,6 +2004,72 @@
           "parent_recall": 0.0,
           "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 1,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.1667,
+          "recall": 1.0,
+          "f1": 0.2857,
+          "parent_tp": 1,
+          "parent_fp": 5,
+          "parent_fn": 0,
+          "parent_precision": 0.1667,
+          "parent_recall": 1.0,
+          "parent_f1": 0.2857
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 4.6034
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 1,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.25,
+          "parent_tp": 1,
+          "parent_fp": 5,
+          "parent_fn": 0,
+          "parent_precision": 0.1667,
+          "parent_recall": 1.0,
+          "parent_f1": 0.2857
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 6,
+        "runtime_seconds": 3.9589
       }
     },
     {
@@ -1637,7 +2109,7 @@
         "schema_error_count": 206,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0707
+        "runtime_seconds": 0.0499
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1665,7 +2137,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3101
+        "runtime_seconds": 0.2802
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1693,7 +2165,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3101
+        "runtime_seconds": 0.2802
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1721,7 +2193,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.3267
+        "runtime_seconds": 0.2781
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1734,22 +2206,22 @@
         },
         "ttp_enterprise": {
           "tp": 5,
-          "fp": 1,
+          "fp": 3,
           "fn": 0,
-          "precision": 0.8333,
+          "precision": 0.625,
           "recall": 1.0,
-          "f1": 0.9091,
+          "f1": 0.7692,
           "parent_tp": 5,
-          "parent_fp": 1,
+          "parent_fp": 3,
           "parent_fn": 0,
-          "parent_precision": 0.8333,
+          "parent_precision": 0.625,
           "parent_recall": 1.0,
-          "parent_f1": 0.9091
+          "parent_f1": 0.7692
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.4707
+        "runtime_seconds": 1.3955
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -1795,33 +2267,127 @@
           "parent_f1": 0.0
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 1,
-          "fp": 39,
-          "fn": 4,
-          "precision": 0.025,
-          "recall": 0.2,
-          "f1": 0.0444,
-          "parent_tp": 2,
-          "parent_fp": 29,
-          "parent_fn": 3,
-          "parent_precision": 0.0645,
-          "parent_recall": 0.4,
-          "parent_f1": 0.1111
+          "tp": 0,
+          "fp": 15,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 12,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 2,
-          "fp": 37,
-          "fn": 3,
-          "precision": 0.0513,
-          "recall": 0.4,
-          "f1": 0.0909,
-          "parent_tp": 3,
-          "parent_fp": 28,
-          "parent_fn": 2,
-          "parent_precision": 0.0968,
-          "parent_recall": 0.6,
-          "parent_f1": 0.1667
+          "tp": 1,
+          "fp": 23,
+          "fn": 4,
+          "precision": 0.0417,
+          "recall": 0.2,
+          "f1": 0.069,
+          "parent_tp": 1,
+          "parent_fp": 19,
+          "parent_fn": 4,
+          "parent_precision": 0.05,
+          "parent_recall": 0.2,
+          "parent_f1": 0.08
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 10,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 5,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 41.5143
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 26,
+          "fp": 10,
+          "fn": 3,
+          "precision": 0.7222,
+          "recall": 0.8966,
+          "f1": 0.8
+        },
+        "ttp_enterprise": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.5556,
+          "recall": 1.0,
+          "f1": 0.7143,
+          "parent_tp": 5,
+          "parent_fp": 4,
+          "parent_fn": 0,
+          "parent_precision": 0.5556,
+          "parent_recall": 1.0,
+          "parent_f1": 0.7143
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 5,
+        "runtime_seconds": 14.015
       }
     },
     {
@@ -1861,7 +2427,7 @@
         "schema_error_count": 111,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0904
+        "runtime_seconds": 0.0675
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -1889,7 +2455,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4197
+        "runtime_seconds": 0.4283
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -1917,7 +2483,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4197
+        "runtime_seconds": 0.4283
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -1945,7 +2511,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6271
+        "runtime_seconds": 0.6503
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -1958,22 +2524,22 @@
         },
         "ttp_enterprise": {
           "tp": 40,
-          "fp": 6,
+          "fp": 10,
           "fn": 2,
-          "precision": 0.8696,
+          "precision": 0.8,
           "recall": 0.9524,
-          "f1": 0.9091,
+          "f1": 0.8696,
           "parent_tp": 34,
-          "parent_fp": 3,
+          "parent_fp": 4,
           "parent_fn": 1,
-          "parent_precision": 0.9189,
+          "parent_precision": 0.8947,
           "parent_recall": 0.9714,
-          "parent_f1": 0.9444
+          "parent_f1": 0.9315
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.1008
+        "runtime_seconds": 3.0726
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2019,33 +2585,127 @@
           "parent_f1": 0.4138
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 15,
-          "fp": 48,
-          "fn": 27,
-          "precision": 0.2381,
-          "recall": 0.3571,
-          "f1": 0.2857,
-          "parent_tp": 15,
-          "parent_fp": 26,
-          "parent_fn": 20,
-          "parent_precision": 0.3659,
-          "parent_recall": 0.4286,
-          "parent_f1": 0.3947
+          "tp": 8,
+          "fp": 15,
+          "fn": 34,
+          "precision": 0.3478,
+          "recall": 0.1905,
+          "f1": 0.2462,
+          "parent_tp": 11,
+          "parent_fp": 9,
+          "parent_fn": 24,
+          "parent_precision": 0.55,
+          "parent_recall": 0.3143,
+          "parent_f1": 0.4
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 15,
-          "fp": 42,
-          "fn": 27,
-          "precision": 0.2632,
-          "recall": 0.3571,
-          "f1": 0.303,
-          "parent_tp": 16,
-          "parent_fp": 23,
-          "parent_fn": 19,
-          "parent_precision": 0.4103,
-          "parent_recall": 0.4571,
-          "parent_f1": 0.4324
+          "tp": 10,
+          "fp": 22,
+          "fn": 32,
+          "precision": 0.3125,
+          "recall": 0.2381,
+          "f1": 0.2703,
+          "parent_tp": 14,
+          "parent_fp": 14,
+          "parent_fn": 21,
+          "parent_precision": 0.5,
+          "parent_recall": 0.4,
+          "parent_f1": 0.4444
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 42,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 35,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 5,
+          "fp": 6,
+          "fn": 37,
+          "precision": 0.4545,
+          "recall": 0.119,
+          "f1": 0.1887,
+          "parent_tp": 7,
+          "parent_fp": 3,
+          "parent_fn": 28,
+          "parent_precision": 0.7,
+          "parent_recall": 0.2,
+          "parent_f1": 0.3111
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 1,
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 16,
+          "fp": 6,
+          "fn": 27,
+          "precision": 0.7273,
+          "recall": 0.3721,
+          "f1": 0.4923
+        },
+        "ttp_enterprise": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.963,
+          "recall": 0.619,
+          "f1": 0.7536,
+          "parent_tp": 26,
+          "parent_fp": 1,
+          "parent_fn": 9,
+          "parent_precision": 0.963,
+          "parent_recall": 0.7429,
+          "parent_f1": 0.8387
+        },
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 47.5114
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 19,
+          "fp": 2,
+          "fn": 24,
+          "precision": 0.9048,
+          "recall": 0.4419,
+          "f1": 0.5938
+        },
+        "ttp_enterprise": {
+          "tp": 40,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9756,
+          "recall": 0.9524,
+          "f1": 0.9639,
+          "parent_tp": 34,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.9714,
+          "parent_recall": 0.9714,
+          "parent_f1": 0.9714
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 0,
+        "runtime_seconds": 29.7186
       }
     },
     {
@@ -2085,7 +2745,7 @@
         "schema_error_count": 406,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1606
+        "runtime_seconds": 0.1179
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2113,7 +2773,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7316
+        "runtime_seconds": 0.6942
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2141,7 +2801,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7316
+        "runtime_seconds": 0.6942
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2169,7 +2829,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.4356
+        "runtime_seconds": 1.3782
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2182,22 +2842,22 @@
         },
         "ttp_enterprise": {
           "tp": 45,
-          "fp": 22,
+          "fp": 24,
           "fn": 7,
-          "precision": 0.6716,
+          "precision": 0.6522,
           "recall": 0.8654,
-          "f1": 0.7563,
+          "f1": 0.7438,
           "parent_tp": 32,
-          "parent_fp": 8,
+          "parent_fp": 11,
           "parent_fn": 6,
-          "parent_precision": 0.8,
+          "parent_precision": 0.7442,
           "parent_recall": 0.8421,
-          "parent_f1": 0.8205
+          "parent_f1": 0.7901
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 11.0977
+        "runtime_seconds": 10.7723
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2243,33 +2903,127 @@
           "parent_f1": 0.375
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 25,
-          "fp": 47,
-          "fn": 27,
-          "precision": 0.3472,
-          "recall": 0.4808,
-          "f1": 0.4032,
-          "parent_tp": 26,
-          "parent_fp": 24,
-          "parent_fn": 12,
-          "parent_precision": 0.52,
-          "parent_recall": 0.6842,
-          "parent_f1": 0.5909
+          "tp": 18,
+          "fp": 20,
+          "fn": 34,
+          "precision": 0.4737,
+          "recall": 0.3462,
+          "f1": 0.4,
+          "parent_tp": 19,
+          "parent_fp": 12,
+          "parent_fn": 19,
+          "parent_precision": 0.6129,
+          "parent_recall": 0.5,
+          "parent_f1": 0.5507
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 24,
-          "fp": 44,
-          "fn": 28,
-          "precision": 0.3529,
-          "recall": 0.4615,
-          "f1": 0.4,
-          "parent_tp": 25,
-          "parent_fp": 23,
-          "parent_fn": 13,
-          "parent_precision": 0.5208,
-          "parent_recall": 0.6579,
-          "parent_f1": 0.5814
+          "tp": 18,
+          "fp": 27,
+          "fn": 34,
+          "precision": 0.4,
+          "recall": 0.3462,
+          "f1": 0.3711,
+          "parent_tp": 19,
+          "parent_fp": 16,
+          "parent_fn": 19,
+          "parent_precision": 0.5429,
+          "parent_recall": 0.5,
+          "parent_f1": 0.5205
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 52,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 38,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 5,
+          "fp": 5,
+          "fn": 47,
+          "precision": 0.5,
+          "recall": 0.0962,
+          "f1": 0.1613,
+          "parent_tp": 9,
+          "parent_fp": 1,
+          "parent_fn": 29,
+          "parent_precision": 0.9,
+          "parent_recall": 0.2368,
+          "parent_f1": 0.375
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 1,
+        "schema_error_count": 3,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 115,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 21,
+          "fp": 2,
+          "fn": 31,
+          "precision": 0.913,
+          "recall": 0.4038,
+          "f1": 0.56,
+          "parent_tp": 19,
+          "parent_fp": 1,
+          "parent_fn": 19,
+          "parent_precision": 0.95,
+          "parent_recall": 0.5,
+          "parent_f1": 0.6552
+        },
+        "schema_error_count": 3,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 8.8698
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 59,
+          "fp": 2,
+          "fn": 56,
+          "precision": 0.9672,
+          "recall": 0.513,
+          "f1": 0.6705
+        },
+        "ttp_enterprise": {
+          "tp": 45,
+          "fp": 7,
+          "fn": 7,
+          "precision": 0.8654,
+          "recall": 0.8654,
+          "f1": 0.8654,
+          "parent_tp": 32,
+          "parent_fp": 5,
+          "parent_fn": 6,
+          "parent_precision": 0.8649,
+          "parent_recall": 0.8421,
+          "parent_f1": 0.8533
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 0,
+        "runtime_seconds": 29.9043
       }
     },
     {
@@ -2309,7 +3063,7 @@
         "schema_error_count": 66,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0634
+        "runtime_seconds": 0.0405
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2337,7 +3091,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4199
+        "runtime_seconds": 0.305
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2365,7 +3119,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4199
+        "runtime_seconds": 0.305
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2393,7 +3147,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6884
+        "runtime_seconds": 0.6343
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2406,22 +3160,22 @@
         },
         "ttp_enterprise": {
           "tp": 8,
-          "fp": 4,
+          "fp": 6,
           "fn": 1,
-          "precision": 0.6667,
+          "precision": 0.5714,
           "recall": 0.8889,
-          "f1": 0.7619,
+          "f1": 0.6957,
           "parent_tp": 8,
-          "parent_fp": 3,
+          "parent_fp": 5,
           "parent_fn": 1,
-          "parent_precision": 0.7273,
+          "parent_precision": 0.6154,
           "parent_recall": 0.8889,
-          "parent_f1": 0.8
+          "parent_f1": 0.7273
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.046
+        "runtime_seconds": 2.9138
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2467,33 +3221,127 @@
           "parent_f1": 0.069
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 6,
-          "fp": 47,
-          "fn": 3,
-          "precision": 0.1132,
-          "recall": 0.6667,
-          "f1": 0.1935,
-          "parent_tp": 6,
-          "parent_fp": 33,
-          "parent_fn": 3,
-          "parent_precision": 0.1538,
-          "parent_recall": 0.6667,
-          "parent_f1": 0.25
+          "tp": 5,
+          "fp": 21,
+          "fn": 4,
+          "precision": 0.1923,
+          "recall": 0.5556,
+          "f1": 0.2857,
+          "parent_tp": 5,
+          "parent_fp": 18,
+          "parent_fn": 4,
+          "parent_precision": 0.2174,
+          "parent_recall": 0.5556,
+          "parent_f1": 0.3125
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 6,
-          "fp": 45,
-          "fn": 3,
-          "precision": 0.1176,
-          "recall": 0.6667,
-          "f1": 0.2,
+          "tp": 5,
+          "fp": 27,
+          "fn": 4,
+          "precision": 0.1562,
+          "recall": 0.5556,
+          "f1": 0.2439,
+          "parent_tp": 5,
+          "parent_fp": 22,
+          "parent_fn": 4,
+          "parent_precision": 0.1852,
+          "parent_recall": 0.5556,
+          "parent_f1": 0.2778
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 5,
+          "fp": 16,
+          "fn": 4,
+          "precision": 0.2381,
+          "recall": 0.5556,
+          "f1": 0.3333,
           "parent_tp": 6,
-          "parent_fp": 31,
+          "parent_fp": 5,
           "parent_fn": 3,
-          "parent_precision": 0.1622,
+          "parent_precision": 0.5455,
           "parent_recall": 0.6667,
-          "parent_f1": 0.2609
+          "parent_f1": 0.6
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 9,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 1,
+        "schema_error_count": 25,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8889,
+          "f1": 0.8421,
+          "parent_tp": 8,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.8889,
+          "parent_recall": 0.8889,
+          "parent_f1": 0.8889
+        },
+        "schema_error_count": 25,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 20.3173
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 6,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.5455,
+          "recall": 1.0,
+          "f1": 0.7059
+        },
+        "ttp_enterprise": {
+          "tp": 8,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8889,
+          "f1": 0.8421,
+          "parent_tp": 8,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.8889,
+          "parent_recall": 0.8889,
+          "parent_f1": 0.8889
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 18,
+        "runtime_seconds": 12.612
       }
     },
     {
@@ -2533,7 +3381,7 @@
         "schema_error_count": 1111,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.3731
+        "runtime_seconds": 0.2945
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2561,7 +3409,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.3544
+        "runtime_seconds": 1.4139
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2589,7 +3437,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.3544
+        "runtime_seconds": 1.4139
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2617,7 +3465,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.5279
+        "runtime_seconds": 1.514
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2630,22 +3478,22 @@
         },
         "ttp_enterprise": {
           "tp": 21,
-          "fp": 6,
+          "fp": 7,
           "fn": 1,
-          "precision": 0.7778,
+          "precision": 0.75,
           "recall": 0.9545,
-          "f1": 0.8571,
+          "f1": 0.84,
           "parent_tp": 19,
-          "parent_fp": 1,
+          "parent_fp": 2,
           "parent_fn": 1,
-          "parent_precision": 0.95,
+          "parent_precision": 0.9048,
           "parent_recall": 0.95,
-          "parent_f1": 0.95
+          "parent_f1": 0.9268
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 10.9004
+        "runtime_seconds": 10.3178
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2691,33 +3539,127 @@
           "parent_f1": 0.4727
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 8,
-          "fp": 62,
-          "fn": 14,
-          "precision": 0.1143,
-          "recall": 0.3636,
-          "f1": 0.1739,
-          "parent_tp": 13,
-          "parent_fp": 37,
-          "parent_fn": 7,
-          "parent_precision": 0.26,
-          "parent_recall": 0.65,
-          "parent_f1": 0.3714
+          "tp": 5,
+          "fp": 26,
+          "fn": 17,
+          "precision": 0.1613,
+          "recall": 0.2273,
+          "f1": 0.1887,
+          "parent_tp": 10,
+          "parent_fp": 17,
+          "parent_fn": 10,
+          "parent_precision": 0.3704,
+          "parent_recall": 0.5,
+          "parent_f1": 0.4255
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 8,
-          "fp": 64,
-          "fn": 14,
-          "precision": 0.1111,
-          "recall": 0.3636,
-          "f1": 0.1702,
-          "parent_tp": 13,
-          "parent_fp": 37,
-          "parent_fn": 7,
-          "parent_precision": 0.26,
-          "parent_recall": 0.65,
-          "parent_f1": 0.3714
+          "tp": 6,
+          "fp": 38,
+          "fn": 16,
+          "precision": 0.1364,
+          "recall": 0.2727,
+          "f1": 0.1818,
+          "parent_tp": 12,
+          "parent_fp": 26,
+          "parent_fn": 8,
+          "parent_precision": 0.3158,
+          "parent_recall": 0.6,
+          "parent_f1": 0.4138
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 3,
+          "fp": 14,
+          "fn": 19,
+          "precision": 0.1765,
+          "recall": 0.1364,
+          "f1": 0.1538,
+          "parent_tp": 5,
+          "parent_fp": 5,
+          "parent_fn": 15,
+          "parent_precision": 0.5,
+          "parent_recall": 0.25,
+          "parent_f1": 0.3333
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 20,
+          "precision": 0.25,
+          "recall": 0.0909,
+          "f1": 0.1333,
+          "parent_tp": 6,
+          "parent_fp": 1,
+          "parent_fn": 14,
+          "parent_precision": 0.8571,
+          "parent_recall": 0.3,
+          "parent_f1": 0.4444
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 19,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 13,
+          "fn": 302,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9444,
+          "recall": 0.7727,
+          "f1": 0.85,
+          "parent_tp": 16,
+          "parent_fp": 1,
+          "parent_fn": 4,
+          "parent_precision": 0.9412,
+          "parent_recall": 0.8,
+          "parent_f1": 0.8649
+        },
+        "schema_error_count": 19,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 19.0598
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 152,
+          "fp": 45,
+          "fn": 150,
+          "precision": 0.7716,
+          "recall": 0.5033,
+          "f1": 0.6092
+        },
+        "ttp_enterprise": {
+          "tp": 21,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.8077,
+          "recall": 0.9545,
+          "f1": 0.875,
+          "parent_tp": 19,
+          "parent_fp": 1,
+          "parent_fn": 1,
+          "parent_precision": 0.95,
+          "parent_recall": 0.95,
+          "parent_f1": 0.95
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 6,
+        "runtime_seconds": 6.8305
       }
     },
     {
@@ -2757,7 +3699,7 @@
         "schema_error_count": 166,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1012
+        "runtime_seconds": 0.0527
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -2785,7 +3727,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5031
+        "runtime_seconds": 0.3747
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -2813,7 +3755,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5031
+        "runtime_seconds": 0.3747
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -2841,7 +3783,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6816
+        "runtime_seconds": 0.5886
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -2869,7 +3811,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.1867
+        "runtime_seconds": 3.2267
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -2915,33 +3857,127 @@
           "parent_f1": 0.125
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 6,
-          "fp": 35,
-          "fn": 13,
-          "precision": 0.1463,
-          "recall": 0.3158,
-          "f1": 0.2,
-          "parent_tp": 8,
-          "parent_fp": 24,
-          "parent_fn": 8,
-          "parent_precision": 0.25,
-          "parent_recall": 0.5,
-          "parent_f1": 0.3333
+          "tp": 2,
+          "fp": 6,
+          "fn": 17,
+          "precision": 0.25,
+          "recall": 0.1053,
+          "f1": 0.1481,
+          "parent_tp": 3,
+          "parent_fp": 5,
+          "parent_fn": 13,
+          "parent_precision": 0.375,
+          "parent_recall": 0.1875,
+          "parent_f1": 0.25
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 7,
+          "tp": 3,
+          "fp": 18,
+          "fn": 16,
+          "precision": 0.1429,
+          "recall": 0.1579,
+          "f1": 0.15,
+          "parent_tp": 6,
+          "parent_fp": 13,
+          "parent_fn": 10,
+          "parent_precision": 0.3158,
+          "parent_recall": 0.375,
+          "parent_f1": 0.3429
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 3,
           "fp": 35,
-          "fn": 12,
-          "precision": 0.1667,
-          "recall": 0.3684,
-          "f1": 0.2295,
-          "parent_tp": 9,
-          "parent_fp": 23,
-          "parent_fn": 7,
-          "parent_precision": 0.2812,
-          "parent_recall": 0.5625,
-          "parent_f1": 0.375
+          "fn": 16,
+          "precision": 0.0789,
+          "recall": 0.1579,
+          "f1": 0.1053,
+          "parent_tp": 4,
+          "parent_fp": 15,
+          "parent_fn": 12,
+          "parent_precision": 0.2105,
+          "parent_recall": 0.25,
+          "parent_f1": 0.2286
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 2,
+          "fp": 9,
+          "fn": 17,
+          "precision": 0.1818,
+          "recall": 0.1053,
+          "f1": 0.1333,
+          "parent_tp": 4,
+          "parent_fp": 7,
+          "parent_fn": 12,
+          "parent_precision": 0.3636,
+          "parent_recall": 0.25,
+          "parent_f1": 0.2963
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 2,
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9444,
+          "recall": 0.8947,
+          "f1": 0.9189,
+          "parent_tp": 14,
+          "parent_fp": 1,
+          "parent_fn": 2,
+          "parent_precision": 0.9333,
+          "parent_recall": 0.875,
+          "parent_f1": 0.9032
+        },
+        "schema_error_count": 9,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 12.3706
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 11,
+          "fp": 18,
+          "fn": 1,
+          "precision": 0.3793,
+          "recall": 0.9167,
+          "f1": 0.5366
+        },
+        "ttp_enterprise": {
+          "tp": 16,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.8889,
+          "recall": 0.8421,
+          "f1": 0.8649,
+          "parent_tp": 14,
+          "parent_fp": 1,
+          "parent_fn": 2,
+          "parent_precision": 0.9333,
+          "parent_recall": 0.875,
+          "parent_f1": 0.9032
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 25,
+        "runtime_seconds": 22.0724
       }
     },
     {
@@ -2981,7 +4017,7 @@
         "schema_error_count": 1216,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.4027
+        "runtime_seconds": 0.2872
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3009,7 +4045,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.8458
+        "runtime_seconds": 1.5082
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3037,7 +4073,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.8458
+        "runtime_seconds": 1.5082
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3065,7 +4101,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.7429
+        "runtime_seconds": 1.5765
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3078,22 +4114,22 @@
         },
         "ttp_enterprise": {
           "tp": 30,
-          "fp": 10,
+          "fp": 16,
           "fn": 0,
-          "precision": 0.75,
+          "precision": 0.6522,
           "recall": 1.0,
-          "f1": 0.8571,
+          "f1": 0.7895,
           "parent_tp": 24,
-          "parent_fp": 3,
+          "parent_fp": 7,
           "parent_fn": 0,
-          "parent_precision": 0.8889,
+          "parent_precision": 0.7742,
           "parent_recall": 1.0,
-          "parent_f1": 0.9412
+          "parent_f1": 0.8727
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 10.8426
+        "runtime_seconds": 10.2558
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3139,33 +4175,127 @@
           "parent_f1": 0.4186
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 17,
-          "fp": 67,
-          "fn": 13,
-          "precision": 0.2024,
-          "recall": 0.5667,
-          "f1": 0.2982,
-          "parent_tp": 21,
-          "parent_fp": 38,
-          "parent_fn": 3,
-          "parent_precision": 0.3559,
-          "parent_recall": 0.875,
-          "parent_f1": 0.506
+          "tp": 14,
+          "fp": 30,
+          "fn": 16,
+          "precision": 0.3182,
+          "recall": 0.4667,
+          "f1": 0.3784,
+          "parent_tp": 17,
+          "parent_fp": 15,
+          "parent_fn": 7,
+          "parent_precision": 0.5312,
+          "parent_recall": 0.7083,
+          "parent_f1": 0.6071
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 17,
-          "fp": 68,
-          "fn": 13,
-          "precision": 0.2,
-          "recall": 0.5667,
-          "f1": 0.2957,
-          "parent_tp": 21,
-          "parent_fp": 36,
-          "parent_fn": 3,
-          "parent_precision": 0.3684,
-          "parent_recall": 0.875,
-          "parent_f1": 0.5185
+          "tp": 16,
+          "fp": 45,
+          "fn": 14,
+          "precision": 0.2623,
+          "recall": 0.5333,
+          "f1": 0.3516,
+          "parent_tp": 18,
+          "parent_fp": 26,
+          "parent_fn": 6,
+          "parent_precision": 0.4091,
+          "parent_recall": 0.75,
+          "parent_f1": 0.5294
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 24,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 24,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 11,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 264,
+          "precision": 0.5,
+          "recall": 0.0112,
+          "f1": 0.022
+        },
+        "ttp_enterprise": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 13,
+          "precision": 0.9444,
+          "recall": 0.5667,
+          "f1": 0.7083,
+          "parent_tp": 15,
+          "parent_fp": 1,
+          "parent_fn": 9,
+          "parent_precision": 0.9375,
+          "parent_recall": 0.625,
+          "parent_f1": 0.75
+        },
+        "schema_error_count": 11,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 10.1866
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 213,
+          "fp": 13,
+          "fn": 54,
+          "precision": 0.9425,
+          "recall": 0.7978,
+          "f1": 0.8641
+        },
+        "ttp_enterprise": {
+          "tp": 30,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.8824,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "parent_tp": 24,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.9231,
+          "parent_recall": 1.0,
+          "parent_f1": 0.96
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 14,
+        "runtime_seconds": 8.9257
       }
     },
     {
@@ -3205,7 +4335,7 @@
         "schema_error_count": 221,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1315
+        "runtime_seconds": 0.0799
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3233,7 +4363,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7878
+        "runtime_seconds": 0.5892
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3261,7 +4391,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7878
+        "runtime_seconds": 0.5892
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3289,7 +4419,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 1.266
+        "runtime_seconds": 1.1503
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3302,22 +4432,22 @@
         },
         "ttp_enterprise": {
           "tp": 35,
-          "fp": 7,
+          "fp": 9,
           "fn": 16,
-          "precision": 0.8333,
+          "precision": 0.7955,
           "recall": 0.6863,
-          "f1": 0.7527,
+          "f1": 0.7368,
           "parent_tp": 32,
-          "parent_fp": 4,
+          "parent_fp": 6,
           "parent_fn": 10,
-          "parent_precision": 0.8889,
+          "parent_precision": 0.8421,
           "parent_recall": 0.7619,
-          "parent_f1": 0.8205
+          "parent_f1": 0.8
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 6.8132
+        "runtime_seconds": 6.5689
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3363,33 +4493,127 @@
           "parent_f1": 0.3667
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 21,
-          "fp": 73,
-          "fn": 30,
-          "precision": 0.2234,
-          "recall": 0.4118,
-          "f1": 0.2897,
-          "parent_tp": 20,
-          "parent_fp": 39,
-          "parent_fn": 22,
-          "parent_precision": 0.339,
-          "parent_recall": 0.4762,
-          "parent_f1": 0.396
+          "tp": 13,
+          "fp": 19,
+          "fn": 38,
+          "precision": 0.4062,
+          "recall": 0.2549,
+          "f1": 0.3133,
+          "parent_tp": 13,
+          "parent_fp": 12,
+          "parent_fn": 29,
+          "parent_precision": 0.52,
+          "parent_recall": 0.3095,
+          "parent_f1": 0.3881
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 21,
-          "fp": 72,
-          "fn": 30,
-          "precision": 0.2258,
-          "recall": 0.4118,
-          "f1": 0.2917,
-          "parent_tp": 21,
-          "parent_fp": 37,
-          "parent_fn": 21,
-          "parent_precision": 0.3621,
-          "parent_recall": 0.5,
-          "parent_f1": 0.42
+          "tp": 16,
+          "fp": 35,
+          "fn": 35,
+          "precision": 0.3137,
+          "recall": 0.3137,
+          "f1": 0.3137,
+          "parent_tp": 17,
+          "parent_fp": 20,
+          "parent_fn": 25,
+          "parent_precision": 0.4595,
+          "parent_recall": 0.4048,
+          "parent_f1": 0.4304
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 42,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 42,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 10,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 44,
+          "precision": 1.0,
+          "recall": 0.0222,
+          "f1": 0.0435
+        },
+        "ttp_enterprise": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 35,
+          "precision": 0.9412,
+          "recall": 0.3137,
+          "f1": 0.4706,
+          "parent_tp": 15,
+          "parent_fp": 1,
+          "parent_fn": 27,
+          "parent_precision": 0.9375,
+          "parent_recall": 0.3571,
+          "parent_f1": 0.5172
+        },
+        "schema_error_count": 10,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 18.5719
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 34,
+          "fp": 0,
+          "fn": 11,
+          "precision": 1.0,
+          "recall": 0.7556,
+          "f1": 0.8608
+        },
+        "ttp_enterprise": {
+          "tp": 36,
+          "fp": 10,
+          "fn": 15,
+          "precision": 0.7826,
+          "recall": 0.7059,
+          "f1": 0.7423,
+          "parent_tp": 32,
+          "parent_fp": 7,
+          "parent_fn": 10,
+          "parent_precision": 0.8205,
+          "parent_recall": 0.7619,
+          "parent_f1": 0.7901
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 18,
+        "runtime_seconds": 14.7799
       }
     },
     {
@@ -3429,7 +4653,7 @@
         "schema_error_count": 251,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1385
+        "runtime_seconds": 0.0738
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3457,7 +4681,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5969
+        "runtime_seconds": 0.4332
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3485,7 +4709,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5969
+        "runtime_seconds": 0.4332
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3513,7 +4737,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.9197
+        "runtime_seconds": 0.8431
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3526,22 +4750,22 @@
         },
         "ttp_enterprise": {
           "tp": 24,
-          "fp": 4,
+          "fp": 7,
           "fn": 0,
-          "precision": 0.8571,
+          "precision": 0.7742,
           "recall": 1.0,
-          "f1": 0.9231,
+          "f1": 0.8727,
           "parent_tp": 22,
-          "parent_fp": 2,
+          "parent_fp": 4,
           "parent_fn": 0,
-          "parent_precision": 0.9167,
+          "parent_precision": 0.8462,
           "parent_recall": 1.0,
-          "parent_f1": 0.9565
+          "parent_f1": 0.9167
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.7208
+        "runtime_seconds": 4.6419
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3587,33 +4811,127 @@
           "parent_f1": 0.4
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 11,
-          "fp": 40,
-          "fn": 13,
-          "precision": 0.2157,
-          "recall": 0.4583,
-          "f1": 0.2933,
-          "parent_tp": 12,
-          "parent_fp": 25,
-          "parent_fn": 10,
-          "parent_precision": 0.3243,
-          "parent_recall": 0.5455,
-          "parent_f1": 0.4068
+          "tp": 5,
+          "fp": 14,
+          "fn": 19,
+          "precision": 0.2632,
+          "recall": 0.2083,
+          "f1": 0.2326,
+          "parent_tp": 7,
+          "parent_fp": 10,
+          "parent_fn": 15,
+          "parent_precision": 0.4118,
+          "parent_recall": 0.3182,
+          "parent_f1": 0.359
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 11,
-          "fp": 41,
-          "fn": 13,
-          "precision": 0.2115,
-          "recall": 0.4583,
-          "f1": 0.2895,
-          "parent_tp": 11,
-          "parent_fp": 28,
-          "parent_fn": 11,
-          "parent_precision": 0.2821,
-          "parent_recall": 0.5,
-          "parent_f1": 0.3607
+          "tp": 6,
+          "fp": 22,
+          "fn": 18,
+          "precision": 0.2143,
+          "recall": 0.25,
+          "f1": 0.2308,
+          "parent_tp": 9,
+          "parent_fp": 14,
+          "parent_fn": 13,
+          "parent_precision": 0.3913,
+          "parent_recall": 0.4091,
+          "parent_f1": 0.4
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 22,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 6,
+          "fp": 16,
+          "fn": 18,
+          "precision": 0.2727,
+          "recall": 0.25,
+          "f1": 0.2609,
+          "parent_tp": 7,
+          "parent_fp": 13,
+          "parent_fn": 15,
+          "parent_precision": 0.35,
+          "parent_recall": 0.3182,
+          "parent_f1": 0.3333
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 21,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 23,
+          "fn": 51,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "parent_tp": 19,
+          "parent_fp": 0,
+          "parent_fn": 3,
+          "parent_precision": 1.0,
+          "parent_recall": 0.8636,
+          "parent_f1": 0.9268
+        },
+        "schema_error_count": 21,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 31.5389
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 33,
+          "fp": 5,
+          "fn": 18,
+          "precision": 0.8684,
+          "recall": 0.6471,
+          "f1": 0.7416
+        },
+        "ttp_enterprise": {
+          "tp": 24,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.8889,
+          "recall": 1.0,
+          "f1": 0.9412,
+          "parent_tp": 22,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.9167,
+          "parent_recall": 1.0,
+          "parent_f1": 0.9565
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 21,
+        "runtime_seconds": 15.3957
       }
     },
     {
@@ -3653,7 +4971,7 @@
         "schema_error_count": 106,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0832
+        "runtime_seconds": 0.0837
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3681,7 +4999,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.399
+        "runtime_seconds": 0.3877
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3709,7 +5027,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.399
+        "runtime_seconds": 0.3877
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3737,7 +5055,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4634
+        "runtime_seconds": 0.4843
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3765,7 +5083,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 2.426
+        "runtime_seconds": 2.3613
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -3812,13 +5130,13 @@
         },
         "Mode_C_ATTACK_BERT_Blind": {
           "tp": 0,
-          "fp": 3,
+          "fp": 2,
           "fn": 3,
           "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0,
           "parent_tp": 0,
-          "parent_fp": 3,
+          "parent_fp": 2,
           "parent_fn": 3,
           "parent_precision": 0.0,
           "parent_recall": 0.0,
@@ -3837,7 +5155,101 @@
           "parent_precision": 0.0,
           "parent_recall": 0.0,
           "parent_f1": 0.0
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 8,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 0,
+          "fp": 13,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 10,
+          "parent_fn": 3,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 2,
+        "schema_error_count": 5,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "parent_tp": 3,
+          "parent_fp": 2,
+          "parent_fn": 0,
+          "parent_precision": 0.6,
+          "parent_recall": 1.0,
+          "parent_f1": 0.75
+        },
+        "schema_error_count": 5,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 8.6449
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ttp_enterprise": {
+          "tp": 3,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "parent_tp": 3,
+          "parent_fp": 7,
+          "parent_fn": 0,
+          "parent_precision": 0.3,
+          "parent_recall": 1.0,
+          "parent_f1": 0.4615
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 1,
+        "runtime_seconds": 7.934
       }
     },
     {
@@ -3877,7 +5289,7 @@
         "schema_error_count": 296,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.1839
+        "runtime_seconds": 0.1302
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -3905,7 +5317,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6436
+        "runtime_seconds": 0.8003
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -3933,7 +5345,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.6436
+        "runtime_seconds": 0.8003
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -3961,7 +5373,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.8867
+        "runtime_seconds": 0.9695
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -3974,22 +5386,22 @@
         },
         "ttp_enterprise": {
           "tp": 36,
-          "fp": 0,
+          "fp": 2,
           "fn": 1,
-          "precision": 1.0,
+          "precision": 0.9474,
           "recall": 0.973,
-          "f1": 0.9863,
+          "f1": 0.96,
           "parent_tp": 25,
-          "parent_fp": 0,
+          "parent_fp": 1,
           "parent_fn": 0,
-          "parent_precision": 1.0,
+          "parent_precision": 0.9615,
           "parent_recall": 1.0,
-          "parent_f1": 1.0
+          "parent_f1": 0.9804
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.4362
+        "runtime_seconds": 4.308
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4035,33 +5447,127 @@
           "parent_f1": 0.4444
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 17,
-          "fp": 59,
-          "fn": 20,
-          "precision": 0.2237,
-          "recall": 0.4595,
-          "f1": 0.3009,
-          "parent_tp": 16,
-          "parent_fp": 34,
-          "parent_fn": 9,
-          "parent_precision": 0.32,
-          "parent_recall": 0.64,
-          "parent_f1": 0.4267
+          "tp": 9,
+          "fp": 18,
+          "fn": 28,
+          "precision": 0.3333,
+          "recall": 0.2432,
+          "f1": 0.2812,
+          "parent_tp": 11,
+          "parent_fp": 11,
+          "parent_fn": 14,
+          "parent_precision": 0.5,
+          "parent_recall": 0.44,
+          "parent_f1": 0.4681
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 20,
-          "fp": 57,
-          "fn": 17,
-          "precision": 0.2597,
-          "recall": 0.5405,
-          "f1": 0.3509,
-          "parent_tp": 19,
-          "parent_fp": 33,
-          "parent_fn": 6,
-          "parent_precision": 0.3654,
-          "parent_recall": 0.76,
-          "parent_f1": 0.4935
+          "tp": 9,
+          "fp": 29,
+          "fn": 28,
+          "precision": 0.2368,
+          "recall": 0.2432,
+          "f1": 0.24,
+          "parent_tp": 12,
+          "parent_fp": 16,
+          "parent_fn": 13,
+          "parent_precision": 0.4286,
+          "parent_recall": 0.48,
+          "parent_f1": 0.4528
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "parent_tp": 0,
+          "parent_fp": 0,
+          "parent_fn": 25,
+          "parent_precision": 0.0,
+          "parent_recall": 0.0,
+          "parent_f1": 0.0
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 4,
+          "fp": 6,
+          "fn": 33,
+          "precision": 0.4,
+          "recall": 0.1081,
+          "f1": 0.1702,
+          "parent_tp": 6,
+          "parent_fp": 4,
+          "parent_fn": 19,
+          "parent_precision": 0.6,
+          "parent_recall": 0.24,
+          "parent_f1": 0.3429
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 20,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 27,
+          "precision": 0.3333,
+          "recall": 0.0357,
+          "f1": 0.0645
+        },
+        "ttp_enterprise": {
+          "tp": 22,
+          "fp": 4,
+          "fn": 15,
+          "precision": 0.8462,
+          "recall": 0.5946,
+          "f1": 0.6984,
+          "parent_tp": 19,
+          "parent_fp": 0,
+          "parent_fn": 6,
+          "parent_precision": 1.0,
+          "parent_recall": 0.76,
+          "parent_f1": 0.8636
+        },
+        "schema_error_count": 20,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 21.7767
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 28,
+          "fp": 19,
+          "fn": 0,
+          "precision": 0.5957,
+          "recall": 1.0,
+          "f1": 0.7467
+        },
+        "ttp_enterprise": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.973,
+          "f1": 0.9863,
+          "parent_tp": 25,
+          "parent_fp": 0,
+          "parent_fn": 0,
+          "parent_precision": 1.0,
+          "parent_recall": 1.0,
+          "parent_f1": 1.0
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 12,
+        "runtime_seconds": 17.4721
       }
     },
     {
@@ -4101,7 +5607,7 @@
         "schema_error_count": 181,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0895
+        "runtime_seconds": 0.0869
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4129,7 +5635,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5647
+        "runtime_seconds": 0.648
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4157,7 +5663,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.5647
+        "runtime_seconds": 0.648
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4185,7 +5691,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.8008
+        "runtime_seconds": 1.0231
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4198,22 +5704,22 @@
         },
         "ttp_enterprise": {
           "tp": 36,
-          "fp": 6,
+          "fp": 10,
           "fn": 1,
-          "precision": 0.8571,
+          "precision": 0.7826,
           "recall": 0.973,
-          "f1": 0.9114,
+          "f1": 0.8675,
           "parent_tp": 32,
-          "parent_fp": 2,
+          "parent_fp": 3,
           "parent_fn": 1,
-          "parent_precision": 0.9412,
+          "parent_precision": 0.9143,
           "parent_recall": 0.9697,
-          "parent_f1": 0.9552
+          "parent_f1": 0.9412
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.2816
+        "runtime_seconds": 4.5361
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4259,33 +5765,127 @@
           "parent_f1": 0.4262
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 20,
-          "fp": 59,
-          "fn": 17,
-          "precision": 0.2532,
-          "recall": 0.5405,
-          "f1": 0.3448,
-          "parent_tp": 23,
-          "parent_fp": 31,
-          "parent_fn": 10,
-          "parent_precision": 0.4259,
-          "parent_recall": 0.697,
-          "parent_f1": 0.5287
+          "tp": 15,
+          "fp": 20,
+          "fn": 22,
+          "precision": 0.4286,
+          "recall": 0.4054,
+          "f1": 0.4167,
+          "parent_tp": 17,
+          "parent_fp": 8,
+          "parent_fn": 16,
+          "parent_precision": 0.68,
+          "parent_recall": 0.5152,
+          "parent_f1": 0.5862
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 21,
-          "fp": 56,
-          "fn": 16,
-          "precision": 0.2727,
-          "recall": 0.5676,
-          "f1": 0.3684,
-          "parent_tp": 22,
-          "parent_fp": 29,
-          "parent_fn": 11,
-          "parent_precision": 0.4314,
-          "parent_recall": 0.6667,
-          "parent_f1": 0.5238
+          "tp": 19,
+          "fp": 34,
+          "fn": 18,
+          "precision": 0.3585,
+          "recall": 0.5135,
+          "f1": 0.4222,
+          "parent_tp": 20,
+          "parent_fp": 17,
+          "parent_fn": 13,
+          "parent_precision": 0.5405,
+          "parent_recall": 0.6061,
+          "parent_f1": 0.5714
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 36,
+          "precision": 1.0,
+          "recall": 0.027,
+          "f1": 0.0526,
+          "parent_tp": 1,
+          "parent_fp": 0,
+          "parent_fn": 32,
+          "parent_precision": 1.0,
+          "parent_recall": 0.0303,
+          "parent_f1": 0.0588
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 32,
+          "precision": 0.5556,
+          "recall": 0.1351,
+          "f1": 0.2174,
+          "parent_tp": 8,
+          "parent_fp": 1,
+          "parent_fn": 25,
+          "parent_precision": 0.8889,
+          "parent_recall": 0.2424,
+          "parent_f1": 0.381
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 29,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ttp_enterprise": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.7568,
+          "f1": 0.8615,
+          "parent_tp": 25,
+          "parent_fp": 0,
+          "parent_fn": 8,
+          "parent_precision": 1.0,
+          "parent_recall": 0.7576,
+          "parent_f1": 0.8621
+        },
+        "schema_error_count": 1,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 4.987
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 27,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9643,
+          "recall": 0.931,
+          "f1": 0.9474
+        },
+        "ttp_enterprise": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.973,
+          "f1": 0.9863,
+          "parent_tp": 32,
+          "parent_fp": 0,
+          "parent_fn": 1,
+          "parent_precision": 1.0,
+          "parent_recall": 0.9697,
+          "parent_f1": 0.9846
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 16,
+        "runtime_seconds": 14.8653
       }
     },
     {
@@ -4325,7 +5925,7 @@
         "schema_error_count": 4156,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.7884
+        "runtime_seconds": 0.9606
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4353,7 +5953,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 6.1095
+        "runtime_seconds": 7.6775
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4381,7 +5981,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 6.1095
+        "runtime_seconds": 7.6775
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4409,7 +6009,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7317
+        "runtime_seconds": 0.7154
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4422,11 +6022,11 @@
         },
         "ttp_enterprise": {
           "tp": 15,
-          "fp": 3,
+          "fp": 4,
           "fn": 1,
-          "precision": 0.8333,
+          "precision": 0.7895,
           "recall": 0.9375,
-          "f1": 0.8824,
+          "f1": 0.8571,
           "parent_tp": 11,
           "parent_fp": 0,
           "parent_fn": 0,
@@ -4437,7 +6037,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 4.0944
+        "runtime_seconds": 3.9074
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4483,33 +6083,127 @@
           "parent_f1": 0.2941
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 6,
-          "fp": 40,
-          "fn": 10,
-          "precision": 0.1304,
-          "recall": 0.375,
-          "f1": 0.1935,
-          "parent_tp": 9,
-          "parent_fp": 27,
-          "parent_fn": 2,
-          "parent_precision": 0.25,
-          "parent_recall": 0.8182,
-          "parent_f1": 0.383
+          "tp": 3,
+          "fp": 8,
+          "fn": 13,
+          "precision": 0.2727,
+          "recall": 0.1875,
+          "f1": 0.2222,
+          "parent_tp": 4,
+          "parent_fp": 5,
+          "parent_fn": 7,
+          "parent_precision": 0.4444,
+          "parent_recall": 0.3636,
+          "parent_f1": 0.4
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 6,
-          "fp": 38,
-          "fn": 10,
-          "precision": 0.1364,
-          "recall": 0.375,
-          "f1": 0.2,
-          "parent_tp": 9,
-          "parent_fp": 26,
-          "parent_fn": 2,
-          "parent_precision": 0.2571,
-          "parent_recall": 0.8182,
-          "parent_f1": 0.3913
+          "tp": 3,
+          "fp": 20,
+          "fn": 13,
+          "precision": 0.1304,
+          "recall": 0.1875,
+          "f1": 0.1538,
+          "parent_tp": 6,
+          "parent_fp": 13,
+          "parent_fn": 5,
+          "parent_precision": 0.3158,
+          "parent_recall": 0.5455,
+          "parent_f1": 0.4
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 12,
+          "precision": 0.2353,
+          "recall": 0.25,
+          "f1": 0.2424,
+          "parent_tp": 2,
+          "parent_fp": 6,
+          "parent_fn": 9,
+          "parent_precision": 0.25,
+          "parent_recall": 0.1818,
+          "parent_f1": 0.2105
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 2,
+          "fp": 13,
+          "fn": 14,
+          "precision": 0.1333,
+          "recall": 0.125,
+          "f1": 0.129,
+          "parent_tp": 4,
+          "parent_fp": 10,
+          "parent_fn": 7,
+          "parent_precision": 0.2857,
+          "parent_recall": 0.3636,
+          "parent_f1": 0.32
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 9,
+          "fp": 5,
+          "fn": 810,
+          "precision": 0.6429,
+          "recall": 0.011,
+          "f1": 0.0216
+        },
+        "ttp_enterprise": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.8966,
+          "parent_tp": 11,
+          "parent_fp": 0,
+          "parent_fn": 0,
+          "parent_precision": 1.0,
+          "parent_recall": 1.0,
+          "parent_f1": 1.0
+        },
+        "schema_error_count": 22,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 26.4091
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 771,
+          "fp": 24,
+          "fn": 48,
+          "precision": 0.9698,
+          "recall": 0.9414,
+          "f1": 0.9554
+        },
+        "ttp_enterprise": {
+          "tp": 15,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.8824,
+          "recall": 0.9375,
+          "f1": 0.9091,
+          "parent_tp": 11,
+          "parent_fp": 1,
+          "parent_fn": 0,
+          "parent_precision": 0.9167,
+          "parent_recall": 1.0,
+          "parent_f1": 0.9565
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 8,
+        "runtime_seconds": 8.6146
       }
     },
     {
@@ -4549,7 +6243,7 @@
         "schema_error_count": 131,
         "schema_error_rate_pct": 100.0,
         "evidence_grounding_rate_pct": 0.0,
-        "runtime_seconds": 0.0758
+        "runtime_seconds": 0.0585
       },
       "Mode_C_Fast_TFIDF": {
         "ioc": {
@@ -4577,7 +6271,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4064
+        "runtime_seconds": 0.5298
       },
       "Proposed_Hybrid": {
         "ioc": {
@@ -4605,7 +6299,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.4064
+        "runtime_seconds": 0.5298
       },
       "Mode_C_Semantic_MiniLM": {
         "ioc": {
@@ -4633,7 +6327,7 @@
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 0.7388
+        "runtime_seconds": 0.7989
       },
       "Mode_C_ATTACK_BERT": {
         "ioc": {
@@ -4646,22 +6340,22 @@
         },
         "ttp_enterprise": {
           "tp": 23,
-          "fp": 10,
+          "fp": 16,
           "fn": 0,
-          "precision": 0.697,
+          "precision": 0.5897,
           "recall": 1.0,
-          "f1": 0.8214,
+          "f1": 0.7419,
           "parent_tp": 17,
-          "parent_fp": 7,
+          "parent_fp": 11,
           "parent_fn": 0,
-          "parent_precision": 0.7083,
+          "parent_precision": 0.6071,
           "parent_recall": 1.0,
-          "parent_f1": 0.8293
+          "parent_f1": 0.7556
         },
         "schema_error_count": 0,
         "schema_error_rate_pct": 0.0,
         "evidence_grounding_rate_pct": 100.0,
-        "runtime_seconds": 3.8467
+        "runtime_seconds": 3.7612
       },
       "blind_prose": {
         "B1_Blind_Regex": {
@@ -4707,33 +6401,127 @@
           "parent_f1": 0.4314
         },
         "Mode_C_ATTACK_BERT_Blind": {
-          "tp": 11,
-          "fp": 51,
-          "fn": 12,
-          "precision": 0.1774,
-          "recall": 0.4783,
-          "f1": 0.2588,
-          "parent_tp": 11,
-          "parent_fp": 33,
-          "parent_fn": 6,
-          "parent_precision": 0.25,
-          "parent_recall": 0.6471,
-          "parent_f1": 0.3607
+          "tp": 7,
+          "fp": 25,
+          "fn": 16,
+          "precision": 0.2188,
+          "recall": 0.3043,
+          "f1": 0.2545,
+          "parent_tp": 8,
+          "parent_fp": 20,
+          "parent_fn": 9,
+          "parent_precision": 0.2857,
+          "parent_recall": 0.4706,
+          "parent_f1": 0.3556
         },
         "Mode_C_SecureBERT2_Rerank_Blind": {
-          "tp": 13,
-          "fp": 60,
-          "fn": 10,
-          "precision": 0.1781,
-          "recall": 0.5652,
-          "f1": 0.2708,
-          "parent_tp": 11,
-          "parent_fp": 41,
-          "parent_fn": 6,
-          "parent_precision": 0.2115,
-          "parent_recall": 0.6471,
-          "parent_f1": 0.3188
+          "tp": 10,
+          "fp": 35,
+          "fn": 13,
+          "precision": 0.2222,
+          "recall": 0.4348,
+          "f1": 0.2941,
+          "parent_tp": 10,
+          "parent_fp": 26,
+          "parent_fn": 7,
+          "parent_precision": 0.2778,
+          "parent_recall": 0.5882,
+          "parent_f1": 0.3774
+        },
+        "B2_Blind_ZeroShot_Nemotron": {
+          "tp": 6,
+          "fp": 28,
+          "fn": 17,
+          "precision": 0.1765,
+          "recall": 0.2609,
+          "f1": 0.2105,
+          "parent_tp": 6,
+          "parent_fp": 12,
+          "parent_fn": 11,
+          "parent_precision": 0.3333,
+          "parent_recall": 0.3529,
+          "parent_f1": 0.3429
+        },
+        "Mode_D_Hybrid_Nemotron_Blind": {
+          "tp": 5,
+          "fp": 8,
+          "fn": 18,
+          "precision": 0.3846,
+          "recall": 0.2174,
+          "f1": 0.2778,
+          "parent_tp": 6,
+          "parent_fp": 7,
+          "parent_fn": 11,
+          "parent_precision": 0.4615,
+          "parent_recall": 0.3529,
+          "parent_f1": 0.4
         }
+      },
+      "B2_ZeroShot_LLM": {
+        "status": "completed_cached",
+        "reason": null,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinated_ttp_count": 0,
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0
+      },
+      "B2_ZeroShot_Nemotron": {
+        "ioc": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 16,
+          "precision": 0.9091,
+          "recall": 0.3846,
+          "f1": 0.5405
+        },
+        "ttp_enterprise": {
+          "tp": 18,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.9,
+          "recall": 0.7826,
+          "f1": 0.8372,
+          "parent_tp": 13,
+          "parent_fp": 2,
+          "parent_fn": 4,
+          "parent_precision": 0.8667,
+          "parent_recall": 0.7647,
+          "parent_f1": 0.8125
+        },
+        "schema_error_count": 18,
+        "schema_error_rate_pct": 100.0,
+        "evidence_grounding_rate_pct": 0.0,
+        "runtime_seconds": 21.0509
+      },
+      "Mode_D_Hybrid_Nemotron": {
+        "ioc": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9231,
+          "f1": 0.96
+        },
+        "ttp_enterprise": {
+          "tp": 23,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.8846,
+          "recall": 1.0,
+          "f1": 0.9388,
+          "parent_tp": 17,
+          "parent_fp": 3,
+          "parent_fn": 0,
+          "parent_precision": 0.85,
+          "parent_recall": 1.0,
+          "parent_f1": 0.9189
+        },
+        "schema_error_count": 0,
+        "schema_error_rate_pct": 0.0,
+        "evidence_grounding_rate_pct": 100.0,
+        "returned_model": "nvidia/nemotron-3.5-lightning:free",
+        "hallucinations_rejected": 0,
+        "runtime_seconds": 30.432
       }
     }
   ],

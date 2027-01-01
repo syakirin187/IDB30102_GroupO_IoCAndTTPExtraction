@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"192.229.221.95\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"193.201.9.224\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"62.233.50.25\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"70.37.82.20\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"185.17.40.178\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"81.19.135.219\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"81.19.135.220\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"81.19.135.226\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"101.97.36.61\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"168.100.9.137\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"185.20.209.127\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"185.230.212.83\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"206.188.197.22\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"54.84.248.205\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"141.98.9.137\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"assist.zoho.eu\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"fixme.it\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"unattended.techinline.net\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"eu1-dms.zoho.eu\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"hxxp://62.233.50.25/en-us/docs.html\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"hxxp://62.233.50.25/en-us/test.html\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"hxxp://81.19.135.219/F8PtZ87fE8dJWqe.hta\"\n    },\n    {\n      \"ioc_type\": \"url\",\n      \"value\": \"hxxp://81.19.135.219:443/q0X5wzEh6P7.hta\"\n    },\n    {\n      \"ioc_type\": \"md5\",\n      \"value\": \"9b6b722ba4a691a2fe21747cd5b8a2d18811a173413d4934949047e04e40b30a\"\n    },\n    {\n      \"ioc_type\": \"sha256\",\n      \"value\": \"498ba0afa5d3b390f852af66bd6e763945bf9b6bff2087015ed8612a18372155\"\n    },\n    {\n      \"ioc_type\": \"md5\",\n      \"value\": \"cc21c77e1ee7e916c9c48194fad083b2d4b2023df703e544ffb2d6a0bfc90a63\"\n    },\n    {\n      \"ioc_type\": \"md5\",\n      \"value\": \"ed5d694d561c97b4d70efe934936286fe562addf7d6836f795b336d9791a5c44\"\n    },\n    {\n      \"ioc_type\": \"cve\",\n      \"value\": \"CVE-2023-4966\"\n    }\n  ],\n  \"ttps\": [\n    \"T1566\",\n    \"T1059\",\n    \"T1486\",\n    \"T1021\",\n    \"T1068\",\n    \"T1053\",\n    \"T1078\",\n    \"T1575\",\n    \"T1036\",\n    \"T1059.001\",\n    \"T1059.005\",\n    \"T1021.004\",\n    \"T1021.005\",\n    \"T1055\",\n    \"T1068\",\n    \"T1566.001\",\n    \"T1566.002\"\n  ],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"objects\": [\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--d4e5f6g7-h8i9-jk01-2345-6789abcdef01\",\n        \"pattern\": \"[file:path = '\\\\\\\\\\\\\\\\c:\\\\\\\\users\\\\\\\\<username>\\\\\\\\music\\\\\\\\process hacker 2\\\\\\\\processhacker.exe']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2023-10-10T00:00:00Z\",\n        \"name\": \"Process hacker executable from user music directory\"\n      },\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n        \"pattern\": \"[file:path = 'c:\\\\\\\\perflogs\\\\\\\\64-bit\\\\\\\\m.exe']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2023-10-10T00:00:00Z\",\n        \"name\": \"Connectwise renamed executable\"\n      },\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--b2c3d4e5-f6g7-h8i9-jk01-2345abcdef01\",\n        \"pattern\": \"domain: 'assist.zoho.eu'\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2023-10-10T00:00:00Z\",\n        \"name\": \"Zoho assist domain\"\n      },\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--c3d4e5f6-g7h8-i9j0-k123-4567abcdef01\",\n        \"pattern\": \"ipv4-addr: '141.98.9.137'\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2023-10-10T00:00:00Z\",\n        \"name\": \"Remote IP for CitrixBleed\"\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--d4e5f6g7-h8i9-jk01-2345-6789abcdef01\",\n        \"name\": \"LockBit 3.0 ransomware\",\n        \"external_references\": [\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1486\"\n          }\n        ],\n        \"description\": \"Ransomware associated with LockBit 3.0 affiliates exploiting CVE-2023-4966\"\n      }\n    ]\n  }\n}",
+  "latency_seconds": 31.9124,
+  "usage": {
+    "prompt_tokens": 4967,
+    "completion_tokens": 2014,
+    "total_tokens": 6981,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:28:57Z"
+}

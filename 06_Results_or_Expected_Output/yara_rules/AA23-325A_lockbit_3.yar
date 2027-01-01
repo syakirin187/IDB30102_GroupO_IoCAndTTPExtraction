@@ -5,7 +5,7 @@ rule CTI_Verify_AA23_325A_lockbit_3
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA23_325A_lockbit_3"
-        mitre_attack = "T1003.002, T1082, T1539, T1550, T1550.004, T1556, T1556.006, T1563, T1606.001"
+        mitre_attack = "T1003.002, T1082, T1539, T1550, T1550.004, T1556, T1556.006, T1563"
         status = "preliminary_proof_of_concept"
     strings:
         $url_1 = "https://adobe-us-updatefiles.digital/index.php" ascii wide nocase
