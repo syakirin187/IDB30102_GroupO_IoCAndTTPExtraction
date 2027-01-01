@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Set
 
 import networkx as nx
 
-from exporters import export_pyvis_graph
+from exporters import export_pyvis_graph, graph_to_vis_json
 
 _TID_RE = re.compile(r"\b(T1\d{3}(?:\.\d{3})?)\b", flags=re.IGNORECASE)
 _CVE_RE = re.compile(r"\b(CVE-\d{4}-\d{4,7})\b", flags=re.IGNORECASE)
@@ -142,14 +142,14 @@ def correlate_bundles(
         )
     pair_similarities.sort(key=lambda x: (-x["ttp_jaccard"], -len(x["shared_cves"])))
 
-    # Cross-Campaign NetworkX + PyVis Graph (keep top 25 shared TTPs + all shared CVEs/IoCs)
+    # Cross-Campaign NetworkX Graph (keep top 25 shared TTPs + all shared CVEs/IoCs)
     g = nx.DiGraph()
     for doc_id in sorted(advisory_ttps.keys()):
         g.add_node(
             f"adv::{doc_id}",
             label=doc_id,
             node_type="advisory",
-            color="#0f2942",
+            color="#14B8A6",
             size=28,
             shape="box",
             title=(
@@ -158,6 +158,15 @@ def correlate_bundles(
                 f"CVEs: {len(advisory_cves[doc_id])}\n"
                 f"IoCs: {len(advisory_iocs[doc_id])}"
             ),
+            meta={
+                "title": doc_id,
+                "entity_kind": "CISA Advisory",
+                "ttps": len(advisory_ttps[doc_id]),
+                "cves": len(advisory_cves[doc_id]),
+                "iocs": len(advisory_iocs[doc_id]),
+                "verdict": "verified_bundle",
+                "rationale": "Validated OASIS STIX 2.1 bundle correlated across shared CVEs, IoCs, and ATT&CK techniques.",
+            },
         )
 
     for entry in shared_cves:
@@ -167,13 +176,21 @@ def correlate_bundles(
             nid,
             label=cid,
             node_type="shared_cve",
-            color="#dc2626",
+            color="#F43F5E",
             size=20,
             shape="triangle",
             title=f"Shared CVE: {cid}\nSeen in {entry['count']} advisories: {', '.join(entry['advisories'])}",
+            meta={
+                "title": cid,
+                "entity_kind": "Shared CVE",
+                "advisory_count": entry["count"],
+                "advisories": entry["advisories"],
+                "verdict": "shared_vulnerability",
+                "rationale": f"Exploited or referenced across {entry['count']} correlated advisories.",
+            },
         )
         for adv in entry["advisories"]:
-            g.add_edge(f"adv::{adv}", nid, title="exploits", color="#fca5a5")
+            g.add_edge(f"adv::{adv}", nid, title="exploits", color="#F43F5E")
 
     for entry in shared_iocs[:30]:
         val = entry["ioc"]
@@ -183,13 +200,21 @@ def correlate_bundles(
             nid,
             label=short_v,
             node_type="shared_ioc",
-            color="#2563eb",
+            color="#38BDF8",
             size=16,
             shape="dot",
             title=f"Shared IoC: {val}\nSeen in {entry['count']} advisories: {', '.join(entry['advisories'])}",
+            meta={
+                "title": val,
+                "entity_kind": "Shared Infrastructure / IoC",
+                "advisory_count": entry["count"],
+                "advisories": entry["advisories"],
+                "verdict": "shared_ioc",
+                "rationale": f"Identical verified indicator observed across {entry['count']} advisories.",
+            },
         )
         for adv in entry["advisories"]:
-            g.add_edge(f"adv::{adv}", nid, title="shares-infra", color="#93c5fd")
+            g.add_edge(f"adv::{adv}", nid, title="shares-infra", color="#38BDF8")
 
     for entry in shared_ttps[:25]:
         aid = entry["attack_id"]
@@ -198,19 +223,33 @@ def correlate_bundles(
             nid,
             label=f"{aid} ({entry['count']})",
             node_type="shared_ttp",
-            color="#0d9488",
+            color="#A78BFA",
             size=14 + min(18, entry["count"] * 2),
             shape="diamond",
             title=(
                 f"{aid} — {entry['name']}\n"
                 f"Frequency: {entry['count']}/{len(bundle_files)} ({entry['coverage_pct']}%)"
             ),
+            meta={
+                "title": f"{aid} — {entry['name']}",
+                "entity_kind": "Shared ATT&CK Technique",
+                "attack_id": aid,
+                "frequency": f"{entry['count']}/{len(bundle_files)} ({entry['coverage_pct']}%)",
+                "advisories": entry["advisories"],
+                "verdict": "shared_ttp",
+                "rationale": f"Recurring adversary behavior spanning {entry['coverage_pct']}% of correlated advisories.",
+            },
         )
         for adv in entry["advisories"]:
-            g.add_edge(f"adv::{adv}", nid, title="uses-ttp", color="#5eead4")
+            g.add_edge(f"adv::{adv}", nid, title="uses-ttp", color="#A78BFA")
 
     graph_path = out_path / "campaign_correlation_graph.html"
-    export_pyvis_graph(g, output_path=graph_path, height="640px")
+    export_pyvis_graph(
+        g,
+        output_path=graph_path,
+        title="CTI-Verify Cross-Campaign Correlation Graph",
+        subtitle=f"{len(bundle_files)} advisories · {len(shared_cves)} shared CVEs · {len(shared_ttps)} shared TTPs",
+    )
 
     # Cross-Campaign ATT&CK Navigator v4.5 Frequency Heatmap
     max_freq = max((t["count"] for t in ttp_ranked), default=1)
@@ -264,6 +303,7 @@ def correlate_bundles(
         "top_advisory_pairs": pair_similarities[:20],
         "graph_nodes": g.number_of_nodes(),
         "graph_edges": g.number_of_edges(),
+        "graph_data": graph_to_vis_json(g),
         "outputs": {
             "summary_json": str(out_path / "correlation_summary.json"),
             "correlation_graph": str(graph_path),

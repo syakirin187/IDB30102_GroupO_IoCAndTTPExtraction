@@ -6,190 +6,348 @@
   <title>CTI-Verify Report — AA26-204A_russian_state</title>
   <style>
     :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --ink: #17212b;
-      --muted: #5a6875;
-      --border: #d8e0e8;
-      --ioc-bg: #dbeafe;
-      --ioc-fg: #1e40af;
-      --ttp-bg: #ccfbf1;
-      --ttp-fg: #115e59;
-      --benign-bg: #fef3c7;
-      --benign-fg: #92400e;
-      --accent: #0f3a60;
-      --ok: #15803d;
-      --err: #b91c1c;
+      --bg: #070D19;
+      --surface: #0F172A;
+      --surface-2: #111C30;
+      --border: #1E293B;
+      --border-hi: #334155;
+      --ink: #E2E8F0;
+      --heading: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      color-scheme: dark;
     }
-    header {
-      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
-      color: #fff;
-      padding: 24px 32px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(7, 13, 25, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .brand span { color: var(--teal); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .topnav a:hover { background: var(--surface); color: var(--heading); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-wrap: nowrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    header .subtitle { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(254, 243, 199, 0.95);
-      color: #92400e;
+    .hero > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
     }
-    .summary-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      padding: 10px 16px;
+    .hero .subtitle {
+      overflow-wrap: anywhere;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+    .hero h1 code {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      color: var(--teal);
+      background: transparent;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
       font-size: 0.82rem;
-      text-align: right;
-      min-width: 220px;
     }
-    .summary-badge strong { color: #5eead4; }
-    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 48px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+    .meta-badge.teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.35); color: #5EEAD4; }
+    .summary-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 240px;
+      flex-shrink: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .summary-badge div { display: flex; justify-content: space-between; gap: 16px; }
+    .summary-badge strong { color: #6EE7B7; font-family: var(--mono); }
+    main { max-width: 1320px; margin: 22px auto; padding: 0 24px 60px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+      border-radius: 12px;
+      padding: 15px 16px;
     }
-    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
-    .kpi .value.ok { color: var(--ok); }
-    .kpi .value.err { color: var(--err); }
-    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi .label { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 5px; color: var(--heading); font-family: var(--mono); }
+    .kpi .value.ok { color: #34D399; }
+    .kpi .value.err { color: #FB7185; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
     section.card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 72px;
     }
     section.card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      color: var(--accent);
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .count-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5EEAD4;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .toggle-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.83rem;
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       user-select: none;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
-    .toggle-btn.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
-    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
-    .swatch.ioc { background: var(--ioc-bg); }
-    .swatch.ttp { background: var(--ttp-bg); }
-    .swatch.benign { background: var(--benign-bg); }
+    .toggle-btn:hover { color: var(--heading); }
+    .toggle-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #5EEAD4; }
+    .swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .swatch.ioc { background: var(--sky); }
+    .swatch.ttp { background: var(--emerald); }
+    .swatch.benign { background: var(--amber); }
     .source-box {
       white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      background: #f8fafc;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      background: #060B15;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 16px 18px;
       max-height: 520px;
       overflow-y: auto;
+      color: #CBD5E1;
     }
-    mark.hl-ioc { background: var(--ioc-bg); color: var(--ioc-fg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
-    mark.hl-ttp { background: var(--ttp-bg); color: var(--ttp-fg); padding: 1px 4px; border-radius: 4px; }
-    mark.hl-benign { background: var(--benign-bg); color: var(--benign-fg); padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
-    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
-    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; }
-    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
-    tr:hover td { background: #f8fafc; }
+    mark.hl-ioc { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; padding: 1px 4px; border-radius: 4px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.35); }
+    mark.hl-ttp { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; padding: 1px 4px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.32); }
+    mark.hl-benign { background: rgba(245, 158, 11, 0.16); color: #FCD34D; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; border: 1px solid rgba(245, 158, 11, 0.28); }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; border: none; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; border: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0B1324; font-weight: 700; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(20, 184, 166, 0.05); }
     tr.hidden-row { display: none; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    code { font-family: var(--mono); font-size: 0.78rem; color: #E2E8F0; background: rgba(2, 6, 23, 0.6); padding: 2px 5px; border-radius: 4px; word-break: break-all; }
     .pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.69rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
-    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
-    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
-    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
-    .pill.review { background: #e0e7ff; color: #3730a3; }
-    .snippet { color: #334155; font-size: 0.81rem; max-width: 440px; }
+    .pill.ioc { background: var(--sky-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .pill.ttp { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill.benign { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .pill.review { background: var(--violet-soft); color: #DDD6FE; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .snippet { color: #94A3B8; font-size: 0.79rem; max-width: 440px; }
+    .snippet strong { color: #CBD5E1; }
     .search-input {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      min-width: 240px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      min-width: 260px;
+      outline: none;
     }
+    .search-input:focus { border-color: var(--teal); }
     .btn {
       padding: 6px 14px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      border-radius: 6px;
-      font-size: 0.84rem;
+      border: 1px solid var(--teal);
+      background: var(--teal-soft);
+      color: #5EEAD4;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn.secondary { background: #fff; color: var(--accent); }
-    details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
-    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+    .btn:hover { background: rgba(20, 184, 166, 0.24); }
+    details summary { cursor: pointer; font-weight: 600; color: #5EEAD4; padding: 4px 0; font-size: 0.85rem; }
+    .empty { color: var(--dim); font-size: 0.84rem; margin: 0; }
+    td.nowrap, th.nowrap { white-space: nowrap; }
+    @media (max-width: 860px) {
+      .hero { flex-wrap: wrap; }
+    }
+    footer { text-align: center; color: var(--dim); font-size: 0.76rem; margin-top: 28px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070D19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
 <body>
-  <header>
+  <nav class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      CTI-Verify <span>v4.4</span>
+    </div>
+    <div class="topnav">
+      <a href="#evidence">Evidence</a>
+      <a href="#iocs">Verified IoCs</a>
+      <a href="#ttps">ATT&amp;CK TTPs</a>
+      <a href="#filtered">Suppressed FPs</a>
+      <a href="#review">Needs Review</a>
+    </div>
+    <div class="status-pill">0 STIX Err · 100.0% Grounded</div>
+  </nav>
+
+  <header class="hero">
     <div>
-      <h1>CTI-Verify Report: AA26-204A_russian_state</h1>
-      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA26-204A_russian_state.txt | Verifier: attack_bert | Generated: 2027-01-01 13:58:52 UTC</p>
-      <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+      <h1>Advisory Report: <code>AA26-204A_russian_state</code></h1>
+      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA26-204A_russian_state.txt &bull; Verifier: attack_bert &bull; Generated: 2027-01-01 16:25:43 UTC</p>
+      <div class="badge-row">
+        <span class="meta-badge teal">Offline CPU · Mode C Default</span>
+        <span class="meta-badge">Preliminary Proof-of-Concept · IDB30102 Group O</span>
+      </div>
     </div>
     <div class="summary-badge">
-      <div><strong>STIX 2.1:</strong> 0 schema errors</div>
-      <div><strong>Grounding:</strong> 100.0% span-verified</div>
-      <div><strong>Mode C Runtime:</strong> 4.86s (Offline CPU)</div>
+      <div><span>STIX 2.1 Gate</span><strong>0 errors</strong></div>
+      <div><span>Span Grounding</span><strong>100.0%</strong></div>
+      <div><span>Runtime</span><strong>4.62s</strong></div>
     </div>
   </header>
 
@@ -198,10 +356,10 @@
       <div class="kpi">
         <div class="label">Verified IoCs Retained</div>
         <div class="value">47</div>
-        <div class="sub">Passed MISP warninglist gate</div>
+        <div class="sub">Passed MISP &amp; LOLRMM gates</div>
       </div>
       <div class="kpi">
-        <div class="label">Benign IoCs Filtered</div>
+        <div class="label">Benign IoCs Suppressed</div>
         <div class="value">12</div>
         <div class="sub">Quarantined with rule rationale</div>
       </div>
@@ -218,17 +376,17 @@
       <div class="kpi">
         <div class="label">Evidence Grounding</div>
         <div class="value ok">100.0%</div>
-        <div class="sub">Valid [start, end] char offsets</div>
+        <div class="sub">Exact [start, end] offsets</div>
       </div>
       <div class="kpi">
         <div class="label">Processing Runtime</div>
-        <div class="value">4.86s</div>
-        <div class="sub">Offline CPU-only (Mode C)</div>
+        <div class="value">4.62s</div>
+        <div class="sub">Offline CPU-only pipeline</div>
       </div>
     </div>
 
-    <section class="card">
-      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+    <section id="evidence" class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution) <span class="count-tag">attack_bert</span></h2>
       <div class="toolbar">
         <div class="toggle-group">
           <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
@@ -241,7 +399,7 @@
             <i class="swatch benign"></i> Benign Filtered (12)
           </button>
         </div>
-        <span style="font-size:0.8rem;color:var(--muted);">Click badges above to toggle highlight layers</span>
+        <span style="font-size:0.78rem;color:var(--dim);">Click pills to toggle highlight layers</span>
       </div>
       <div id="source-box" class="source-box">Russian State-Supported Cyber Actors Conduct Phishing Campaign Targeting Users of Zimbra Collaboration Suite
 Executive summary
@@ -610,1255 +768,1263 @@ A Tale of Two SOCs: Insights From Two Red Team Assessments
 </div>
     </section>
 
-    <section class="card">
-      <h2>2. Verified IoCs (47)</h2>
+    <section id="iocs" class="card">
+      <h2>2. Verified IoCs <span class="count-tag">47</span></h2>
       
-      <table>
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Normalized Value</th>
-            <th>Raw Match</th>
-            <th>Char Span</th>
-            <th>Confidence</th>
-            <th>Evidence Sentence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ioc">cve</span></td>
-            <td><code>CVE-2025-66376</code></td>
-            <td><code>CVE-2025-66376</code></td>
-            <td><code>[1321, 1335]</code></td>
-            <td>1.00</td>
-            <td class="snippet">The vulnerability, Common Vulnerabilities and Exposures (CVE) CVE-2025-66376 , was patched in November 2025. This demonstrates LAUNDRY BEAR’s intent and ability to deploy increasingly sophisticated technical capabilities...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>window.top</code></td>
-            <td><code>window.top</code></td>
-            <td><code>[22663, 22673]</code></td>
-            <td>1.00</td>
-            <td class="snippet">To prevent redundant collection and exfiltration of emails, a variable with a name based on the email date being queried, using a format of zd_comp_YYYY-MM-DD , and value of true , is saved to the window.top.localStorage...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629</code></td>
-            <td><code>ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629</code></td>
-            <td><code>[31774, 31838]</code></td>
-            <td>1.00</td>
-            <td class="snippet">The HTTP server typically responds with OK, except in cases where the path is “pixel.gif” when the response contains a 1x1 gif image with a SHA-256 hash of ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>zmailanalytics.com</code></td>
-            <td><code>zmailanalytics[.]com</code></td>
-            <td><code>[37068, 37088]</code></td>
-            <td>1.00</td>
-            <td class="snippet">zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>216.252.238.104</code></td>
-            <td><code>216.252.238[.]104</code></td>
-            <td><code>[37091, 37108]</code></td>
-            <td>0.85</td>
-            <td class="snippet">zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>zimbra-metadata.com</code></td>
-            <td><code>zimbra-metadata[.]com</code></td>
-            <td><code>[37141, 37162]</code></td>
-            <td>1.00</td>
-            <td class="snippet">zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>216.252.238.18</code></td>
-            <td><code>216.252.238[.]18</code></td>
-            <td><code>[37165, 37181]</code></td>
-            <td>0.85</td>
-            <td class="snippet">zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>analyticemailmeter.com</code></td>
-            <td><code>analyticemailmeter[.]com</code></td>
-            <td><code>[37217, 37241]</code></td>
-            <td>1.00</td>
-            <td class="snippet">analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>37.120.247.228</code></td>
-            <td><code>37.120.247[.]228</code></td>
-            <td><code>[37244, 37260]</code></td>
-            <td>0.85</td>
-            <td class="snippet">analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>emailanalytics.com.ua</code></td>
-            <td><code>emailanalytics.com[.]ua</code></td>
-            <td><code>[37297, 37320]</code></td>
-            <td>1.00</td>
-            <td class="snippet">emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>185.86.79.95</code></td>
-            <td><code>185.86.79[.]95</code></td>
-            <td><code>[37323, 37337]</code></td>
-            <td>1.00</td>
-            <td class="snippet">emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>mailnalysis.com</code></td>
-            <td><code>mailnalysis[.]com</code></td>
-            <td><code>[37374, 37391]</code></td>
-            <td>1.00</td>
-            <td class="snippet">mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>104.248.134.194</code></td>
-            <td><code>104.248.134[.]194</code></td>
-            <td><code>[37394, 37411]</code></td>
-            <td>0.85</td>
-            <td class="snippet">mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>zimbrastat.com</code></td>
-            <td><code>zimbrastat[.]com</code></td>
-            <td><code>[37450, 37466]</code></td>
-            <td>1.00</td>
-            <td class="snippet">zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>64.226.124.190</code></td>
-            <td><code>64.226.124[.]190</code></td>
-            <td><code>[37469, 37485]</code></td>
-            <td>0.85</td>
-            <td class="snippet">zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>zimbrasoft.com.ua</code></td>
-            <td><code>zimbrasoft.com[.]ua</code></td>
-            <td><code>[37521, 37540]</code></td>
-            <td>1.00</td>
-            <td class="snippet">zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>193.238.152.66</code></td>
-            <td><code>193.238.152[.]66</code></td>
-            <td><code>[37543, 37559]</code></td>
-            <td>0.85</td>
-            <td class="snippet">zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>synacorzimbra.nl</code></td>
-            <td><code>synacorzimbra[.]nl</code></td>
-            <td><code>[37594, 37612]</code></td>
-            <td>1.00</td>
-            <td class="snippet">synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>216.252.238.64</code></td>
-            <td><code>216.252.238[.]64</code></td>
-            <td><code>[37615, 37631]</code></td>
-            <td>0.85</td>
-            <td class="snippet">synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>istc-cloud.com</code></td>
-            <td><code>istc-cloud[.]com</code></td>
-            <td><code>[37666, 37682]</code></td>
-            <td>1.00</td>
-            <td class="snippet">istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>194.156.103.193</code></td>
-            <td><code>194.156.103[.]193</code></td>
-            <td><code>[37685, 37702]</code></td>
-            <td>1.00</td>
-            <td class="snippet">istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>2e4f314bc9943cab5005d6fde0b271c74d47bc9d</code></td>
-            <td><code>2e4f314bc9943cab5005d6fde0b271c74d47bc9d</code></td>
-            <td><code>[37822, 37862]</code></td>
-            <td>1.00</td>
-            <td class="snippet">zmailanalytics[.]com | 2e4f314bc9943cab5005d6fde0b271c74d47bc9d | 8 Jul 2025 | 6 Aug 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.zmailanalytics.com</code></td>
-            <td><code>i.zmailanalytics[.]com</code></td>
-            <td><code>[37891, 37913]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>50a87d926621dd06389ba50d86e0ff574ed713a8</code></td>
-            <td><code>50a87d926621dd06389ba50d86e0ff574ed713a8</code></td>
-            <td><code>[37916, 37956]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.zimbra-metadata.com</code></td>
-            <td><code>i.zimbra-metadata[.]com</code></td>
-            <td><code>[37986, 38009]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>c5a72420e7bb308d078e62128430897f82194c95</code></td>
-            <td><code>c5a72420e7bb308d078e62128430897f82194c95</code></td>
-            <td><code>[38012, 38052]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.analyticemailmeter.com</code></td>
-            <td><code>i.analyticemailmeter[.]com</code></td>
-            <td><code>[38083, 38109]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>8959c4d29e29f02ea94ea8bb21c8df2594c5549d</code></td>
-            <td><code>8959c4d29e29f02ea94ea8bb21c8df2594c5549d</code></td>
-            <td><code>[38112, 38152]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.emailanalytics.com.ua</code></td>
-            <td><code>i.emailanalytics.com[.]ua</code></td>
-            <td><code>[38182, 38207]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>62eb76432597694edb01c1fe57aab0cfe03a7178</code></td>
-            <td><code>62eb76432597694edb01c1fe57aab0cfe03a7178</code></td>
-            <td><code>[38210, 38250]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.mailnalysis.com</code></td>
-            <td><code>i.mailnalysis[.]com</code></td>
-            <td><code>[38281, 38300]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>cddf5c3be1e07f28140aed165b929bf2d614922a</code></td>
-            <td><code>cddf5c3be1e07f28140aed165b929bf2d614922a</code></td>
-            <td><code>[38303, 38343]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.zimbrastat.com</code></td>
-            <td><code>i.zimbrastat[.]com</code></td>
-            <td><code>[38374, 38392]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8</code></td>
-            <td><code>18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8</code></td>
-            <td><code>[38395, 38435]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.zimbrasoft.com.ua</code></td>
-            <td><code>i.zimbrasoft.com[.]ua</code></td>
-            <td><code>[38466, 38487]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>1b25041ececf2457eef0270fc1d785cec8ec9ded</code></td>
-            <td><code>1b25041ececf2457eef0270fc1d785cec8ec9ded</code></td>
-            <td><code>[38490, 38530]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.synacorzimbra.nl</code></td>
-            <td><code>i.synacorzimbra[.]nl</code></td>
-            <td><code>[38561, 38581]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>e4fe6466a4f9a4249fe330651e914e45bbdca44a</code></td>
-            <td><code>e4fe6466a4f9a4249fe330651e914e45bbdca44a</code></td>
-            <td><code>[38584, 38624]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>i.istc-cloud.com</code></td>
-            <td><code>i.istc-cloud[.]com</code></td>
-            <td><code>[38654, 38672]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>b6b77c9a455225d525834a403ca9ef5481ed0447</code></td>
-            <td><code>b6b77c9a455225d525834a403ca9ef5481ed0447</code></td>
-            <td><code>[38675, 38715]</code></td>
-            <td>1.00</td>
-            <td class="snippet">*.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>isofts.kiev.ua</code></td>
-            <td><code>isofts.kiev[.]ua</code></td>
-            <td><code>[39443, 39459]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- certain email addresses (presumably compromised) at the isofts.kiev[.]ua domain (i.e., ending with @isofts.kiev[.]ua), and</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>navs.edu.ua</code></td>
-            <td><code>navs.edu[.]ua</code></td>
-            <td><code>[39568, 39581]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- certain email addresses (presumably compromised) at the navs.edu[.]ua domain (i.e., ending with @navs.edu[.]ua).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf</code></td>
-            <td><code>98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf</code></td>
-            <td><code>[39753, 39817]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- 98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf,</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874</code></td>
-            <td><code>60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874</code></td>
-            <td><code>[39821, 39885]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- 60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874,</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d</code></td>
-            <td><code>b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d</code></td>
-            <td><code>[39889, 39953]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d, and</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760</code></td>
-            <td><code>1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760</code></td>
-            <td><code>[39961, 40025]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- 1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>supo.fi</code></td>
-            <td><code>supo.fi</code></td>
-            <td><code>[49369, 49376]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- Finnish Security and Intelligence Service: supo.fi/en/contact</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>3. Verified MITRE ATT&amp;CK Techniques (38)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Technique ID</th>
-            <th>Name</th>
-            <th>Tactic(s)</th>
-            <th>Confidence</th>
-            <th>Char Span</th>
-            <th>Justification &amp; Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ttp">T1114.002</span></td>
-            <td>Remote Email Collection</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[6384, 6607]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114.002) cited in source text.</strong><br/>The May 2025 advisories highlighted a cluster of activity targeting cloud-based email environments, including Microsoft Exchange in particular, and abusing legitimate APIs to perform data exfiltration...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1078</span></td>
-            <td>Valid Accounts</td>
-            <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
-            <td>0.980</td>
-            <td><code>[6608, 6872]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078) cited in source text.</strong><br/>The group relied on unsophisticated means of initial access, including procuring stolen credentials on criminal marketplaces [ T1078 ], and using social engineering techniques to lure targets into int...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1557</span></td>
-            <td>Adversary-in-the-Middle</td>
-            <td>Credential Access, Collection</td>
-            <td>0.980</td>
-            <td><code>[7448, 7549]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1557) cited in source text.</strong><br/>This method of compromise is commonly known as an adversary-in-the-middle (AiTM) technique [ T1557 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1114</span></td>
-            <td>Email Collection</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[7825, 8085]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114) cited in source text.</strong><br/>Using a custom-developed capability [ T1587.001 ] named “ Улей ” or “ Ulej ” (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1587.001</span></td>
-            <td>Malware</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[7825, 8085]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587.001) cited in source text.</strong><br/>Using a custom-developed capability [ T1587.001 ] named “ Улей ” or “ Ulej ” (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1589.001</span></td>
-            <td>Credentials</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[8207, 8232]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1589.001) cited in source text.</strong><br/>- Password [ T1589.001 ],</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1087</span></td>
-            <td>Account Discovery</td>
-            <td>Discovery</td>
-            <td>0.980</td>
-            <td><code>[8233, 8271]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1087) cited in source text.</strong><br/>- Global Address List (GAL) [ T1087 ],</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1098</span></td>
-            <td>Account Manipulation</td>
-            <td>Persistence, Privilege Escalation</td>
-            <td>0.980</td>
-            <td><code>[8318, 8365]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1098) cited in source text.</strong><br/>- Newly-created Application Passcode [ T1098 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1074.002</span></td>
-            <td>Remote Data Staging</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[9914, 10177]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1074.002) cited in source text.</strong><br/>It exfiltrates emails and other sensitive user data from a victim’s system immediately after exploitation and stores the data in an actor-controlled unattributable virtual private server (VPS) [ T1074...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1595</span></td>
-            <td>Active Scanning</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10588, 10794]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1595) cited in source text.</strong><br/>LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596....</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1596.005</span></td>
-            <td>Scan Databases</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10588, 10794]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1596.005) cited in source text.</strong><br/>LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596....</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1589.002</span></td>
-            <td>Email Addresses</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10795, 11076]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1589.002) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1593</span></td>
-            <td>Search Open Websites/Domains</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10795, 11076]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1593) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1597</span></td>
-            <td>Search Closed Sources</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10795, 11076]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1597) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1597.002</span></td>
-            <td>Purchase Technical Data</td>
-            <td>Reconnaissance</td>
-            <td>0.980</td>
-            <td><code>[10795, 11076]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1597.002) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1583.003</span></td>
-            <td>Virtual Private Server</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[11098, 11261]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1583.003) cited in source text.</strong><br/>The actors procure VPSs from a variety of providers [ T1583.003 ], including those with Know Your Customer (KYC) requirements, and often use fabricated identities.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1583</span></td>
-            <td>Acquire Infrastructure</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[11262, 11454]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1583) cited in source text.</strong><br/>LAUNDRY BEAR primarily uses Mullvad VPN [ T1583 ] when interacting with these servers, further demonstrating the group’s intent to mask their identity and maintain operations security (OPSEC).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1608</span></td>
-            <td>Stage Capabilities</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[11455, 11652]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1608) cited in source text.</strong><br/>After the server is provisioned, an automated process deploys the Docker containers necessary for Ulej’s Flowerbed framework [ T1608 ], which then receives and aggregates the data Ulej exfiltrates.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1048</span></td>
-            <td>Exfiltration Over Alternative Protocol</td>
-            <td>Exfiltration</td>
-            <td>0.980</td>
-            <td><code>[11933, 12042]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048) cited in source text.</strong><br/>Catcher acts as both a DNS and HTTP server to receive and aggregate exfiltrated victim information [ T1048 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1048.002</span></td>
-            <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
-            <td>Exfiltration</td>
-            <td>0.980</td>
-            <td><code>[12332, 12565]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048.002) cited in source text.</strong><br/>This certificate can then be used by the Nginx container, which serves as an HTTPS reverse proxy for Catcher, enabling Flowerbed to disguise some of its exfiltration activity through an encrypted comm...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1588.007</span></td>
-            <td>Artificial Intelligence</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[13160, 13258]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1588.007) cited in source text.</strong><br/>This highlights how AI is increasingly being used to develop malicious capabilities [ T1588.007 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1588.002</span></td>
-            <td>Tool</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[13259, 13558]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1588.002) cited in source text.</strong><br/>The dependence on AI for a simple capability, such as Flowerbed, alongside a previous reliance on open source capabilities, such as Evilginx2 [ T1588.002 ], likely indicates a lack of advanced technic...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1566</span></td>
-            <td>Phishing</td>
-            <td>Initial Access</td>
-            <td>0.980</td>
-            <td><code>[13574, 13692]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1566) cited in source text.</strong><br/>To gain initial access, LAUNDRY BEAR sends an email containing a malicious JavaScript payload to the target [ T1566 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1203</span></td>
-            <td>Exploitation for Client Execution</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[13693, 13897]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1203) cited in source text.</strong><br/>Through exploitation of CVE-2025-66376 , this JavaScript payload is immediately executed once the user views the malicious email [ T1203 ], such as the one shown in Figure 1 , in the ZCS webmail platf...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1199</span></td>
-            <td>Trusted Relationship</td>
-            <td>Initial Access</td>
-            <td>0.980</td>
-            <td><code>[13898, 14088]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1199) cited in source text.</strong><br/>Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1587.004</span></td>
-            <td>Exploits</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[14591, 14808]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587.004) cited in source text.</strong><br/>Because the activity attributed to this campaign began in July 2025—months before Synacor released a patch and the CVE was published—the payload initially exploited a zero-day vulnerability at that ti...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1027.017</span></td>
-            <td>SVG Smuggling</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[15009, 15175]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.017) cited in source text.</strong><br/>Hidden in LAUNDRY BEAR’s email is a Base64 encoded payload within the “onload” field of a Scalable Vector Graphics (SVG) element [ T1027.017 ], as shown in Figure 3 .</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1027.013</span></td>
-            <td>Encrypted/Encoded File</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[15325, 15441]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.013) cited in source text.</strong><br/>This payload includes an XOR encrypted final script encoded in a Base64 inner payload (see Figure 3 ) [ T1027.013 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1027.010</span></td>
-            <td>Command Obfuscation</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[15655, 15896]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.010) cited in source text.</strong><br/>By changing the key used for the XOR encryption of the inner payload or adding additional @import directives with non-functional code [ T1027.010 ], LAUNDRY BEAR can easily generate new payloads that ...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1119</span></td>
-            <td>Automated Collection</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[15897, 16003]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1119) cited in source text.</strong><br/>This malicious payload attempts to collect and exfiltrate information in 12 asynchronous stages [ T1119 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1587</span></td>
-            <td>Develop Capabilities</td>
-            <td>Resource Development</td>
-            <td>0.980</td>
-            <td><code>[16330, 16531]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587) cited in source text.</strong><br/>Use of a zero-day exploit within this campaign demonstrates the ability for even emerging threat groups like LAUNDRY BEAR to operationalize novel exploits into a highly successful capability [ T1587 ]...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1550.004</span></td>
-            <td>Web Session Cookie</td>
-            <td>Lateral Movement</td>
-            <td>0.980</td>
-            <td><code>[16829, 17044]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.004) cited in source text.</strong><br/>Other campaigns attributed to LAUNDRY BEAR also demonstrated the group’s ability to circumvent multi-factor authentication through session token replay [ T1550.004 ], and the Zimbra campaign follows a...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1185</span></td>
-            <td>Browser Session Hijacking</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[17538, 17743]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1185) cited in source text.</strong><br/>If so, the script uses the “GetIdentitiesRequest” Simple Object Access Protocol (SOAP) command under the “ZimbraAccount” namespace to determine the victim’s email address [ T1185 ] and then exfiltrate...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1556.006</span></td>
-            <td>Multi-Factor Authentication</td>
-            <td>Defense Impairment, Persistence, Credential Access</td>
-            <td>0.980</td>
-            <td><code>[19719, 19929]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1556.006) cited in source text.</strong><br/>During the gather_app_password stage, the script makes a SOAP request using the “CreateAppSpecificPasswordRequest” command under the “ZimbraAccount” namespace to create a new Application Passcode [ T1...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1048.003</span></td>
-            <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
-            <td>Exfiltration</td>
-            <td>0.980</td>
-            <td><code>[24782, 24873]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048.003) cited in source text.</strong><br/>The script primarily relies on two forms of data exfiltration: DNS [ T1048.003 ] and HTTPS.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1560</span></td>
-            <td>Archive Collected Data</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[29263, 29346]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560) cited in source text.</strong><br/>For email exfiltration, the script sends it as a GZIP compressed archive [ T1560 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1586.002</span></td>
-            <td>Email Accounts</td>
-            <td>Resource Development</td>
-            <td>0.858</td>
-            <td><code>[13898, 14088]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.86, conf=0.86 &gt;= 0.82).</strong><br/>Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1074</span></td>
-            <td>Data Staged</td>
-            <td>Collection</td>
-            <td>0.849</td>
-            <td><code>[10178, 10302]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.85 &gt;= 0.82).</strong><br/>The collected data is almost certainly further exfiltrated to internal network resources for review and long-term retention.</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>4. Quarantined Benign IoCs (12)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Value</th>
-            <th>Warninglist / Filter</th>
-            <th>Reason</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.aivd.nl</code></td>
-            <td>Top 1,000,000 most-used sites from Tranco</td>
-            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.aivd.nl/site/binaries/site-content/collections/documents/2025/05/27/aivd-en-mivd-onderkennen-nieuwe-russische-cyberactor/Advisory+AIVD+en+MIVD+Public+report+on+new+cyber+actor.pdf</code></td>
-            <td>Top 1,000,000 most-used sites from Tranco</td>
-            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.microsoft.com/en-us/security/blog/2025/05/27/new-russia-affiliated-actor-void-blizzard-targets-critical-sectors-for-espionage/</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Security vendor blog/news/documentation citation URL (www.microsoft.com); not an adversarial payload IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://unit42.paloaltonetworks.com/russian-webmail-espionage/</code></td>
-            <td>google-chrome-crux-1million</td>
-            <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.proofpoint.com/us/blog/threat-insight/ta488-zcs-exploit</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Security vendor blog/news/documentation citation URL (www.proofpoint.com); not an adversarial payload IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.seqrite.com/blog/operation-ghostmail-zimbra-xss-russian-apt-ukraine/</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Security vendor blog/news/documentation citation URL (www.seqrite.com); not an adversarial payload IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://dibnet.dod.mil</code></td>
-            <td>Top 1,000,000 most-used sites from Tranco</td>
-            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>www.ncis.navy.mil</code></td>
-            <td>Top 10000 websites from Majestic Million</td>
-            <td class="snippet">Event contains one or more entries from the top 10K of the most used websites (Majestic Million).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.defensie.nl/onderwerpen/m/militaire-inlichtingen-en-veiligheid</code></td>
-            <td>google-chrome-crux-1million</td>
-            <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>cyber.gov.au</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Official cybersecurity advisory/reference domain (cyber.gov.au); not an adversarial IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>ncsc.gov.uk</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Official cybersecurity advisory/reference domain (ncsc.gov.uk); not an adversarial IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.sicurezzanazionale.gov.it/</code></td>
-            <td>google-chrome-crux-1million</td>
-            <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>5. Needs Analyst Review — Flagged TTP Candidates (38)</h2>
-      
-      <details id="review-details" open>
-        <summary>Toggle Flagged TTP Candidates (showing top 25 of 38 by default)</summary>
-        <div class="toolbar" style="margin-top:10px;">
-          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
-          <div>
-            <span id="review-count" style="font-size:0.82rem;color:var(--muted);margin-right:10px;"></span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Normalized Value</th>
+              <th>Raw Match</th>
+              <th>Char Span</th>
+              <th>Confidence</th>
+              <th>Evidence Sentence</th>
+            </tr>
+          </thead>
+          <tbody>
             
-            <button id="expand-btn" type="button" class="btn secondary" onclick="toggleExpandAll()">Expand All (38)</button>
+            <tr>
+              <td><span class="pill ioc">cve</span></td>
+              <td><code>CVE-2025-66376</code></td>
+              <td><code>CVE-2025-66376</code></td>
+              <td class="nowrap"><code>[1321, 1335]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">The vulnerability, Common Vulnerabilities and Exposures (CVE) CVE-2025-66376 , was patched in November 2025. This demonstrates LAUNDRY BEAR’s intent and ability to deploy increasingly sophisticated technical capabilities...</td>
+            </tr>
             
-          </div>
-        </div>
-        <table id="review-table">
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>window.top</code></td>
+              <td><code>window.top</code></td>
+              <td class="nowrap"><code>[22663, 22673]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">To prevent redundant collection and exfiltration of emails, a variable with a name based on the email date being queried, using a format of zd_comp_YYYY-MM-DD , and value of true , is saved to the window.top.localStorage...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629</code></td>
+              <td><code>ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629</code></td>
+              <td class="nowrap"><code>[31774, 31838]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">The HTTP server typically responds with OK, except in cases where the path is “pixel.gif” when the response contains a 1x1 gif image with a SHA-256 hash of ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>zmailanalytics.com</code></td>
+              <td><code>zmailanalytics[.]com</code></td>
+              <td class="nowrap"><code>[37068, 37088]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>216.252.238.104</code></td>
+              <td><code>216.252.238[.]104</code></td>
+              <td class="nowrap"><code>[37091, 37108]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>zimbra-metadata.com</code></td>
+              <td><code>zimbra-metadata[.]com</code></td>
+              <td class="nowrap"><code>[37141, 37162]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>216.252.238.18</code></td>
+              <td><code>216.252.238[.]18</code></td>
+              <td class="nowrap"><code>[37165, 37181]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>analyticemailmeter.com</code></td>
+              <td><code>analyticemailmeter[.]com</code></td>
+              <td class="nowrap"><code>[37217, 37241]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>37.120.247.228</code></td>
+              <td><code>37.120.247[.]228</code></td>
+              <td class="nowrap"><code>[37244, 37260]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>emailanalytics.com.ua</code></td>
+              <td><code>emailanalytics.com[.]ua</code></td>
+              <td class="nowrap"><code>[37297, 37320]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>185.86.79.95</code></td>
+              <td><code>185.86.79[.]95</code></td>
+              <td class="nowrap"><code>[37323, 37337]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>mailnalysis.com</code></td>
+              <td><code>mailnalysis[.]com</code></td>
+              <td class="nowrap"><code>[37374, 37391]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>104.248.134.194</code></td>
+              <td><code>104.248.134[.]194</code></td>
+              <td class="nowrap"><code>[37394, 37411]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>zimbrastat.com</code></td>
+              <td><code>zimbrastat[.]com</code></td>
+              <td class="nowrap"><code>[37450, 37466]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>64.226.124.190</code></td>
+              <td><code>64.226.124[.]190</code></td>
+              <td class="nowrap"><code>[37469, 37485]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>zimbrasoft.com.ua</code></td>
+              <td><code>zimbrasoft.com[.]ua</code></td>
+              <td class="nowrap"><code>[37521, 37540]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>193.238.152.66</code></td>
+              <td><code>193.238.152[.]66</code></td>
+              <td class="nowrap"><code>[37543, 37559]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>synacorzimbra.nl</code></td>
+              <td><code>synacorzimbra[.]nl</code></td>
+              <td class="nowrap"><code>[37594, 37612]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>216.252.238.64</code></td>
+              <td><code>216.252.238[.]64</code></td>
+              <td class="nowrap"><code>[37615, 37631]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>istc-cloud.com</code></td>
+              <td><code>istc-cloud[.]com</code></td>
+              <td class="nowrap"><code>[37666, 37682]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>194.156.103.193</code></td>
+              <td><code>194.156.103[.]193</code></td>
+              <td class="nowrap"><code>[37685, 37702]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>2e4f314bc9943cab5005d6fde0b271c74d47bc9d</code></td>
+              <td><code>2e4f314bc9943cab5005d6fde0b271c74d47bc9d</code></td>
+              <td class="nowrap"><code>[37822, 37862]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">zmailanalytics[.]com | 2e4f314bc9943cab5005d6fde0b271c74d47bc9d | 8 Jul 2025 | 6 Aug 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.zmailanalytics.com</code></td>
+              <td><code>i.zmailanalytics[.]com</code></td>
+              <td class="nowrap"><code>[37891, 37913]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>50a87d926621dd06389ba50d86e0ff574ed713a8</code></td>
+              <td><code>50a87d926621dd06389ba50d86e0ff574ed713a8</code></td>
+              <td class="nowrap"><code>[37916, 37956]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.zimbra-metadata.com</code></td>
+              <td><code>i.zimbra-metadata[.]com</code></td>
+              <td class="nowrap"><code>[37986, 38009]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>c5a72420e7bb308d078e62128430897f82194c95</code></td>
+              <td><code>c5a72420e7bb308d078e62128430897f82194c95</code></td>
+              <td class="nowrap"><code>[38012, 38052]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.analyticemailmeter.com</code></td>
+              <td><code>i.analyticemailmeter[.]com</code></td>
+              <td class="nowrap"><code>[38083, 38109]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>8959c4d29e29f02ea94ea8bb21c8df2594c5549d</code></td>
+              <td><code>8959c4d29e29f02ea94ea8bb21c8df2594c5549d</code></td>
+              <td class="nowrap"><code>[38112, 38152]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.emailanalytics.com.ua</code></td>
+              <td><code>i.emailanalytics.com[.]ua</code></td>
+              <td class="nowrap"><code>[38182, 38207]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>62eb76432597694edb01c1fe57aab0cfe03a7178</code></td>
+              <td><code>62eb76432597694edb01c1fe57aab0cfe03a7178</code></td>
+              <td class="nowrap"><code>[38210, 38250]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.mailnalysis.com</code></td>
+              <td><code>i.mailnalysis[.]com</code></td>
+              <td class="nowrap"><code>[38281, 38300]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>cddf5c3be1e07f28140aed165b929bf2d614922a</code></td>
+              <td><code>cddf5c3be1e07f28140aed165b929bf2d614922a</code></td>
+              <td class="nowrap"><code>[38303, 38343]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.zimbrastat.com</code></td>
+              <td><code>i.zimbrastat[.]com</code></td>
+              <td class="nowrap"><code>[38374, 38392]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8</code></td>
+              <td><code>18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8</code></td>
+              <td class="nowrap"><code>[38395, 38435]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.zimbrasoft.com.ua</code></td>
+              <td><code>i.zimbrasoft.com[.]ua</code></td>
+              <td class="nowrap"><code>[38466, 38487]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>1b25041ececf2457eef0270fc1d785cec8ec9ded</code></td>
+              <td><code>1b25041ececf2457eef0270fc1d785cec8ec9ded</code></td>
+              <td class="nowrap"><code>[38490, 38530]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.synacorzimbra.nl</code></td>
+              <td><code>i.synacorzimbra[.]nl</code></td>
+              <td class="nowrap"><code>[38561, 38581]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>e4fe6466a4f9a4249fe330651e914e45bbdca44a</code></td>
+              <td><code>e4fe6466a4f9a4249fe330651e914e45bbdca44a</code></td>
+              <td class="nowrap"><code>[38584, 38624]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>i.istc-cloud.com</code></td>
+              <td><code>i.istc-cloud[.]com</code></td>
+              <td class="nowrap"><code>[38654, 38672]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>b6b77c9a455225d525834a403ca9ef5481ed0447</code></td>
+              <td><code>b6b77c9a455225d525834a403ca9ef5481ed0447</code></td>
+              <td class="nowrap"><code>[38675, 38715]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">*.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>isofts.kiev.ua</code></td>
+              <td><code>isofts.kiev[.]ua</code></td>
+              <td class="nowrap"><code>[39443, 39459]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- certain email addresses (presumably compromised) at the isofts.kiev[.]ua domain (i.e., ending with @isofts.kiev[.]ua), and</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>navs.edu.ua</code></td>
+              <td><code>navs.edu[.]ua</code></td>
+              <td class="nowrap"><code>[39568, 39581]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- certain email addresses (presumably compromised) at the navs.edu[.]ua domain (i.e., ending with @navs.edu[.]ua).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf</code></td>
+              <td><code>98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf</code></td>
+              <td class="nowrap"><code>[39753, 39817]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- 98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf,</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874</code></td>
+              <td><code>60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874</code></td>
+              <td class="nowrap"><code>[39821, 39885]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- 60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874,</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d</code></td>
+              <td><code>b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d</code></td>
+              <td class="nowrap"><code>[39889, 39953]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d, and</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760</code></td>
+              <td><code>1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760</code></td>
+              <td class="nowrap"><code>[39961, 40025]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- 1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>supo.fi</code></td>
+              <td><code>supo.fi</code></td>
+              <td class="nowrap"><code>[49369, 49376]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- Finnish Security and Intelligence Service: supo.fi/en/contact</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="ttps" class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques <span class="count-tag">38</span></h2>
+      
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
               <th>Technique ID</th>
               <th>Name</th>
               <th>Tactic(s)</th>
-              <th>Score</th>
-              <th>Review Rationale</th>
+              <th>Confidence</th>
+              <th>Char Span</th>
+              <th>Justification &amp; Evidence</th>
             </tr>
           </thead>
           <tbody>
             
-            <tr class="review-row " data-search="t1087.003 email account discovery below cosine floor (cos=0.81 &lt; 0.82; combined=0.83, bm25=0.32) — flagged for analyst review.">
-              <td><span class="pill review">T1087.003</span></td>
-              <td>Email Account</td>
-              <td>Discovery</td>
-              <td>0.826</td>
-              <td class="snippet">Below cosine floor (cos=0.81 &lt; 0.82; combined=0.83, BM25=0.32) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1552.001 credentials in files credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.00, cos=0.85) — flagged for analyst review.">
-              <td><span class="pill review">T1552.001</span></td>
-              <td>Credentials In Files</td>
-              <td>Credential Access</td>
-              <td>0.815</td>
-              <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.00, cos=0.85) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1074.001 local data staging collection below threshold (combined=0.79 &lt; 0.82; bm25=0.19, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1074.001</span></td>
-              <td>Local Data Staging</td>
+            <tr>
+              <td><span class="pill ttp">T1114.002</span></td>
+              <td>Remote Email Collection</td>
               <td>Collection</td>
-              <td>0.790</td>
-              <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.19, cos=0.82) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[6384, 6607]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114.002) cited in source text.</strong><br/>The May 2025 advisories highlighted a cluster of activity targeting cloud-based email environments, including Microsoft Exchange in particular, and abusing legitimate APIs to perform data exfiltration...</td>
             </tr>
             
-            <tr class="review-row " data-search="t1567.004 exfiltration over webhook exfiltration below threshold (combined=0.76 &lt; 0.82; bm25=0.29, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1567.004</span></td>
-              <td>Exfiltration Over Webhook</td>
-              <td>Exfiltration</td>
-              <td>0.763</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.29, cos=0.78) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1078</span></td>
+              <td>Valid Accounts</td>
+              <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[6608, 6872]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078) cited in source text.</strong><br/>The group relied on unsophisticated means of initial access, including procuring stolen credentials on criminal marketplaces [ T1078 ], and using social engineering techniques to lure targets into int...</td>
             </tr>
             
-            <tr class="review-row " data-search="t1111 multi-factor authentication interception credential access below threshold (combined=0.76 &lt; 0.82; bm25=0.31, cos=0.84) — flagged for analyst review.">
-              <td><span class="pill review">T1111</span></td>
-              <td>Multi-Factor Authentication Interception</td>
-              <td>Credential Access</td>
-              <td>0.757</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.31, cos=0.84) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1557</span></td>
+              <td>Adversary-in-the-Middle</td>
+              <td>Credential Access, Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7448, 7549]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1557) cited in source text.</strong><br/>This method of compromise is commonly known as an adversary-in-the-middle (AiTM) technique [ T1557 ].</td>
             </tr>
             
-            <tr class="review-row " data-search="t1020 automated exfiltration exfiltration below threshold (combined=0.76 &lt; 0.82; bm25=0.41, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1020</span></td>
-              <td>Automated Exfiltration</td>
-              <td>Exfiltration</td>
-              <td>0.757</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.41, cos=0.78) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1114</span></td>
+              <td>Email Collection</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7825, 8085]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114) cited in source text.</strong><br/>Using a custom-developed capability [ T1587.001 ] named “ Улей ” or “ Ulej ” (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who...</td>
             </tr>
             
-            <tr class="review-row " data-search="t1556.002 password filter dll defense impairment, persistence, credential access below threshold (combined=0.75 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1556.002</span></td>
-              <td>Password Filter DLL</td>
-              <td>Defense Impairment, Persistence, Credential Access</td>
-              <td>0.752</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1590.002 dns reconnaissance below threshold (combined=0.75 &lt; 0.82; bm25=0.29, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1590.002</span></td>
-              <td>DNS</td>
-              <td>Reconnaissance</td>
-              <td>0.749</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.29, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1056.001 keylogging collection, credential access below threshold (combined=0.75 &lt; 0.82; bm25=0.34, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1056.001</span></td>
-              <td>Keylogging</td>
-              <td>Collection, Credential Access</td>
-              <td>0.747</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.34, cos=0.82) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1588.004 digital certificates resource development below threshold (combined=0.73 &lt; 0.82; bm25=0.78, cos=0.73) — flagged for analyst review.">
-              <td><span class="pill review">T1588.004</span></td>
-              <td>Digital Certificates</td>
-              <td>Resource Development</td>
-              <td>0.735</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.78, cos=0.73) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1070.004 file deletion stealth below threshold (combined=0.73 &lt; 0.82; bm25=0.17, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1070.004</span></td>
-              <td>File Deletion</td>
-              <td>Stealth</td>
-              <td>0.733</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.17, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1593.003 code repositories reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.18, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1593.003</span></td>
-              <td>Code Repositories</td>
-              <td>Reconnaissance</td>
-              <td>0.730</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.18, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1566.001 spearphishing attachment initial access below threshold (combined=0.73 &lt; 0.82; bm25=0.41, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1566.001</span></td>
-              <td>Spearphishing Attachment</td>
-              <td>Initial Access</td>
-              <td>0.728</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.41, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1598 phishing for information reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.26, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1598</span></td>
-              <td>Phishing for Information</td>
-              <td>Reconnaissance</td>
-              <td>0.727</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.26, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1485 data destruction impact below threshold (combined=0.73 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1485</span></td>
-              <td>Data Destruction</td>
-              <td>Impact</td>
-              <td>0.726</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1584.002 dns server resource development below threshold (combined=0.72 &lt; 0.82; bm25=0.23, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1584.002</span></td>
-              <td>DNS Server</td>
-              <td>Resource Development</td>
-              <td>0.723</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.23, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1027.015 compression stealth below threshold (combined=0.72 &lt; 0.82; bm25=0.53, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1027.015</span></td>
-              <td>Compression</td>
-              <td>Stealth</td>
-              <td>0.719</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.53, cos=0.75) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1056 input capture collection, credential access below threshold (combined=0.71 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1056</span></td>
-              <td>Input Capture</td>
-              <td>Collection, Credential Access</td>
-              <td>0.712</td>
-              <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1110.002 password cracking credential access below threshold (combined=0.71 &lt; 0.82; bm25=0.25, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1110.002</span></td>
-              <td>Password Cracking</td>
-              <td>Credential Access</td>
-              <td>0.709</td>
-              <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.25, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1567 exfiltration over web service exfiltration below threshold (combined=0.71 &lt; 0.82; bm25=0.08, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1567</span></td>
-              <td>Exfiltration Over Web Service</td>
-              <td>Exfiltration</td>
-              <td>0.707</td>
-              <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.08, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1537 transfer data to cloud account exfiltration below threshold (combined=0.70 &lt; 0.82; bm25=0.23, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1537</span></td>
-              <td>Transfer Data to Cloud Account</td>
-              <td>Exfiltration</td>
-              <td>0.702</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.23, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1588.001 malware resource development below threshold (combined=0.70 &lt; 0.82; bm25=0.00, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1588.001</span></td>
+            <tr>
+              <td><span class="pill ttp">T1587.001</span></td>
               <td>Malware</td>
               <td>Resource Development</td>
-              <td>0.700</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.00, cos=0.79) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7825, 8085]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587.001) cited in source text.</strong><br/>Using a custom-developed capability [ T1587.001 ] named “ Улей ” or “ Ulej ” (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who...</td>
             </tr>
             
-            <tr class="review-row " data-search="t1550 use alternate authentication material lateral movement below threshold (combined=0.70 &lt; 0.82; bm25=0.21, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1550</span></td>
-              <td>Use Alternate Authentication Material</td>
-              <td>Lateral Movement</td>
-              <td>0.698</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.21, cos=0.78) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1589.001</span></td>
+              <td>Credentials</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8207, 8232]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1589.001) cited in source text.</strong><br/>- Password [ T1589.001 ],</td>
             </tr>
             
-            <tr class="review-row " data-search="t1567.002 exfiltration to cloud storage exfiltration below threshold (combined=0.69 &lt; 0.82; bm25=0.36, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1567.002</span></td>
-              <td>Exfiltration to Cloud Storage</td>
-              <td>Exfiltration</td>
-              <td>0.695</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.36, cos=0.75) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1087</span></td>
+              <td>Account Discovery</td>
+              <td>Discovery</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8233, 8271]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1087) cited in source text.</strong><br/>- Global Address List (GAL) [ T1087 ],</td>
             </tr>
             
-            <tr class="review-row " data-search="t1573 encrypted channel command and control below threshold (combined=0.69 &lt; 0.82; bm25=0.37, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1573</span></td>
-              <td>Encrypted Channel</td>
-              <td>Command And Control</td>
-              <td>0.694</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.37, cos=0.75) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1547.015 login items persistence, privilege escalation below threshold (combined=0.69 &lt; 0.82; bm25=0.05, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1547.015</span></td>
-              <td>Login Items</td>
+            <tr>
+              <td><span class="pill ttp">T1098</span></td>
+              <td>Account Manipulation</td>
               <td>Persistence, Privilege Escalation</td>
-              <td>0.691</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.05, cos=0.80) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8318, 8365]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1098) cited in source text.</strong><br/>- Newly-created Application Passcode [ T1098 ].</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1059.009 cloud api execution below threshold (combined=0.69 &lt; 0.82; bm25=0.12, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1059.009</span></td>
-              <td>Cloud API</td>
-              <td>Execution</td>
-              <td>0.690</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.12, cos=0.79) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1074.002</span></td>
+              <td>Remote Data Staging</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9914, 10177]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1074.002) cited in source text.</strong><br/>It exfiltrates emails and other sensitive user data from a victim’s system immediately after exploitation and stores the data in an actor-controlled unattributable virtual private server (VPS) [ T1074...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1070.008 clear mailbox data stealth below threshold (combined=0.69 &lt; 0.82; bm25=0.43, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1070.008</span></td>
-              <td>Clear Mailbox Data</td>
-              <td>Stealth</td>
-              <td>0.689</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.43, cos=0.74) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1190 exploit public-facing application initial access below threshold (combined=0.69 &lt; 0.82; bm25=0.31, cos=0.68) — flagged for analyst review.">
-              <td><span class="pill review">T1190</span></td>
-              <td>Exploit Public-Facing Application</td>
-              <td>Initial Access</td>
-              <td>0.685</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.31, cos=0.68) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1553.004 install root certificate defense impairment below threshold (combined=0.68 &lt; 0.82; bm25=0.14, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1553.004</span></td>
-              <td>Install Root Certificate</td>
-              <td>Defense Impairment</td>
-              <td>0.682</td>
-              <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.14, cos=0.74) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1592.004 client configurations reconnaissance below threshold (combined=0.66 &lt; 0.82; bm25=0.31, cos=0.69) — flagged for analyst review.">
-              <td><span class="pill review">T1592.004</span></td>
-              <td>Client Configurations</td>
+            <tr>
+              <td><span class="pill ttp">T1595</span></td>
+              <td>Active Scanning</td>
               <td>Reconnaissance</td>
-              <td>0.665</td>
-              <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.31, cos=0.69) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10588, 10794]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1595) cited in source text.</strong><br/>LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596....</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1140 deobfuscate/decode files or information stealth below threshold (combined=0.66 &lt; 0.82; bm25=0.20, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1140</span></td>
-              <td>Deobfuscate/Decode Files or Information</td>
-              <td>Stealth</td>
-              <td>0.657</td>
-              <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.20, cos=0.74) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1596.005</span></td>
+              <td>Scan Databases</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10588, 10794]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1596.005) cited in source text.</strong><br/>LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596....</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1567.003 exfiltration to text storage sites exfiltration below threshold (combined=0.66 &lt; 0.82; bm25=0.00, cos=0.77) — flagged for analyst review.">
-              <td><span class="pill review">T1567.003</span></td>
-              <td>Exfiltration to Text Storage Sites</td>
+            <tr>
+              <td><span class="pill ttp">T1589.002</span></td>
+              <td>Email Addresses</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10795, 11076]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1589.002) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1593</span></td>
+              <td>Search Open Websites/Domains</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10795, 11076]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1593) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1597</span></td>
+              <td>Search Closed Sources</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10795, 11076]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1597) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1597.002</span></td>
+              <td>Purchase Technical Data</td>
+              <td>Reconnaissance</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10795, 11076]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1597.002) cited in source text.</strong><br/>After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1583.003</span></td>
+              <td>Virtual Private Server</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11098, 11261]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1583.003) cited in source text.</strong><br/>The actors procure VPSs from a variety of providers [ T1583.003 ], including those with Know Your Customer (KYC) requirements, and often use fabricated identities.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1583</span></td>
+              <td>Acquire Infrastructure</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11262, 11454]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1583) cited in source text.</strong><br/>LAUNDRY BEAR primarily uses Mullvad VPN [ T1583 ] when interacting with these servers, further demonstrating the group’s intent to mask their identity and maintain operations security (OPSEC).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1608</span></td>
+              <td>Stage Capabilities</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11455, 11652]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1608) cited in source text.</strong><br/>After the server is provisioned, an automated process deploys the Docker containers necessary for Ulej’s Flowerbed framework [ T1608 ], which then receives and aggregates the data Ulej exfiltrates.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1048</span></td>
+              <td>Exfiltration Over Alternative Protocol</td>
               <td>Exfiltration</td>
-              <td>0.656</td>
-              <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.00, cos=0.77) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11933, 12042]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048) cited in source text.</strong><br/>Catcher acts as both a DNS and HTTP server to receive and aggregate exfiltrated victim information [ T1048 ].</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1213.006 databases collection below threshold (combined=0.65 &lt; 0.82; bm25=0.14, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1213.006</span></td>
-              <td>Databases</td>
+            <tr>
+              <td><span class="pill ttp">T1048.002</span></td>
+              <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
+              <td>Exfiltration</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[12332, 12565]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048.002) cited in source text.</strong><br/>This certificate can then be used by the Nginx container, which serves as an HTTPS reverse proxy for Catcher, enabling Flowerbed to disguise some of its exfiltration activity through an encrypted comm...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1588.007</span></td>
+              <td>Artificial Intelligence</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13160, 13258]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1588.007) cited in source text.</strong><br/>This highlights how AI is increasingly being used to develop malicious capabilities [ T1588.007 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1588.002</span></td>
+              <td>Tool</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13259, 13558]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1588.002) cited in source text.</strong><br/>The dependence on AI for a simple capability, such as Flowerbed, alongside a previous reliance on open source capabilities, such as Evilginx2 [ T1588.002 ], likely indicates a lack of advanced technic...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1566</span></td>
+              <td>Phishing</td>
+              <td>Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13574, 13692]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1566) cited in source text.</strong><br/>To gain initial access, LAUNDRY BEAR sends an email containing a malicious JavaScript payload to the target [ T1566 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1203</span></td>
+              <td>Exploitation for Client Execution</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13693, 13897]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1203) cited in source text.</strong><br/>Through exploitation of CVE-2025-66376 , this JavaScript payload is immediately executed once the user views the malicious email [ T1203 ], such as the one shown in Figure 1 , in the ZCS webmail platf...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1199</span></td>
+              <td>Trusted Relationship</td>
+              <td>Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13898, 14088]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1199) cited in source text.</strong><br/>Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1587.004</span></td>
+              <td>Exploits</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[14591, 14808]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587.004) cited in source text.</strong><br/>Because the activity attributed to this campaign began in July 2025—months before Synacor released a patch and the CVE was published—the payload initially exploited a zero-day vulnerability at that ti...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1027.017</span></td>
+              <td>SVG Smuggling</td>
+              <td>Stealth</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[15009, 15175]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.017) cited in source text.</strong><br/>Hidden in LAUNDRY BEAR’s email is a Base64 encoded payload within the “onload” field of a Scalable Vector Graphics (SVG) element [ T1027.017 ], as shown in Figure 3 .</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1027.013</span></td>
+              <td>Encrypted/Encoded File</td>
+              <td>Stealth</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[15325, 15441]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.013) cited in source text.</strong><br/>This payload includes an XOR encrypted final script encoded in a Base64 inner payload (see Figure 3 ) [ T1027.013 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1027.010</span></td>
+              <td>Command Obfuscation</td>
+              <td>Stealth</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[15655, 15896]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.010) cited in source text.</strong><br/>By changing the key used for the XOR encryption of the inner payload or adding additional @import directives with non-functional code [ T1027.010 ], LAUNDRY BEAR can easily generate new payloads that ...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1119</span></td>
+              <td>Automated Collection</td>
               <td>Collection</td>
-              <td>0.647</td>
-              <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.14, cos=0.74) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[15897, 16003]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1119) cited in source text.</strong><br/>This malicious payload attempts to collect and exfiltrate information in 12 asynchronous stages [ T1119 ].</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1003.004 lsa secrets credential access below threshold (combined=0.64 &lt; 0.82; bm25=0.05, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1003.004</span></td>
-              <td>LSA Secrets</td>
-              <td>Credential Access</td>
-              <td>0.645</td>
-              <td class="snippet">Below threshold (combined=0.64 &lt; 0.82; BM25=0.05, cos=0.75) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1587</span></td>
+              <td>Develop Capabilities</td>
+              <td>Resource Development</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[16330, 16531]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1587) cited in source text.</strong><br/>Use of a zero-day exploit within this campaign demonstrates the ability for even emerging threat groups like LAUNDRY BEAR to operationalize novel exploits into a highly successful capability [ T1587 ]...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1697 steal application specific passwords credential access below threshold (combined=0.64 &lt; 0.82; bm25=0.07, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1697</span></td>
-              <td>Steal Application Specific Passwords</td>
-              <td>Credential Access</td>
-              <td>0.641</td>
-              <td class="snippet">Below threshold (combined=0.64 &lt; 0.82; BM25=0.07, cos=0.74) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1550.004</span></td>
+              <td>Web Session Cookie</td>
+              <td>Lateral Movement</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[16829, 17044]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.004) cited in source text.</strong><br/>Other campaigns attributed to LAUNDRY BEAR also demonstrated the group’s ability to circumvent multi-factor authentication through session token replay [ T1550.004 ], and the Zimbra campaign follows a...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1114.001 local email collection collection below threshold (combined=0.63 &lt; 0.82; bm25=0.08, cos=0.73) — flagged for analyst review.">
-              <td><span class="pill review">T1114.001</span></td>
-              <td>Local Email Collection</td>
+            <tr>
+              <td><span class="pill ttp">T1185</span></td>
+              <td>Browser Session Hijacking</td>
               <td>Collection</td>
-              <td>0.631</td>
-              <td class="snippet">Below threshold (combined=0.63 &lt; 0.82; BM25=0.08, cos=0.73) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[17538, 17743]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1185) cited in source text.</strong><br/>If so, the script uses the “GetIdentitiesRequest” Simple Object Access Protocol (SOAP) command under the “ZimbraAccount” namespace to determine the victim’s email address [ T1185 ] and then exfiltrate...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1590.001 domain properties reconnaissance below threshold (combined=0.56 &lt; 0.82; bm25=0.00, cos=0.59) — flagged for analyst review.">
-              <td><span class="pill review">T1590.001</span></td>
-              <td>Domain Properties</td>
-              <td>Reconnaissance</td>
-              <td>0.565</td>
-              <td class="snippet">Below threshold (combined=0.56 &lt; 0.82; BM25=0.00, cos=0.59) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1556.006</span></td>
+              <td>Multi-Factor Authentication</td>
+              <td>Defense Impairment, Persistence, Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[19719, 19929]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1556.006) cited in source text.</strong><br/>During the gather_app_password stage, the script makes a SOAP request using the “CreateAppSpecificPasswordRequest” command under the “ZimbraAccount” namespace to create a new Application Passcode [ T1...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1048.003</span></td>
+              <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
+              <td>Exfiltration</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[24782, 24873]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048.003) cited in source text.</strong><br/>The script primarily relies on two forms of data exfiltration: DNS [ T1048.003 ] and HTTPS.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1560</span></td>
+              <td>Archive Collected Data</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[29263, 29346]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560) cited in source text.</strong><br/>For email exfiltration, the script sends it as a GZIP compressed archive [ T1560 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1586.002</span></td>
+              <td>Email Accounts</td>
+              <td>Resource Development</td>
+              <td><code>0.858</code></td>
+              <td class="nowrap"><code>[13898, 14088]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.86, conf=0.86 &gt;= 0.82).</strong><br/>Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1074</span></td>
+              <td>Data Staged</td>
+              <td>Collection</td>
+              <td><code>0.849</code></td>
+              <td class="nowrap"><code>[10178, 10302]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.85 &gt;= 0.82).</strong><br/>The collected data is almost certainly further exfiltrated to internal network resources for review and long-term retention.</td>
             </tr>
             
           </tbody>
         </table>
+      </div>
+      
+    </section>
+
+    <section id="filtered" class="card">
+      <h2>4. Suppressed Benign IoCs (MISP Audit) <span class="count-tag">12</span></h2>
+      
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Value</th>
+              <th>Warninglist / Filter</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.aivd.nl</code></td>
+              <td>Top 1,000,000 most-used sites from Tranco</td>
+              <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.aivd.nl/site/binaries/site-content/collections/documents/2025/05/27/aivd-en-mivd-onderkennen-nieuwe-russische-cyberactor/Advisory+AIVD+en+MIVD+Public+report+on+new+cyber+actor.pdf</code></td>
+              <td>Top 1,000,000 most-used sites from Tranco</td>
+              <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.microsoft.com/en-us/security/blog/2025/05/27/new-russia-affiliated-actor-void-blizzard-targets-critical-sectors-for-espionage/</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Security vendor blog/news/documentation citation URL (www.microsoft.com); not an adversarial payload IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://unit42.paloaltonetworks.com/russian-webmail-espionage/</code></td>
+              <td>google-chrome-crux-1million</td>
+              <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.proofpoint.com/us/blog/threat-insight/ta488-zcs-exploit</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Security vendor blog/news/documentation citation URL (www.proofpoint.com); not an adversarial payload IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.seqrite.com/blog/operation-ghostmail-zimbra-xss-russian-apt-ukraine/</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Security vendor blog/news/documentation citation URL (www.seqrite.com); not an adversarial payload IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://dibnet.dod.mil</code></td>
+              <td>Top 1,000,000 most-used sites from Tranco</td>
+              <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>www.ncis.navy.mil</code></td>
+              <td>Top 10000 websites from Majestic Million</td>
+              <td class="snippet">Event contains one or more entries from the top 10K of the most used websites (Majestic Million).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.defensie.nl/onderwerpen/m/militaire-inlichtingen-en-veiligheid</code></td>
+              <td>google-chrome-crux-1million</td>
+              <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>cyber.gov.au</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (cyber.gov.au); not an adversarial IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>ncsc.gov.uk</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (ncsc.gov.uk); not an adversarial IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.sicurezzanazionale.gov.it/</code></td>
+              <td>google-chrome-crux-1million</td>
+              <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="review" class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates <span class="count-tag">38</span></h2>
+      
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of 38 by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="review-count" style="font-size:0.8rem;color:var(--muted);"></span>
+            
+            <button id="expand-btn" type="button" class="btn" onclick="toggleExpandAll()">Expand All (38)</button>
+            
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="review-table">
+            <thead>
+              <tr>
+                <th>Technique ID</th>
+                <th>Name</th>
+                <th>Tactic(s)</th>
+                <th>Score</th>
+                <th>Review Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="review-row " data-search="t1087.003 email account discovery below cosine floor (cos=0.81 &lt; 0.82; combined=0.83, bm25=0.32) — flagged for analyst review.">
+                <td><span class="pill review">T1087.003</span></td>
+                <td>Email Account</td>
+                <td>Discovery</td>
+                <td><code>0.826</code></td>
+                <td class="snippet">Below cosine floor (cos=0.81 &lt; 0.82; combined=0.83, BM25=0.32) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1552.001 credentials in files credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.00, cos=0.85) — flagged for analyst review.">
+                <td><span class="pill review">T1552.001</span></td>
+                <td>Credentials In Files</td>
+                <td>Credential Access</td>
+                <td><code>0.815</code></td>
+                <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.00, cos=0.85) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1074.001 local data staging collection below threshold (combined=0.79 &lt; 0.82; bm25=0.19, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1074.001</span></td>
+                <td>Local Data Staging</td>
+                <td>Collection</td>
+                <td><code>0.790</code></td>
+                <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.19, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1567.004 exfiltration over webhook exfiltration below threshold (combined=0.76 &lt; 0.82; bm25=0.29, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1567.004</span></td>
+                <td>Exfiltration Over Webhook</td>
+                <td>Exfiltration</td>
+                <td><code>0.763</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.29, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1111 multi-factor authentication interception credential access below threshold (combined=0.76 &lt; 0.82; bm25=0.31, cos=0.84) — flagged for analyst review.">
+                <td><span class="pill review">T1111</span></td>
+                <td>Multi-Factor Authentication Interception</td>
+                <td>Credential Access</td>
+                <td><code>0.757</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.31, cos=0.84) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1020 automated exfiltration exfiltration below threshold (combined=0.76 &lt; 0.82; bm25=0.41, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1020</span></td>
+                <td>Automated Exfiltration</td>
+                <td>Exfiltration</td>
+                <td><code>0.757</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.41, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1556.002 password filter dll defense impairment, persistence, credential access below threshold (combined=0.75 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1556.002</span></td>
+                <td>Password Filter DLL</td>
+                <td>Defense Impairment, Persistence, Credential Access</td>
+                <td><code>0.752</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1590.002 dns reconnaissance below threshold (combined=0.75 &lt; 0.82; bm25=0.29, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1590.002</span></td>
+                <td>DNS</td>
+                <td>Reconnaissance</td>
+                <td><code>0.749</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.29, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1056.001 keylogging collection, credential access below threshold (combined=0.75 &lt; 0.82; bm25=0.34, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1056.001</span></td>
+                <td>Keylogging</td>
+                <td>Collection, Credential Access</td>
+                <td><code>0.747</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.34, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1588.004 digital certificates resource development below threshold (combined=0.73 &lt; 0.82; bm25=0.78, cos=0.73) — flagged for analyst review.">
+                <td><span class="pill review">T1588.004</span></td>
+                <td>Digital Certificates</td>
+                <td>Resource Development</td>
+                <td><code>0.735</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.78, cos=0.73) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1070.004 file deletion stealth below threshold (combined=0.73 &lt; 0.82; bm25=0.17, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1070.004</span></td>
+                <td>File Deletion</td>
+                <td>Stealth</td>
+                <td><code>0.733</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.17, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1593.003 code repositories reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.18, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1593.003</span></td>
+                <td>Code Repositories</td>
+                <td>Reconnaissance</td>
+                <td><code>0.730</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.18, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1566.001 spearphishing attachment initial access below threshold (combined=0.73 &lt; 0.82; bm25=0.41, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1566.001</span></td>
+                <td>Spearphishing Attachment</td>
+                <td>Initial Access</td>
+                <td><code>0.728</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.41, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1598 phishing for information reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.26, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1598</span></td>
+                <td>Phishing for Information</td>
+                <td>Reconnaissance</td>
+                <td><code>0.727</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.26, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1485 data destruction impact below threshold (combined=0.73 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1485</span></td>
+                <td>Data Destruction</td>
+                <td>Impact</td>
+                <td><code>0.726</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1584.002 dns server resource development below threshold (combined=0.72 &lt; 0.82; bm25=0.23, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1584.002</span></td>
+                <td>DNS Server</td>
+                <td>Resource Development</td>
+                <td><code>0.723</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.23, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1027.015 compression stealth below threshold (combined=0.72 &lt; 0.82; bm25=0.53, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1027.015</span></td>
+                <td>Compression</td>
+                <td>Stealth</td>
+                <td><code>0.719</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.53, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1056 input capture collection, credential access below threshold (combined=0.71 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1056</span></td>
+                <td>Input Capture</td>
+                <td>Collection, Credential Access</td>
+                <td><code>0.712</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1110.002 password cracking credential access below threshold (combined=0.71 &lt; 0.82; bm25=0.25, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1110.002</span></td>
+                <td>Password Cracking</td>
+                <td>Credential Access</td>
+                <td><code>0.709</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.25, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1567 exfiltration over web service exfiltration below threshold (combined=0.71 &lt; 0.82; bm25=0.08, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1567</span></td>
+                <td>Exfiltration Over Web Service</td>
+                <td>Exfiltration</td>
+                <td><code>0.707</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.08, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1537 transfer data to cloud account exfiltration below threshold (combined=0.70 &lt; 0.82; bm25=0.23, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1537</span></td>
+                <td>Transfer Data to Cloud Account</td>
+                <td>Exfiltration</td>
+                <td><code>0.702</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.23, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1588.001 malware resource development below threshold (combined=0.70 &lt; 0.82; bm25=0.00, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1588.001</span></td>
+                <td>Malware</td>
+                <td>Resource Development</td>
+                <td><code>0.700</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.00, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1550 use alternate authentication material lateral movement below threshold (combined=0.70 &lt; 0.82; bm25=0.21, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1550</span></td>
+                <td>Use Alternate Authentication Material</td>
+                <td>Lateral Movement</td>
+                <td><code>0.698</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.21, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1567.002 exfiltration to cloud storage exfiltration below threshold (combined=0.69 &lt; 0.82; bm25=0.36, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1567.002</span></td>
+                <td>Exfiltration to Cloud Storage</td>
+                <td>Exfiltration</td>
+                <td><code>0.695</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.36, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1573 encrypted channel command and control below threshold (combined=0.69 &lt; 0.82; bm25=0.37, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1573</span></td>
+                <td>Encrypted Channel</td>
+                <td>Command And Control</td>
+                <td><code>0.694</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.37, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1547.015 login items persistence, privilege escalation below threshold (combined=0.69 &lt; 0.82; bm25=0.05, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1547.015</span></td>
+                <td>Login Items</td>
+                <td>Persistence, Privilege Escalation</td>
+                <td><code>0.691</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.05, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1059.009 cloud api execution below threshold (combined=0.69 &lt; 0.82; bm25=0.12, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1059.009</span></td>
+                <td>Cloud API</td>
+                <td>Execution</td>
+                <td><code>0.690</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.12, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1070.008 clear mailbox data stealth below threshold (combined=0.69 &lt; 0.82; bm25=0.43, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1070.008</span></td>
+                <td>Clear Mailbox Data</td>
+                <td>Stealth</td>
+                <td><code>0.689</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.43, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1190 exploit public-facing application initial access below threshold (combined=0.69 &lt; 0.82; bm25=0.31, cos=0.68) — flagged for analyst review.">
+                <td><span class="pill review">T1190</span></td>
+                <td>Exploit Public-Facing Application</td>
+                <td>Initial Access</td>
+                <td><code>0.685</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.31, cos=0.68) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1553.004 install root certificate defense impairment below threshold (combined=0.68 &lt; 0.82; bm25=0.14, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1553.004</span></td>
+                <td>Install Root Certificate</td>
+                <td>Defense Impairment</td>
+                <td><code>0.682</code></td>
+                <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.14, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1592.004 client configurations reconnaissance below threshold (combined=0.66 &lt; 0.82; bm25=0.31, cos=0.69) — flagged for analyst review.">
+                <td><span class="pill review">T1592.004</span></td>
+                <td>Client Configurations</td>
+                <td>Reconnaissance</td>
+                <td><code>0.665</code></td>
+                <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.31, cos=0.69) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1140 deobfuscate/decode files or information stealth below threshold (combined=0.66 &lt; 0.82; bm25=0.20, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1140</span></td>
+                <td>Deobfuscate/Decode Files or Information</td>
+                <td>Stealth</td>
+                <td><code>0.657</code></td>
+                <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.20, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1567.003 exfiltration to text storage sites exfiltration below threshold (combined=0.66 &lt; 0.82; bm25=0.00, cos=0.77) — flagged for analyst review.">
+                <td><span class="pill review">T1567.003</span></td>
+                <td>Exfiltration to Text Storage Sites</td>
+                <td>Exfiltration</td>
+                <td><code>0.656</code></td>
+                <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.00, cos=0.77) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1213.006 databases collection below threshold (combined=0.65 &lt; 0.82; bm25=0.14, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1213.006</span></td>
+                <td>Databases</td>
+                <td>Collection</td>
+                <td><code>0.647</code></td>
+                <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.14, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1003.004 lsa secrets credential access below threshold (combined=0.64 &lt; 0.82; bm25=0.05, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1003.004</span></td>
+                <td>LSA Secrets</td>
+                <td>Credential Access</td>
+                <td><code>0.645</code></td>
+                <td class="snippet">Below threshold (combined=0.64 &lt; 0.82; BM25=0.05, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1697 steal application specific passwords credential access below threshold (combined=0.64 &lt; 0.82; bm25=0.07, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1697</span></td>
+                <td>Steal Application Specific Passwords</td>
+                <td>Credential Access</td>
+                <td><code>0.641</code></td>
+                <td class="snippet">Below threshold (combined=0.64 &lt; 0.82; BM25=0.07, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1114.001 local email collection collection below threshold (combined=0.63 &lt; 0.82; bm25=0.08, cos=0.73) — flagged for analyst review.">
+                <td><span class="pill review">T1114.001</span></td>
+                <td>Local Email Collection</td>
+                <td>Collection</td>
+                <td><code>0.631</code></td>
+                <td class="snippet">Below threshold (combined=0.63 &lt; 0.82; BM25=0.08, cos=0.73) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1590.001 domain properties reconnaissance below threshold (combined=0.56 &lt; 0.82; bm25=0.00, cos=0.59) — flagged for analyst review.">
+                <td><span class="pill review">T1590.001</span></td>
+                <td>Domain Properties</td>
+                <td>Reconnaissance</td>
+                <td><code>0.565</code></td>
+                <td class="snippet">Below threshold (combined=0.56 &lt; 0.82; BM25=0.00, cos=0.59) — flagged for analyst review.</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
       </details>
       
     </section>
   </main>
 
   <footer>
-    CTI-Verify v2.0 — IDB30102 Group O Explainable Hybrid CTI Workbench (Mode C Offline CPU Default)
+    CTI-Verify v4.4 — IDB30102 Group O Dark Obsidian SOC Report (100% Offline, Zero External CDN Requests)
   </footer>
 
   <script>

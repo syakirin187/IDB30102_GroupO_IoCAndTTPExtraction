@@ -508,7 +508,7 @@ def test_v4_fastapi_health_and_analyze() -> None:
     h = client.get("/api/v1/health")
     assert h.status_code == 200
     hj = h.json()
-    assert hj["version"] == "4.3.0"
+    assert hj["version"] == "4.4.0"
     assert "attack_bert" in hj["available_verifiers"]
     assert "hybrid_llm" in hj["available_verifiers"]
     assert hj["yara_x_available"] is True
@@ -805,7 +805,7 @@ def test_v42_live_uvicorn_http_smoke() -> None:
                 try:
                     r = client.get(f"{base}/api/v1/health")
                     if r.status_code == 200:
-                        assert r.json()["version"] == "4.3.0"
+                        assert r.json()["version"] == "4.4.0"
                         healthy = True
                         break
                 except Exception:
@@ -963,3 +963,132 @@ def test_v43_fp_taxonomy_audit_sample_csv(tmp_path: Path) -> None:
     assert sum(1 for r in rows if r["category"] == "unlisted_narrative_cve") == 10
     assert sum(1 for r in rows if r["category"] == "unlisted_narrative_hash") == 10
     assert sum(1 for r in rows if r["category"] == "true_residual_noise_fp") == 10
+
+
+# --- CTI-Verify v4.4 Tests (Dark SOC Web Console, Read-Only APIs, Full-Bleed Offline HTML) ---
+
+def test_v44_web_console_root_and_offline_vendor_assets() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "CTI-Verify" in r.text
+    assert "/static/vendor/vis-network.min.js" in r.text
+    assert "/static/styles.css" in r.text
+    assert "/static/app.js" in r.text
+    assert "https://cdn." not in r.text.lower()
+    assert "unpkg.com" not in r.text.lower()
+    assert "cdnjs." not in r.text.lower()
+
+    # Every static asset served locally with 200 OK
+    assert client.get("/static/styles.css").status_code == 200
+    assert client.get("/static/app.js").status_code == 200
+    vj = client.get("/static/vendor/vis-network.min.js")
+    assert vj.status_code == 200 and len(vj.content) > 100_000
+    # Swagger docs untouched
+    assert client.get("/docs").status_code == 200
+
+
+def test_v44_api_advisories_and_case_pack() -> None:
+    import io, zipfile
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r = client.get("/api/v1/advisories")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["counts"]["dev"] == 17
+    assert body["counts"]["holdout_cisa"] == 6
+    assert body["counts"]["holdout_non_cisa"] == 3
+    assert body["total"] == 26
+
+    # Fetch structured analysis payload
+    ra = client.get("/api/v1/advisories/AA24-109A_akira?verifier=tfidf")
+    assert ra.status_code == 200
+    aj = ra.json()
+    assert aj["doc_id"] == "AA24-109A_akira"
+    assert aj["evidence_grounding_rate_pct"] == 100.0
+    assert aj["kpis"]["stix_schema_errors"] == 0
+    assert aj["yara_x_compiled"] is True
+    assert aj["sigma_compiled"] is True
+    assert aj["regime_selected"] in {"anchor_complement", "prose_inference"}
+    assert "graph_data" in aj and len(aj["graph_data"]["nodes"]) > 0
+    assert "highlighted_html" in aj and "raw_text" in aj
+    assert "b1_diff" in aj and "sigma_yaml" in aj and "yara_text" in aj
+
+    # Stream downloadable .zip Case Pack
+    rz = client.get("/api/v1/advisories/AA24-109A_akira/case-pack?verifier=tfidf")
+    assert rz.status_code == 200
+    assert "application/zip" in rz.headers.get("content-type", "")
+    with zipfile.ZipFile(io.BytesIO(rz.content)) as zf:
+        names = zf.namelist()
+        assert any(n.endswith("_stix21.json") for n in names)
+        assert any(n.endswith("_graph.html") for n in names)
+        assert any(n.endswith(".spl") for n in names)
+
+
+def test_v44_api_benchmarks_endpoint() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r = client.get("/api/v1/benchmarks")
+    assert r.status_code == 200
+    bj = r.json()
+    assert bj["evaluation"] is not None
+    assert bj["holdout"] is not None
+    assert bj["stress_test"] is not None
+    assert bj["correlation"] is not None
+    assert "graph_data" in bj["correlation"] and len(bj["correlation"]["graph_data"]["nodes"]) > 0
+    assert len(bj["fp_taxonomy_sample"]) == 30
+
+
+def test_v44_standalone_graph_fullbleed_dark_no_pyvis_buttons(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    flt = BenignIoCFilter()
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    verified_iocs, _ = flt.filter_iocs(extract_iocs(doc))
+    verified_ttps, _ = mapper.map_document(doc, threshold=0.35)
+    graph = build_stix_graph(doc.doc_id, verified_iocs, verified_ttps)
+    out = tmp_path / "dark_graph.html"
+    html = export_pyvis_graph(graph, output_path=out, title="Test Dark Graph")
+    assert out.exists()
+    assert "100vw" in html and "100vh" in html
+    assert "#070D19" in html
+    assert "overflow: hidden" in html
+    assert "navigationButtons: false" in html
+    import re as _re
+    # Strip inlined vis-network.min.js payload before checking rendered HTML DOM/CSS
+    html_no_js = _re.sub(r"<script>.*?</script>", "", html, flags=_re.DOTALL)
+    assert "vis-navigation" not in html_no_js  # Zero pale-green default PyVis button wrappers!
+    assert "mynetwork" not in html_no_js  # Zero default PyVis card wrapper!
+    assert "cdn.jsdelivr.net" not in html.lower()
+    assert "unpkg.com" not in html.lower()
+    assert "insp-body" in html_no_js  # Slide-out right inspector drawer present
+
+
+def test_v44_standalone_report_dark_obsidian_theme(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    flt = BenignIoCFilter()
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    verified_iocs, excluded_iocs = flt.filter_iocs(extract_iocs(doc))
+    verified_ttps, flagged_ttps = mapper.map_document(doc, threshold=0.35)
+    out = tmp_path / "dark_report.html"
+    html, rate, errs = render_html_report(
+        doc=doc,
+        verified_iocs=verified_iocs,
+        excluded_iocs=excluded_iocs,
+        verified_ttps=verified_ttps,
+        flagged_ttps=flagged_ttps,
+        schema_error_count=0,
+        runtime_seconds=0.12,
+        output_path=out,
+    )
+    assert rate == 100.0 and errs == []
+    assert "#070D19" in html and "#0F172A" in html and "#14B8A6" in html
+    assert "hl-ioc" in html and "hl-ttp" in html and "hl-benign" in html
+    assert "toggleHighlight" in html and "updateReviewVisibility" in html
+    assert "https://cdn." not in html.lower()

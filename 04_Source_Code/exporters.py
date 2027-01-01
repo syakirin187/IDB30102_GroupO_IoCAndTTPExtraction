@@ -435,6 +435,124 @@ def export_case_pack_zip(
     return zip_bytes
 
 
+def _load_vendored_vis_js() -> str:
+    """Load locally vendored vis-network.min.js for 100% offline standalone HTML graphs."""
+    vendor_js = Path(__file__).resolve().parent / "web" / "vendor" / "vis-network.min.js"
+    if vendor_js.exists():
+        return vendor_js.read_text(encoding="utf-8")
+    # Fallback to pyvis's bundled copy if vendor folder missing
+    try:
+        import pyvis  # noqa: PLC0415
+
+        candidate = Path(pyvis.__file__).resolve().parent / "templates" / "lib" / "vis-9.1.2" / "vis-network.min.js"
+        if candidate.exists():
+            return candidate.read_text(encoding="utf-8")
+    except Exception:
+        pass
+    return ""
+
+
+def _node_style_map() -> Dict[str, Dict[str, str]]:
+    return {
+        "report": {"label": "Report", "color": "#14B8A6", "bg": "#0D3B38", "border": "#2DD4BF", "shape": "box"},
+        "advisory": {"label": "Advisory", "color": "#14B8A6", "bg": "#0D3B38", "border": "#2DD4BF", "shape": "box"},
+        "ioc": {"label": "Verified IoC", "color": "#38BDF8", "bg": "#0C2A44", "border": "#38BDF8", "shape": "dot"},
+        "ioc_rmm": {"label": "Dual-Use LOLRMM", "color": "#F59E0B", "bg": "#3A2607", "border": "#FBBF24", "shape": "dot"},
+        "ioc_cdn": {"label": "CDN Payload", "color": "#EC4899", "bg": "#3B1028", "border": "#F472B6", "shape": "dot"},
+        "ioc_ddns": {"label": "DDNS Infra", "color": "#F97316", "bg": "#3B1C08", "border": "#FB923C", "shape": "dot"},
+        "ioc_shared": {"label": "Shared Infra", "color": "#818CF8", "bg": "#1E1B4B", "border": "#A5B4FC", "shape": "dot"},
+        "ttp": {"label": "ATT&CK TTP", "color": "#10B981", "bg": "#063729", "border": "#34D399", "shape": "diamond"},
+        "tactic": {"label": "ATT&CK Tactic", "color": "#A78BFA", "bg": "#24194A", "border": "#C4B5FD", "shape": "hexagon"},
+        "shared_cve": {"label": "Shared CVE", "color": "#F43F5E", "bg": "#3D0D1A", "border": "#FB7185", "shape": "triangle"},
+        "shared_ioc": {"label": "Shared IoC", "color": "#38BDF8", "bg": "#0C2A44", "border": "#38BDF8", "shape": "dot"},
+        "shared_ttp": {"label": "Shared TTP", "color": "#A78BFA", "bg": "#24194A", "border": "#C4B5FD", "shape": "diamond"},
+    }
+
+
+def graph_to_vis_json(graph: nx.DiGraph) -> Dict[str, Any]:
+    """Convert a NetworkX DiGraph into structured JSON ready for vis-network & the SOC drawer."""
+    styles = _node_style_map()
+    nodes_out: List[Dict[str, Any]] = []
+    for nid, attrs in graph.nodes(data=True):
+        ntype = str(attrs.get("node_type", "ioc"))
+        st = styles.get(ntype, styles["ioc"])
+        color_hex = str(attrs.get("color", st["color"]))
+        shape = str(attrs.get("shape", st["shape"]))
+        size = int(attrs.get("size", 16))
+        meta = dict(attrs.get("meta") or {})
+        meta.setdefault("id", str(nid))
+        meta.setdefault("node_type", ntype)
+        meta.setdefault("category_label", st["label"])
+        font_cfg: Dict[str, Any] = {
+            "color": "#F1F5F9" if shape in {"box", "hexagon"} else "#CBD5E1",
+            "size": 12 if shape == "box" else 10,
+            "face": "ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+        }
+        if shape == "box":
+            color_obj: Dict[str, Any] = {
+                "background": st["bg"],
+                "border": st["border"],
+                "highlight": {"background": color_hex, "border": "#FFFFFF"},
+                "hover": {"background": color_hex, "border": "#E2E8F0"},
+            }
+            font_cfg["bold"] = True
+        else:
+            color_obj = {
+                "background": color_hex,
+                "border": st["border"],
+                "highlight": {"background": "#FFFFFF", "border": color_hex},
+                "hover": {"background": st["border"], "border": "#FFFFFF"},
+            }
+        nodes_out.append(
+            {
+                "id": str(nid),
+                "label": str(attrs.get("label", nid)),
+                "node_type": ntype,
+                "category_label": st["label"],
+                "shape": shape,
+                "size": size,
+                "color": color_obj,
+                "borderWidth": 2 if shape in {"box", "hexagon"} else 1.5,
+                "font": font_cfg,
+                "title": str(attrs.get("title", attrs.get("label", nid))),
+                "meta": meta,
+            }
+        )
+
+    edges_out: List[Dict[str, Any]] = []
+    for idx, (src, dst, attrs) in enumerate(graph.edges(data=True)):
+        label = str(attrs.get("title", ""))
+        edge_color = str(attrs.get("color", "#334155"))
+        edges_out.append(
+            {
+                "id": f"e::{idx}",
+                "from": str(src),
+                "to": str(dst),
+                "relation": label,
+                "title": label,
+                "dashes": bool(attrs.get("dashes", False)),
+                "color": {
+                    "color": edge_color,
+                    "highlight": "#14B8A6",
+                    "hover": "#2DD4BF",
+                    "opacity": 0.62 if not attrs.get("dashes") else 0.35,
+                },
+                "width": 1.1 if attrs.get("dashes") else 1.4,
+            }
+        )
+
+    # Type summary counts for dynamic filter pills & legend
+    counts: Dict[str, int] = {}
+    for n in nodes_out:
+        nt = n["node_type"]
+        counts[nt] = counts.get(nt, 0) + 1
+    types_present = [
+        {"type": nt, "label": styles.get(nt, {}).get("label", nt), "color": styles.get(nt, {}).get("color", "#38BDF8"), "count": cnt}
+        for nt, cnt in counts.items()
+    ]
+    return {"nodes": nodes_out, "edges": edges_out, "types": types_present}
+
+
 def build_stix_graph(
     doc_id: str,
     verified_iocs: List[Dict[str, Any]],
@@ -450,6 +568,14 @@ def build_stix_graph(
         size=30,
         shape="box",
         title=f"Report: {doc_id}\nVerified IoCs: {len(verified_iocs)}\nVerified TTPs: {len(verified_ttps)}",
+        meta={
+            "title": doc_id,
+            "entity_kind": "STIX Report",
+            "verified_iocs": len(verified_iocs),
+            "verified_ttps": len(verified_ttps),
+            "verdict": "verified",
+            "rationale": "Root CTI advisory bundle validated via OASIS STIX 2.1 validator (0 schema errors).",
+        },
     )
     ioc_nodes: List[str] = []
     for ioc in verified_iocs:
@@ -457,26 +583,40 @@ def build_stix_graph(
         itype = str(ioc["ioc_type"])
         verdict = str(ioc.get("verdict", "retained"))
         nid = f"ioc::{itype}::{val}"
-        short_label = val if len(val) <= 24 else f"{val[:11]}...{val[-8:]}"
+        short_label = val if len(val) <= 22 else f"{val[:10]}...{val[-7:]}"
         if verdict == "retained_flagged_dual_use_rmm":
-            color, ntype = "#f59e0b", "ioc_rmm"
+            color, ntype = "#F59E0B", "ioc_rmm"
         elif verdict == "retained_flagged_cdn_payload":
-            color, ntype = "#ec4899", "ioc_cdn"
+            color, ntype = "#EC4899", "ioc_cdn"
         elif verdict == "retained_flagged_ddns":
-            color, ntype = "#f97316", "ioc_ddns"
+            color, ntype = "#F97316", "ioc_ddns"
         elif verdict == "retained_flagged_shared_infra":
-            color, ntype = "#818cf8", "ioc_shared"
+            color, ntype = "#818CF8", "ioc_shared"
         else:
-            color, ntype = "#38bdf8", "ioc"
+            color, ntype = "#38BDF8", "ioc"
         wl_note = f"\nAnnotation: {ioc.get('warninglist_name')}" if ioc.get("warninglist_name") else ""
         g.add_node(
             nid,
-            label=f"[{itype.upper()}] {short_label}",
+            label=short_label,
             node_type=ntype,
             color=color,
-            size=15,
+            size=14,
             shape="dot",
             title=f"{itype.upper()}: {val}\nVerdict: {verdict}\nConf: {float(ioc.get('confidence', 1.0)):.2f}\nSpan: [{ioc.get('start_char')}:{ioc.get('end_char')}]{wl_note}",
+            meta={
+                "title": val,
+                "entity_kind": f"IoC · {itype.upper()}",
+                "ioc_type": itype,
+                "value": val,
+                "raw_match": str(ioc.get("raw_match", val)),
+                "verdict": verdict,
+                "confidence": round(float(ioc.get("confidence", 1.0)), 3),
+                "start_char": ioc.get("start_char"),
+                "end_char": ioc.get("end_char"),
+                "warninglist_name": ioc.get("warninglist_name") or "",
+                "rationale": str(ioc.get("reason") or "Passed CIRCL MISP Warninglists & CIDR/LOLRMM gates."),
+                "source_sentence": str(ioc.get("source_sentence") or ""),
+            },
         )
         g.add_edge(report_node, nid, title="references", color="#475569")
         ioc_nodes.append(nid)
@@ -488,24 +628,53 @@ def build_stix_graph(
         aid = str(t["attack_id"])
         name = str(t.get("name", aid))
         nid = f"ttp::{aid}"
-        short_name = name if len(name) <= 24 else f"{name[:21]}..."
+        short_name = name if len(name) <= 22 else f"{name[:19]}..."
         g.add_node(
             nid,
             label=f"{aid}\n{short_name}",
             node_type="ttp",
-            color="#2dd4bf",
+            color="#10B981",
             size=20,
             shape="diamond",
             title=f"{aid} — {name}\nTactic: {t.get('tactic')}\nConf: {float(t.get('confidence', 0)):.2f}\n{t.get('justification', '')}",
+            meta={
+                "title": f"{aid} — {name}",
+                "entity_kind": "MITRE ATT&CK Technique",
+                "attack_id": aid,
+                "name": name,
+                "tactic": str(t.get("tactic", "Enterprise")),
+                "match_method": str(t.get("match_method", "hybrid")),
+                "verdict": "verified_ttp",
+                "confidence": round(float(t.get("confidence", 0.0)), 3),
+                "start_char": t.get("start_char"),
+                "end_char": t.get("end_char"),
+                "rationale": str(t.get("justification") or ""),
+                "source_sentence": str(t.get("source_sentence") or ""),
+            },
         )
-        g.add_edge(report_node, nid, title="evidences", color="#14b8a6")
+        g.add_edge(report_node, nid, title="evidences", color="#14B8A6")
         ttp_nodes.append(nid)
         for tac in [x.strip() for x in str(t.get("tactic", "Enterprise")).split(",") if x.strip()]:
             tnid = f"tactic::{tac}"
             if tnid not in seen_tactics:
                 seen_tactics.add(tnid)
-                g.add_node(tnid, label=tac, node_type="tactic", color="#a78bfa", size=24, shape="hexagon", title=f"ATT&CK Tactic: {tac}")
-            g.add_edge(nid, tnid, title="belongs-to", color="#7c3aed")
+                g.add_node(
+                    tnid,
+                    label=tac,
+                    node_type="tactic",
+                    color="#A78BFA",
+                    size=23,
+                    shape="hexagon",
+                    title=f"ATT&CK Tactic: {tac}",
+                    meta={
+                        "title": tac,
+                        "entity_kind": "MITRE ATT&CK Tactic",
+                        "tactic": tac,
+                        "verdict": "taxonomy",
+                        "rationale": "Enterprise ATT&CK tactic grouping linked verified techniques.",
+                    },
+                )
+            g.add_edge(nid, tnid, title="belongs-to", color="#8B5CF6")
 
     if ttp_nodes and ioc_nodes:
         primary_ttp = ttp_nodes[0]
@@ -517,40 +686,647 @@ def build_stix_graph(
 def export_pyvis_graph(
     graph: nx.DiGraph,
     output_path: Optional[str | Path] = None,
-    height: str = "560px",
+    height: str = "100vh",
     dark_mode: bool = True,
+    title: str = "CTI-Verify — Interactive Threat Graph",
+    subtitle: str = "100% Offline Dark SOC Graph",
 ) -> str:
-    bgcolor = "#0B1220" if dark_mode else "#f8fafc"
-    fontcolor = "#F1F5F9" if dark_mode else "#0f172a"
-    net = Network(
-        height=height,
-        width="100%",
-        bgcolor=bgcolor,
-        font_color=fontcolor,
-        directed=True,
-        cdn_resources="in_line",
-    )
-    net.from_nx(graph)
-    net.set_options(
-        """
-        {
-          "physics": {
-            "enabled": true,
-            "barnesHut": {
-              "gravitationalConstant": -6500,
-              "centralGravity": 0.25,
-              "springLength": 140,
-              "springConstant": 0.04,
-              "damping": 0.12
-            },
-            "stabilization": {"iterations": 100}
-          },
-          "interaction": {"hover": true, "tooltipDelay": 100, "navigationButtons": true, "keyboard": true},
-          "edges": {"arrows": {"to": {"enabled": true, "scaleFactor": 0.6}}, "smooth": {"type": "dynamic"}}
-        }
-        """
-    )
-    html_str = net.generate_html()
+    """Render a full-bleed 100vw × 100vh dark obsidian interactive threat graph (zero CDNs, zero PyVis chrome)."""
+    del height, dark_mode  # Always render the cohesive full-bleed dark SOC obsidian graph
+    vis_js = _load_vendored_vis_js().replace("</script", "<\\/script")
+    vis_data = graph_to_vis_json(graph)
+    payload_json = json.dumps(vis_data, ensure_ascii=False).replace("</", "<\\/")
+    node_count = len(vis_data["nodes"])
+    edge_count = len(vis_data["edges"])
+    safe_title = _esc(title)
+    safe_sub = _esc(subtitle or f"{node_count} nodes · {edge_count} edges · Offline")
+
+    html_str = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{safe_title}</title>
+  <style>
+    :root {{
+      --canvas: #070D19;
+      --surface: rgba(15, 23, 42, 0.90);
+      --surface-solid: #0F172A;
+      --surface-elev: #152036;
+      --border: #1E293B;
+      --border-hi: #334155;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }}
+    * {{ box-sizing: border-box; }}
+    html, body {{
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0C1628 0%, var(--canvas) 72%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color-scheme: dark;
+    }}
+    #graph-canvas {{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      outline: none;
+    }}
+    /* Subtle obsidian dot-grid behind graph */
+    .grid-bg {{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+    }}
+    #graph-canvas {{ z-index: 1; }}
+    .glass {{
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
+    }}
+    /* Top-Left Floating HUD */
+    .hud-top {{
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 368px;
+      max-width: 820px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }}
+    .hud-row {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: auto;
+    }}
+    .brand-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }}
+    .pulse-dot {{
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+      flex-shrink: 0;
+    }}
+    .brand-title {{ font-size: 0.88rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }}
+    .brand-sub {{ font-size: 0.74rem; color: var(--muted); border-left: 1px solid var(--border-hi); padding-left: 10px; }}
+    .search-wrap {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      min-width: 220px;
+      flex: 0 1 280px;
+    }}
+    .search-wrap svg {{ width: 14px; height: 14px; color: var(--dim); flex-shrink: 0; }}
+    .search-wrap input {{
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.8rem;
+      width: 100%;
+    }}
+    .search-wrap input::placeholder {{ color: var(--dim); }}
+    .filter-pills {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+    .pill-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }}
+    .pill-btn:hover {{ border-color: var(--border-hi); color: var(--text); }}
+    .pill-btn.active {{ border-color: var(--teal); background: var(--teal-soft); color: #5EEAD4; }}
+    .pill-dot {{ width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }}
+    /* Bottom-Left Compact Legend */
+    .hud-legend {{
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      max-width: calc(100vw - 260px);
+    }}
+    .legend-item {{ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }}
+    .legend-item b {{ color: var(--text); font-weight: 600; }}
+    /* Bottom-Right Minimal Monochrome Controls */
+    .hud-controls {{
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 10px;
+      transition: right 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    body.drawer-open .hud-controls {{ right: 358px; }}
+    .ctrl-btn {{
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }}
+    .ctrl-btn:hover {{ background: var(--surface-elev); color: var(--text); border-color: var(--border-hi); }}
+    .ctrl-btn.active {{ background: var(--teal-soft); color: #5EEAD4; border-color: rgba(20, 184, 166, 0.45); }}
+    .ctrl-btn svg {{ width: 15px; height: 15px; }}
+    .ctrl-sep {{ width: 1px; height: 18px; background: var(--border); margin: 0 2px; }}
+    /* Slide-Out Right Node Inspector Drawer */
+    .inspector {{
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 344px;
+      z-index: 30;
+      border-radius: 0;
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(360px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }}
+    ::-webkit-scrollbar {{ width: 7px; height: 7px; }}
+    ::-webkit-scrollbar-track {{ background: #070D19; }}
+    ::-webkit-scrollbar-thumb {{ background: #1E293B; border-radius: 999px; }}
+    ::-webkit-scrollbar-thumb:hover {{ background: #334155; }}
+    body.drawer-open .inspector {{
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }}
+    .insp-head {{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }}
+    .insp-badge {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--teal-soft);
+      color: #5EEAD4;
+      border: 1px solid rgba(20, 184, 166, 0.32);
+    }}
+    .insp-title {{
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+      font-family: var(--mono);
+      line-height: 1.35;
+    }}
+    .insp-close {{
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }}
+    .insp-close:hover {{ background: var(--surface-elev); color: var(--text); }}
+    .insp-body {{
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }}
+    .kv-grid {{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }}
+    .kv-box {{
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }}
+    .kv-k {{ font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }}
+    .kv-v {{ font-size: 0.8rem; font-weight: 600; color: var(--text); margin-top: 2px; font-family: var(--mono); word-break: break-word; }}
+    .sect-lbl {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }}
+    .quote-box {{
+      background: rgba(7, 13, 25, 0.8);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.5;
+      color: #CBD5E1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }}
+    .nbr-list {{ display: flex; flex-direction: column; gap: 5px; }}
+    .nbr-item {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: rgba(7, 13, 25, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }}
+    .nbr-item:hover {{ border-color: var(--teal); background: var(--teal-soft); }}
+    .nbr-name {{ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); }}
+    .nbr-rel {{ font-size: 0.68rem; color: var(--dim); flex-shrink: 0; text-transform: uppercase; }}
+    .vis-tooltip {{
+      background: #0F172A !important;
+      border: 1px solid #334155 !important;
+      color: #E2E8F0 !important;
+      border-radius: 8px !important;
+      padding: 8px 10px !important;
+      font-size: 12px !important;
+      font-family: ui-sans-serif, system-ui, sans-serif !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55) !important;
+      white-space: pre-wrap !important;
+      max-width: 320px !important;
+    }}
+    @media (max-width: 820px) {{
+      .hud-top {{ right: 16px; }}
+      .hud-legend {{ display: none; }}
+      .inspector {{ width: calc(100vw - 32px); }}
+      body.drawer-open .hud-controls {{ right: 16px; bottom: auto; top: 16px; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div id="graph-canvas"></div>
+
+  <div class="hud-top">
+    <div class="hud-row">
+      <div class="brand-pill glass">
+        <span class="pulse-dot"></span>
+        <span class="brand-title">{safe_title}</span>
+        <span class="brand-sub">{safe_sub}</span>
+      </div>
+      <div class="search-wrap glass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="graph-search" type="text" placeholder="Search IoC, TTP, CVE, tactic..." autocomplete="off" />
+      </div>
+    </div>
+    <div id="filter-pills" class="filter-pills"></div>
+  </div>
+
+  <div id="hud-legend" class="hud-legend glass"></div>
+
+  <div class="hud-controls glass" role="toolbar" aria-label="Graph controls">
+    <button id="btn-zoom-in" class="ctrl-btn" title="Zoom in (+)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="btn-zoom-out" class="ctrl-btn" title="Zoom out (−)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+    </button>
+    <button id="btn-fit" class="ctrl-btn" title="Fit to screen (F)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+    </button>
+    <div class="ctrl-sep"></div>
+    <button id="btn-physics" class="ctrl-btn active" title="Toggle physics simulation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button id="btn-reset" class="ctrl-btn" title="Reset filters & view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+
+  <aside id="inspector" class="inspector glass" aria-label="Node Inspector">
+    <div class="insp-head">
+      <div>
+        <div id="insp-badge" class="insp-badge">ENTITY</div>
+        <div id="insp-title" class="insp-title">Select a node</div>
+      </div>
+      <button id="insp-close" class="insp-close" title="Close (Esc)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="insp-body" class="insp-body"></div>
+  </aside>
+
+  <script>{vis_js}</script>
+  <script>
+    (function () {{
+      const DATA = {payload_json};
+      const nodesDS = new vis.DataSet(DATA.nodes);
+      const edgesDS = new vis.DataSet(DATA.edges);
+      const container = document.getElementById("graph-canvas");
+      const nodeById = new Map(DATA.nodes.map((n) => [n.id, n]));
+
+      const options = {{
+        autoResize: true,
+        nodes: {{
+          margin: 8,
+          shadow: {{ enabled: true, color: "rgba(0,0,0,0.45)", size: 10, x: 0, y: 4 }},
+        }},
+        edges: {{
+          arrows: {{ to: {{ enabled: true, scaleFactor: 0.48 }} }},
+          smooth: {{ type: "continuous", roundness: 0.25 }},
+          selectionWidth: 1.5,
+        }},
+        physics: {{
+          enabled: true,
+          solver: "forceAtlas2Based",
+          forceAtlas2Based: {{
+            gravitationalConstant: -75,
+            centralGravity: 0.012,
+            springLength: 145,
+            springConstant: 0.055,
+            damping: 0.55,
+            avoidOverlap: 0.55,
+          }},
+          stabilization: {{ enabled: true, iterations: 180, updateInterval: 25 }},
+        }},
+        interaction: {{
+          hover: true,
+          tooltipDelay: 120,
+          navigationButtons: false,
+          keyboard: false,
+          zoomSpeed: 0.85,
+        }},
+      }};
+
+      const network = new vis.Network(container, {{ nodes: nodesDS, edges: edgesDS }}, options);
+      let physicsEnabled = true;
+      let activeType = "all";
+      let searchTerm = "";
+
+      network.once("stabilizationIterationsDone", function () {{
+        network.fit({{ animation: false }});
+        network.moveTo({{ scale: network.getScale() * 0.84, animation: {{ duration: 320, easingFunction: "easeInOutQuad" }} }});
+        // Gently freeze physics after initial layout so nodes stay crisp and clickable
+        physicsEnabled = false;
+        network.setOptions({{ physics: false }});
+        updatePhysicsBtn();
+      }});
+
+      function updatePhysicsBtn() {{
+        const btn = document.getElementById("btn-physics");
+        btn.classList.toggle("active", physicsEnabled);
+        btn.title = physicsEnabled ? "Freeze physics" : "Resume physics";
+        btn.innerHTML = physicsEnabled
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      }}
+
+      function applyFilters() {{
+        const q = searchTerm.trim().toLowerCase();
+        const updates = [];
+        const visibleIds = new Set();
+        for (const n of DATA.nodes) {{
+          const typeOk = activeType === "all" || n.node_type === activeType;
+          const hay = (n.id + " " + n.label + " " + n.title + " " + JSON.stringify(n.meta || {{}})).toLowerCase();
+          const searchOk = !q || hay.includes(q);
+          const hidden = !typeOk;
+          if (!hidden) visibleIds.add(n.id);
+          updates.push({{ id: n.id, hidden, opacity: searchOk ? 1.0 : 0.14 }});
+        }}
+        nodesDS.update(updates);
+        const edgeUpdates = DATA.edges.map((e) => ({{
+          id: e.id,
+          hidden: !visibleIds.has(e.from) || !visibleIds.has(e.to),
+        }}));
+        edgesDS.update(edgeUpdates);
+      }}
+
+      // Render dynamic filter pills & legend
+      const pillsEl = document.getElementById("filter-pills");
+      const legendEl = document.getElementById("hud-legend");
+      function makePill(type, label, color, count) {{
+        const btn = document.createElement("button");
+        btn.className = "pill-btn" + (type === activeType ? " active" : "");
+        btn.type = "button";
+        btn.dataset.type = type;
+        btn.innerHTML = (color ? `<span class="pill-dot" style="background:${{color}}"></span>` : "") + `<span>${{esc(label)}}</span><span style="opacity:0.65">${{count}}</span>`;
+        btn.addEventListener("click", () => {{
+          activeType = type;
+          pillsEl.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.type === activeType));
+          applyFilters();
+        }});
+        return btn;
+      }}
+      function esc(v) {{
+        return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }}
+
+      pillsEl.appendChild(makePill("all", "All", "#14B8A6", DATA.nodes.length));
+      DATA.types.forEach((t) => {{
+        pillsEl.appendChild(makePill(t.type, t.label, t.color, t.count));
+        const li = document.createElement("span");
+        li.className = "legend-item";
+        li.innerHTML = `<span class="pill-dot" style="background:${{t.color}}"></span><span>${{esc(t.label)}}</span><b>${{t.count}}</b>`;
+        legendEl.appendChild(li);
+      }});
+
+      function openInspector(nodeId) {{
+        const n = nodeById.get(nodeId);
+        if (!n) return;
+        const m = n.meta || {{}};
+        const typeColor = (DATA.types.find((t) => t.type === n.node_type) || {{}}).color || "#14B8A6";
+        const badge = document.getElementById("insp-badge");
+        badge.textContent = m.entity_kind || n.category_label || n.node_type;
+        badge.style.color = typeColor;
+        badge.style.borderColor = typeColor + "66";
+        badge.style.background = typeColor + "1F";
+        document.getElementById("insp-title").textContent = m.title || n.label.replace(/\\n/g, " ");
+
+        const body = document.getElementById("insp-body");
+        const kvPairs = [];
+        const skip = new Set(["title", "entity_kind", "id", "node_type", "category_label", "source_sentence", "rationale", "advisories"]);
+        if (m.start_char != null && m.end_char != null) kvPairs.push(["Char Span", `[${{m.start_char}}:${{m.end_char}}]`]);
+        Object.entries(m).forEach(([k, v]) => {{
+          if (skip.has(k) || k === "start_char" || k === "end_char" || v === "" || v == null) return;
+          kvPairs.push([k.replace(/_/g, " "), Array.isArray(v) ? v.join(", ") : String(v)]);
+        }});
+
+        let html = "";
+        if (kvPairs.length) {{
+          html += '<div class="kv-grid">' + kvPairs.slice(0, 10).map(([k, v]) => `<div class="kv-box"><div class="kv-k">${{esc(k)}}</div><div class="kv-v">${{esc(v)}}</div></div>`).join("") + "</div>";
+        }}
+        if (m.rationale) {{
+          html += `<div><div class="sect-lbl">Verification Rationale</div><div class="quote-box" style="border-left-color:${{typeColor}}">${{esc(m.rationale)}}</div></div>`;
+        }}
+        if (m.source_sentence) {{
+          html += `<div><div class="sect-lbl">Exact Grounded Source Quote</div><div class="quote-box">${{esc(m.source_sentence)}}</div></div>`;
+        }}
+        if (Array.isArray(m.advisories) && m.advisories.length) {{
+          html += `<div><div class="sect-lbl">Observed In (${{m.advisories.length}})</div><div class="nbr-list">` +
+            m.advisories.map((a) => {{
+              const targetId = "adv::" + a;
+              return nodeById.has(targetId)
+                ? `<button type="button" class="nbr-item" data-jump="${{esc(targetId)}}"><span class="nbr-name">${{esc(a)}}</span><span class="nbr-rel">advisory</span></button>`
+                : `<div class="nbr-item"><span class="nbr-name">${{esc(a)}}</span></div>`;
+            }}).join("") + `</div></div>`;
+        }}
+
+        const connectedEdges = DATA.edges.filter((e) => e.from === nodeId || e.to === nodeId);
+        if (connectedEdges.length) {{
+          html += `<div><div class="sect-lbl">Connected Entities (${{connectedEdges.length}})</div><div class="nbr-list">` +
+            connectedEdges.slice(0, 24).map((e) => {{
+              const otherId = e.from === nodeId ? e.to : e.from;
+              const other = nodeById.get(otherId);
+              const label = other ? (other.meta?.title || other.label.replace(/\\n/g, " ")) : otherId;
+              return `<button type="button" class="nbr-item" data-jump="${{esc(otherId)}}"><span class="nbr-name">${{esc(label)}}</span><span class="nbr-rel">${{esc(e.relation || "link")}}</span></button>`;
+            }}).join("") + `</div></div>`;
+        }}
+        body.innerHTML = html;
+        body.querySelectorAll("[data-jump]").forEach((btn) => {{
+          btn.addEventListener("click", () => {{
+            const tid = btn.getAttribute("data-jump");
+            if (nodeById.has(tid)) {{
+              network.selectNodes([tid]);
+              network.focus(tid, {{ scale: 1.15, animation: {{ duration: 360, easingFunction: "easeInOutQuad" }} }});
+              openInspector(tid);
+            }}
+          }});
+        }});
+        document.body.classList.add("drawer-open");
+      }}
+
+      function closeInspector() {{
+        document.body.classList.remove("drawer-open");
+        network.unselectAll();
+      }}
+
+      network.on("click", (params) => {{
+        if (params.nodes && params.nodes.length > 0) {{
+          openInspector(params.nodes[0]);
+        }} else {{
+          closeInspector();
+        }}
+      }});
+
+      document.getElementById("insp-close").addEventListener("click", closeInspector);
+      document.getElementById("graph-search").addEventListener("input", (e) => {{
+        searchTerm = e.target.value;
+        applyFilters();
+      }});
+      document.getElementById("graph-search").addEventListener("keydown", (e) => {{
+        if (e.key === "Enter" && searchTerm.trim()) {{
+          const q = searchTerm.trim().toLowerCase();
+          const hit = DATA.nodes.find((n) => (n.label + " " + JSON.stringify(n.meta || {{}})).toLowerCase().includes(q));
+          if (hit) {{
+            network.selectNodes([hit.id]);
+            network.focus(hit.id, {{ scale: 1.2, animation: {{ duration: 360 }} }});
+            openInspector(hit.id);
+          }}
+        }}
+      }});
+      document.getElementById("btn-zoom-in").addEventListener("click", () => {{
+        network.moveTo({{ scale: network.getScale() * 1.28, animation: {{ duration: 180 }} }});
+      }});
+      document.getElementById("btn-zoom-out").addEventListener("click", () => {{
+        network.moveTo({{ scale: network.getScale() / 1.28, animation: {{ duration: 180 }} }});
+      }});
+      document.getElementById("btn-fit").addEventListener("click", () => {{
+        network.fit({{ animation: {{ duration: 320, easingFunction: "easeInOutQuad" }} }});
+      }});
+      document.getElementById("btn-physics").addEventListener("click", () => {{
+        physicsEnabled = !physicsEnabled;
+        network.setOptions({{ physics: physicsEnabled }});
+        updatePhysicsBtn();
+      }});
+      document.getElementById("btn-reset").addEventListener("click", () => {{
+        activeType = "all";
+        searchTerm = "";
+        document.getElementById("graph-search").value = "";
+        pillsEl.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.type === "all"));
+        applyFilters();
+        closeInspector();
+        network.fit({{ animation: {{ duration: 320 }} }});
+      }});
+      document.addEventListener("keydown", (e) => {{
+        if (e.key === "Escape") closeInspector();
+        if ((e.key === "f" || e.key === "F") && document.activeElement.tagName !== "INPUT") {{
+          network.fit({{ animation: {{ duration: 300 }} }});
+        }}
+      }});
+      window.addEventListener("resize", () => network.redraw());
+    }})();
+  </script>
+</body>
+</html>
+"""
     if output_path is not None:
         out = Path(output_path)
         out.parent.mkdir(parents=True, exist_ok=True)
