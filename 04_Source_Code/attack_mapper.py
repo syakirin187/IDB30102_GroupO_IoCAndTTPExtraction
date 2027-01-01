@@ -3,9 +3,9 @@
 Reuses:
 - `mitreattack-python` (`MitreAttackData`) for official ATT&CK Enterprise STIX loading
 - `rank-bm25` (`BM25Okapi`) for Stage 2A lexical candidate retrieval
-- `scikit-learn` TF-IDF cosine similarity for Stage 2B Mode C CPU verification
-  (with optional `--verifier minilm` hook if `sentence-transformers` is installed,
-  and optional `--verifier llm` hook delegating to `baselines.run_llm_baseline`).
+- `scikit-learn` TF-IDF cosine similarity (Mode C-Fast, instant CPU default)
+- `sentence-transformers` (`all-MiniLM-L6-v2` on CPU) with `.npz` embedding cache
+  and batched sentence encoding (Mode C-Semantic)
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import numpy as np
 from mitreattack.stix20 import MitreAttackData
 from rank_bm25 import BM25Okapi
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -25,6 +26,7 @@ from ingest import AdvisoryDocument, SentenceSpan
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_KB_PATH = REPO_ROOT / "05_Data_or_Sample_Input" / "kb" / "enterprise-attack.json"
 FALLBACK_KB_PATH = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures" / "sample_attack_mini.json"
+EMBED_CACHE_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "kb"
 
 _TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9\-_/.]{1,}")
 _EXPLICIT_TID_RE = re.compile(r"\b(T1\d{3}(?:\.\d{3})?)\b", flags=re.IGNORECASE)
@@ -36,13 +38,12 @@ _STOPWORDS = {
     "will", "been", "being", "than", "then", "more", "most", "other", "some",
     "any", "all", "not", "but", "about", "after", "before", "during", "through",
     "within", "without", "across", "via", "per", "its", "his", "her", "our",
-    "your", "you", "one", "two", "three", "may", "might", "could", "would",
+    "your", "you", "one", "two", "three", "might", "could", "would",
     "should", "these", "those", "cisa", "advisory", "organization", "organizations",
     "recommend", "recommended", "recommendations", "mitigation", "mitigations",
     "http", "https", "www", "com", "org", "gov",
 }
 
-# Ignore boilerplate/mitigation/contact/TOC sections for implicit TTP mapping
 _SKIP_SENTENCE_PREFIXES = (
     "see ",
     "for more information",
@@ -115,6 +116,11 @@ class MappedTTP:
         return asdict(self)
 
 
+def default_min_cosine_for(verifier: str) -> float:
+    # Dense sentence embeddings occupy a higher baseline cosine band than sparse TF-IDF
+    return 0.65 if verifier == "minilm" else 0.25
+
+
 def resolve_kb_path(kb_path: Optional[str | Path] = None) -> Path:
     if kb_path is not None:
         p = Path(kb_path)
@@ -126,21 +132,18 @@ def resolve_kb_path(kb_path: Optional[str | Path] = None) -> Path:
     if FALLBACK_KB_PATH.exists():
         return FALLBACK_KB_PATH
     raise FileNotFoundError(
-        "No MITRE ATT&CK STIX KB found. Run 05_Data_or_Sample_Input/fetch_data.py first."
+        "No MITRE ATT&CK STIX KB found. Run `cti-verify fetch` first."
     )
 
 
 def _tokenize(text: str) -> List[str]:
-    tokens = [t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 2]
-    return tokens
+    return [t for t in _TOKEN_RE.findall(text.lower()) if t not in _STOPWORDS and len(t) > 2]
 
 
 def _clean_description(desc: str) -> str:
-    # Strip markdown links and citations common in ATT&CK STIX descriptions
     desc = re.sub(r"\(Citation:[^)]+\)", "", desc)
     desc = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", desc)
-    desc = re.sub(r"\s+", " ", desc).strip()
-    return desc
+    return re.sub(r"\s+", " ", desc).strip()
 
 
 def load_attack_kb(kb_path: Optional[str | Path] = None) -> Tuple[List[AttackTechnique], Path]:
@@ -169,7 +172,6 @@ def load_attack_kb(kb_path: Optional[str | Path] = None) -> Tuple[List[AttackTec
         ]
         tactics = ", ".join(dict.fromkeys(tactics_list)) if tactics_list else "Enterprise"
         desc = _clean_description(str(tech.get("description", "")))
-        # Repeat name 3x for strong BM25 & TF-IDF title anchoring
         search_text = f"{name}. {name}. {name}. {tactics}. {desc[:1200]}"
         techniques.append(
             AttackTechnique(
@@ -192,7 +194,6 @@ def _is_threat_relevant(sentence: str) -> bool:
         return False
     if low.startswith(_SKIP_SENTENCE_PREFIXES):
         return False
-    # Skip dense hash/IP indicator rows that carry no TTP prose
     if " | " in low and len(low.split(" | ")) >= 2 and re.search(r"[0-9a-f]{32,64}", low):
         return False
     if _EXPLICIT_TID_RE.search(sentence):
@@ -201,7 +202,7 @@ def _is_threat_relevant(sentence: str) -> bool:
 
 
 class AttackMapper:
-    """Two-stage BM25 retrieval + CPU contextual verifier for MITRE ATT&CK mapping."""
+    """Two-stage BM25 retrieval + CPU contextual verifier (TF-IDF or cached MiniLM)."""
 
     def __init__(
         self,
@@ -211,12 +212,13 @@ class AttackMapper:
         self.techniques, self.kb_path = load_attack_kb(kb_path)
         self.by_id: Dict[str, AttackTechnique] = {t.attack_id: t for t in self.techniques}
         self.verifier = verifier
+        self.fallback_reason: Optional[str] = None
 
         # Stage 2A: BM25Okapi lexical retrieval index
         self._tokenized_corpus = [_tokenize(t.search_text) for t in self.techniques]
         self._bm25 = BM25Okapi(self._tokenized_corpus)
 
-        # Stage 2B: Mode C TF-IDF cosine verifier (instant CPU default)
+        # Stage 2B default: Mode C-Fast TF-IDF cosine verifier
         self._tfidf_vectorizer = TfidfVectorizer(
             ngram_range=(1, 2),
             min_df=1,
@@ -228,102 +230,228 @@ class AttackMapper:
             [t.search_text for t in self.techniques]
         )
 
-        # Optional MiniLM sentence-transformers upgrade
+        # Stage 2B semantic upgrade: Mode C-Semantic `all-MiniLM-L6-v2` (CPU + `.npz` cache)
         self._minilm_model = None
-        self._tech_embeddings = None
+        self._tech_embeddings: Optional[np.ndarray] = None
         if verifier == "minilm":
-            try:
-                from sentence_transformers import SentenceTransformer
+            self._init_minilm()
 
-                self._minilm_model = SentenceTransformer("all-MiniLM-L6-v2")
-                self._tech_embeddings = self._minilm_model.encode(
-                    [f"{t.name}: {t.description[:400]}" for t in self.techniques],
-                    normalize_embeddings=True,
-                    show_progress_bar=False,
-                )
-            except Exception as exc:
-                print(
-                    f"[WARN] sentence-transformers unavailable ({exc}); "
-                    "falling back to Mode C TF-IDF verifier."
-                )
-                self.verifier = "tfidf"
+    def _embedding_cache_path(self) -> Path:
+        kb_size = self.kb_path.stat().st_size if self.kb_path.exists() else 0
+        return EMBED_CACHE_DIR / f"minilm_attack_embeddings_{len(self.techniques)}_{kb_size}.npz"
 
-    def _score_sentence(
-        self,
-        sentence: str,
-        top_k: int,
-    ) -> List[Tuple[AttackTechnique, float, float, float]]:
-        """Return top-k `(technique, combined_conf, norm_bm25, semantic_cos)`."""
-        query_tokens = _tokenize(sentence)
-        if not query_tokens:
-            return []
+    def _init_minilm(self) -> None:
+        try:
+            from sentence_transformers import SentenceTransformer
 
-        bm25_scores = self._bm25.get_scores(query_tokens)
-        if len(bm25_scores) == 0:
-            return []
+            self._minilm_model = SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
+            cache_path = self._embedding_cache_path()
+            if cache_path.exists():
+                loaded = np.load(cache_path)
+                emb = loaded["embeddings"]
+                if emb.shape[0] == len(self.techniques):
+                    self._tech_embeddings = emb
+                    return
 
-        # Top-k candidate indices from BM25
-        top_indices = sorted(
-            range(len(bm25_scores)),
-            key=lambda i: bm25_scores[i],
-            reverse=True,
-        )[:top_k]
-
-        max_bm25 = max(float(bm25_scores[top_indices[0]]), 1e-6)
-        if max_bm25 <= 0.0:
-            return []
-
-        if self.verifier == "minilm" and self._minilm_model is not None:
-            sent_emb = self._minilm_model.encode(
-                [sentence], normalize_embeddings=True, show_progress_bar=False
+            texts = [f"{t.name}: {t.tactics}. {t.description[:450]}" for t in self.techniques]
+            emb = self._minilm_model.encode(
+                texts,
+                batch_size=64,
+                normalize_embeddings=True,
+                show_progress_bar=False,
             )
-            sem_all = (sent_emb @ self._tech_embeddings[top_indices].T).flatten()
-        else:
-            sent_vec = self._tfidf_vectorizer.transform([sentence])
-            sem_all = cosine_similarity(sent_vec, self._tech_tfidf[top_indices]).flatten()
+            self._tech_embeddings = np.asarray(emb, dtype=np.float32)
+            try:
+                EMBED_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(cache_path, embeddings=self._tech_embeddings)
+            except Exception:
+                pass
+        except Exception as exc:
+            self.fallback_reason = str(exc)
+            print(
+                f"[WARN] sentence-transformers unavailable ({exc}); "
+                "falling back to Mode C-Fast TF-IDF verifier."
+            )
+            self.verifier = "tfidf"
 
-        results: List[Tuple[AttackTechnique, float, float, float]] = []
-        for rank_idx, tech_idx in enumerate(top_indices):
-            raw_b = max(0.0, float(bm25_scores[tech_idx]))
-            if raw_b <= 0.0:
-                continue
-            # Smooth bounded BM25 score relative to a fixed corpus scale (avoids inflating weak sentences to 1.0)
-            norm_b = min(1.0, raw_b / 40.0)
-            sem = max(0.0, min(1.0, float(sem_all[rank_idx])))
-            # Weighted uninflated hybrid score (cosine verifier carries primary weight)
-            if self.verifier == "minilm":
-                combined = 0.30 * norm_b + 0.70 * sem
-            else:
-                combined = 0.30 * norm_b + 0.70 * sem
-            results.append((self.techniques[tech_idx], round(combined, 4), round(norm_b, 4), round(sem, 4)))
-
-        results.sort(key=lambda x: x[1], reverse=True)
-        return results
-
-    def map_document(
+    def score_document_candidates(
         self,
         doc: AdvisoryDocument,
         top_k: int = 5,
-        threshold: float = 0.35,
-        review_floor: float = 0.15,
-        min_cosine: float = 0.25,
-    ) -> Tuple[List[MappedTTP], List[MappedTTP]]:
-        """Map advisory sentences to `(verified_ttps, flagged_ttps)`."""
-        best_verified: Dict[str, MappedTTP] = {}
-        best_flagged: Dict[str, MappedTTP] = {}
+    ) -> Tuple[Dict[str, MappedTTP], List[MappedTTP]]:
+        """Collect explicit anchors and ALL implicit top-k scored candidates.
+
+        Used by `evaluate.py` for efficient threshold-sweep Precision–Recall curves
+        without re-encoding sentences on every threshold.
+        """
+        explicit_map: Dict[str, MappedTTP] = {}
+        relevant_sents: List[SentenceSpan] = []
 
         for sent in doc.sentences:
-            self._process_sentence(
-                sent=sent,
-                top_k=top_k,
-                threshold=threshold,
-                review_floor=review_floor,
-                min_cosine=min_cosine,
-                best_verified=best_verified,
-                best_flagged=best_flagged,
-            )
+            text = sent.text
+            for m in _EXPLICIT_TID_RE.finditer(text):
+                aid = m.group(1).upper()
+                tech = self.by_id.get(aid)
+                if tech is None or aid in explicit_map:
+                    continue
+                explicit_map[aid] = MappedTTP(
+                    attack_id=tech.attack_id,
+                    name=tech.name,
+                    tactic=tech.tactics,
+                    confidence=0.98,
+                    bm25_score=1.0,
+                    semantic_score=1.0,
+                    verdict="verified",
+                    match_method="explicit_id",
+                    start_char=sent.start_char,
+                    end_char=sent.end_char,
+                    sentence_idx=sent.sent_idx,
+                    source_sentence=text,
+                    justification=f"Explicit ATT&CK ID anchor ({tech.attack_id}) cited in source text.",
+                )
+            if _is_threat_relevant(text):
+                relevant_sents.append(sent)
 
-        # Drop any flagged entry whose ID was verified elsewhere in the document
+        if not relevant_sents:
+            return explicit_map, []
+
+        # Batch-encode all threat-relevant sentences once (huge speedup for MiniLM on CPU)
+        if self.verifier == "minilm" and self._minilm_model is not None and self._tech_embeddings is not None:
+            sent_matrix = np.asarray(
+                self._minilm_model.encode(
+                    [s.text for s in relevant_sents],
+                    batch_size=32,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                ),
+                dtype=np.float32,
+            )
+            method_tag = "hybrid_bm25_minilm"
+            b_weight, s_weight = 0.25, 0.75
+        else:
+            sent_matrix = self._tfidf_vectorizer.transform([s.text for s in relevant_sents])
+            method_tag = "hybrid_bm25_tfidf"
+            b_weight, s_weight = 0.30, 0.70
+
+        implicit_candidates: List[MappedTTP] = []
+        for idx, sent in enumerate(relevant_sents):
+            query_tokens = _tokenize(sent.text)
+            if not query_tokens:
+                continue
+            bm25_scores = self._bm25.get_scores(query_tokens)
+            if len(bm25_scores) == 0:
+                continue
+            top_indices = sorted(
+                range(len(bm25_scores)),
+                key=lambda i: bm25_scores[i],
+                reverse=True,
+            )[:top_k]
+
+            if self.verifier == "minilm" and self._tech_embeddings is not None:
+                sem_all = sent_matrix[idx] @ self._tech_embeddings[top_indices].T
+            else:
+                sem_all = cosine_similarity(sent_matrix[idx], self._tech_tfidf[top_indices]).flatten()
+
+            for rank_i, tech_idx in enumerate(top_indices):
+                raw_b = max(0.0, float(bm25_scores[tech_idx]))
+                if raw_b <= 0.0:
+                    continue
+                tech = self.techniques[tech_idx]
+                if tech.attack_id in explicit_map:
+                    continue
+                norm_b = min(1.0, raw_b / 40.0)
+                sem = max(0.0, min(1.0, float(sem_all[rank_i])))
+                combined = round(b_weight * norm_b + s_weight * sem, 4)
+                implicit_candidates.append(
+                    MappedTTP(
+                        attack_id=tech.attack_id,
+                        name=tech.name,
+                        tactic=tech.tactics,
+                        confidence=combined,
+                        bm25_score=round(norm_b, 4),
+                        semantic_score=round(sem, 4),
+                        verdict="pending",
+                        match_method=method_tag,
+                        start_char=sent.start_char,
+                        end_char=sent.end_char,
+                        sentence_idx=sent.sent_idx,
+                        source_sentence=sent.text,
+                        justification="",
+                    )
+                )
+
+        return explicit_map, implicit_candidates
+
+    def apply_thresholds(
+        self,
+        explicit_map: Dict[str, MappedTTP],
+        implicit_candidates: List[MappedTTP],
+        threshold: float = 0.35,
+        review_floor: float = 0.15,
+        min_cosine: Optional[float] = None,
+    ) -> Tuple[List[MappedTTP], List[MappedTTP]]:
+        """Apply confidence + cosine floor gates to pre-scored candidates."""
+        eff_min_cos = default_min_cosine_for(self.verifier) if min_cosine is None else min_cosine
+        best_verified: Dict[str, MappedTTP] = dict(explicit_map)
+        best_flagged: Dict[str, MappedTTP] = {}
+
+        for cand in implicit_candidates:
+            aid = cand.attack_id
+            if aid in explicit_map:
+                continue
+            if cand.confidence >= threshold and cand.semantic_score >= eff_min_cos:
+                item = MappedTTP(
+                    attack_id=aid,
+                    name=cand.name,
+                    tactic=cand.tactic,
+                    confidence=cand.confidence,
+                    bm25_score=cand.bm25_score,
+                    semantic_score=cand.semantic_score,
+                    verdict="verified",
+                    match_method=cand.match_method,
+                    start_char=cand.start_char,
+                    end_char=cand.end_char,
+                    sentence_idx=cand.sentence_idx,
+                    source_sentence=cand.source_sentence,
+                    justification=(
+                        f"Stage 2A/2B {self.verifier.upper()} match "
+                        f"(BM25={cand.bm25_score:.2f}, cos={cand.semantic_score:.2f}, "
+                        f"conf={cand.confidence:.2f} >= {threshold:.2f})."
+                    ),
+                )
+                prev = best_verified.get(aid)
+                if prev is None or (prev.match_method != "explicit_id" and item.confidence > prev.confidence):
+                    best_verified[aid] = item
+            elif cand.confidence >= review_floor and aid not in best_verified:
+                if cand.confidence >= threshold and cand.semantic_score < eff_min_cos:
+                    reason = (
+                        f"Below cosine floor (cos={cand.semantic_score:.2f} < {eff_min_cos:.2f}; "
+                        f"combined={cand.confidence:.2f}, BM25={cand.bm25_score:.2f}) — flagged for analyst review."
+                    )
+                else:
+                    reason = (
+                        f"Below threshold (combined={cand.confidence:.2f} < {threshold:.2f}; "
+                        f"BM25={cand.bm25_score:.2f}, cos={cand.semantic_score:.2f}) — flagged for analyst review."
+                    )
+                item = MappedTTP(
+                    attack_id=aid,
+                    name=cand.name,
+                    tactic=cand.tactic,
+                    confidence=cand.confidence,
+                    bm25_score=cand.bm25_score,
+                    semantic_score=cand.semantic_score,
+                    verdict="needs_analyst_review",
+                    match_method=cand.match_method,
+                    start_char=cand.start_char,
+                    end_char=cand.end_char,
+                    sentence_idx=cand.sentence_idx,
+                    source_sentence=cand.source_sentence,
+                    justification=reason,
+                )
+                prev = best_flagged.get(aid)
+                if prev is None or item.confidence > prev.confidence:
+                    best_flagged[aid] = item
+
         for aid in list(best_flagged.keys()):
             if aid in best_verified:
                 del best_flagged[aid]
@@ -332,102 +460,20 @@ class AttackMapper:
         flagged = sorted(best_flagged.values(), key=lambda t: (-t.confidence, t.start_char, t.attack_id))
         return verified, flagged
 
-    def _process_sentence(
+    def map_document(
         self,
-        sent: SentenceSpan,
-        top_k: int,
-        threshold: float,
-        review_floor: float,
-        min_cosine: float,
-        best_verified: Dict[str, MappedTTP],
-        best_flagged: Dict[str, MappedTTP],
-    ) -> None:
-        text = sent.text
-
-        # 1. Explicit ATT&CK ID anchors (highest precision & directly grounded)
-        explicit_ids = {m.group(1).upper() for m in _EXPLICIT_TID_RE.finditer(text)}
-        for aid in explicit_ids:
-            tech = self.by_id.get(aid)
-            if tech is None:
-                continue
-            cand = MappedTTP(
-                attack_id=tech.attack_id,
-                name=tech.name,
-                tactic=tech.tactics,
-                confidence=0.98,
-                bm25_score=1.0,
-                semantic_score=1.0,
-                verdict="verified",
-                match_method="explicit_id",
-                start_char=sent.start_char,
-                end_char=sent.end_char,
-                sentence_idx=sent.sent_idx,
-                source_sentence=text,
-                justification=f"Explicit ATT&CK ID anchor ({tech.attack_id}) cited in source text.",
-            )
-            prev = best_verified.get(aid)
-            if prev is None or cand.confidence > prev.confidence:
-                best_verified[aid] = cand
-
-        # 2. Implicit Stage 2A (BM25) + Stage 2B (contextual cosine) mapping
-        if not _is_threat_relevant(text):
-            return
-
-        # Skip pure reference rows that only list an ID and technique name without prose context
-        candidates = self._score_sentence(text, top_k=top_k)
-        method_tag = "hybrid_bm25_minilm" if self.verifier == "minilm" else "hybrid_bm25_tfidf"
-        for tech, conf, norm_b, sem in candidates:
-            if tech.attack_id in explicit_ids:
-                continue
-            # Require genuine contextual cosine overlap for implicit matches
-            if conf >= threshold and sem >= min_cosine:
-                cand = MappedTTP(
-                    attack_id=tech.attack_id,
-                    name=tech.name,
-                    tactic=tech.tactics,
-                    confidence=conf,
-                    bm25_score=norm_b,
-                    semantic_score=sem,
-                    verdict="verified",
-                    match_method=method_tag,
-                    start_char=sent.start_char,
-                    end_char=sent.end_char,
-                    sentence_idx=sent.sent_idx,
-                    source_sentence=text,
-                    justification=(
-                        f"Stage 2A/2B {self.verifier.upper()} match "
-                        f"(BM25={norm_b:.2f}, cos={sem:.2f}, conf={conf:.2f} >= {threshold:.2f})."
-                    ),
-                )
-                prev = best_verified.get(tech.attack_id)
-                if prev is None or (prev.match_method != "explicit_id" and cand.confidence > prev.confidence):
-                    best_verified[tech.attack_id] = cand
-            elif conf >= review_floor and tech.attack_id not in best_verified:
-                if conf >= threshold and sem < min_cosine:
-                    reason = (
-                        f"Below cosine floor (cos={sem:.2f} < {min_cosine:.2f}; "
-                        f"combined={conf:.2f}, BM25={norm_b:.2f}) — flagged for analyst review."
-                    )
-                else:
-                    reason = (
-                        f"Below threshold (combined={conf:.2f} < {threshold:.2f}; "
-                        f"BM25={norm_b:.2f}, cos={sem:.2f}) — flagged for analyst review."
-                    )
-                cand = MappedTTP(
-                    attack_id=tech.attack_id,
-                    name=tech.name,
-                    tactic=tech.tactics,
-                    confidence=conf,
-                    bm25_score=norm_b,
-                    semantic_score=sem,
-                    verdict="needs_analyst_review",
-                    match_method=method_tag,
-                    start_char=sent.start_char,
-                    end_char=sent.end_char,
-                    sentence_idx=sent.sent_idx,
-                    source_sentence=text,
-                    justification=reason,
-                )
-                prev = best_flagged.get(tech.attack_id)
-                if prev is None or cand.confidence > prev.confidence:
-                    best_flagged[tech.attack_id] = cand
+        doc: AdvisoryDocument,
+        top_k: int = 5,
+        threshold: float = 0.35,
+        review_floor: float = 0.15,
+        min_cosine: Optional[float] = None,
+    ) -> Tuple[List[MappedTTP], List[MappedTTP]]:
+        """Map advisory sentences to `(verified_ttps, flagged_ttps)`."""
+        explicit_map, implicit_candidates = self.score_document_candidates(doc, top_k=top_k)
+        return self.apply_thresholds(
+            explicit_map=explicit_map,
+            implicit_candidates=implicit_candidates,
+            threshold=threshold,
+            review_floor=review_floor,
+            min_cosine=min_cosine,
+        )

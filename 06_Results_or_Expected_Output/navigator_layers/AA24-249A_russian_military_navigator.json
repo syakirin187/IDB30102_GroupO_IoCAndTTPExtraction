@@ -1,0 +1,468 @@
+{
+  "name": "CTI-Verify \u2014 AA24-249A_russian_military",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-249A_russian_military by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=41, Flagged for review=224.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1485",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1485) cited in source text.\nEvidence [3420:3768]: Unit 29155 expanded their tradecraft to include offensive cyber operations since at least 2020. Unit 29155 cyber actors\u2019 objectives appear to include the collection of information for espionage purposes, reputational har...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1595.001",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1595.001) cited in source text.\nEvidence [6261:6412]: Unit 29155 cyber actors have been observed targeting IP ranges [ T1595.001 ] used within multiple government and critical infrastructure organizations.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1595",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1595) cited in source text.\nEvidence [6413:6542]: The following are publicly available tools these cyber actors have used for scanning [ T1595 ] and vulnerability exploit efforts.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1595.002",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1595.002) cited in source text.\nEvidence [6773:6928]: - Acunetix: Unit 29155 cyber actors leveraged both Acunetix and Nmap to identify open ports, services, and vulnerabilities for networks [ T1595.002 ].[ 6 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1590.002",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1590.002) cited in source text.\nEvidence [6929:7058]: - Amass: Unit 29155 cyber actors leveraged both Amass and VirusTotal to obtain subdomains for target websites [ T1590.002 ].[ 7 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1046) cited in source text.\nEvidence [7230:7449]: - Nmap: Once Unit 29155 cyber actors gained access to victim internal networks, they further used Nmap (via the Nmap Scripting Engine [NSE]) to write custom scripts for discovering and scanning other machines [ T1046 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1596.005",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1596.005) cited in source text.\nEvidence [7450:7589]: - Shodan: Unit 29155 cyber actors used Shodan to identify hosts with a specific set of vulnerabilities or device types [ T1596.005 ].[ 12 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1572",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1572) cited in source text.\nEvidence [7619:7815]: Additionally, Unit 29155 cyber actors have used infrastructure configured with OpenVPN configuration [ T1572 ] over port 1194, and in some instances, to perform Active Directory (AD) enumeration .",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1588.005",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1588.005) cited in source text.\nEvidence [8430:8674]: As the cyber actors perform reconnaissance on victim networks and discover vulnerabilities within victim web servers or machines, they obtain CVE exploit scripts from GitHub repositories and use them against victim infra...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1190) cited in source text.\nEvidence [9102:9246]: Analysis concluded Unit 29155 cyber actors have exploited the following CVEs for initial access [ T1190 ], as detailed throughout this advisory:",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1588.001",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1588.001) cited in source text.\nEvidence [9748:9998]: Unit 29155 actors and their cyber-criminal affiliates commonly maintain accounts on dark web forums; this has provided the opportunity to obtain various hacker tools such as malware and malware loaders [ T1588.001 ] like...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [10630:10872]: Unit 29155 cyber actors have used Shodan to scan for Internet of Things (IoT) devices, using exploitation scripts to authenticate to IP cameras with default usernames and passwords [ T1078.001 ], and exfiltrating images ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [10630:10872]: Unit 29155 cyber actors have used Shodan to scan for Internet of Things (IoT) devices, using exploitation scripts to authenticate to IP cameras with default usernames and passwords [ T1078.001 ], and exfiltrating images ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [10630:10872]: Unit 29155 cyber actors have used Shodan to scan for Internet of Things (IoT) devices, using exploitation scripts to authenticate to IP cameras with default usernames and passwords [ T1078.001 ], and exfiltrating images ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [10630:10872]: Unit 29155 cyber actors have used Shodan to scan for Internet of Things (IoT) devices, using exploitation scripts to authenticate to IP cameras with default usernames and passwords [ T1078.001 ], and exfiltrating images ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1125",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1125) cited in source text.\nEvidence [10630:10872]: Unit 29155 cyber actors have used Shodan to scan for Internet of Things (IoT) devices, using exploitation scripts to authenticate to IP cameras with default usernames and passwords [ T1078.001 ], and exfiltrating images ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1552.001",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1552.001) cited in source text.\nEvidence [10873:11099]: Attempts are then made to perform remote command execution via web to vulnerable IP cameras; if successful, cyber actors would dump configuration settings and credentials in plaintext (as shown in Table 1 below) [ T1552....",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003) cited in source text.\nEvidence [11341:11720]: Web requests observed from victim infrastructure | These requests are likely intended to dump configuration settings and credentials\u00a0[ T1003 ]: hxxp://<IP>:<port>/PictureCatch.cgi?username=<NAME>&password=%3becho%20%22%3...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1071.001) cited in source text.\nEvidence [11721:12237]: POST requests sent to victims with payloads [ T1071.001 ] | \"txtUser=lol&txtPassword=2&btConnect=Piesl%C4%93gtiesbtConnect=Piesl%C4%93gties&chRemember=on&txtPassword=g00dPa%24%24w0rD&txtUser=$%7b@print(system(%22bash%20-...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1567.002) cited in source text.\nEvidence [12816:12970]: - In one instance shortly following a deployment of WhisperGate malware, Unit 29155 cyber actors exfiltrated data to mega[.]nz using Rclone [ T1567.002 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1550.002",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1550.002) cited in source text.\nEvidence [12971:13048]: - Unit 29155 cyber actors used a Pass-the-Hash [ T1550.002 ] via ProxyChains.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1110.003) cited in source text.\nEvidence [15843:16003]: - Cyber actors targeted victims\u2019 Microsoft Outlook Web Access (OWA) infrastructure with password spraying to obtain valid usernames and passwords [ T1110.003 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1583.003",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1583.003) cited in source text.\nEvidence [16039:16254]: Since at least 2020, Unit 29155 cyber actors have used virtual private servers (VPSs) [ T1583.003 ] to host their operational tools, perform reconnaissance, exploit victim infrastructure, and exfiltrate victim data.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1095",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1095) cited in source text.\nEvidence [16377:16650]: When an exploit is successfully executed on a victim system, the actors can then launch a Meterpreter payload [ T1105 ], which commonly uses a reverse Transmission Control Protocol (TCP) connection to initiate communicat...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1105) cited in source text.\nEvidence [16377:16650]: When an exploit is successfully executed on a victim system, the actors can then launch a Meterpreter payload [ T1105 ], which commonly uses a reverse Transmission Control Protocol (TCP) connection to initiate communicat...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1505.003) cited in source text.\nEvidence [17220:17340]: - Use of PHP ( exp_door v1.0.2 , b374k , WSO 4.0.5 ) and the P.A.S. web shells [ T1505.003 ], likely for initial access.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.004",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1071.004) cited in source text.\nEvidence [17682:17806]: - Using Domain Name System (DNS) tunneling tools, such as dnscat/2 and Iodine, to tunnel IPv4 network traffic [ T1071.004 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1090.003",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1090.003) cited in source text.\nEvidence [17998:18244]: ProxyChains\u2014a tool used to route internal traffic through a series of proxies [ T1090.003 ]\u2014has been used to provide further anonymity and modify system configuration to force network traffic through chains of SOCKS5 pro...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1560) cited in source text.\nEvidence [19960:20193]: In several instances, analysis identified Unit 29155 cyber actors compressing victim data [ T1560 ] (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their in...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003.001) cited in source text.\nEvidence [20326:20590]: Unit 29155 cyber actors have exfiltrated Windows processes and artifacts, such as Local Security Authority Subsystem Service (LSASS) memory dumps [ T1003.001 ], Security Accounts Manager (SAM) files [ T1003.002 ], and SE...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003.002) cited in source text.\nEvidence [20326:20590]: Unit 29155 cyber actors have exfiltrated Windows processes and artifacts, such as Local Security Authority Subsystem Service (LSASS) memory dumps [ T1003.001 ], Security Accounts Manager (SAM) files [ T1003.002 ], and SE...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1654",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1654) cited in source text.\nEvidence [20326:20590]: Unit 29155 cyber actors have exfiltrated Windows processes and artifacts, such as Local Security Authority Subsystem Service (LSASS) memory dumps [ T1003.001 ], Security Accounts Manager (SAM) files [ T1003.002 ], and SE...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.001) cited in source text.\nEvidence [20591:20834]: As seen in victim incident response results, actor infrastructure has also been used to compromise multiple mail servers [ T1114 ] and exfiltrate mail artifacts, such as email messages, using PowerShell [ T1059.001 ] via...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1114",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1114) cited in source text.\nEvidence [20591:20834]: As seen in victim incident response results, actor infrastructure has also been used to compromise multiple mail servers [ T1114 ] and exfiltrate mail artifacts, such as email messages, using PowerShell [ T1059.001 ] via...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1213.001",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1213.001) cited in source text.\nEvidence [25342:25509]: Data from Information Repositories: Confluence | T1213.001 | Unit 29155 cyber actors leveraged Through the Wire against the victim\u2019s internet-facing Confluence server.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1195.002",
+      "tactic": "initial-access",
+      "score": 41,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.56, cos=0.35, conf=0.41 >= 0.35).\nEvidence [29549:29679]: - Software manufacturers, vendors, and consumers are encouraged to review CISA and NIST\u2019s Defending Against Supply Chain Attacks .",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1550",
+      "tactic": "lateral-movement",
+      "score": 41,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.62, cos=0.32, conf=0.41 >= 0.35).\nEvidence [24836:24970]: Use Alternate Authentication Material: Pass the Hash | T1550.002 | Unit 29155 cyber actors used Pass-the-Hash to authenticate via SMB.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1505",
+      "tactic": "persistence",
+      "score": 39,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.45, cos=0.37, conf=0.39 >= 0.35).\nEvidence [23627:23759]: Server Software Component: Web Shell | T1505.003 | Unit 29155 cyber actors use web shells to establish persistent access to systems.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1218.004",
+      "tactic": "stealth",
+      "score": 38,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.54, cos=0.32, conf=0.38 >= 0.35).\nEvidence [42653:42779]: InstallUtil.exe created and executed; files corrupted following execution | C:\\Users\\<user>\\AppData\\Local\\Temp\\InstallUtil.exe",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071",
+      "tactic": "command-and-control",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.63, cos=0.26, conf=0.37 >= 0.35).\nEvidence [26215:26371]: Application Layer Protocol: DNS | T1071.004 | Unit 29155 cyber actors used DNS tunneling tools, such as dnscat/2 and Iodine, to tunnel IPv4 network traffic.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1195",
+      "tactic": "initial-access",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.28, conf=0.37 >= 0.35).\nEvidence [29549:29679]: - Software manufacturers, vendors, and consumers are encouraged to review CISA and NIST\u2019s Defending Against Supply Chain Attacks .",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1597.001",
+      "tactic": "reconnaissance",
+      "score": 37,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.60, cos=0.27, conf=0.37 >= 0.35).\nEvidence [34501:34608]: - Microsoft Threat Intelligence Center: Cadet Blizzard Emerges as a Novel and Distinct Russian Threat Actor",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1216.002",
+      "tactic": "stealth",
+      "score": 35,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.55, cos=0.27, conf=0.35 >= 0.35).\nEvidence [41950:42187]: Nmddfrqqrbyjeygggda.vbs created and executed within the %TEMP% directory | The Visual Basic Script (VBS) file contained the following command: CreateObject(\u201cWScript.Shell\u201d).Run \u201cpowershell Set-MpPreference -ExclusionPath...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1195.003",
+      "tactic": "initial-access",
+      "score": 35,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.32, cos=0.37, conf=0.35 >= 0.35).\nEvidence [34274:34326]: - CISA, NIST: Defending Against Supply Chain Attacks",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA24-249A_russian_military"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v3.0"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

@@ -1,27 +1,30 @@
 {
   "status": "preliminary_proof_of_concept",
   "doc_id": "AA24-109A_akira",
-  "source_path": "05_Data_or_Sample_Input\\advisories\\AA24-109A_akira.txt",
+  "source_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\advisories\\AA24-109A_akira.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
+  "lolrmm_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\rmm_tools.json",
   "verifier": "tfidf",
   "ttp_threshold": 0.35,
-  "min_cosine": 0.25,
+  "min_cosine": null,
   "soft_flag_shared_infra": true,
-  "runtime_seconds": 9.0503,
+  "enable_lolrmm_recovery": true,
+  "runtime_seconds": 8.8829,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
     "raw_iocs": 79,
-    "verified_iocs": 60,
-    "excluded_benign_iocs": 19,
+    "verified_iocs": 64,
+    "lolrmm_recovered_iocs": 4,
+    "excluded_benign_iocs": 15,
     "verified_ttps": 63,
     "flagged_ttps": 242,
-    "stix_objects": 177,
+    "stix_objects": 185,
     "stix_schema_errors": 0,
     "stix_quarantined_objects": 0,
     "navigator_techniques": 68,
-    "graph_nodes": 137,
-    "graph_edges": 231
+    "graph_nodes": 141,
+    "graph_edges": 235
   },
   "excluded_iocs": [
     {
@@ -36,19 +39,6 @@
       "confidence": 1.0,
       "warninglist_name": "advisory_reference_filter",
       "reason": "Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC."
-    },
-    {
-      "value": "level.io",
-      "raw_match": "level.io",
-      "ioc_type": "domain",
-      "start_char": 25750,
-      "end_char": 25758,
-      "sentence_idx": 228,
-      "source_sentence": "level.exe | Trojanized level.io malicious payload.",
-      "verdict": "excluded_benign",
-      "confidence": 1.0,
-      "warninglist_name": "Top 1,000,000 most-used sites from Tranco",
-      "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
     },
     {
       "value": "https://blogs.cisco.com/security/akira-ransomware-targeting-vpns-without-multi-factor-authentication",
@@ -142,19 +132,6 @@
       "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
     },
     {
-      "value": "https://news.sophos.com/en-us/2025/04/16/the-sophos-annual-threat-report-cybercrime-on-main-street-2025/",
-      "raw_match": "https://news.sophos.com/en-us/2025/04/16/the-sophos-annual-threat-report-cybercrime-on-main-street-2025/",
-      "ioc_type": "url",
-      "start_char": 52535,
-      "end_char": 52639,
-      "sentence_idx": 442,
-      "source_sentence": "- Pierluigi Paganini, \u201cRansomware Groups Target Veeam Backup & Replication Bug,\u201d Security Affairs , July 15, 2024, https://securityaffairs.com/165753/malware/ransomware-groups-target-veeam-backup-replication-bug.html ; Sean Gallagher, \u201cThe Sophos Annual Threat Report: Cybercrime on Main Street 2025,\u201d Sophos News , Sophos, last modified, April 16, 2025, https://news.sophos.com/en-us/2025/04/16/the-sophos-annual-threat-report-cybercrime-on-main-street-2025/ ; and Sergiu Gatlan, \u201cAkira and Fog ransomware now exploit critical Veeam RCE flaw,\u201d Bleeping Computer, last modified October 10,2024, https://www.bleepingcomputer.com/news/security/akira-and-fog-ransomware-now-exploiting-critical-veeam-rce-flaw/.",
-      "verdict": "excluded_benign",
-      "confidence": 1.0,
-      "warninglist_name": "Top 1,000,000 most-used sites from Tranco",
-      "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
-    },
-    {
       "value": "https://www.bleepingcomputer.com/news/security/akira-and-fog-ransomware-now-exploiting-critical-veeam-rce-flaw/",
       "raw_match": "https://www.bleepingcomputer.com/news/security/akira-and-fog-ransomware-now-exploiting-critical-veeam-rce-flaw/",
       "ioc_type": "url",
@@ -179,19 +156,6 @@
       "confidence": 1.0,
       "warninglist_name": "google-chrome-crux-1million",
       "reason": "Cached Chrome Top Million Websites - top 1 million"
-    },
-    {
-      "value": "https://news.sophos.com/en-us/2023/12/21/akira-again-the-ransomware-that-keeps-on-taking",
-      "raw_match": "https://news.sophos.com/en-us/2023/12/21/akira-again-the-ransomware-that-keeps-on-taking",
-      "ioc_type": "url",
-      "start_char": 53245,
-      "end_char": 53333,
-      "sentence_idx": 444,
-      "source_sentence": "- Morgan Demboski, \u201cAkira, again: The ransomware that keeps on taking,\u201d Sophos News , December 21, 2023, https://news.sophos.com/en-us/2023/12/21/akira-again-the-ransomware-that-keeps-on-taking .",
-      "verdict": "excluded_benign",
-      "confidence": 1.0,
-      "warninglist_name": "Top 1,000,000 most-used sites from Tranco",
-      "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
     },
     {
       "value": "https://itsecurityguru.org/2024/07/23/privilege-escalation-unravelling-a-novel-cyber-attack-technique",
@@ -231,19 +195,6 @@
       "confidence": 1.0,
       "warninglist_name": "google-chrome-crux-1million",
       "reason": "Cached Chrome Top Million Websites - top 1 million"
-    },
-    {
-      "value": "https://news.sophos.com/en-us/2023/05/09/akira-ransomware-is-bringin-88-back/",
-      "raw_match": "https://news.sophos.com/en-us/2023/05/09/akira-ransomware-is-bringin-88-back/",
-      "ioc_type": "url",
-      "start_char": 54277,
-      "end_char": 54354,
-      "sentence_idx": 449,
-      "source_sentence": "- Jaramillo, Paul, \u201cAkira Ransomware is \u2018bringin\u2019 1988 back,\u2019\u201d Sophos , May 9, 2023, https://news.sophos.com/en-us/2023/05/09/akira-ransomware-is-bringin-88-back/ .",
-      "verdict": "excluded_benign",
-      "confidence": 1.0,
-      "warninglist_name": "Top 1,000,000 most-used sites from Tranco",
-      "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
     },
     {
       "value": "https://www.7-zip.org/",
@@ -3906,18 +3857,21 @@
   ],
   "stix_validation": {
     "bundle_id": "bundle--519de00c-92da-51aa-8990-ff2a9b900918",
-    "object_count": 177,
+    "object_count": 185,
     "initial_error_count": 0,
     "schema_error_count": 0,
-    "schema_warning_count": 372,
+    "schema_warning_count": 384,
     "quarantined_count": 0,
     "schema_errors": [],
     "quarantined_objects": []
   },
   "outputs": {
-    "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA24-109A_akira_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA24-109A_akira_report.html",
-    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA24-109A_akira_navigator.json",
-    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA24-109A_akira_graph.html"
+    "stix_bundle": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\stix_bundles\\AA24-109A_akira_stix21.json",
+    "html_report": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\html_reports\\AA24-109A_akira_report.html",
+    "navigator_layer": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\navigator_layers\\AA24-109A_akira_navigator.json",
+    "threat_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\threat_graphs\\AA24-109A_akira_graph.html",
+    "sigma_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\sigma_rules\\AA24-109A_akira_sigma.yml",
+    "yara_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\yara_rules\\AA24-109A_akira.yar",
+    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA24-109A_akira_misp.json"
   }
 }

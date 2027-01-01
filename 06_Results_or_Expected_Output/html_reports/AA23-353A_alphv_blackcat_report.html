@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTI-Verify Report — AA23-353A_alphv_blackcat</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #17212b;
+      --muted: #5a6875;
+      --border: #d8e0e8;
+      --ioc-bg: #dbeafe;
+      --ioc-fg: #1e40af;
+      --ttp-bg: #ccfbf1;
+      --ttp-fg: #115e59;
+      --benign-bg: #fef3c7;
+      --benign-fg: #92400e;
+      --accent: #0f3a60;
+      --ok: #15803d;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+      color: #fff;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header .subtitle { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(254, 243, 199, 0.95);
+      color: #92400e;
+    }
+    .summary-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      text-align: right;
+      min-width: 220px;
+    }
+    .summary-badge strong { color: #5eead4; }
+    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+    }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .value.ok { color: var(--ok); }
+    .kpi .value.err { color: var(--err); }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+    }
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.83rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-btn.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .swatch.ioc { background: var(--ioc-bg); }
+    .swatch.ttp { background: var(--ttp-bg); }
+    .swatch.benign { background: var(--benign-bg); }
+    .source-box {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    mark.hl-ioc { background: var(--ioc-bg); color: var(--ioc-fg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+    mark.hl-ttp { background: var(--ttp-bg); color: var(--ttp-fg); padding: 1px 4px; border-radius: 4px; }
+    mark.hl-benign { background: var(--benign-bg); color: var(--benign-fg); padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
+    tr:hover td { background: #f8fafc; }
+    tr.hidden-row { display: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
+    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
+    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
+    .pill.review { background: #e0e7ff; color: #3730a3; }
+    .snippet { color: #334155; font-size: 0.81rem; max-width: 440px; }
+    .search-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      min-width: 240px;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #fff; color: var(--accent); }
+    details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CTI-Verify Report: AA23-353A_alphv_blackcat</h1>
+      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA23-353A_alphv_blackcat.txt | Verifier: tfidf | Generated: 2027-01-01 11:06:52 UTC</p>
+      <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+    </div>
+    <div class="summary-badge">
+      <div><strong>STIX 2.1:</strong> 0 schema errors</div>
+      <div><strong>Grounding:</strong> 100.0% span-verified</div>
+      <div><strong>Mode C Runtime:</strong> 6.60s (Offline CPU)</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified IoCs Retained</div>
+        <div class="value">36</div>
+        <div class="sub">Passed MISP warninglist gate</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benign IoCs Filtered</div>
+        <div class="value">5</div>
+        <div class="sub">Quarantined with rule rationale</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Verified ATT&amp;CK TTPs</div>
+        <div class="value">5</div>
+        <div class="sub">106 flagged for review</div>
+      </div>
+      <div class="kpi">
+        <div class="label">STIX 2.1 Validation</div>
+        <div class="value ok">0 errs</div>
+        <div class="sub">OASIS STIX 2.1 compliant</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Evidence Grounding</div>
+        <div class="value ok">100.0%</div>
+        <div class="sub">Valid [start, end] char offsets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Processing Runtime</div>
+        <div class="value">6.60s</div>
+        <div class="sub">Offline CPU-only (Mode C)</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+      <div class="toolbar">
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
+            <i class="swatch ioc"></i> Verified IoCs (36)
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="ttp" onclick="toggleHighlight('ttp', this)">
+            <i class="swatch ttp"></i> Verified TTPs (5)
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="benign" onclick="toggleHighlight('benign', this)">
+            <i class="swatch benign"></i> Benign Filtered (5)
+          </button>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted);">Click badges above to toggle highlight layers</span>
+      </div>
+      <div id="source-box" class="source-box">#StopRansomware: ALPHV Blackcat
+Actions to take today to mitigate against the threat of ransomware:
+Routinely take inventory of assets and data to identify authorized and unauthorized devices and software.
+Prioritize remediation of known exploited vulnerabilities.
+Enable and enforce multifactor authentication with strong passwords.
+Close unused ports and remove applications not deemed necessary for day-to-day operations.
+SUMMARY
+Note: This joint Cybersecurity Advisory (CSA) is part of an ongoing #StopRansomware effort to publish advisories for network defenders that detail various ransomware variants and ransomware threat actors. These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware. Visit <mark class="hl-benign" title="Excluded benign (advisory_reference_filter): Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.">stopransomware.gov</mark> to see all #StopRansomware advisories and to learn more about other ransomware threats and no-cost resources.
+The Federal Bureau of Investigation (FBI), the Cybersecurity and Infrastructure Security Agency (CISA), and the Department of Health and Human Services (HHS) are releasing this joint CSA to disseminate known IOCs and TTPs associated with the ALPHV Blackcat ransomware as a service (RaaS) identified through FBI investigations as recently as February 2024.
+This advisory provides updates to the FBI FLASH BlackCat/ALPHV Ransomware Indicators of Compromise released April 19, 2022, and to this advisory released December 19, 2023. ALPHV Blackcat actors have since employed improvised communication methods by creating victim-specific emails to notify of the initial compromise. Since mid-December 2023, of the nearly 70 leaked victims, the healthcare sector has been the most commonly victimized. This is likely in response to the ALPHV Blackcat administrator’s post encouraging its affiliates to target hospitals after operational action against the group and its infrastructure in early December 2023.
+FBI, CISA, and HHS encourage critical infrastructure organizations to implement the recommendations in the Mitigations section of this CSA to reduce the likelihood and impact of ALPHV Blackcat ransomware and data extortion incidents.
+In February 2023, ALPHV Blackcat administrators announced the ALPHV Blackcat Ransomware 2.0 Sphynx update, which was rewritten to provide additional features to affiliates, such as better defense evasion and additional tooling. This ALPHV Blackcat update has the capability to encrypt both Windows and Linux devices, and VMWare instances. ALPHV Blackcat affiliates have extensive networks and experience with ransomware and data extortion operations.
+Download the PDF version of this report:
+For a downloadable copy of IOCs, see:
+TECHNICAL DETAILS
+Note: This advisory uses the MITRE ATT&amp;CK ® for Enterprise framework, version 14. See the MITRE ATT&amp;CK Tactics and Techniques section for a table of the threat actors’ activity mapped to MITRE ATT&amp;CK tactics and techniques. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s Best Practices for MITRE ATT&amp;CK Mapping and CISA’s Decider Tool .
+ALPHV Blackcat affiliates use advanced social engineering techniques and open source research on a company to gain initial access. <mark class="hl-ttp" title="T1586 Compromise Accounts (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1586) cited in source text. | T1598 Phishing for Information (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1598) cited in source text.">Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].</mark> ALPHV Blackcat affiliates use uniform resource locators (URLs) to live-chat with victims to convey demands and initiate processes to restore the victims’ encrypted files.
+After gaining access to a victim network, ALPHV Blackcat affiliates deploy remote access software such as AnyDesk, Mega sync, and Splashtop in preparation of data exfiltration. <mark class="hl-ttp" title="T1558 Steal or Forge Kerberos Tickets (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1558) cited in source text.">ALPHV Blackcat affiliates create a user account, “aadmin,” and use Kerberos token generation for domain access [ T1558 ].</mark> After gaining access to networks, they use legitimate remote access and tunneling tools, such as Plink and Ngrok [ S0508 ]. ALPHV Blackcat affiliates claim to use Brute Ratel C4 [ S1063 ] and Cobalt Strike [ S1054 ] as beacons to command and control servers. <mark class="hl-ttp" title="T1557 Adversary-in-the-Middle (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1557) cited in source text.">ALPHV Blackcat affiliates use the open source adversary-in-the-middle attack [ T1557 ] framework Evilginx2, which allows them to obtain multifactor authentication (MFA) credentials, login credentials, and session cookies.</mark> <mark class="hl-ttp" title="T1555 Credentials from Password Stores (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1555) cited in source text.">The actors also obtain passwords from the domain controller, local network, and deleted backup servers to move laterally throughout the network [ T1555 ].</mark>
+To evade detection, affiliates employ allowlisted applications such as Metasploit. Once installed on the domain controller, the logs are cleared on the exchange server. Then <mark class="hl-benign" title="Excluded benign (Top 1000 website from Alexa): Event contains one or more entries from the top 1000 of the most used website (Alexa).">Mega.nz</mark> or Dropbox are used to move, exfiltrate, and/or download victim data. The ransomware is then deployed, and the ransom note is embedded as a file.txt. According to public reporting, affiliates have additionally used POORTRY and STONESTOP to terminate security processes.
+Some ALPHV Blackcat affiliates exfiltrate data after gaining access and extort victims without deploying ransomware. After exfiltrating and/or encrypting data, ALPHV Blackcat affiliates communicate with victims via TOR [ S0183 ], Tox, email, or encrypted applications. The threat actors then delete victim data from the victim’s system.
+ALPHV Blackcat affiliates offer to provide unsolicited cyber remediation advice as an incentive for payment, offering to provide victims with “vulnerability reports” and “security recommendations” detailing how they penetrated the system and how to prevent future re-victimization upon receipt of ransom payment. The ALPHV Blackcat encryptor results in a file with the following naming convention: RECOVER-(seven-digit extension) FILES.txt.
+INDICATORS OF COMPROMISE (IOCs)
+MD5 | Description | File Name
+<mark class="hl-ioc" title="Verified MD5: 944153fb9692634d6c70899b83676575 (conf=1.00)">944153fb9692634d6c70899b83676575</mark> | ALPHV Windows Encryptor
+<mark class="hl-ioc" title="Verified MD5: 341d43d4d5c2e526cadd88ae8da70c1c (conf=1.00)">341d43d4d5c2e526cadd88ae8da70c1c</mark> | Anti Virus Tools Killer | 363.sys
+<mark class="hl-ioc" title="Verified MD5: 34aac5719824e5f13b80d6fe23cbfa07 (conf=1.00)">34aac5719824e5f13b80d6fe23cbfa07</mark> | CobaltStrike BEACON | LMtool.exe
+<mark class="hl-ioc" title="Verified MD5: eea9ab1f36394769d65909f6ae81834b (conf=1.00)">eea9ab1f36394769d65909f6ae81834b</mark> | CobaltStrike BEACON | Info.exe
+<mark class="hl-ioc" title="Verified MD5: 379bf8c60b091974f856f08475a03b04 (conf=1.00)">379bf8c60b091974f856f08475a03b04</mark> | ALPHV Linux Encryptor | him
+<mark class="hl-ioc" title="Verified MD5: ebca4398e949286cb7f7f6c68c28e838 (conf=1.00)">ebca4398e949286cb7f7f6c68c28e838</mark> | SimpleHelp Remote Management tool | first.exe
+<mark class="hl-ioc" title="Verified MD5: c04c386b945ccc04627d1a885b500edf (conf=1.00)">c04c386b945ccc04627d1a885b500edf</mark> | Tunneler Tool | conhost.exe
+<mark class="hl-ioc" title="Verified MD5: 824d0e31fd08220a25c06baee1044818 (conf=1.00)">824d0e31fd08220a25c06baee1044818</mark> | Anti Virus Tools Killer | ibmModule.dll
+eea9ab1f36394769d65909f6ae81834b | CobaltStrike BEACON | ConnectivityDiagnos.exe
+944153fb9692634d6c70899b83676575 | ALPHV Windows Encryptor | 7O3cCX9YcHMV2.exe
+<mark class="hl-ioc" title="Verified MD5: 61804a029e9b1753d58a6bf0274c25a6 (conf=1.00)">61804a029e9b1753d58a6bf0274c25a6</mark> | MeshCentral Agent | WPEHOSTSVC64.exe
+<mark class="hl-ioc" title="Verified MD5: 83deea3b61b6a734e7e4a566dbb6bffa (conf=1.00)">83deea3b61b6a734e7e4a566dbb6bffa</mark> | ScreenConnect &amp; attacker tools installer | deployService.exe
+<mark class="hl-ioc" title="Verified MD5: 8738b8637a20fa65c6e64d84d1cfe570 (conf=1.00)">8738b8637a20fa65c6e64d84d1cfe570</mark> | Suspected Proxy Tool | socks32.exe
+SHA256 | Description
+<mark class="hl-ioc" title="Verified SHA256: c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16 (conf=1.00)">c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16</mark> | ALPHV Windows Encryptor
+<mark class="hl-ioc" title="Verified SHA256: 1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5 (conf=1.00)">1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5</mark> | Anti Virus Tools Killer
+<mark class="hl-ioc" title="Verified SHA256: 3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71 (conf=1.00)">3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71</mark> | CobaltStrike BEACON
+<mark class="hl-ioc" title="Verified SHA256: af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021 (conf=1.00)">af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021</mark> | CobaltStrike BEACON
+<mark class="hl-ioc" title="Verified SHA256: bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1 (conf=1.00)">bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1</mark> | ALPHV Linux Encryptor
+<mark class="hl-ioc" title="Verified SHA256: 5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905 (conf=1.00)">5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905</mark> | SimpleHelp Remote Management tool
+<mark class="hl-ioc" title="Verified SHA256: bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e (conf=1.00)">bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e</mark> | Tunneler Tool
+<mark class="hl-ioc" title="Verified SHA256: 732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0 (conf=1.00)">732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0</mark> | Anti Virus Tools Killer
+SHA1 | Description
+<mark class="hl-ioc" title="Verified SHA1: 3dd0f674526f30729bced4271e6b7eb0bb890c52 (conf=1.00)">3dd0f674526f30729bced4271e6b7eb0bb890c52</mark> | ALPHV Windows Encryptor
+<mark class="hl-ioc" title="Verified SHA1: d6d442e8b3b0aef856ac86391e4a57bcb93c19ad (conf=1.00)">d6d442e8b3b0aef856ac86391e4a57bcb93c19ad</mark> | Anti Virus Tools Killer
+<mark class="hl-ioc" title="Verified SHA1: 6b52543e4097f7c39cc913d55c0044fcf673f6fc (conf=1.00)">6b52543e4097f7c39cc913d55c0044fcf673f6fc</mark> | CobaltStrike BEACON
+<mark class="hl-ioc" title="Verified SHA1: 004ba0454feb2c4033ff0bdb2ff67388af0c41b6 (conf=1.00)">004ba0454feb2c4033ff0bdb2ff67388af0c41b6</mark> | CobaltStrike BEACON
+<mark class="hl-ioc" title="Verified SHA1: 430bd437162d4c60227288fa6a82cde8a5f87100 (conf=1.00)">430bd437162d4c60227288fa6a82cde8a5f87100</mark> | SimpleHelp Remote Management tool
+<mark class="hl-ioc" title="Verified SHA1: 1376ac8b5a126bb163423948bd1c7f861b4bfe32 (conf=1.00)">1376ac8b5a126bb163423948bd1c7f861b4bfe32</mark> | Tunneler Tool
+<mark class="hl-ioc" title="Verified SHA1: 380f941f8047904607210add4c6da2da8f8cd398 (conf=1.00)">380f941f8047904607210add4c6da2da8f8cd398</mark> | Anti Virus Tools Killer
+Indicator Type | Network Indicator | Description
+Domain | <mark class="hl-ioc" title="Verified DOMAIN: resources.docusong.com (conf=1.00)">resources.docusong[.]com</mark> | Command and Control Server
+Domain | <mark class="hl-benign" title="Excluded benign (Top 1,000,000 most-used sites from Tranco): Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).">Fisa99.screenconnect[.]com</mark> | ScreenConnect Remote Access
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 5.199.168.24 (conf=0.85)">5.199.168.24</mark> | Command and Control Server
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 91.92.254.193 (conf=1.00)">91.92.254.193</mark> | SimpleHelp Remote Access
+Domain | <mark class="hl-ioc" title="Verified DOMAIN: pcrendal.com (conf=1.00)">pcrendal[.]com</mark> | Command and Control Server
+Domain | <mark class="hl-benign" title="Excluded benign (Top 1,000,000 most-used sites from Tranco): Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).">instance-qqemas-relay[.]screenconnect[.]com</mark> | ScreenConnect Remote Access
+Domain | <mark class="hl-benign" title="Excluded benign (Top 1,000,000 most-used sites from Tranco): Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).">instance-rbjvws-relay.screenconnect[.]com</mark> | ScreenConnect Remote Access
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 5.199.168.233 (conf=0.85)">5.199.168[.]233</mark> | IP Address used by Threat Actor
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 92.223.89.55 (conf=1.00)">92.223.89[.]55</mark> | IP Address used by Threat Actor
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 185.195.59.218 (conf=0.85)">185.195.59[.]218</mark> | IP Address used by Threat Actor
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 51.159.103.112 (conf=0.85)">51.159.103[.]112</mark> | IP Address used by Threat Actor
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 45.32.141.168 (conf=0.85)">45.32.141[.]168</mark> | Command and Control Server
+IP Address | <mark class="hl-ioc" title="Verified IPV4: 45.77.0.92 (conf=0.85)">45.77.0[.]92</mark> | Command and Control Server
+MITRE ATT&amp;CK TACTICS AND TECHNIQUES
+See Table 5 through Table 7 for all referenced threat actor tactics and techniques in this advisory.
+Technique Title | ID | Use
+Phishing for Information | T1598 | ALPHV Blackcat affiliates pose as company IT and/or helpdesk staff using phone calls or SMS messages to obtain credentials from employees to access the target network.
+Technique Title | ID | Use
+Compromise Accounts | T1586 | ALPHV Blackcat affiliates use compromised accounts to gain access to victims’ networks.
+Technique Title | ID | Use
+Obtain Credentials from Passwords Stores | T1555 | ALPHV Blackcat affiliates obtain passwords from local networks, deleted servers, and domain controllers.
+Steal or Force Kerberos Tickets | T1558 | ALPHV Blackcat/ALPHV affiliates use Kerberos token generation for domain access.
+Adversary-in-the-Middle | T1557 | ALPHV Blackcat/ALPHV affiliates use the open-source framework Evilginx2 to obtain MFA credentials, login credentials, and session cookies for targeted networks.
+INCIDENT RESPONSE
+If compromise is detected, organizations should:
+- Quarantine or take offline potentially affected hosts.
+- Reimage compromised hosts.
+- Provision new account credentials.
+- Collect and review artifacts such as running processes/services, unusual authentications, and recent network connections.
+- Report the compromise or phishing incident to CISA via CISA’s 24/7 Operations Center ( report@cisa.gov or 1-844-Say-CISA). State, local, tribal, or territorial government entities can also report to MS-ISAC ( SOC@cisecurity.org or 866-787-4722).
+- To report spoofing or phishing attempts (or to report that you’ve been a victim), file a complaint with the FBI’s Internet Crime Complaint Center (IC3 ) , or contact your local FBI Field Office to report an incident.
+MITIGATIONS
+These mitigations apply to all critical infrastructure organizations and network defenders. FBI, CISA, and HHS recommend that software manufactures incorporate secure by design principles and tactics into their software development practices limiting the impact of ransomware techniques, thus, strengthening the security posture for their customers.
+For more information on secure by design, see CISA’s Secure by Design webpage and joint guide .
+FBI, CISA, and HHS recommend organizations implement the mitigations below to improve your organization’s cybersecurity posture based on threat actor activity and to reduce the risk of compromise by ALPHV Blackcat threat actors. These mitigations align with the Cross-Sector Cybersecurity Performance Goals (CPGs) developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats, tactics, techniques, and procedures. Visit CISA’s Cross-Sector Cybersecurity Performance Goals for more information on the CPGs, including additional recommended baseline protections. Due to the threat ALPHV Blackcat’s poses in the healthcare sector, healthcare organizations can look to the Healthcare and Public Health (HPH) Sector Cybersecurity Performance Goals to implement cybersecurity protections against the most common threats. tactics, techniques, and procedures used against this sector.
+- Secure remote access tools by:
+- Implementing application controls to manage and control execution of software, including allowlisting remote access programs. Application controls should prevent installation and execution of portable versions of unauthorized remote access and other software. A properly configured application allowlisting solution will block any unlisted application execution. Allowlisting is important because antivirus solutions may fail to detect the execution of malicious portable executables when the files use any combination of compression, encryption, or obfuscation.
+- Applying recommendations in CISA&#x27;s joint Guide to Securing Remote Access Software .
+- Implementing FIDO/WebAuthn authentication or Public key Infrastructure (PKI)-based MFA [ CPG 2.H ][ HPH CPG – Multifactor Authentication ]. These MFA implementations are resistant to phishing and not susceptible to push bombing or SIM swap attacks, which are techniques known be used by ALPHV Blackcat affiliates. See CISA’s Fact Sheet Implementing Phishing-Resistant MFA for more information.
+- Identify, detect, and investigate abnormal activity and potential traversal of the indicated ransomware with a networking monitoring tool. To aid in detecting ransomware, implement a tool that logs and reports all network traffic [ CPG 5.1 ][ HPH CPG – Detect and Respond to Relevant Threats and Tactics, Techniques and Procedures ], including lateral movement activity on a network. Endpoint detection and response (EDR) tools are useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.
+- Implement user training on social engineering and phishing attacks [ CPG 2.I ][ HPH CPG – Basic Cybersecurity Training ]. Regularly educate users on identifying suspicious emails and links, not interacting with those suspicious items, and the importance of reporting instances of opening suspicious emails, links, attachments, or other potential lures.
+- Implement internal mail and messaging monitoring . Monitoring internal mail and messaging traffic to identify suspicious activity is essential as users may be phished from outside the targeted network or without the knowledge of the organizational security team. Establish a baseline of normal network traffic and scrutinize any deviations.
+- Implement free security tools to prevent cyber threat actors from redirecting users to malicious websites to steal their credentials. For more information see, CISA’s Free Cybersecurity Services and Tools webpage.
+- Install and maintain antivirus software. Antivirus software recognizes malware and protects your computer against it. Installing antivirus software from a reputable vendor is an important step in preventing and detecting infections. Always visit vendor sites directly rather than clicking on advertisements or email links. Because attackers are continually creating new viruses and other forms of malicious code, it is important to keep your antivirus software up to date.
+VALIDATE SECURITY CONTROLS
+In addition to applying mitigations, CISA recommends exercising, testing, and validating your organization’s security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory. CISA recommends testing your existing security controls inventory to assess how they perform against the ATT&amp;CK techniques described in this advisory.
+To get started:
+- Select an ATT&amp;CK technique described in this advisory (see Tables 1-3).
+- Align your security technologies against the technique.
+- Test your technologies against the technique.
+- Analyze your detection and prevention technologies’ performance.
+- Repeat the process for all security technologies to obtain a set of comprehensive performance data.
+- Tune your security program, including people, processes, and technologies, based on the data generated by this process.
+CISA and FBI recommend continually testing your security program, at scale, in a production environment to ensure optimal performance against the MITRE ATT&amp;CK techniques identified in this advisory.
+RESOURCES
+- Stopransomware.gov is a whole-of-government approach that gives one central location for ransomware resources and alerts.
+- Resource to reduce the risk of a ransomware attack: #StopRansomware Guide .
+- No-cost cyber hygiene services: Cyber Hygiene Services and Ransomware Readiness Assessment .
+- Health and Human Services HPH Cybersecurity Gateway hosts the HPH CPGs and links to HHS cybersecurity resources.
+DISCLAIMER
+The information in this report is being provided “as is” for informational purposes only. FBI, CISA, and HHS do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by FBI, CISA, and HHS.
+VERSION HISTORY
+December 19, 2023: Initial version. February 27, 2024: Update.
+This product is provided subject to this Notification and this Privacy &amp; Use policy.
+Tags
+Please share your thoughts
+We recently updated our anonymous product survey ; we welcome your feedback.
+Related Advisories
+#StopRansomware: SafePay Ransomware
+Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data
+China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies
+A Tale of Two SOCs: Insights From Two Red Team Assessments
+</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Verified IoCs (36)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Normalized Value</th>
+            <th>Raw Match</th>
+            <th>Char Span</th>
+            <th>Confidence</th>
+            <th>Evidence Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>944153fb9692634d6c70899b83676575</code></td>
+            <td><code>944153fb9692634d6c70899b83676575</code></td>
+            <td><code>[5864, 5896]</code></td>
+            <td>1.00</td>
+            <td class="snippet">944153fb9692634d6c70899b83676575 | ALPHV Windows Encryptor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>341d43d4d5c2e526cadd88ae8da70c1c</code></td>
+            <td><code>341d43d4d5c2e526cadd88ae8da70c1c</code></td>
+            <td><code>[5923, 5955]</code></td>
+            <td>1.00</td>
+            <td class="snippet">341d43d4d5c2e526cadd88ae8da70c1c | Anti Virus Tools Killer | 363.sys</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>34aac5719824e5f13b80d6fe23cbfa07</code></td>
+            <td><code>34aac5719824e5f13b80d6fe23cbfa07</code></td>
+            <td><code>[5992, 6024]</code></td>
+            <td>1.00</td>
+            <td class="snippet">34aac5719824e5f13b80d6fe23cbfa07 | CobaltStrike BEACON | LMtool.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>eea9ab1f36394769d65909f6ae81834b</code></td>
+            <td><code>eea9ab1f36394769d65909f6ae81834b</code></td>
+            <td><code>[6060, 6092]</code></td>
+            <td>1.00</td>
+            <td class="snippet">eea9ab1f36394769d65909f6ae81834b | CobaltStrike BEACON | Info.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>379bf8c60b091974f856f08475a03b04</code></td>
+            <td><code>379bf8c60b091974f856f08475a03b04</code></td>
+            <td><code>[6126, 6158]</code></td>
+            <td>1.00</td>
+            <td class="snippet">379bf8c60b091974f856f08475a03b04 | ALPHV Linux Encryptor | him</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>ebca4398e949286cb7f7f6c68c28e838</code></td>
+            <td><code>ebca4398e949286cb7f7f6c68c28e838</code></td>
+            <td><code>[6189, 6221]</code></td>
+            <td>1.00</td>
+            <td class="snippet">ebca4398e949286cb7f7f6c68c28e838 | SimpleHelp Remote Management tool | first.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>c04c386b945ccc04627d1a885b500edf</code></td>
+            <td><code>c04c386b945ccc04627d1a885b500edf</code></td>
+            <td><code>[6270, 6302]</code></td>
+            <td>1.00</td>
+            <td class="snippet">c04c386b945ccc04627d1a885b500edf | Tunneler Tool | conhost.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>824d0e31fd08220a25c06baee1044818</code></td>
+            <td><code>824d0e31fd08220a25c06baee1044818</code></td>
+            <td><code>[6333, 6365]</code></td>
+            <td>1.00</td>
+            <td class="snippet">824d0e31fd08220a25c06baee1044818 | Anti Virus Tools Killer | ibmModule.dll</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>61804a029e9b1753d58a6bf0274c25a6</code></td>
+            <td><code>61804a029e9b1753d58a6bf0274c25a6</code></td>
+            <td><code>[6568, 6600]</code></td>
+            <td>1.00</td>
+            <td class="snippet">61804a029e9b1753d58a6bf0274c25a6 | MeshCentral Agent | WPEHOSTSVC64.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>83deea3b61b6a734e7e4a566dbb6bffa</code></td>
+            <td><code>83deea3b61b6a734e7e4a566dbb6bffa</code></td>
+            <td><code>[6640, 6672]</code></td>
+            <td>1.00</td>
+            <td class="snippet">83deea3b61b6a734e7e4a566dbb6bffa | ScreenConnect &amp; attacker tools installer | deployService.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">md5</span></td>
+            <td><code>8738b8637a20fa65c6e64d84d1cfe570</code></td>
+            <td><code>8738b8637a20fa65c6e64d84d1cfe570</code></td>
+            <td><code>[6736, 6768]</code></td>
+            <td>1.00</td>
+            <td class="snippet">8738b8637a20fa65c6e64d84d1cfe570 | Suspected Proxy Tool | socks32.exe</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16</code></td>
+            <td><code>c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16</code></td>
+            <td><code>[6827, 6891]</code></td>
+            <td>1.00</td>
+            <td class="snippet">c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16 | ALPHV Windows Encryptor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5</code></td>
+            <td><code>1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5</code></td>
+            <td><code>[6918, 6982]</code></td>
+            <td>1.00</td>
+            <td class="snippet">1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5 | Anti Virus Tools Killer</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71</code></td>
+            <td><code>3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71</code></td>
+            <td><code>[7009, 7073]</code></td>
+            <td>1.00</td>
+            <td class="snippet">3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71 | CobaltStrike BEACON</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021</code></td>
+            <td><code>af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021</code></td>
+            <td><code>[7096, 7160]</code></td>
+            <td>1.00</td>
+            <td class="snippet">af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021 | CobaltStrike BEACON</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1</code></td>
+            <td><code>bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1</code></td>
+            <td><code>[7183, 7247]</code></td>
+            <td>1.00</td>
+            <td class="snippet">bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1 | ALPHV Linux Encryptor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905</code></td>
+            <td><code>5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905</code></td>
+            <td><code>[7272, 7336]</code></td>
+            <td>1.00</td>
+            <td class="snippet">5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905 | SimpleHelp Remote Management tool</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e</code></td>
+            <td><code>bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e</code></td>
+            <td><code>[7373, 7437]</code></td>
+            <td>1.00</td>
+            <td class="snippet">bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e | Tunneler Tool</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0</code></td>
+            <td><code>732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0</code></td>
+            <td><code>[7454, 7518]</code></td>
+            <td>1.00</td>
+            <td class="snippet">732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0 | Anti Virus Tools Killer</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>3dd0f674526f30729bced4271e6b7eb0bb890c52</code></td>
+            <td><code>3dd0f674526f30729bced4271e6b7eb0bb890c52</code></td>
+            <td><code>[7564, 7604]</code></td>
+            <td>1.00</td>
+            <td class="snippet">3dd0f674526f30729bced4271e6b7eb0bb890c52 | ALPHV Windows Encryptor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>d6d442e8b3b0aef856ac86391e4a57bcb93c19ad</code></td>
+            <td><code>d6d442e8b3b0aef856ac86391e4a57bcb93c19ad</code></td>
+            <td><code>[7631, 7671]</code></td>
+            <td>1.00</td>
+            <td class="snippet">d6d442e8b3b0aef856ac86391e4a57bcb93c19ad | Anti Virus Tools Killer</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>6b52543e4097f7c39cc913d55c0044fcf673f6fc</code></td>
+            <td><code>6b52543e4097f7c39cc913d55c0044fcf673f6fc</code></td>
+            <td><code>[7698, 7738]</code></td>
+            <td>1.00</td>
+            <td class="snippet">6b52543e4097f7c39cc913d55c0044fcf673f6fc | CobaltStrike BEACON</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>004ba0454feb2c4033ff0bdb2ff67388af0c41b6</code></td>
+            <td><code>004ba0454feb2c4033ff0bdb2ff67388af0c41b6</code></td>
+            <td><code>[7761, 7801]</code></td>
+            <td>1.00</td>
+            <td class="snippet">004ba0454feb2c4033ff0bdb2ff67388af0c41b6 | CobaltStrike BEACON</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>430bd437162d4c60227288fa6a82cde8a5f87100</code></td>
+            <td><code>430bd437162d4c60227288fa6a82cde8a5f87100</code></td>
+            <td><code>[7824, 7864]</code></td>
+            <td>1.00</td>
+            <td class="snippet">430bd437162d4c60227288fa6a82cde8a5f87100 | SimpleHelp Remote Management tool</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>1376ac8b5a126bb163423948bd1c7f861b4bfe32</code></td>
+            <td><code>1376ac8b5a126bb163423948bd1c7f861b4bfe32</code></td>
+            <td><code>[7901, 7941]</code></td>
+            <td>1.00</td>
+            <td class="snippet">1376ac8b5a126bb163423948bd1c7f861b4bfe32 | Tunneler Tool</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>380f941f8047904607210add4c6da2da8f8cd398</code></td>
+            <td><code>380f941f8047904607210add4c6da2da8f8cd398</code></td>
+            <td><code>[7958, 7998]</code></td>
+            <td>1.00</td>
+            <td class="snippet">380f941f8047904607210add4c6da2da8f8cd398 | Anti Virus Tools Killer</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">domain</span></td>
+            <td><code>resources.docusong.com</code></td>
+            <td><code>resources.docusong[.]com</code></td>
+            <td><code>[8083, 8107]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Domain | resources.docusong[.]com | Command and Control Server</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>5.199.168.24</code></td>
+            <td><code>5.199.168.24</code></td>
+            <td><code>[8216, 8228]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 5.199.168.24 | Command and Control Server</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>91.92.254.193</code></td>
+            <td><code>91.92.254.193</code></td>
+            <td><code>[8271, 8284]</code></td>
+            <td>1.00</td>
+            <td class="snippet">IP Address | 91.92.254.193 | SimpleHelp Remote Access</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">domain</span></td>
+            <td><code>pcrendal.com</code></td>
+            <td><code>pcrendal[.]com</code></td>
+            <td><code>[8321, 8335]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Domain | pcrendal[.]com | Command and Control Server</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>5.199.168.233</code></td>
+            <td><code>5.199.168[.]233</code></td>
+            <td><code>[8542, 8557]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 5.199.168[.]233 | IP Address used by Threat Actor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>92.223.89.55</code></td>
+            <td><code>92.223.89[.]55</code></td>
+            <td><code>[8605, 8619]</code></td>
+            <td>1.00</td>
+            <td class="snippet">IP Address | 92.223.89[.]55 | IP Address used by Threat Actor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.195.59.218</code></td>
+            <td><code>185.195.59[.]218</code></td>
+            <td><code>[8667, 8683]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 185.195.59[.]218 | IP Address used by Threat Actor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>51.159.103.112</code></td>
+            <td><code>51.159.103[.]112</code></td>
+            <td><code>[8731, 8747]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 51.159.103[.]112 | IP Address used by Threat Actor</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>45.32.141.168</code></td>
+            <td><code>45.32.141[.]168</code></td>
+            <td><code>[8795, 8810]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 45.32.141[.]168 | Command and Control Server</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>45.77.0.92</code></td>
+            <td><code>45.77.0[.]92</code></td>
+            <td><code>[8853, 8865]</code></td>
+            <td>0.85</td>
+            <td class="snippet">IP Address | 45.77.0[.]92 | Command and Control Server</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques (5)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Technique ID</th>
+            <th>Name</th>
+            <th>Tactic(s)</th>
+            <th>Confidence</th>
+            <th>Char Span</th>
+            <th>Justification &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ttp">T1586</span></td>
+            <td>Compromise Accounts</td>
+            <td>Resource Development</td>
+            <td>0.980</td>
+            <td><code>[3295, 3465]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1586) cited in source text.</strong><br/>Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1598</span></td>
+            <td>Phishing for Information</td>
+            <td>Reconnaissance</td>
+            <td>0.980</td>
+            <td><code>[3295, 3465]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1598) cited in source text.</strong><br/>Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1558</span></td>
+            <td>Steal or Forge Kerberos Tickets</td>
+            <td>Credential Access</td>
+            <td>0.980</td>
+            <td><code>[3814, 3935]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1558) cited in source text.</strong><br/>ALPHV Blackcat affiliates create a user account, “aadmin,” and use Kerberos token generation for domain access [ T1558 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1557</span></td>
+            <td>Adversary-in-the-Middle</td>
+            <td>Credential Access, Collection</td>
+            <td>0.980</td>
+            <td><code>[4195, 4416]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1557) cited in source text.</strong><br/>ALPHV Blackcat affiliates use the open source adversary-in-the-middle attack [ T1557 ] framework Evilginx2, which allows them to obtain multifactor authentication (MFA) credentials, login credentials,...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1555</span></td>
+            <td>Credentials from Password Stores</td>
+            <td>Credential Access</td>
+            <td>0.980</td>
+            <td><code>[4417, 4571]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1555) cited in source text.</strong><br/>The actors also obtain passwords from the domain controller, local network, and deleted backup servers to move laterally throughout the network [ T1555 ].</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>4. Quarantined Benign IoCs (5)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Value</th>
+            <th>Warninglist / Filter</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>stopransomware.gov</code></td>
+            <td>advisory_reference_filter</td>
+            <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>mega.nz</code></td>
+            <td>Top 1000 website from Alexa</td>
+            <td class="snippet">Event contains one or more entries from the top 1000 of the most used website (Alexa).</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>fisa99.screenconnect.com</code></td>
+            <td>Top 1,000,000 most-used sites from Tranco</td>
+            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>instance-qqemas-relay.screenconnect.com</code></td>
+            <td>Top 1,000,000 most-used sites from Tranco</td>
+            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>instance-rbjvws-relay.screenconnect.com</code></td>
+            <td>Top 1,000,000 most-used sites from Tranco</td>
+            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates (106)</h2>
+      
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of 106 by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div>
+            <span id="review-count" style="font-size:0.82rem;color:var(--muted);margin-right:10px;"></span>
+            
+            <button id="expand-btn" type="button" class="btn secondary" onclick="toggleExpandAll()">Expand All (106)</button>
+            
+          </div>
+        </div>
+        <table id="review-table">
+          <thead>
+            <tr>
+              <th>Technique ID</th>
+              <th>Name</th>
+              <th>Tactic(s)</th>
+              <th>Score</th>
+              <th>Review Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr class="review-row " data-search="t1550.003 pass the ticket lateral movement below cosine floor (cos=0.24 &lt; 0.25; combined=0.40, bm25=0.77) — flagged for analyst review.">
+              <td><span class="pill review">T1550.003</span></td>
+              <td>Pass the Ticket</td>
+              <td>Lateral Movement</td>
+              <td>0.396</td>
+              <td class="snippet">Below cosine floor (cos=0.24 &lt; 0.25; combined=0.40, BM25=0.77) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1668 exclusive control persistence below cosine floor (cos=0.22 &lt; 0.25; combined=0.35, bm25=0.66) — flagged for analyst review.">
+              <td><span class="pill review">T1668</span></td>
+              <td>Exclusive Control</td>
+              <td>Persistence</td>
+              <td>0.352</td>
+              <td class="snippet">Below cosine floor (cos=0.22 &lt; 0.25; combined=0.35, BM25=0.66) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1558.003 kerberoasting credential access below threshold (combined=0.34 &lt; 0.35; bm25=0.72, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1558.003</span></td>
+              <td>Kerberoasting</td>
+              <td>Credential Access</td>
+              <td>0.340</td>
+              <td class="snippet">Below threshold (combined=0.34 &lt; 0.35; BM25=0.72, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1558.001 golden ticket credential access below threshold (combined=0.32 &lt; 0.35; bm25=0.66, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1558.001</span></td>
+              <td>Golden Ticket</td>
+              <td>Credential Access</td>
+              <td>0.320</td>
+              <td class="snippet">Below threshold (combined=0.32 &lt; 0.35; BM25=0.66, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1539 steal web session cookie credential access below threshold (combined=0.32 &lt; 0.35; bm25=0.52, cos=0.23) — flagged for analyst review.">
+              <td><span class="pill review">T1539</span></td>
+              <td>Steal Web Session Cookie</td>
+              <td>Credential Access</td>
+              <td>0.317</td>
+              <td class="snippet">Below threshold (combined=0.32 &lt; 0.35; BM25=0.52, cos=0.23) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1685 disable or modify tools defense impairment below threshold (combined=0.31 &lt; 0.35; bm25=0.50, cos=0.22) — flagged for analyst review.">
+              <td><span class="pill review">T1685</span></td>
+              <td>Disable or Modify Tools</td>
+              <td>Defense Impairment</td>
+              <td>0.308</td>
+              <td class="snippet">Below threshold (combined=0.31 &lt; 0.35; BM25=0.50, cos=0.22) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1496.003 sms pumping impact below threshold (combined=0.30 &lt; 0.35; bm25=0.62, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1496.003</span></td>
+              <td>SMS Pumping</td>
+              <td>Impact</td>
+              <td>0.304</td>
+              <td class="snippet">Below threshold (combined=0.30 &lt; 0.35; BM25=0.62, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1566 phishing initial access below threshold (combined=0.29 &lt; 0.35; bm25=0.55, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1566</span></td>
+              <td>Phishing</td>
+              <td>Initial Access</td>
+              <td>0.287</td>
+              <td class="snippet">Below threshold (combined=0.29 &lt; 0.35; BM25=0.55, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1027.005 indicator removal from tools stealth below threshold (combined=0.29 &lt; 0.35; bm25=0.48, cos=0.20) — flagged for analyst review.">
+              <td><span class="pill review">T1027.005</span></td>
+              <td>Indicator Removal from Tools</td>
+              <td>Stealth</td>
+              <td>0.287</td>
+              <td class="snippet">Below threshold (combined=0.29 &lt; 0.35; BM25=0.48, cos=0.20) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1568.003 dns calculation command and control below threshold (combined=0.28 &lt; 0.35; bm25=0.23, cos=0.31) — flagged for analyst review.">
+              <td><span class="pill review">T1568.003</span></td>
+              <td>DNS Calculation</td>
+              <td>Command And Control</td>
+              <td>0.285</td>
+              <td class="snippet">Below threshold (combined=0.28 &lt; 0.35; BM25=0.23, cos=0.31) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1212 exploitation for credential access credential access below threshold (combined=0.28 &lt; 0.35; bm25=0.58, cos=0.15) — flagged for analyst review.">
+              <td><span class="pill review">T1212</span></td>
+              <td>Exploitation for Credential Access</td>
+              <td>Credential Access</td>
+              <td>0.279</td>
+              <td class="snippet">Below threshold (combined=0.28 &lt; 0.35; BM25=0.58, cos=0.15) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1566.002 spearphishing link initial access below threshold (combined=0.27 &lt; 0.35; bm25=0.52, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1566.002</span></td>
+              <td>Spearphishing Link</td>
+              <td>Initial Access</td>
+              <td>0.274</td>
+              <td class="snippet">Below threshold (combined=0.27 &lt; 0.35; BM25=0.52, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1566.001 spearphishing attachment initial access below threshold (combined=0.27 &lt; 0.35; bm25=0.50, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1566.001</span></td>
+              <td>Spearphishing Attachment</td>
+              <td>Initial Access</td>
+              <td>0.266</td>
+              <td class="snippet">Below threshold (combined=0.27 &lt; 0.35; BM25=0.50, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1697 steal application specific passwords credential access below threshold (combined=0.26 &lt; 0.35; bm25=0.47, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1697</span></td>
+              <td>Steal Application Specific Passwords</td>
+              <td>Credential Access</td>
+              <td>0.264</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.47, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1568 dynamic resolution command and control below threshold (combined=0.26 &lt; 0.35; bm25=0.27, cos=0.26) — flagged for analyst review.">
+              <td><span class="pill review">T1568</span></td>
+              <td>Dynamic Resolution</td>
+              <td>Command And Control</td>
+              <td>0.264</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.27, cos=0.26) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1598.004 spearphishing voice reconnaissance below threshold (combined=0.26 &lt; 0.35; bm25=0.54, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1598.004</span></td>
+              <td>Spearphishing Voice</td>
+              <td>Reconnaissance</td>
+              <td>0.262</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.54, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1657 financial theft impact below threshold (combined=0.26 &lt; 0.35; bm25=0.49, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1657</span></td>
+              <td>Financial Theft</td>
+              <td>Impact</td>
+              <td>0.259</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.49, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1070 indicator removal stealth below threshold (combined=0.26 &lt; 0.35; bm25=0.46, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1070</span></td>
+              <td>Indicator Removal</td>
+              <td>Stealth</td>
+              <td>0.257</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.46, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1098.005 device registration persistence, privilege escalation below threshold (combined=0.26 &lt; 0.35; bm25=0.48, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1098.005</span></td>
+              <td>Device Registration</td>
+              <td>Persistence, Privilege Escalation</td>
+              <td>0.257</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.48, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1688 safe mode boot defense impairment below threshold (combined=0.26 &lt; 0.35; bm25=0.44, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1688</span></td>
+              <td>Safe Mode Boot</td>
+              <td>Defense Impairment</td>
+              <td>0.256</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.44, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1552.001 credentials in files credential access below threshold (combined=0.26 &lt; 0.35; bm25=0.57, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1552.001</span></td>
+              <td>Credentials In Files</td>
+              <td>Credential Access</td>
+              <td>0.256</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.57, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1588.006 vulnerabilities resource development below threshold (combined=0.26 &lt; 0.35; bm25=0.44, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1588.006</span></td>
+              <td>Vulnerabilities</td>
+              <td>Resource Development</td>
+              <td>0.256</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.44, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1556.001 domain controller authentication defense impairment, persistence, credential access below threshold (combined=0.26 &lt; 0.35; bm25=0.43, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1556.001</span></td>
+              <td>Domain Controller Authentication</td>
+              <td>Defense Impairment, Persistence, Credential Access</td>
+              <td>0.255</td>
+              <td class="snippet">Below threshold (combined=0.26 &lt; 0.35; BM25=0.43, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1219 remote access tools command and control below threshold (combined=0.25 &lt; 0.35; bm25=0.17, cos=0.29) — flagged for analyst review.">
+              <td><span class="pill review">T1219</span></td>
+              <td>Remote Access Tools</td>
+              <td>Command And Control</td>
+              <td>0.255</td>
+              <td class="snippet">Below threshold (combined=0.25 &lt; 0.35; BM25=0.17, cos=0.29) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row " data-search="t1588.002 tool resource development below threshold (combined=0.25 &lt; 0.35; bm25=0.46, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1588.002</span></td>
+              <td>Tool</td>
+              <td>Resource Development</td>
+              <td>0.252</td>
+              <td class="snippet">Below threshold (combined=0.25 &lt; 0.35; BM25=0.46, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1621 multi-factor authentication request generation credential access below threshold (combined=0.24 &lt; 0.35; bm25=0.53, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1621</span></td>
+              <td>Multi-Factor Authentication Request Generation</td>
+              <td>Credential Access</td>
+              <td>0.241</td>
+              <td class="snippet">Below threshold (combined=0.24 &lt; 0.35; BM25=0.53, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1219.003 remote access hardware command and control below threshold (combined=0.24 &lt; 0.35; bm25=0.25, cos=0.24) — flagged for analyst review.">
+              <td><span class="pill review">T1219.003</span></td>
+              <td>Remote Access Hardware</td>
+              <td>Command And Control</td>
+              <td>0.240</td>
+              <td class="snippet">Below threshold (combined=0.24 &lt; 0.35; BM25=0.25, cos=0.24) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1550.004 web session cookie lateral movement below threshold (combined=0.24 &lt; 0.35; bm25=0.45, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1550.004</span></td>
+              <td>Web Session Cookie</td>
+              <td>Lateral Movement</td>
+              <td>0.237</td>
+              <td class="snippet">Below threshold (combined=0.24 &lt; 0.35; BM25=0.45, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1685.005 clear windows event logs defense impairment below threshold (combined=0.23 &lt; 0.35; bm25=0.36, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1685.005</span></td>
+              <td>Clear Windows Event Logs</td>
+              <td>Defense Impairment</td>
+              <td>0.234</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.36, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1556.002 password filter dll defense impairment, persistence, credential access below threshold (combined=0.23 &lt; 0.35; bm25=0.47, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1556.002</span></td>
+              <td>Password Filter DLL</td>
+              <td>Defense Impairment, Persistence, Credential Access</td>
+              <td>0.234</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.47, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1598.003 spearphishing link reconnaissance below threshold (combined=0.23 &lt; 0.35; bm25=0.45, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1598.003</span></td>
+              <td>Spearphishing Link</td>
+              <td>Reconnaissance</td>
+              <td>0.231</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.45, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1600 weaken encryption defense impairment below threshold (combined=0.23 &lt; 0.35; bm25=0.52, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1600</span></td>
+              <td>Weaken Encryption</td>
+              <td>Defense Impairment</td>
+              <td>0.229</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.52, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1681 search threat vendor data reconnaissance below threshold (combined=0.23 &lt; 0.35; bm25=0.38, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1681</span></td>
+              <td>Search Threat Vendor Data</td>
+              <td>Reconnaissance</td>
+              <td>0.228</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.38, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1598.002 spearphishing attachment reconnaissance below threshold (combined=0.23 &lt; 0.35; bm25=0.44, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1598.002</span></td>
+              <td>Spearphishing Attachment</td>
+              <td>Reconnaissance</td>
+              <td>0.227</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.44, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1480.001 environmental keying stealth below threshold (combined=0.23 &lt; 0.35; bm25=0.52, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1480.001</span></td>
+              <td>Environmental Keying</td>
+              <td>Stealth</td>
+              <td>0.227</td>
+              <td class="snippet">Below threshold (combined=0.23 &lt; 0.35; BM25=0.52, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1137.002 office test persistence below threshold (combined=0.22 &lt; 0.35; bm25=0.27, cos=0.20) — flagged for analyst review.">
+              <td><span class="pill review">T1137.002</span></td>
+              <td>Office Test</td>
+              <td>Persistence</td>
+              <td>0.220</td>
+              <td class="snippet">Below threshold (combined=0.22 &lt; 0.35; BM25=0.27, cos=0.20) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1677 poisoned pipeline execution execution below threshold (combined=0.22 &lt; 0.35; bm25=0.44, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1677</span></td>
+              <td>Poisoned Pipeline Execution</td>
+              <td>Execution</td>
+              <td>0.218</td>
+              <td class="snippet">Below threshold (combined=0.22 &lt; 0.35; BM25=0.44, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1219.001 ide tunneling command and control below threshold (combined=0.22 &lt; 0.35; bm25=0.38, cos=0.15) — flagged for analyst review.">
+              <td><span class="pill review">T1219.001</span></td>
+              <td>IDE Tunneling</td>
+              <td>Command And Control</td>
+              <td>0.215</td>
+              <td class="snippet">Below threshold (combined=0.22 &lt; 0.35; BM25=0.38, cos=0.15) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1070.005 network share connection removal stealth below threshold (combined=0.21 &lt; 0.35; bm25=0.49, cos=0.09) — flagged for analyst review.">
+              <td><span class="pill review">T1070.005</span></td>
+              <td>Network Share Connection Removal</td>
+              <td>Stealth</td>
+              <td>0.212</td>
+              <td class="snippet">Below threshold (combined=0.21 &lt; 0.35; BM25=0.49, cos=0.09) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1568.002 domain generation algorithms command and control below threshold (combined=0.21 &lt; 0.35; bm25=0.28, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1568.002</span></td>
+              <td>Domain Generation Algorithms</td>
+              <td>Command And Control</td>
+              <td>0.212</td>
+              <td class="snippet">Below threshold (combined=0.21 &lt; 0.35; BM25=0.28, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1556.006 multi-factor authentication defense impairment, persistence, credential access below threshold (combined=0.21 &lt; 0.35; bm25=0.41, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1556.006</span></td>
+              <td>Multi-Factor Authentication</td>
+              <td>Defense Impairment, Persistence, Credential Access</td>
+              <td>0.211</td>
+              <td class="snippet">Below threshold (combined=0.21 &lt; 0.35; BM25=0.41, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1568.001 fast flux dns command and control below threshold (combined=0.21 &lt; 0.35; bm25=0.25, cos=0.19) — flagged for analyst review.">
+              <td><span class="pill review">T1568.001</span></td>
+              <td>Fast Flux DNS</td>
+              <td>Command And Control</td>
+              <td>0.210</td>
+              <td class="snippet">Below threshold (combined=0.21 &lt; 0.35; BM25=0.25, cos=0.19) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1036.004 masquerade task or service stealth below threshold (combined=0.21 &lt; 0.35; bm25=0.29, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1036.004</span></td>
+              <td>Masquerade Task or Service</td>
+              <td>Stealth</td>
+              <td>0.206</td>
+              <td class="snippet">Below threshold (combined=0.21 &lt; 0.35; BM25=0.29, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1555.001 keychain credential access below threshold (combined=0.20 &lt; 0.35; bm25=0.48, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1555.001</span></td>
+              <td>Keychain</td>
+              <td>Credential Access</td>
+              <td>0.204</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.48, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1207 rogue domain controller defense impairment below threshold (combined=0.20 &lt; 0.35; bm25=0.33, cos=0.15) — flagged for analyst review.">
+              <td><span class="pill review">T1207</span></td>
+              <td>Rogue Domain Controller</td>
+              <td>Defense Impairment</td>
+              <td>0.203</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.33, cos=0.15) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1598.001 spearphishing service reconnaissance below threshold (combined=0.20 &lt; 0.35; bm25=0.50, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1598.001</span></td>
+              <td>Spearphishing Service</td>
+              <td>Reconnaissance</td>
+              <td>0.203</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.50, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1134.002 create process with token stealth, privilege escalation below threshold (combined=0.20 &lt; 0.35; bm25=0.34, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1134.002</span></td>
+              <td>Create Process with Token</td>
+              <td>Stealth, Privilege Escalation</td>
+              <td>0.201</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.34, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1110.002 password cracking credential access below threshold (combined=0.20 &lt; 0.35; bm25=0.47, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1110.002</span></td>
+              <td>Password Cracking</td>
+              <td>Credential Access</td>
+              <td>0.200</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.47, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1134 access token manipulation stealth, privilege escalation below threshold (combined=0.20 &lt; 0.35; bm25=0.34, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1134</span></td>
+              <td>Access Token Manipulation</td>
+              <td>Stealth, Privilege Escalation</td>
+              <td>0.200</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.34, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1597.001 threat intel vendors reconnaissance below threshold (combined=0.20 &lt; 0.35; bm25=0.42, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1597.001</span></td>
+              <td>Threat Intel Vendors</td>
+              <td>Reconnaissance</td>
+              <td>0.198</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.42, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1036.008 masquerade file type stealth below threshold (combined=0.20 &lt; 0.35; bm25=0.33, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1036.008</span></td>
+              <td>Masquerade File Type</td>
+              <td>Stealth</td>
+              <td>0.195</td>
+              <td class="snippet">Below threshold (combined=0.20 &lt; 0.35; BM25=0.33, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1584.006 web services resource development below threshold (combined=0.19 &lt; 0.35; bm25=0.41, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1584.006</span></td>
+              <td>Web Services</td>
+              <td>Resource Development</td>
+              <td>0.195</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.41, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1486 data encrypted for impact impact below threshold (combined=0.19 &lt; 0.35; bm25=0.39, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1486</span></td>
+              <td>Data Encrypted for Impact</td>
+              <td>Impact</td>
+              <td>0.191</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.39, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1027.006 html smuggling stealth below threshold (combined=0.19 &lt; 0.35; bm25=0.45, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1027.006</span></td>
+              <td>HTML Smuggling</td>
+              <td>Stealth</td>
+              <td>0.191</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.45, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1070.007 clear network connection history and configurations stealth below threshold (combined=0.19 &lt; 0.35; bm25=0.29, cos=0.15) — flagged for analyst review.">
+              <td><span class="pill review">T1070.007</span></td>
+              <td>Clear Network Connection History and Configurations</td>
+              <td>Stealth</td>
+              <td>0.191</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.29, cos=0.15) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1557.002 arp cache poisoning credential access, collection below threshold (combined=0.19 &lt; 0.35; bm25=0.26, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1557.002</span></td>
+              <td>ARP Cache Poisoning</td>
+              <td>Credential Access, Collection</td>
+              <td>0.191</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.26, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1606.001 web cookies credential access below threshold (combined=0.19 &lt; 0.35; bm25=0.40, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1606.001</span></td>
+              <td>Web Cookies</td>
+              <td>Credential Access</td>
+              <td>0.191</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.40, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1003.006 dcsync credential access below threshold (combined=0.19 &lt; 0.35; bm25=0.31, cos=0.14) — flagged for analyst review.">
+              <td><span class="pill review">T1003.006</span></td>
+              <td>DCSync</td>
+              <td>Credential Access</td>
+              <td>0.189</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.31, cos=0.14) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1204.005 malicious library execution below threshold (combined=0.19 &lt; 0.35; bm25=0.37, cos=0.11) — flagged for analyst review.">
+              <td><span class="pill review">T1204.005</span></td>
+              <td>Malicious Library</td>
+              <td>Execution</td>
+              <td>0.188</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.37, cos=0.11) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1669 wi-fi networks initial access below threshold (combined=0.19 &lt; 0.35; bm25=0.40, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1669</span></td>
+              <td>Wi-Fi Networks</td>
+              <td>Initial Access</td>
+              <td>0.188</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.40, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1584 compromise infrastructure resource development below threshold (combined=0.19 &lt; 0.35; bm25=0.33, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1584</span></td>
+              <td>Compromise Infrastructure</td>
+              <td>Resource Development</td>
+              <td>0.186</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.33, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1684.001 impersonation stealth below threshold (combined=0.19 &lt; 0.35; bm25=0.31, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1684.001</span></td>
+              <td>Impersonation</td>
+              <td>Stealth</td>
+              <td>0.185</td>
+              <td class="snippet">Below threshold (combined=0.19 &lt; 0.35; BM25=0.31, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1213.006 databases collection below threshold (combined=0.18 &lt; 0.35; bm25=0.30, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1213.006</span></td>
+              <td>Databases</td>
+              <td>Collection</td>
+              <td>0.185</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.30, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1589.001 credentials reconnaissance below threshold (combined=0.18 &lt; 0.35; bm25=0.40, cos=0.09) — flagged for analyst review.">
+              <td><span class="pill review">T1589.001</span></td>
+              <td>Credentials</td>
+              <td>Reconnaissance</td>
+              <td>0.184</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.40, cos=0.09) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1070.008 clear mailbox data stealth below threshold (combined=0.18 &lt; 0.35; bm25=0.38, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1070.008</span></td>
+              <td>Clear Mailbox Data</td>
+              <td>Stealth</td>
+              <td>0.183</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.38, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1040 network sniffing credential access, discovery below threshold (combined=0.18 &lt; 0.35; bm25=0.41, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1040</span></td>
+              <td>Network Sniffing</td>
+              <td>Credential Access, Discovery</td>
+              <td>0.183</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.41, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1136.002 domain account persistence below threshold (combined=0.18 &lt; 0.35; bm25=0.20, cos=0.18) — flagged for analyst review.">
+              <td><span class="pill review">T1136.002</span></td>
+              <td>Domain Account</td>
+              <td>Persistence</td>
+              <td>0.182</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.20, cos=0.18) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1210 exploitation of remote services lateral movement below threshold (combined=0.18 &lt; 0.35; bm25=0.40, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1210</span></td>
+              <td>Exploitation of Remote Services</td>
+              <td>Lateral Movement</td>
+              <td>0.178</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.40, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1021 remote services lateral movement below threshold (combined=0.18 &lt; 0.35; bm25=0.25, cos=0.15) — flagged for analyst review.">
+              <td><span class="pill review">T1021</span></td>
+              <td>Remote Services</td>
+              <td>Lateral Movement</td>
+              <td>0.178</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.25, cos=0.15) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1570 lateral tool transfer lateral movement below threshold (combined=0.18 &lt; 0.35; bm25=0.37, cos=0.09) — flagged for analyst review.">
+              <td><span class="pill review">T1570</span></td>
+              <td>Lateral Tool Transfer</td>
+              <td>Lateral Movement</td>
+              <td>0.176</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.37, cos=0.09) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1586.002 email accounts resource development below threshold (combined=0.18 &lt; 0.35; bm25=0.32, cos=0.11) — flagged for analyst review.">
+              <td><span class="pill review">T1586.002</span></td>
+              <td>Email Accounts</td>
+              <td>Resource Development</td>
+              <td>0.176</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.32, cos=0.11) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1553.006 code signing policy modification defense impairment below threshold (combined=0.18 &lt; 0.35; bm25=0.22, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1553.006</span></td>
+              <td>Code Signing Policy Modification</td>
+              <td>Defense Impairment</td>
+              <td>0.175</td>
+              <td class="snippet">Below threshold (combined=0.18 &lt; 0.35; BM25=0.22, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1036.005 match legitimate resource name or location stealth below threshold (combined=0.17 &lt; 0.35; bm25=0.28, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1036.005</span></td>
+              <td>Match Legitimate Resource Name or Location</td>
+              <td>Stealth</td>
+              <td>0.174</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.28, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1602 data from configuration repository collection below threshold (combined=0.17 &lt; 0.35; bm25=0.27, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1602</span></td>
+              <td>Data from Configuration Repository</td>
+              <td>Collection</td>
+              <td>0.174</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.27, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1219.002 remote desktop software command and control below threshold (combined=0.17 &lt; 0.35; bm25=0.41, cos=0.07) — flagged for analyst review.">
+              <td><span class="pill review">T1219.002</span></td>
+              <td>Remote Desktop Software</td>
+              <td>Command And Control</td>
+              <td>0.173</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.41, cos=0.07) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1566.003 spearphishing via service initial access below threshold (combined=0.17 &lt; 0.35; bm25=0.40, cos=0.07) — flagged for analyst review.">
+              <td><span class="pill review">T1566.003</span></td>
+              <td>Spearphishing via Service</td>
+              <td>Initial Access</td>
+              <td>0.170</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.40, cos=0.07) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1104 multi-stage channels command and control below threshold (combined=0.17 &lt; 0.35; bm25=0.17, cos=0.17) — flagged for analyst review.">
+              <td><span class="pill review">T1104</span></td>
+              <td>Multi-Stage Channels</td>
+              <td>Command And Control</td>
+              <td>0.170</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.17, cos=0.17) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1027.014 polymorphic code stealth below threshold (combined=0.17 &lt; 0.35; bm25=0.26, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1027.014</span></td>
+              <td>Polymorphic Code</td>
+              <td>Stealth</td>
+              <td>0.169</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.26, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1599 network boundary bridging defense impairment below threshold (combined=0.17 &lt; 0.35; bm25=0.38, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1599</span></td>
+              <td>Network Boundary Bridging</td>
+              <td>Defense Impairment</td>
+              <td>0.169</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.38, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1213.005 messaging applications collection below threshold (combined=0.17 &lt; 0.35; bm25=0.34, cos=0.09) — flagged for analyst review.">
+              <td><span class="pill review">T1213.005</span></td>
+              <td>Messaging Applications</td>
+              <td>Collection</td>
+              <td>0.167</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.34, cos=0.09) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1071.004 dns command and control below threshold (combined=0.17 &lt; 0.35; bm25=0.26, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1071.004</span></td>
+              <td>DNS</td>
+              <td>Command And Control</td>
+              <td>0.167</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.26, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1213 data from information repositories collection below threshold (combined=0.17 &lt; 0.35; bm25=0.39, cos=0.07) — flagged for analyst review.">
+              <td><span class="pill review">T1213</span></td>
+              <td>Data from Information Repositories</td>
+              <td>Collection</td>
+              <td>0.167</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.39, cos=0.07) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1684 social engineering stealth below threshold (combined=0.17 &lt; 0.35; bm25=0.28, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1684</span></td>
+              <td>Social Engineering</td>
+              <td>Stealth</td>
+              <td>0.166</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.28, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1021.002 smb/windows admin shares lateral movement below threshold (combined=0.17 &lt; 0.35; bm25=0.36, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1021.002</span></td>
+              <td>SMB/Windows Admin Shares</td>
+              <td>Lateral Movement</td>
+              <td>0.165</td>
+              <td class="snippet">Below threshold (combined=0.17 &lt; 0.35; BM25=0.36, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1685.003 modify or spoof tool ui defense impairment below threshold (combined=0.16 &lt; 0.35; bm25=0.36, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1685.003</span></td>
+              <td>Modify or Spoof Tool UI</td>
+              <td>Defense Impairment</td>
+              <td>0.165</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.36, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1590.006 network security appliances reconnaissance below threshold (combined=0.16 &lt; 0.35; bm25=0.33, cos=0.09) — flagged for analyst review.">
+              <td><span class="pill review">T1590.006</span></td>
+              <td>Network Security Appliances</td>
+              <td>Reconnaissance</td>
+              <td>0.164</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.33, cos=0.09) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1211 exploitation for stealth stealth below threshold (combined=0.16 &lt; 0.35; bm25=0.36, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1211</span></td>
+              <td>Exploitation for Stealth</td>
+              <td>Stealth</td>
+              <td>0.164</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.36, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1027.017 svg smuggling stealth below threshold (combined=0.16 &lt; 0.35; bm25=0.31, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1027.017</span></td>
+              <td>SVG Smuggling</td>
+              <td>Stealth</td>
+              <td>0.162</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.31, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1578.002 create cloud instance defense impairment below threshold (combined=0.16 &lt; 0.35; bm25=0.24, cos=0.13) — flagged for analyst review.">
+              <td><span class="pill review">T1578.002</span></td>
+              <td>Create Cloud Instance</td>
+              <td>Defense Impairment</td>
+              <td>0.162</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.24, cos=0.13) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1679 selective exclusion stealth below threshold (combined=0.16 &lt; 0.35; bm25=0.17, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1679</span></td>
+              <td>Selective Exclusion</td>
+              <td>Stealth</td>
+              <td>0.162</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.17, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1204.002 malicious file execution below threshold (combined=0.16 &lt; 0.35; bm25=0.29, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1204.002</span></td>
+              <td>Malicious File</td>
+              <td>Execution</td>
+              <td>0.161</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.29, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1553 subvert trust controls defense impairment below threshold (combined=0.16 &lt; 0.35; bm25=0.15, cos=0.16) — flagged for analyst review.">
+              <td><span class="pill review">T1553</span></td>
+              <td>Subvert Trust Controls</td>
+              <td>Defense Impairment</td>
+              <td>0.161</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.15, cos=0.16) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1195.002 compromise software supply chain initial access below threshold (combined=0.16 &lt; 0.35; bm25=0.34, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1195.002</span></td>
+              <td>Compromise Software Supply Chain</td>
+              <td>Initial Access</td>
+              <td>0.159</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.34, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1030 data transfer size limits exfiltration below threshold (combined=0.16 &lt; 0.35; bm25=0.43, cos=0.04) — flagged for analyst review.">
+              <td><span class="pill review">T1030</span></td>
+              <td>Data Transfer Size Limits</td>
+              <td>Exfiltration</td>
+              <td>0.159</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.43, cos=0.04) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1027.003 steganography stealth below threshold (combined=0.16 &lt; 0.35; bm25=0.33, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1027.003</span></td>
+              <td>Steganography</td>
+              <td>Stealth</td>
+              <td>0.158</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.33, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1055.002 portable executable injection stealth, privilege escalation below threshold (combined=0.16 &lt; 0.35; bm25=0.35, cos=0.07) — flagged for analyst review.">
+              <td><span class="pill review">T1055.002</span></td>
+              <td>Portable Executable Injection</td>
+              <td>Stealth, Privilege Escalation</td>
+              <td>0.158</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1499.001 os exhaustion flood impact below threshold (combined=0.16 &lt; 0.35; bm25=0.41, cos=0.05) — flagged for analyst review.">
+              <td><span class="pill review">T1499.001</span></td>
+              <td>OS Exhaustion Flood</td>
+              <td>Impact</td>
+              <td>0.158</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.41, cos=0.05) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1537 transfer data to cloud account exfiltration below threshold (combined=0.16 &lt; 0.35; bm25=0.35, cos=0.07) — flagged for analyst review.">
+              <td><span class="pill review">T1537</span></td>
+              <td>Transfer Data to Cloud Account</td>
+              <td>Exfiltration</td>
+              <td>0.155</td>
+              <td class="snippet">Below threshold (combined=0.16 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1566.004 spearphishing voice initial access below threshold (combined=0.15 &lt; 0.35; bm25=0.28, cos=0.10) — flagged for analyst review.">
+              <td><span class="pill review">T1566.004</span></td>
+              <td>Spearphishing Voice</td>
+              <td>Initial Access</td>
+              <td>0.154</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.28, cos=0.10) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1497 virtualization/sandbox evasion stealth, discovery below threshold (combined=0.15 &lt; 0.35; bm25=0.32, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1497</span></td>
+              <td>Virtualization/Sandbox Evasion</td>
+              <td>Stealth, Discovery</td>
+              <td>0.154</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.32, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1567.002 exfiltration to cloud storage exfiltration below threshold (combined=0.15 &lt; 0.35; bm25=0.25, cos=0.11) — flagged for analyst review.">
+              <td><span class="pill review">T1567.002</span></td>
+              <td>Exfiltration to Cloud Storage</td>
+              <td>Exfiltration</td>
+              <td>0.154</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.25, cos=0.11) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1074.001 local data staging collection below threshold (combined=0.15 &lt; 0.35; bm25=0.24, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1074.001</span></td>
+              <td>Local Data Staging</td>
+              <td>Collection</td>
+              <td>0.153</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.24, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1567.004 exfiltration over webhook exfiltration below threshold (combined=0.15 &lt; 0.35; bm25=0.33, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1567.004</span></td>
+              <td>Exfiltration Over Webhook</td>
+              <td>Exfiltration</td>
+              <td>0.153</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.33, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1583.002 dns server resource development below threshold (combined=0.15 &lt; 0.35; bm25=0.23, cos=0.12) — flagged for analyst review.">
+              <td><span class="pill review">T1583.002</span></td>
+              <td>DNS Server</td>
+              <td>Resource Development</td>
+              <td>0.152</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.23, cos=0.12) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1027.012 lnk icon smuggling stealth below threshold (combined=0.15 &lt; 0.35; bm25=0.32, cos=0.08) — flagged for analyst review.">
+              <td><span class="pill review">T1027.012</span></td>
+              <td>LNK Icon Smuggling</td>
+              <td>Stealth</td>
+              <td>0.152</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.32, cos=0.08) — flagged for analyst review.</td>
+            </tr>
+            
+            <tr class="review-row capped-row hidden-row" data-search="t1074 data staged collection below threshold (combined=0.15 &lt; 0.35; bm25=0.25, cos=0.11) — flagged for analyst review.">
+              <td><span class="pill review">T1074</span></td>
+              <td>Data Staged</td>
+              <td>Collection</td>
+              <td>0.151</td>
+              <td class="snippet">Below threshold (combined=0.15 &lt; 0.35; BM25=0.25, cos=0.11) — flagged for analyst review.</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </details>
+      
+    </section>
+  </main>
+
+  <footer>
+    CTI-Verify v2.0 — IDB30102 Group O Explainable Hybrid CTI Workbench (Mode C Offline CPU Default)
+  </footer>
+
+  <script>
+    let expandedAll = false;
+
+    function toggleHighlight(kind, btn) {
+      const box = document.getElementById("source-box");
+      const cls = "hide-" + kind;
+      box.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    function updateReviewVisibility() {
+      const input = document.getElementById("review-search");
+      const q = input ? input.value.trim().toLowerCase() : "";
+      const rows = document.querySelectorAll("#review-table tbody tr.review-row");
+      let shown = 0;
+      rows.forEach((row, idx) => {
+        const hay = row.getAttribute("data-search") || "";
+        const matches = !q || hay.includes(q);
+        const withinCap = expandedAll || Boolean(q) || idx < 25;
+        if (matches && withinCap) {
+          row.classList.remove("hidden-row");
+          shown += 1;
+        } else {
+          row.classList.add("hidden-row");
+        }
+      });
+      const cnt = document.getElementById("review-count");
+      if (cnt) cnt.textContent = `Showing ${shown} of ${rows.length}`;
+    }
+
+    function filterReviewRows() {
+      updateReviewVisibility();
+    }
+
+    function toggleExpandAll() {
+      expandedAll = !expandedAll;
+      const btn = document.getElementById("expand-btn");
+      const total = document.querySelectorAll("#review-table tbody tr.review-row").length;
+      if (btn) btn.textContent = expandedAll ? "Collapse to Top 25" : `Expand All (${total})`;
+      updateReviewVisibility();
+    }
+
+    updateReviewVisibility();
+  </script>
+</body>
+</html>

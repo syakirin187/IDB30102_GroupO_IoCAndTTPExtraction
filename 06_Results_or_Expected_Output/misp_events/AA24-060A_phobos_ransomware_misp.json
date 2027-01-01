@@ -1,0 +1,351 @@
+{
+  "Event": {
+    "uuid": "36b6b7c4-30ac-5300-b39f-0ea26b426386",
+    "info": "CTI-Verify v3.0 \u2014 AA24-060A_phobos_ransomware (Filtered 1 benign IoCs)",
+    "date": "2027-01-01",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "0",
+    "published": false,
+    "Attribute": [
+      {
+        "uuid": "a18326d8-986d-5d01-8add-64ed1fd0a68f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "mega.io",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_dual_use_rmm; conf=0.80; span=[7441:7448]; note=LOLRMM_dual_use_recovery (MEGAsync)",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "8988d0c7-83f0-59ae-a7ed-5a2a9257722f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "adstat477d.xyz",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[9337:9353]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c11f679c-d927-5c49-ab1a-a71d32034441",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "demstat577d.xyz",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[9354:9371]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "aa834982-4bdb-5279-868b-7c5537d5d5b0",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "serverxlogs21.xyz",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[9379:9398]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "76032d7d-2a16-516e-880a-9fa8c0a75fae",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "194.165.16.4",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12580:12594]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "b97a1f4f-b19d-5278-bdb9-33413ea9048c",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "0000599cbc6e5b0633c5a6261c79e4d3d81005c77845c6b0679d854884a8e02f",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12645:12709]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "51b450d9-d41e-5230-b765-474dbf10435b",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.9.74.14",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12710:12722]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c256a33b-b9ef-51dd-9863-a1780cb21ac0",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "147.78.47.224",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12739:12754]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "93c5feeb-4993-5d8f-81a1-603fdf04c48f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "7451be9b65b956ee667081e1141531514b1ec348e7081b5a9cd1308a98eec8f0",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12853:12917]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "537e46f7-e0f1-5b1e-8696-95ca1cd0d83a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.202.0.111",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[12918:12933]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "bab64c61-837d-567b-b88e-65ddc0f5fc87",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "f1425cff3d28afe5245459afa6d7985081bc6a62f86dce64c63daeb2136d7d2c",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13063:13127]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1da3ab19-288c-5c90-ae41-0023621437a0",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "518544e56e8ccee401ffa1b0a01a10ce23e49ec21ec441c6c7c3951b01c1b19c",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13381:13445]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "60175b0c-c17c-59ef-aad8-fb661f1be47f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "9215550ce3b164972413a329ab697012e909d543e8ac05d9901095016dd3fc6c",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13446:13510]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "849fc092-1bc7-5da5-9849-96490cab771f",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "482754d66d01aa3579f007c2b3c3d0591865eb60ba60b9c28c66fe6f4ac53c52",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13511:13575]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "f6177dad-b515-5004-b685-0d5da6b6aed2",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "c0539fd02ca0184925a932a9e926c681dc9c81b5de4624250f2dd885ca5c4763",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13576:13640]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "4cac5569-534a-5be8-a942-5aa90eda8ece",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "58626a9bfb48cd30acd0d95debcaefd188ae794e1e0072c5bde8adae9bccafa6",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13679:13743]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "f977268d-d1a7-5127-bfde-597ab5300f7a",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "f3be35f8b8301e39dd3dffc9325553516a085c12dc15494a5e2fce73c77069ed",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13744:13808]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "896dc0f3-7b13-5e06-a658-fc42089557cb",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "32a674b59c3f9a45efde48368b4de7e0e76c19e06b2f18afb6638d1a080b2eb3",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13874:13938]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "02de2ca6-56ae-5582-8691-fba7776ba4d4",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "2704e269fb5cf9a02070a0ea07d82dc9d87f2cb95e60cb71d6c6d38b01869f66",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[13939:14003]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "182ab553-96f2-54d6-a5c1-8f2d24aa55bc",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "fc4b14250db7f66107820ecc56026e6be3e8e0eb2d428719156cf1c53ae139c6",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[14004:14068]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "dce9a36b-e745-5e40-b448-7f05c571c7da",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "a91491f45b851a07f91ba5a200967921bf796d38677786de51a4a8fe5ddeafd2",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[14069:14133]",
+        "disable_correlation": false
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "source:cti-verify-v3"
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Scanning IP Blocks - T1595.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing for Information - T1598\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Brute Force - T1110\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Valid Accounts - T1078\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"External Remote Services - T1133\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Search Open Websites/Domains - T1593\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Access Tools - T1219\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Malicious File - T1204.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Attachment - T1566.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Command Shell - T1059.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Ingress Tool Transfer - T1105\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Portable Executable Injection - T1055.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Protocol or Service Impersonation - T1001.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Software Packing - T1027.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Asynchronous Procedure Call - T1055.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Deobfuscate/Decode Files or Information - T1140\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Inhibit System Recovery - T1490\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Registry Run Keys / Startup Folder - T1547.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Native API - T1106\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Token Impersonation/Theft - T1134.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Create Process with Token - T1134.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Cached Domain Credentials - T1003.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Domain Account - T1087.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Tool - T1588.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"LSASS Memory - T1003.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Credentials from Web Browsers - T1555.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Process Discovery - T1057\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Information Discovery - T1082\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Discovery - T1083\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File Transfer Protocols - T1071.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Alternative Protocol - T1048\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration to Cloud Storage - T1567.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Archive Collected Data - T1560\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Password Managers - T1555.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Management Instrumentation - T1047\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data Encrypted for Impact - T1486\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Financial Theft - T1657\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Establish Accounts - T1585\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Mshta - T1218.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Embedded Payloads - T1027.009\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Credentials from Password Stores - T1555\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Access Token Manipulation - T1134\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Disable or Modify System Firewall - T1686\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Desktop Protocol - T1021.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Management Instrumentation Event Subscription - T1546.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Search Open Technical Databases - T1596\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Access Hardware - T1219.003\""
+      }
+    ]
+  }
+}

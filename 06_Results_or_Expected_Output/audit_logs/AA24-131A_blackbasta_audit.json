@@ -1,18 +1,21 @@
 {
   "status": "preliminary_proof_of_concept",
   "doc_id": "AA24-131A_blackbasta",
-  "source_path": "05_Data_or_Sample_Input\\advisories\\AA24-131A_blackbasta.txt",
+  "source_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\advisories\\AA24-131A_blackbasta.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
+  "lolrmm_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\rmm_tools.json",
   "verifier": "tfidf",
   "ttp_threshold": 0.35,
-  "min_cosine": 0.25,
+  "min_cosine": null,
   "soft_flag_shared_infra": true,
-  "runtime_seconds": 1.1208,
+  "enable_lolrmm_recovery": true,
+  "runtime_seconds": 1.1523,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
     "raw_iocs": 13,
     "verified_iocs": 11,
+    "lolrmm_recovered_iocs": 0,
     "excluded_benign_iocs": 2,
     "verified_ttps": 18,
     "flagged_ttps": 124,
@@ -1924,9 +1927,12 @@
     "quarantined_objects": []
   },
   "outputs": {
-    "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA24-131A_blackbasta_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA24-131A_blackbasta_report.html",
-    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA24-131A_blackbasta_navigator.json",
-    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA24-131A_blackbasta_graph.html"
+    "stix_bundle": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\stix_bundles\\AA24-131A_blackbasta_stix21.json",
+    "html_report": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\html_reports\\AA24-131A_blackbasta_report.html",
+    "navigator_layer": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\navigator_layers\\AA24-131A_blackbasta_navigator.json",
+    "threat_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\threat_graphs\\AA24-131A_blackbasta_graph.html",
+    "sigma_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\sigma_rules\\AA24-131A_blackbasta_sigma.yml",
+    "yara_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\yara_rules\\AA24-131A_blackbasta.yar",
+    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA24-131A_blackbasta_misp.json"
   }
 }
