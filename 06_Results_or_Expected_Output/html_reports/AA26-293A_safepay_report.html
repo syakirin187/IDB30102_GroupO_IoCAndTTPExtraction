@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable Hybrid CTI Report — AA26-293A_safepay</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #17212b;
+      --muted: #5a6875;
+      --border: #d8e0e8;
+      --ioc-bg: #dbeafe;
+      --ioc-fg: #1e40af;
+      --ttp-bg: #ccfbf1;
+      --ttp-fg: #115e59;
+      --benign-bg: #fef3c7;
+      --benign-fg: #92400e;
+      --accent: #0f3a60;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+      color: #fff;
+      padding: 24px 32px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header .subtitle { color: #cbd5e1; font-size: 0.92rem; margin: 0; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(254, 243, 199, 0.95);
+      color: #92400e;
+    }
+    main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .value.ok { color: var(--ok); }
+    .kpi .value.err { color: var(--err); }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+    }
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 0.85rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .swatch.ioc { background: var(--ioc-bg); }
+    .swatch.ttp { background: var(--ttp-bg); }
+    .swatch.benign { background: var(--benign-bg); }
+    .source-box {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    mark.hl-ioc {
+      background: var(--ioc-bg);
+      color: var(--ioc-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    mark.hl-ttp {
+      background: var(--ttp-bg);
+      color: var(--ttp-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    mark.hl-benign {
+      background: var(--benign-bg);
+      color: var(--benign-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: line-through;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
+    tr:hover td { background: #f8fafc; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
+    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
+    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
+    .pill.review { background: #e0e7ff; color: #3730a3; }
+    .snippet { color: #334155; font-size: 0.81rem; max-width: 420px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explainable Hybrid CTI Report: AA26-293A_safepay</h1>
+    <p class="subtitle">Source: 05_Data_or_Sample_Input\advisories\AA26-293A_safepay.txt | Verifier: tfidf | Generated: 2027-01-01 10:12:58 UTC</p>
+    <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified IoCs Retained</div>
+        <div class="value">24</div>
+        <div class="sub">Passed MISP warninglist gate</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benign IoCs Filtered</div>
+        <div class="value">1</div>
+        <div class="sub">Quarantined with rule rationale</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Verified ATT&amp;CK TTPs</div>
+        <div class="value">31</div>
+        <div class="sub">212 flagged for analyst review</div>
+      </div>
+      <div class="kpi">
+        <div class="label">STIX 2.1 Validation</div>
+        <div class="value ok">0 errs</div>
+        <div class="sub">OASIS STIX 2.1 compliant</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Evidence Grounding</div>
+        <div class="value ok">100.0%</div>
+        <div class="sub">Valid [start, end] char offsets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Processing Runtime</div>
+        <div class="value">2.91s</div>
+        <div class="sub">Offline CPU-only (Mode C)</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+      <div class="legend">
+        <span><i class="swatch ioc"></i> Verified IoC (retained)</span>
+        <span><i class="swatch ttp"></i> Verified ATT&amp;CK TTP evidence sentence</span>
+        <span><i class="swatch benign"></i> Filtered benign IoC (hover for MISP warninglist reason)</span>
+      </div>
+      <div class="source-box">#StopRansomware: SafePay Ransomware
+Advisory at a Glance
+Title | #StopRansomware: SafePay Ransomware
+Original Publication | October 20, 2026
+Executive Summary | This advisory details recent activity by the SafePay ransomware group. SafePay actors have been highly active since August 2024, targeting businesses and critical infrastructure across North America, South America, Europe, and Australia. SafePay actors typically gain access to networks by stealing or guessing passwords, exploiting vulnerabilities in security systems, and using phishing tactics. Once inside the network, SafePay actors establish control by creating new accounts or taking over existing ones. They then use legitimate system tools to move through the network, identify valuable files, and disable security protections to avoid detection. Next, they encrypt the victim’s files, making them inaccessible, and leave a ransom note demanding payment in cryptocurrency. This advisory urges organizations to follow recommended security measures to reduce the risk and impact of SafePay ransomware attacks.
+Affected Products | <mark class="hl-ioc" title="Verified CVE: CVE-2020-3259 (conf=1.00)">CVE-2020-3259</mark> [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] <mark class="hl-ioc" title="Verified CVE: CVE-2023-20269 (conf=1.00)">CVE-2023-20269</mark> [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ] <mark class="hl-ioc" title="Verified CVE: CVE-2023-27532 (conf=1.00)">CVE-2023-27532</mark> [ CWE-306: Missing Authentication for Critical Function ] <mark class="hl-ioc" title="Verified CVE: CVE-2024-40711 (conf=1.00)">CVE-2024-40711</mark> [ CWE-502: Deserialization of Untrusted Data ] <mark class="hl-ioc" title="Verified CVE: CVE-2024-40766 (conf=1.00)">CVE-2024-40766</mark> [ CWE-284: Improper Access Control ]
+Key Actions | Regularly patch and update systems, especially firewalls, and other edge devices. Implement Zero Trust Principle. Restrict administrative tools and privileges to necessary users only. Strengthen account security by implementing identity, credential, and access management (ICAM) policies and multifactor authentication (MFA).
+Indicators of Compromise | For a downloadable copy of indicators of compromise, see: AA26-293A STIX XML (40 KB) AA26-293A STIX JSON (38 KB)
+Intended Audience | Organizations: Government; Federal Civilian Executive Branch (FCEB); State, Local, Tribal, and Territorial (SLTT); Critical Infrastructure Roles: Defensive cybersecurity analysts , vulnerability analysts , security systems managers , and operational technology (OT) owners and operators
+Introduction
+Note: This joint Cybersecurity Advisory is part of an ongoing #StopRansomware effort to publish advisories for network defenders that detail various ransomware variants and ransomware threat actors. These #StopRansomware advisories include recently and historically observed tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) to help organizations protect against ransomware. Visit <mark class="hl-benign" title="Excluded benign (advisory_reference_filter): Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.">stopransomware.gov</mark> to see all #StopRansomware advisories and to learn more about other ransomware threats and no-cost resources.
+The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), United States Secret Service (USSS), Germany’s Landeskriminalamt Rheinland-Pfalz, the United Kingdom’s National Crime Agency, and the United Kingdom’s North West Regional Organised Crime Unit—hereafter referred to as the authoring agencies—are releasing this joint advisory to disseminate known SafePay ransomware TTPs and IOCs identified through FBI, USSS, and Landeskriminalamt Rheinland-Pfalz investigations as recently as August 2026.
+Since August 2024, SafePay ransomware group’s operations have affected a wide range of businesses and critical infrastructure in North America, South America, Europe, and Australia. SafePay ransomware was among the most active ransomware groups in 2026. The SafePay threat actors have impacted at least 600 separate victims from multiple critical infrastructure sectors.
+The authoring agencies encourage organizations to implement the recommendations in the Mitigations section of this advisory to reduce the likelihood and impact of SafePay ransomware incidents.
+Download the PDF version of this report:
+For a downloadable copy of IOCs, see:
+Technical Details
+Note: This advisory uses the MITRE ATT&amp;CK ® Matrix for Enterprise framework, version 20. See MITRE ATT&amp;CK Tactics and Techniques section of this advisory for a table of the threat actors’ activity mapped to MITRE ATT&amp;CK tactics and techniques.
+Initial Access
+<mark class="hl-ttp" title="T1110 Brute Force (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1110) cited in source text.">The FBI, USSS, and cybersecurity researchers observed SafePay threat actors obtaining initial access [ TA0001 ] to organizations through various means, including credential exposure, implementing brute force password attacks [ T1110 ], and exploiting virtual private network (VPN) access.</mark> SafePay threat actors use the IP addresses of the VPN provider “Mullvad” to attain initial access—specifically, SafePay threat actors use phished account profiles to access victim networks to exploit the following known Common Vulnerabilities and Exposures (CVEs) for edge device products:
+- CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ]
+- CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]
+<mark class="hl-ttp" title="T1190 Exploit Public-Facing Application (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1190) cited in source text.">Additionally, the authoring agencies observed SafePay threat actors exploiting the following vulnerabilities across internet-exposed systems [ T1190 ] for initial access through automated scripts:</mark>
+- CVE-2023-27532 [ CWE-306: Missing Authentication for Critical Function ]
+- CVE-2024-40711 [ CWE-502: Deserialization of Untrusted Data ]
+- CVE-2024-40766 [ CWE-284: Improper Access Control ]
+Execution, Persistence, Stealth, and Defense Impairment
+<mark class="hl-ttp" title="T1098 Account Manipulation (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1098) cited in source text. | T1136 Create Account (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1136) cited in source text.">After SafePay threat actors gain access to a victim network, they establish persistence by gaining administrative privileges on existing accounts [ T1098 ], or on newly created accounts [ T1136 ], using built-in administrative tools consistent with living off the land (LOTL) techniques.</mark> <mark class="hl-ttp" title="T1021.002 SMB/Windows Admin Shares (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1021.002) cited in source text. | T1021.006 Windows Remote Management (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1021.006) cited in source text. | T1218 System Binary Proxy Execution (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1218) cited in source text.">Once SafePay threat actors establish a foothold in a victim’s network, they use LOTL binaries (LOLBins) [ T1218 ], such as PsExec [ T1021.002 ] and Windows Remote Management (WinRM) [ T1021.006 ], to execute commands on remote systems.</mark> <mark class="hl-ttp" title="T1059.001 PowerShell (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1059.001) cited in source text. | T1059.003 Windows Command Shell (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.">In several instances, SafePay threat actors used ShareFinder.ps1 —a PowerShell script function used for enumerating network file shares in Windows Active Directory environments—to identify valuable assets for exfiltration [ T1059.001 , T1059.003 ].</mark> Additionally, SafePay threat actors used SharpShares.exe , a tool used to identify and enumerate network file shares.
+<mark class="hl-ttp" title="T1685 Disable or Modify Tools (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1685) cited in source text.">As SafePay threat actors prepare for lateral movement, they commonly disable security software [ T1685 ] to avoid detection.</mark> In some cases, the threat actors changed the passwords of system users, making valid logins impossible. <mark class="hl-ttp" title="T1027.002 Software Packing (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1027.002) cited in source text.">SafePay threat actors have also been observed using software packing or virtual machine software protection to conceal their code [ T1027.002 ].</mark>
+Privilege Escalation
+<mark class="hl-ttp" title="T1059 Command and Scripting Interpreter (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1059) cited in source text. | T1548.002 Bypass User Account Control (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1548.002) cited in source text.">The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified component object model, enabling the execution of malicious commands or binaries [ T1059 ].</mark> <mark class="hl-ttp" title="T1134.001 Token Impersonation/Theft (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1134.001) cited in source text.">SafePay threat actors have also been observed using token impersonation methods [ T1134.001 ].</mark>
+Lateral Movement
+<mark class="hl-ttp" title="T1569.002 Service Execution (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1569.002) cited in source text.">To pivot laterally through a network and identify files for exfiltration [ TA0010 ] and encryption, SafePay threat actors use legitimate tools like PsExec, WinRM, and Remote Management and Monitoring [ T1569.002 ] software.</mark> <mark class="hl-ttp" title="T1021 Remote Services (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1021) cited in source text. | T1021.001 Remote Desktop Protocol (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1021.001) cited in source text. | T1133 External Remote Services (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1133) cited in source text.">They also employ Remote Desktop Protocol (RDP) [ T1021.001 , T1133 ] to expand their presence within the compromised network [ T1021 ].</mark> As SafePay threat actors move laterally through a network, they look for credentials to gain admin access and will create accounts, if needed.
+Collection, Exfiltration, and Impact
+<mark class="hl-ttp" title="T1048 Exfiltration Over Alternative Protocol (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1048) cited in source text. | T1560.001 Archive via Utility (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1560.001) cited in source text.">SafePay threat actors use legitimate tools, such as FileZilla, 7-Zip, RClone, and WinRAR to compress files and collect data [ T1560.001 ], and WinSCP and RClone to facilitate the exfiltration of data [ T1048 ] from the compromised network to actor-controlled accounts.</mark> <mark class="hl-ttp" title="T1567 Exfiltration Over Web Service (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1567) cited in source text.">In some instances, SafePay threat actors use OneDrive to exfiltrate data [ T1567 ].</mark> In other instances, the SafePay threat actors installed legitimate remote desktop tools like AnyDesk or TeamViewer on the victim’s systems. SafePay threat actors use these tools to transfer ransomware and other software onto a victim’s system. <mark class="hl-ttp" title="T1490 Inhibit System Recovery (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1490) cited in source text.">Additionally, SafePay threat actors halt the Volume Shadow Copy Service and reset Network Attached Storage containing victim backup data to initial factory settings to inhibit system recovery attempts [ T1490 ].</mark>
+<mark class="hl-ttp" title="T1486 Data Encrypted for Impact (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1486) cited in source text.">Following exfiltration, SafePay threat actors encrypt files [ T1486 ] using a sophisticated hybrid encryption scheme to lock data.</mark> This involves combining a ChaCha20 stream cipher with an RSA public-key cryptosystem for a fast and secure key exchange. This multilayered approach customizes encryption methods based on file type and size and enables full or partial encryption. Data encrypted with the SafePay ransomware variant (appended with .SafePay ) cannot be recovered without the decryption key. SafePay threat actors hold the encrypted data for ransom and typically demand a subset of company revenue in cryptocurrency in exchange for decryption software. SafePay threat actors leave a ransom note on the victim’s system, typically on the desktop or root directory, advising them that SafePay locked their system and to reach out over a chat portal at a TOR .onion website link with a victim ID as the login. To put pressure on the victim, a representative makes phone calls on behalf of the ransomware group. If the victim does not pay, SafePay posts the exfiltrated data to their SafePay leak website, which is linked in the ransom note. <mark class="hl-ttp" title="T1070.004 File Deletion (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1070.004) cited in source text.">Following encryption, SafePay may delete itself from the victim’s filesystem [ T1070.004 ].</mark>
+Leveraged Tools
+Table 1 lists publicly available tools and applications used by SafePay threat actors, including legitimate tools repurposed for their operations. Note: These tools and applications should not be attributed as malicious without analytical evidence to support threat actor use and/or control.
+Tool Name | Description
+7-Zip | An open source software that enables users to compress various file formats. SafePay threat actors maliciously use 7-Zip for data packaging and movement.
+FileZilla | An open source client that enables users to transfer files between servers. SafePay threat actors use FileZilla maliciously for data exfiltration.
+<mark class="hl-ttp" title="T1550.002 Pass the Hash (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1550.002) cited in source text. | T1558 Steal or Forge Kerberos Tickets (conf=0.36) — Stage 2A/2B TFIDF match (BM25=0.55, cos=0.28, conf=0.36 &gt;= 0.35).">Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].</mark> SafePay threat actors use Mimikatz for password exfiltration.
+PowerShell | A cross-platform task automation solution used for various malicious activities, including command execution. It is composed of a command-line shell, a scripting language, and a configuration management framework—which runs on Windows, Linux, and macOS.
+PsExec | A tool designed to run programs that SafePay threat actors use to execute commands on remote systems.
+RClone | A legitimate command-line program used to sync files with cloud storage services, such as Mega. SafePay threat actors maliciously use RClone for data packaging and movement.
+ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet. SafePay threat actors use ScreenConnect for persistence and access.
+ShareFinder.ps1 | A PowerShell script used to scan an Active Directory network for shared folders. SafePay threat actors use ShareFinder.ps1 for exfiltration hunting.
+WinRAR | Archive utility used to split compromised data into segments and to compress [ T1560.001 ] files into a .RAR format prior to exfiltration. SafePay threat actors use WinRAR for data packaging and movement.
+WinRM | A Windows-based protocol designed to facilitate remote management and automation. SafePay threat actors use WinRM for command execution.
+AnyDesk and TeamViewer | Legitimate remote desktop tool used for accessing and controlling computers over the internet. SafePay threat actors use AnyDesk and TeamViewer to transfer malware to the victim’s system.
+AcronisDiskDirector | A legitimate disk management tool.
+SharpShares.exe | A network scanning tool used for host discovery and enumeration.
+NetExec | A legitimate network assessment tool to enumerate systems, validate credentials, and manage remote operations across private networks.
+Backblaze | A command-line tool for file management within Backblaze B2 cloud storage. SafePay threat actors executed commands via b2.exe to exfiltrate a victim’s data.
+Indicators of Compromise
+Table 2 through Table 5 list IOCs associated with SafePay ransomware that allowed for the identification of malicious activity. Disclaimer: The authoring agencies recommend organizations investigate or verify IP addresses prior to taking action, such as blocking. These IOCs were observed between November 2024 and August 2026.
+IP Address | Description
+<mark class="hl-ioc" title="Verified IPV4: 104.26.2.223 (conf=0.85)">104.26.2[.]223</mark> | SafePay victim intrusion
+<mark class="hl-ioc" title="Verified IPV4: 140.82.114.4 (conf=0.85)">140.82.114[.]4</mark> | SafePay victim intrusion
+<mark class="hl-ioc" title="Verified IPV4: 185.199.108.133 (conf=0.85)">185.199.108[.]133</mark> | SafePay victim intrusion
+<mark class="hl-ioc" title="Verified IPV4: 77.37.49.40 (conf=0.85)">77.37.49[.]40</mark> | SafePay victim intrusion
+<mark class="hl-ioc" title="Verified IPV4: 173.194.194.94 (conf=0.85)">173.194.194[.]94</mark> | Hosting victim data
+<mark class="hl-ioc" title="Verified IPV4: 167.235.225.149 (conf=0.85)">167.235.225[.]149</mark> | Client login panels
+<mark class="hl-ioc" title="Verified IPV4: 5.255.11.134 (conf=1.00)">5.255.11[.]134</mark> | Used in exfiltration
+<mark class="hl-ioc" title="Verified IPV4: 88.119.167.239 (conf=1.00)">88.119.167[.]239</mark> | soc.dll command and control
+<mark class="hl-ioc" title="Verified IPV4: 37.10.71.188 (conf=1.00)">37.10.71[.]188</mark> | Used in exfiltration
+Note: Some of these files are legitimate tools. The authoring organizations recommend organizations investigate or verify tool use prior to taking action, such as blocking.
+Filename | Description
+1 - Copy.bat | A batch script likely used to copy, stage, or move files during lateral movement or data collection.
+CCleaner.exe/ CCleaner64.exe | A legitimate system utility; however, it is suspicious if deployed in enterprise environments for file cleanup or anti-forensics.
+CCleaner*.exe / *.dll | A file used for potential masquerading or abuse of CCleaner components for execution or persistence.
+dcsync.exe | A tool used to perform DCSync operations to extract Active Directory credentials; high-confidence credential theft activity.
+domains.txt | An output file likely containing enumerated domain information.
+DYRasWtb.exe | A suspected malicious executable.
+libsmb2.dll | A library associated with Server Message Block (SMB) communication; may support lateral movement or file transfer.
+Libwa*.dll | A suspicious library set; likely part of a custom toolset or malware framework; requires further analysis.
+License.txt | A benign file that may accompany tool packages or be used for masquerading. In one instance, it accompanied the tool “S.P_Network Scanner.”
+locker.dll | A potential ransomware or encryption-related component.
+netscan.exe | A network scanning tool used for host discovery and enumeration.
+netscan.lic / netscan.xml | Output or configuration files associated with network scanning activity.
+netscanNEW.zip | Archive file potentially used to stage or transfer scanning tools.
+nltest.exe | Legitimate Windows tool used for domain trust enumeration; suspicious when used outside admin workflows.
+oui.txt | A MAC address vendor lookup output—network reconnaissance artifact.
+ping.txt | An output file from network connectivity testing.
+portable.dat | A potential configuration or staging file (context-dependent).
+scan.xml | An output file from scanning/enumeration tools.
+sharefinder.ps1 | A PowerShell script used to enumerate network shares (reconnaissance).
+Socks.exe | A tool used to establish SOCKS proxy for tunneling traffic.
+Socks_werfault.exe | A binary likely masquerading to blend with Windows processes.
+subs.txt | A possible staging file or list of targets/data for exfiltration.
+svchost.exe | A legitimate Windows process; suspicious if located outside System32 or used for masquerading.
+wa_3rd_party_host_*.exe | A file of suspicious binaries—likely part of SafePay threat actor toolset or masquerading components.
+winrar.exe | A legitimate archiving tool frequently used for data staging prior to exfiltration.
+AnyDesk.exe | A legitimate remote desktop tool for accessing and controlling computers over the internet; most of the time it is used to transfer malware to a victim’s system.
+SharpShares.exe | A network scanning tool used for host discovery and enumeration.
+AcronisDiskDirector-12.5 / acro.exe / DiskDirector.exe / Acronis.exe | A legitimate disk management tool.
+<mark class="hl-ttp" title="T1567.002 Exfiltration to Cloud Storage (conf=0.36) — Stage 2A/2B TFIDF match (BM25=0.50, cos=0.30, conf=0.36 &gt;= 0.35).">b2.exe | A command-line tool for data exfiltration to Backblaze B2 cloud storage.</mark>
+nxc.exe | The executable for NetExec, a legitimate network assessment tool used to enumerate systems, validate credentials, and manage remote operations across private networks.
+Hash | File/Description
+<mark class="hl-ioc" title="Verified SHA1: 07353237350c35d6dc2c8f143b649cd07c71f62b (conf=1.00)">07353237350c35d6dc2c8f143b649cd07c71f62b</mark> | 1.exe (ransomware binary)
+<mark class="hl-ioc" title="Verified SHA1: b498a2683640c983bb069fa2ea9e67cef4a3797d (conf=1.00)">b498a2683640c983bb069fa2ea9e67cef4a3797d</mark> | Locker.dll PE32 executable
+<mark class="hl-ioc" title="Verified SHA1: bbfed53e3bb1f306f4da97d995cf4ae5b73ad081 (conf=1.00)">BBFED53E3BB1F306F4DA97D995CF4AE5B73AD081</mark> | locker.dll
+<mark class="hl-ioc" title="Verified SHA1: d711a5af5aed48a3b36b98f4fcf52809aebef7a2 (conf=1.00)">d711a5af5aed48a3b36b98f4fcf52809aebef7a2</mark> | nxc
+Hash | File/Description
+<mark class="hl-ioc" title="Verified SHA256: 921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae (conf=1.00)">921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae</mark> | soc.dll
+<mark class="hl-ioc" title="Verified SHA256: 6c1d36df94ebe367823e73ba33cfb4f40756a5e8ee1e30e8f0ae55d47e220a6a (conf=1.00)">6c1d36df94ebe367823e73ba33cfb4f40756a5e8ee1e30e8f0ae55d47e220a6a</mark> | RunPE bundled DLL
+<mark class="hl-ioc" title="Verified SHA256: e79608cf1d6b51324c14bef8883054c1238ed5f080222cc464810e6e14adc346 (conf=1.00)">e79608cf1d6b51324c14bef8883054c1238ed5f080222cc464810e6e14adc346</mark> | Injected PE
+<mark class="hl-ioc" title="Verified SHA256: 327b8b61eb446cc4f710771e44484f62b804ae3d262b57a56575053e2df67917 (conf=1.00)">327b8b61eb446cc4f710771e44484f62b804ae3d262b57a56575053e2df67917</mark> | locker.dll PE32 executable
+<mark class="hl-ioc" title="Verified SHA256: a0dc80a37eb7e2716c02a94adc8df9baedec192a77bde31669faed228d9ff526 (conf=1.00)">a0dc80a37eb7e2716c02a94adc8df9baedec192a77bde31669faed228d9ff526</mark> | locker.dll
+<mark class="hl-ioc" title="Verified SHA256: bbdd3620a67aedec4b9a68b2c9cc880b6631215e129816aea19902a6f4bc6f41 (conf=1.00)">BBDD3620A67AEDEC4B9A68B2C9CC880B6631215E129816AEA19902A6F4BC6F41</mark> | SharpShares.exe
+The following are IOC hostnames:
+- WIN-SBOE3CPNAL
+- WIN-3IUUOFVTQAR
+- WIN-DK18BI83M0S
+- WIN-I1HRRJHCEIV
+MITRE ATT&amp;CK Tactics and Techniques
+See Table 6 through Table 16 for all referenced threat actor tactics and techniques in this advisory. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s Best Practices for MITRE ATT&amp;CK Mapping and CISA’s Decider Tool .
+Technique Title | ID | Use
+External Remote Services | T1133 | SafePay threat actors use external remote services, such as VPNs or other tools, to externally connect to an internal network.
+Exploit Public-Facing Application | T1190 | SafePay threat actors attempt to exploit a vulnerability within a system to gain access. Common vulnerabilities include software bugs, glitches, or misconfigurations.
+Technique Title | ID | Use
+Command and Scripting Interpreter: PowerShell | T1059.001 | SafePay threat actors use PowerShell, an interactive command-line interface and scripting environment contained within Windows, to identify code within a targeted network.
+Command and Scripting Interpreter: Windows Command Shell | T1059.003 | SafePay threat actors use the Windows command shell prompt to gain control of a component on a system that requires specific permissions depending on the command executed.
+System Services: Service Execution | T1569.002 | SafePay threat actors use tools, such as PsExec, to execute commands on remote systems.
+Command and Scripting Interpreter | T1059 | SafePay threat actors use Windows UAC to elevate a program’s privileges, enabling the execution of malicious commands or binaries.
+Technique Title | ID | Use
+Account Manipulation | T1098 | SafePay threat actors establish persistence by gaining administrative privileges on existing accounts.
+Technique Title | ID | Use
+<mark class="hl-ttp" title="T1548 Abuse Elevation Control Mechanism (conf=0.46) — Stage 2A/2B TFIDF match (BM25=0.65, cos=0.38, conf=0.46 &gt;= 0.35).">Abuse Elevation Control Mechanism: Bypass User Account Control | T1548.002 | SafePay threat actors use Windows UAC to elevate a program’s privileges and execute a task on an administrator-level permission scale.</mark>
+Technique Title | ID | Use
+Obfuscated Files or Information: Software Packing | T1027.002 | SafePay threat actors use software packing to conceal malicious code by means of encrypting an executable to avoid detection.
+Indicator Removal: File Deletion | T1070.004 | SafePay threat actors delete files associated with the intrusion activity to minimize their digital footprint and obfuscate malicious activities.
+<mark class="hl-ttp" title="T1216 System Script Proxy Execution (conf=0.45) — Stage 2A/2B TFIDF match (BM25=0.66, cos=0.36, conf=0.45 &gt;= 0.35).">System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.</mark>
+Technique Title | ID | Use
+Disable or Modify Tools | T1685 | SafePay threat actors disable security features, modify or delete registry keys or configuration files to impair functionality, and disable updates such as security patches on a system or network.
+Technique Title | ID | Use
+Brute Force | T1110 | SafePay threat actors gain access to accounts by implementing brute force password attacks.
+Technique Title | ID | Use
+Remote Services: Remote Desktop Protocol | T1021.001 | SafePay threat actors gain access to a valid account using RDP and typically disable cybersecurity features, such as Windows Defender, while using LOLBins.
+Remote Services: SMB/Windows Admin Shares | T1021.002 | SafePay threat actors gain access to a valid account using SMB to enable lateral movement throughout a network.
+Remote Services | T1021 | SafePay threat actors employ remote services to expand their presence within the compromised network.
+Remote Services: Windows Remote Management | T1021.006 | SafePay threat actors use tools, such as WinRM, to execute commands on remote systems.
+Technique Title | ID | Use
+<mark class="hl-ttp" title="T1560 Archive Collected Data (conf=0.63) — Stage 2A/2B TFIDF match (BM25=1.00, cos=0.47, conf=0.63 &gt;= 0.35).">Archive Collected Data: Archive via Utility | T1560.001 | SafePay threat actors use utilities to compress or encrypt collected data prior to exfiltration to change the format of the data to one compatible for transportation.</mark>
+<mark class="hl-ttp" title="T1560.002 Archive via Library (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1560.002) cited in source text.">Archive Collected Data: Archive via Library | T1560.002 | SafePay threat actors use credential dumpers, such as Mimikatz, for password exfiltration.</mark>
+Technique Title | ID | Use
+Exfiltration Over Alternative Protocol | T1048 | SafePay threat actors exfiltrate data over an alternative protocol, including file transfer protocol, simple mail transfer protocol, HTTP/S, domain name system, SMB, or another network protocol variation that is not the main or current command and control channel.
+Exfiltration Over Web Service | T1567 | SafePay threat actors exfiltrate data over web services, such as OneDrive.
+Technique Title | ID | Use
+Data Encrypted for Impact | T1486 | SafePay threat actors encrypt data on targeted systems to disrupt access to a particular system or network service. They then demand a ransom payment in exchange for a decryption key.
+Inhibit System Recovery | T1490 | SafePay threat actors disable services designed to assist in recovery of a corrupted system. In some cases, SafePay threat actors deleted all network-attached backups of company data.
+Incident Response
+If a potential compromise is detected, but ransomware actors have not (yet) encrypted items, organizations should take the following actions:
+- Determine which hosts were compromised and isolate them by quarantining or taking them offline.
+- Initiate threat hunting activities to scope the intrusion . Collect and review relevant artifacts, logs, and other data to identify threat actor TTPs, compromised devices and accounts, a timeline of activity, etc.
+- Report the suspected compromise to the FBI and other agencies as appropriate (if located within the U.K., report the compromise to Report Fraud or local police force ) (see the Reporting section for contact information).
+- Apply eviction countermeasures , including those listed below, to contain the incident and eradicate the threat actor from the network ( Note: Start applying countermeasures after collecting enough threat hunting data to inform effective countermeasure selection; this will likely overlap with threat hunting activities).
+- Use CISA’s Eviction Strategies Tool to assemble countermeasures for a systematic eviction plan—the tool comprises Playbook-NG (a web application) and COUN7ER (a database of post-compromise countermeasures mapped to adversary TTPs).
+- Use Playbook-NG and COUN7ER together to assemble a systematic eviction plan, or playbook, that leverages distinct countermeasures to contain and evict cyber threat actors. The playbook features a list of recommended response actions based on threat actor TTPs and includes each action’s intended outcome, preparatory steps, and associated risks. For more information, see CISA’s Eviction Strategies Tool fact sheet.
+- Harden the network to prevent additional malicious activity (see Mitigations for guidance).
+If compromise is detected and items have been encrypted, see the “Ransomware and Data Extortion Response Checklist” in CISA’s joint #StopRansomware Guide .
+Mitigations
+The authoring agencies recommend organizations implement the mitigations below to improve their cybersecurity posture on the basis of the threat actors’ activity. These mitigations align with the Cross-Sector Cybersecurity Performance Goals (CPGs) developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats, tactics, techniques, and procedures. Visit CISA’s CPGs webpage for more information on the CPGs, including additional recommended baseline protections.
+Organizations should implement the following mitigations:
+- Prioritize remediating known exploited vulnerabilities (KEVs) and keep all operating systems, software, and firmware up to date , as timely patching is one of the most efficient and cost-effective steps an organization can take to minimize its exposure to cybersecurity threats; specifically, prioritize patching KEVs in internet-facing systems. [ CPG 2.B ].
+- Additionally, using Binding Operational Directive 26-04 offers a framework for patch prioritization based on technology type and steps for forensics triage. Under its implementation guidance, it offers guidance and steps to perform forensic triage for severe vulnerability cases.
+- Implement identity, credential, and access management (ICAM) policies across the organization and require MFA for all services to the greatest extent possible—particularly for webmail, VPNs, and accounts that access critical systems [ CPG 3.F ].
+- Require all accounts with password logins (e.g., service accounts, admin accounts, and domain admin accounts) to comply with NIST’s digital identity guidelines ; require employees to use long passwords and consider not requiring recurring password changes, as these can weaken security [ CPG 3.B ].
+- Use longer passwords consisting of at least 15 characters and no more than 64 characters in length.
+- Store passwords in a hashed format using industry-recognized password managers.
+- Add password user “salts” to shared login credentials.
+- Avoid reusing passwords [ CPG 3.C ].
+- Implement multiple failed login attempt account lockouts [ CPG 3.E ].
+- Disable password “hints.”
+- Refrain from requiring password changes more frequently than once per year. Note: NIST guidance suggests favoring longer passwords instead of requiring frequent password resets. Frequent password resets are more likely to result in users developing password patterns cyber threat actors can easily decipher.
+- Maintain offline backups of data and regularly test and maintain backup and restoration processes [ CPG 3.O ]; implementing this practice helps organizations avoid severe operational interruptions and prevents scenarios in which data is irretrievable.
+- Ensure all backup data is encrypted, immutable (i.e., cannot be altered or deleted), and covers the entire organization’s data infrastructure [ CPG 3.K ].
+- Implement a recovery plan to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drives, storage devices, or the cloud) [ CPG 3.I , 3.O , 1.C ].
+- Segment networks to prevent the spread of ransomware, as network segmentation can help control traffic flows between, and access to, various subnetworks and restrict adversary lateral movement [ CPG 3.I ].
+- Identify, detect, and investigate abnormal activity and potential traversal of the indicated ransomware with a network monitoring tool [ CPG 4.B ].
+- To aid in detecting ransomware, implement a tool that logs and reports all network traffic, including lateral movement activity on a network.
+- Endpoint Detection and Response (EDR) tools are particularly useful for detecting lateral connections as they have insight into common and uncommon network connections for each host.
+- Filter network traffic by preventing unknown or untrusted origins from accessing remote services on internal systems—this prevents threat actors from directly connecting to remote access services that they have established for persistence.
+- Review domain controllers, servers, workstations, and Active Directories for new, unactive and/or unrecognized accounts.
+- Disable unused ports .
+- Consider adding an email banner to emails received from outside of your organization.
+- Audit user accounts with administrative privileges and configure access controls according to the principle of least privilege [ CPG 3.G ].
+- Implement time-based access for accounts set at the admin level and higher ; for example, the Just-in-Time (JIT) access method provisions privileged access when needed and can support enforcement of the principle of least privilege (as well as the Zero Trust Maturity Model ).
+- This is a process where a network-wide policy is set in place to automatically disable admin accounts at the Active Directory level when the account is not in direct need.
+- Individual users may submit their requests through an automated process that grants them access to a specified system for a set timeframe when they need to support the completion of a certain task.
+- Disable command-line and scripting activities and permissions, since privilege escalation and lateral movement often depend on software utilities running from the command line; if threat actors cannot run these tools, they will have difficulty escalating privileges and moving laterally [ CPG 3.M ].
+These mitigations align with principles provided in the joint guide Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software . CISA urges software manufacturers to take ownership of improving the security outcomes of their customers by applying these and other secure by design tactics. By implementing secure by design tactics, software manufacturers can make their product lines secure “out of the box” without requiring customers to make additional configuration changes, purchasing product security add-in software and logs, monitoring, and making frequent security updates.
+Validate Security Controls
+In addition to applying mitigations, the authoring agencies recommend exercising, testing, and validating your organization&#x27;s security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory.
+To get started:
+- Select an ATT&amp;CK technique described in this advisory (see Table 6 to Table 16 ).
+- Align your security technologies against the technique.
+- Test your technologies against the technique.
+- Analyze your detection and prevention technologies’ performance.
+- Repeat the process for all security technologies to obtain a set of comprehensive performance data.
+- Tune your security program, including people, processes, and technologies, based on the data generated by this process.
+The authoring agencies recommend continually testing your security program, at scale, in a production environment to ensure optimal performance against the MITRE ATT&amp;CK techniques identified in this advisory.
+Resources
+- Stopransomware.gov is a whole-of-government approach that provides one central location for ransomware resources and alerts.
+- CISA’s #StopRansomware Guide provides organizations with comprehensive best practices to mitigate the risk of ransomware attacks.
+- CISA’s Known Exploited Vulnerabilities Catalog is an authoritative resource for organizations to support improvement of their patch management best practices.
+- CISA’s Multifactor Authentication webpage provides best practices for network defenders to mitigate threats to accounts and systems that use MFA.
+- CISA’s Cyber Hygiene Services help organizations reduce the risk of a successful cyberattack.
+- USSS’s Preparing for a Cyber Incident outlines basic steps an organization can take before, during, and after a cyber incident.
+- CISA’s Cyber Security Evaluation Tool (CSET) provides a systematic, disciplined, and repeatable approach for evaluating an organization’s security posture; see Downloading and Installing CSET for step-by-step guidance to help your organization evaluate cybersecurity practices on your networks.
+- CISA’s Ransomware Risk Assessment helps assess an organization’s ability to counteract a ransomware infection.
+- Department of Health and Human Services’ Cybersecurity Performance Goals is a resource to help healthcare organizations implement high-impact cybersecurity practices.
+- CISA’s Binding Operational Directive 26-04: Prioritizing Security Updates Based on Risk and its implementation guidance
+- CISA’s CI Fortify: Strengthening Resilience Across Critical Infrastructure
+- CISA’s Eviction Strategies Tool enables incident response teams to quickly turn observed behaviors into remediation plans
+- U.K.’s National Cyber Security Centre
+- U.K.’s National Crime Agency
+Reporting
+Your organization has no obligation to respond or provide information to the FBI and other authoring agencies in response to this joint advisory. If, after reviewing the information provided, your organization decides to provide information to the FBI or other authoring agencies, reporting must be consistent with applicable state and federal laws.
+The FBI and other authoring agencies are interested in any information, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with threat actors, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.
+Additional details of interest include a targeted company point of contact, status and scope of infection, estimated loss, operational impact, transaction IDs, date of infection, date detected, initial attack vector, and host- and network-based indicators.
+The authoring agencies do not encourage paying ransom as payment does not guarantee victim files will be recovered. Furthermore, payment may also embolden adversaries to target additional organizations, encourage other criminal actors to engage in the distribution of ransomware, and/or fund illicit activities. Regardless of whether you or your organization have decided to pay the ransom, the FBI and CISA urge you to promptly report ransomware incidents to the FBI’s Internet Crime Complaint Center (IC3) , a local FBI field office , a local USSS Field Office , or CISA via the agency’s Incident Reporting System or its 24/7 Operations Center ( contact@cisa.dhs.gov ) or by calling 1-844-Say-CISA (1-844-729-2472).
+In the U.K., report incidents of a cybercrime or fraud at the UK’s Home for Reporting Cyber Crime &amp; Fraud or 0300-123-2040, your local police force , or use the non-emergency number 101.
+Disclaimer
+The information in this report is being provided “as is” for informational purposes only. CISA and the FBI/USSS do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by the FBI, CISA, or USSS.
+The authoring agencies recognize that infrastructure used for malicious activity may be hosted on cloud or virtualized platforms where IP addresses can be dynamically or temporarily assigned. As a result, an address associated with malicious activity at one point in time may later be reassigned to benign services. Accordingly, these indicators should be interpreted as historically observed infrastructure within the activity window and should be corroborated with current network telemetry or additional intelligence sources when used for defensive or investigative purposes.
+Version History
+October 20, 2026 : Initial version.
+This product is provided subject to this Notification and this Privacy &amp; Use policy.
+Tags
+Please share your thoughts
+We recently updated our anonymous product survey ; we welcome your feedback.
+Related Advisories
+Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data
+China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies
+A Tale of Two SOCs: Insights From Two Red Team Assessments
+Defending Against an Active Threat to Siemens S7 Series PLCs
+</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Verified IoCs (24)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Normalized Value</th>
+            <th>Raw Match</th>
+            <th>Char Span</th>
+            <th>Confidence</th>
+            <th>Evidence Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ioc">cve</span></td>
+            <td><code>CVE-2020-3259</code></td>
+            <td><code>CVE-2020-3259</code></td>
+            <td><code>[1098, 1111]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">cve</span></td>
+            <td><code>CVE-2023-20269</code></td>
+            <td><code>CVE-2023-20269</code></td>
+            <td><code>[1214, 1228]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">cve</span></td>
+            <td><code>CVE-2023-27532</code></td>
+            <td><code>CVE-2023-27532</code></td>
+            <td><code>[1299, 1313]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">cve</span></td>
+            <td><code>CVE-2024-40711</code></td>
+            <td><code>CVE-2024-40711</code></td>
+            <td><code>[1372, 1386]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">cve</span></td>
+            <td><code>CVE-2024-40766</code></td>
+            <td><code>CVE-2024-40766</code></td>
+            <td><code>[1434, 1448]</code></td>
+            <td>1.00</td>
+            <td class="snippet">Affected Products | CVE-2020-3259 [ Common Weakness Enumeration (CWE)-200: Exposure of Sensitive Information to an Unauthorized Actor ] CVE-2023-20269 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>104.26.2.223</code></td>
+            <td><code>104.26.2[.]223</code></td>
+            <td><code>[12964, 12978]</code></td>
+            <td>0.85</td>
+            <td class="snippet">104.26.2[.]223 | SafePay victim intrusion</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>140.82.114.4</code></td>
+            <td><code>140.82.114[.]4</code></td>
+            <td><code>[13006, 13020]</code></td>
+            <td>0.85</td>
+            <td class="snippet">140.82.114[.]4 | SafePay victim intrusion</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.199.108.133</code></td>
+            <td><code>185.199.108[.]133</code></td>
+            <td><code>[13048, 13065]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.199.108[.]133 | SafePay victim intrusion</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>77.37.49.40</code></td>
+            <td><code>77.37.49[.]40</code></td>
+            <td><code>[13093, 13106]</code></td>
+            <td>0.85</td>
+            <td class="snippet">77.37.49[.]40 | SafePay victim intrusion</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>173.194.194.94</code></td>
+            <td><code>173.194.194[.]94</code></td>
+            <td><code>[13134, 13150]</code></td>
+            <td>0.85</td>
+            <td class="snippet">173.194.194[.]94 | Hosting victim data</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>167.235.225.149</code></td>
+            <td><code>167.235.225[.]149</code></td>
+            <td><code>[13173, 13190]</code></td>
+            <td>0.85</td>
+            <td class="snippet">167.235.225[.]149 | Client login panels</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>5.255.11.134</code></td>
+            <td><code>5.255.11[.]134</code></td>
+            <td><code>[13213, 13227]</code></td>
+            <td>1.00</td>
+            <td class="snippet">5.255.11[.]134 | Used in exfiltration</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>88.119.167.239</code></td>
+            <td><code>88.119.167[.]239</code></td>
+            <td><code>[13251, 13267]</code></td>
+            <td>1.00</td>
+            <td class="snippet">88.119.167[.]239 | soc.dll command and control</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>37.10.71.188</code></td>
+            <td><code>37.10.71[.]188</code></td>
+            <td><code>[13298, 13312]</code></td>
+            <td>1.00</td>
+            <td class="snippet">37.10.71[.]188 | Used in exfiltration</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>07353237350c35d6dc2c8f143b649cd07c71f62b</code></td>
+            <td><code>07353237350c35d6dc2c8f143b649cd07c71f62b</code></td>
+            <td><code>[16633, 16673]</code></td>
+            <td>1.00</td>
+            <td class="snippet">07353237350c35d6dc2c8f143b649cd07c71f62b | 1.exe (ransomware binary)</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>b498a2683640c983bb069fa2ea9e67cef4a3797d</code></td>
+            <td><code>b498a2683640c983bb069fa2ea9e67cef4a3797d</code></td>
+            <td><code>[16702, 16742]</code></td>
+            <td>1.00</td>
+            <td class="snippet">b498a2683640c983bb069fa2ea9e67cef4a3797d | Locker.dll PE32 executable</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>bbfed53e3bb1f306f4da97d995cf4ae5b73ad081</code></td>
+            <td><code>BBFED53E3BB1F306F4DA97D995CF4AE5B73AD081</code></td>
+            <td><code>[16772, 16812]</code></td>
+            <td>1.00</td>
+            <td class="snippet">BBFED53E3BB1F306F4DA97D995CF4AE5B73AD081 | locker.dll</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha1</span></td>
+            <td><code>d711a5af5aed48a3b36b98f4fcf52809aebef7a2</code></td>
+            <td><code>d711a5af5aed48a3b36b98f4fcf52809aebef7a2</code></td>
+            <td><code>[16826, 16866]</code></td>
+            <td>1.00</td>
+            <td class="snippet">d711a5af5aed48a3b36b98f4fcf52809aebef7a2 | nxc</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae</code></td>
+            <td><code>921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae</code></td>
+            <td><code>[16897, 16961]</code></td>
+            <td>1.00</td>
+            <td class="snippet">921df888aaabcd828a3723f4c9f5fe8b8379c6b7067d16b2ea10152300417eae | soc.dll</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>6c1d36df94ebe367823e73ba33cfb4f40756a5e8ee1e30e8f0ae55d47e220a6a</code></td>
+            <td><code>6c1d36df94ebe367823e73ba33cfb4f40756a5e8ee1e30e8f0ae55d47e220a6a</code></td>
+            <td><code>[16972, 17036]</code></td>
+            <td>1.00</td>
+            <td class="snippet">6c1d36df94ebe367823e73ba33cfb4f40756a5e8ee1e30e8f0ae55d47e220a6a | RunPE bundled DLL</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>e79608cf1d6b51324c14bef8883054c1238ed5f080222cc464810e6e14adc346</code></td>
+            <td><code>e79608cf1d6b51324c14bef8883054c1238ed5f080222cc464810e6e14adc346</code></td>
+            <td><code>[17057, 17121]</code></td>
+            <td>1.00</td>
+            <td class="snippet">e79608cf1d6b51324c14bef8883054c1238ed5f080222cc464810e6e14adc346 | Injected PE</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>327b8b61eb446cc4f710771e44484f62b804ae3d262b57a56575053e2df67917</code></td>
+            <td><code>327b8b61eb446cc4f710771e44484f62b804ae3d262b57a56575053e2df67917</code></td>
+            <td><code>[17136, 17200]</code></td>
+            <td>1.00</td>
+            <td class="snippet">327b8b61eb446cc4f710771e44484f62b804ae3d262b57a56575053e2df67917 | locker.dll PE32 executable</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>a0dc80a37eb7e2716c02a94adc8df9baedec192a77bde31669faed228d9ff526</code></td>
+            <td><code>a0dc80a37eb7e2716c02a94adc8df9baedec192a77bde31669faed228d9ff526</code></td>
+            <td><code>[17230, 17294]</code></td>
+            <td>1.00</td>
+            <td class="snippet">a0dc80a37eb7e2716c02a94adc8df9baedec192a77bde31669faed228d9ff526 | locker.dll</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">sha256</span></td>
+            <td><code>bbdd3620a67aedec4b9a68b2c9cc880b6631215e129816aea19902a6f4bc6f41</code></td>
+            <td><code>BBDD3620A67AEDEC4B9A68B2C9CC880B6631215E129816AEA19902A6F4BC6F41</code></td>
+            <td><code>[17308, 17372]</code></td>
+            <td>1.00</td>
+            <td class="snippet">BBDD3620A67AEDEC4B9A68B2C9CC880B6631215E129816AEA19902A6F4BC6F41 | SharpShares.exe</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques (31)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Technique ID</th>
+            <th>Name</th>
+            <th>Tactic(s)</th>
+            <th>Confidence</th>
+            <th>Char Span</th>
+            <th>Justification &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ttp">T1110</span></td>
+            <td>Brute Force</td>
+            <td>Credential Access</td>
+            <td>0.980</td>
+            <td><code>[4284, 4572]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1110) cited in source text.</strong><br/>The FBI, USSS, and cybersecurity researchers observed SafePay threat actors obtaining initial access [ TA0001 ] to organizations through various means, including credential exposure, implementing brut...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1190</span></td>
+            <td>Exploit Public-Facing Application</td>
+            <td>Initial Access</td>
+            <td>0.980</td>
+            <td><code>[5068, 5264]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1190) cited in source text.</strong><br/>Additionally, the authoring agencies observed SafePay threat actors exploiting the following vulnerabilities across internet-exposed systems [ T1190 ] for initial access through automated scripts:</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1098</span></td>
+            <td>Account Manipulation</td>
+            <td>Persistence, Privilege Escalation</td>
+            <td>0.980</td>
+            <td><code>[5514, 5801]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1098) cited in source text.</strong><br/>After SafePay threat actors gain access to a victim network, they establish persistence by gaining administrative privileges on existing accounts [ T1098 ], or on newly created accounts [ T1136 ], usi...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1136</span></td>
+            <td>Create Account</td>
+            <td>Persistence</td>
+            <td>0.980</td>
+            <td><code>[5514, 5801]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1136) cited in source text.</strong><br/>After SafePay threat actors gain access to a victim network, they establish persistence by gaining administrative privileges on existing accounts [ T1098 ], or on newly created accounts [ T1136 ], usi...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1021.002</span></td>
+            <td>SMB/Windows Admin Shares</td>
+            <td>Lateral Movement</td>
+            <td>0.980</td>
+            <td><code>[5802, 6037]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.002) cited in source text.</strong><br/>Once SafePay threat actors establish a foothold in a victim’s network, they use LOTL binaries (LOLBins) [ T1218 ], such as PsExec [ T1021.002 ] and Windows Remote Management (WinRM) [ T1021.006 ], to ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1021.006</span></td>
+            <td>Windows Remote Management</td>
+            <td>Lateral Movement</td>
+            <td>0.980</td>
+            <td><code>[5802, 6037]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.006) cited in source text.</strong><br/>Once SafePay threat actors establish a foothold in a victim’s network, they use LOTL binaries (LOLBins) [ T1218 ], such as PsExec [ T1021.002 ] and Windows Remote Management (WinRM) [ T1021.006 ], to ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1218</span></td>
+            <td>System Binary Proxy Execution</td>
+            <td>Stealth</td>
+            <td>0.980</td>
+            <td><code>[5802, 6037]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1218) cited in source text.</strong><br/>Once SafePay threat actors establish a foothold in a victim’s network, they use LOTL binaries (LOLBins) [ T1218 ], such as PsExec [ T1021.002 ] and Windows Remote Management (WinRM) [ T1021.006 ], to ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1059.001</span></td>
+            <td>PowerShell</td>
+            <td>Execution</td>
+            <td>0.980</td>
+            <td><code>[6038, 6286]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.001) cited in source text.</strong><br/>In several instances, SafePay threat actors used ShareFinder.ps1 —a PowerShell script function used for enumerating network file shares in Windows Active Directory environments—to identify valuable as...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1059.003</span></td>
+            <td>Windows Command Shell</td>
+            <td>Execution</td>
+            <td>0.980</td>
+            <td><code>[6038, 6286]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.</strong><br/>In several instances, SafePay threat actors used ShareFinder.ps1 —a PowerShell script function used for enumerating network file shares in Windows Active Directory environments—to identify valuable as...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1685</span></td>
+            <td>Disable or Modify Tools</td>
+            <td>Defense Impairment</td>
+            <td>0.980</td>
+            <td><code>[6405, 6529]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1685) cited in source text.</strong><br/>As SafePay threat actors prepare for lateral movement, they commonly disable security software [ T1685 ] to avoid detection.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1027.002</span></td>
+            <td>Software Packing</td>
+            <td>Stealth</td>
+            <td>0.980</td>
+            <td><code>[6634, 6778]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1027.002) cited in source text.</strong><br/>SafePay threat actors have also been observed using software packing or virtual machine software protection to conceal their code [ T1027.002 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1059</span></td>
+            <td>Command and Scripting Interpreter</td>
+            <td>Execution</td>
+            <td>0.980</td>
+            <td><code>[6800, 7085]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059) cited in source text.</strong><br/>The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified compon...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1548.002</span></td>
+            <td>Bypass User Account Control</td>
+            <td>Privilege Escalation</td>
+            <td>0.980</td>
+            <td><code>[6800, 7085]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1548.002) cited in source text.</strong><br/>The authoring agencies observed SafePay threat actors using a User Account Control (UAC) Bypass Privilege Escalation technique [ T1548.002 ] that creates an elevated process through a specified compon...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1134.001</span></td>
+            <td>Token Impersonation/Theft</td>
+            <td>Stealth, Privilege Escalation</td>
+            <td>0.980</td>
+            <td><code>[7086, 7180]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1134.001) cited in source text.</strong><br/>SafePay threat actors have also been observed using token impersonation methods [ T1134.001 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1569.002</span></td>
+            <td>Service Execution</td>
+            <td>Execution</td>
+            <td>0.980</td>
+            <td><code>[7198, 7421]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1569.002) cited in source text.</strong><br/>To pivot laterally through a network and identify files for exfiltration [ TA0010 ] and encryption, SafePay threat actors use legitimate tools like PsExec, WinRM, and Remote Management and Monitoring ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1021</span></td>
+            <td>Remote Services</td>
+            <td>Lateral Movement</td>
+            <td>0.980</td>
+            <td><code>[7422, 7557]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021) cited in source text.</strong><br/>They also employ Remote Desktop Protocol (RDP) [ T1021.001 , T1133 ] to expand their presence within the compromised network [ T1021 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1021.001</span></td>
+            <td>Remote Desktop Protocol</td>
+            <td>Lateral Movement</td>
+            <td>0.980</td>
+            <td><code>[7422, 7557]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.001) cited in source text.</strong><br/>They also employ Remote Desktop Protocol (RDP) [ T1021.001 , T1133 ] to expand their presence within the compromised network [ T1021 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1133</span></td>
+            <td>External Remote Services</td>
+            <td>Persistence, Initial Access</td>
+            <td>0.980</td>
+            <td><code>[7422, 7557]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1133) cited in source text.</strong><br/>They also employ Remote Desktop Protocol (RDP) [ T1021.001 , T1133 ] to expand their presence within the compromised network [ T1021 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1048</span></td>
+            <td>Exfiltration Over Alternative Protocol</td>
+            <td>Exfiltration</td>
+            <td>0.980</td>
+            <td><code>[7738, 8006]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048) cited in source text.</strong><br/>SafePay threat actors use legitimate tools, such as FileZilla, 7-Zip, RClone, and WinRAR to compress files and collect data [ T1560.001 ], and WinSCP and RClone to facilitate the exfiltration of data ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1560.001</span></td>
+            <td>Archive via Utility</td>
+            <td>Collection</td>
+            <td>0.980</td>
+            <td><code>[7738, 8006]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560.001) cited in source text.</strong><br/>SafePay threat actors use legitimate tools, such as FileZilla, 7-Zip, RClone, and WinRAR to compress files and collect data [ T1560.001 ], and WinSCP and RClone to facilitate the exfiltration of data ...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1567</span></td>
+            <td>Exfiltration Over Web Service</td>
+            <td>Exfiltration</td>
+            <td>0.980</td>
+            <td><code>[8007, 8090]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1567) cited in source text.</strong><br/>In some instances, SafePay threat actors use OneDrive to exfiltrate data [ T1567 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1490</span></td>
+            <td>Inhibit System Recovery</td>
+            <td>Impact</td>
+            <td>0.980</td>
+            <td><code>[8335, 8546]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1490) cited in source text.</strong><br/>Additionally, SafePay threat actors halt the Volume Shadow Copy Service and reset Network Attached Storage containing victim backup data to initial factory settings to inhibit system recovery attempts...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1486</span></td>
+            <td>Data Encrypted for Impact</td>
+            <td>Impact</td>
+            <td>0.980</td>
+            <td><code>[8547, 8677]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1486) cited in source text.</strong><br/>Following exfiltration, SafePay threat actors encrypt files [ T1486 ] using a sophisticated hybrid encryption scheme to lock data.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1070.004</span></td>
+            <td>File Deletion</td>
+            <td>Stealth</td>
+            <td>0.980</td>
+            <td><code>[9694, 9785]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1070.004) cited in source text.</strong><br/>Following encryption, SafePay may delete itself from the victim’s filesystem [ T1070.004 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1550.002</span></td>
+            <td>Pass the Hash</td>
+            <td>Lateral Movement</td>
+            <td>0.980</td>
+            <td><code>[10439, 10573]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.002) cited in source text.</strong><br/>Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1560.002</span></td>
+            <td>Archive via Library</td>
+            <td>Collection</td>
+            <td>0.980</td>
+            <td><code>[21365, 21513]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560.002) cited in source text.</strong><br/>Archive Collected Data: Archive via Library | T1560.002 | SafePay threat actors use credential dumpers, such as Mimikatz, for password exfiltration.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1560</span></td>
+            <td>Archive Collected Data</td>
+            <td>Collection</td>
+            <td>0.630</td>
+            <td><code>[21140, 21364]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=1.00, cos=0.47, conf=0.63 &gt;= 0.35).</strong><br/>Archive Collected Data: Archive via Utility | T1560.001 | SafePay threat actors use utilities to compress or encrypt collected data prior to exfiltration to change the format of the data to one compat...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1548</span></td>
+            <td>Abuse Elevation Control Mechanism</td>
+            <td>Privilege Escalation</td>
+            <td>0.463</td>
+            <td><code>[19213, 19424]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.65, cos=0.38, conf=0.46 &gt;= 0.35).</strong><br/>Abuse Elevation Control Mechanism: Bypass User Account Control | T1548.002 | SafePay threat actors use Windows UAC to elevate a program’s privileges and execute a task on an administrator-level permis...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1216</span></td>
+            <td>System Script Proxy Execution</td>
+            <td>Stealth</td>
+            <td>0.447</td>
+            <td><code>[19835, 20035]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.66, cos=0.36, conf=0.45 &gt;= 0.35).</strong><br/>System Binary Proxy Execution | T1218 | SafePay threat actors proxy the execution of malicious content with a trusted binary, often a Microsoft-signed file, to bypass signature-based network defenses.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1558</span></td>
+            <td>Steal or Forge Kerberos Tickets</td>
+            <td>Credential Access</td>
+            <td>0.362</td>
+            <td><code>[10439, 10573]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.55, cos=0.28, conf=0.36 &gt;= 0.35).</strong><br/>Mimikatz | A credential dumper that enables users to view and save authentication credentials, such as Kerberos tickets [ T1550.002 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1567.002</span></td>
+            <td>Exfiltration to Cloud Storage</td>
+            <td>Exfiltration</td>
+            <td>0.361</td>
+            <td><code>[16349, 16430]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.50, cos=0.30, conf=0.36 &gt;= 0.35).</strong><br/>b2.exe | A command-line tool for data exfiltration to Backblaze B2 cloud storage.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>4. Quarantined / Filtered Items (Benign IoCs &amp; Low-Confidence TTPs)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Item</th>
+            <th>Rule / Warninglist</th>
+            <th>Reason / Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill benign">Benign domain</span></td>
+            <td><code>stopransomware.gov</code></td>
+            <td>advisory_reference_filter</td>
+            <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
+          </tr>
+          
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1560.003</code> — Archive via Custom Method</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.458 — Below threshold (0.46 &lt; 0.35; BM25=1.00, cos=0.23) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1048.003</code> — Exfiltration Over Unencrypted Non-C2 Protocol</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.422 — Below threshold (0.42 &lt; 0.35; BM25=1.00, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1041</code> — Exfiltration Over C2 Channel</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.408 — Below threshold (0.41 &lt; 0.35; BM25=0.99, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1074</code> — Data Staged</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.405 — Below threshold (0.41 &lt; 0.35; BM25=0.90, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1071.002</code> — File Transfer Protocols</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.400 — Below threshold (0.40 &lt; 0.35; BM25=0.99, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.013</code> — Encrypted/Encoded File</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.380 — Below threshold (0.38 &lt; 0.35; BM25=0.84, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1134.005</code> — SID-History Injection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.369 — Below threshold (0.37 &lt; 0.35; BM25=0.68, cos=0.23) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1668</code> — Exclusive Control</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.363 — Below threshold (0.36 &lt; 0.35; BM25=0.77, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685.003</code> — Modify or Spoof Tool UI</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.360 — Below threshold (0.36 &lt; 0.35; BM25=0.87, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1563.002</code> — RDP Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.357 — Below threshold (0.36 &lt; 0.35; BM25=0.74, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1597.001</code> — Threat Intel Vendors</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.354 — Below threshold (0.35 &lt; 0.35; BM25=0.78, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1570</code> — Lateral Tool Transfer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.346 — Below threshold (0.35 &lt; 0.35; BM25=0.64, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219.002</code> — Remote Desktop Software</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.341 — Below threshold (0.34 &lt; 0.35; BM25=0.64, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1047</code> — Windows Management Instrumentation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.340 — Below threshold (0.34 &lt; 0.35; BM25=0.69, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1127</code> — Trusted Developer Utilities Proxy Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.339 — Below threshold (0.34 &lt; 0.35; BM25=0.63, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1686</code> — Disable or Modify System Firewall</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.339 — Below threshold (0.34 &lt; 0.35; BM25=0.77, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685.001</code> — Disable or Modify Windows Event Log</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.338 — Below threshold (0.34 &lt; 0.35; BM25=0.84, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1572</code> — Protocol Tunneling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.336 — Below threshold (0.34 &lt; 0.35; BM25=0.93, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1595.002</code> — Vulnerability Scanning</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.332 — Below threshold (0.33 &lt; 0.35; BM25=0.58, cos=0.23) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1074.002</code> — Remote Data Staging</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.332 — Below threshold (0.33 &lt; 0.35; BM25=0.47, cos=0.27) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1550.003</code> — Pass the Ticket</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.331 — Below threshold (0.33 &lt; 0.35; BM25=0.58, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1201</code> — Password Policy Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.331 — Below threshold (0.33 &lt; 0.35; BM25=0.62, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.002</code> — Password Filter DLL</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.329 — Below threshold (0.33 &lt; 0.35; BM25=0.82, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1559.001</code> — Component Object Model</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.324 — Below threshold (0.32 &lt; 0.35; BM25=0.64, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1697</code> — Steal Application Specific Passwords</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.318 — Below threshold (0.32 &lt; 0.35; BM25=0.54, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1583.006</code> — Web Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.318 — Below threshold (0.32 &lt; 0.35; BM25=0.43, cos=0.27) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1210</code> — Exploitation of Remote Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.316 — Below threshold (0.32 &lt; 0.35; BM25=0.61, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1681</code> — Search Threat Vendor Data</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.312 — Below threshold (0.31 &lt; 0.35; BM25=0.67, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1127.001</code> — MSBuild</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.309 — Below threshold (0.31 &lt; 0.35; BM25=0.60, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1074.001</code> — Local Data Staging</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.309 — Below threshold (0.31 &lt; 0.35; BM25=0.59, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1098.005</code> — Device Registration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.307 — Below threshold (0.31 &lt; 0.35; BM25=0.54, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1003.006</code> — DCSync</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.306 — Below threshold (0.31 &lt; 0.35; BM25=0.76, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027</code> — Obfuscated Files or Information</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.303 — Below threshold (0.30 &lt; 0.35; BM25=0.60, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1546.015</code> — Component Object Model Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.302 — Below threshold (0.30 &lt; 0.35; BM25=0.61, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1187</code> — Forced Authentication</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.294 — Below threshold (0.29 &lt; 0.35; BM25=0.51, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1587.004</code> — Exploits</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.294 — Below threshold (0.29 &lt; 0.35; BM25=0.55, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1021.003</code> — Distributed Component Object Model</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.293 — Below threshold (0.29 &lt; 0.35; BM25=0.59, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1584.006</code> — Web Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.293 — Below threshold (0.29 &lt; 0.35; BM25=0.41, cos=0.24) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1700</code> — AI-Enabled Exfiltration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.289 — Below threshold (0.29 &lt; 0.35; BM25=0.44, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1204.005</code> — Malicious Library</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.289 — Below threshold (0.29 &lt; 0.35; BM25=0.63, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1039</code> — Data from Network Shared Drive</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.286 — Below threshold (0.29 &lt; 0.35; BM25=0.29, cos=0.28) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1596.005</code> — Scan Databases</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.283 — Below threshold (0.28 &lt; 0.35; BM25=0.48, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.005</code> — Indicator Removal from Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.281 — Below threshold (0.28 &lt; 0.35; BM25=0.53, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1070</code> — Indicator Removal</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.280 — Below threshold (0.28 &lt; 0.35; BM25=0.50, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1110.003</code> — Password Spraying</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.276 — Below threshold (0.28 &lt; 0.35; BM25=0.72, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1518.002</code> — Backup Software Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.275 — Below threshold (0.27 &lt; 0.35; BM25=0.57, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1218.004</code> — InstallUtil</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.274 — Below threshold (0.27 &lt; 0.35; BM25=0.60, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1496.003</code> — SMS Pumping</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.272 — Below threshold (0.27 &lt; 0.35; BM25=0.59, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1489</code> — Service Stop</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.272 — Below threshold (0.27 &lt; 0.35; BM25=0.49, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1657</code> — Financial Theft</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.271 — Below threshold (0.27 &lt; 0.35; BM25=0.55, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1595.003</code> — Wordlist Scanning</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.269 — Below threshold (0.27 &lt; 0.35; BM25=0.53, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1619</code> — Cloud Storage Object Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.267 — Below threshold (0.27 &lt; 0.35; BM25=0.31, cos=0.25) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1505.005</code> — Terminal Services DLL</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.266 — Below threshold (0.27 &lt; 0.35; BM25=0.57, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1202</code> — Indirect Command Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.262 — Below threshold (0.26 &lt; 0.35; BM25=0.50, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1218.009</code> — Regsvcs/Regasm</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.259 — Below threshold (0.26 &lt; 0.35; BM25=0.61, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219.003</code> — Remote Access Hardware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.258 — Below threshold (0.26 &lt; 0.35; BM25=0.48, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.006</code> — Multi-Factor Authentication</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.258 — Below threshold (0.26 &lt; 0.35; BM25=0.48, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1586</code> — Compromise Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.258 — Below threshold (0.26 &lt; 0.35; BM25=0.69, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1558.001</code> — Golden Ticket</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.257 — Below threshold (0.26 &lt; 0.35; BM25=0.49, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1558.003</code> — Kerberoasting</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.256 — Below threshold (0.26 &lt; 0.35; BM25=0.46, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.004</code> — Unix Shell</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.254 — Below threshold (0.25 &lt; 0.35; BM25=0.65, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1558.005</code> — Ccache Files</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.253 — Below threshold (0.25 &lt; 0.35; BM25=0.48, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.014</code> — Polymorphic Code</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.252 — Below threshold (0.25 &lt; 0.35; BM25=0.57, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1688</code> — Safe Mode Boot</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.252 — Below threshold (0.25 &lt; 0.35; BM25=0.44, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1036</code> — Masquerading</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.249 — Below threshold (0.25 &lt; 0.35; BM25=0.46, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1136.001</code> — Local Account</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.249 — Below threshold (0.25 &lt; 0.35; BM25=0.54, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1677</code> — Poisoned Pipeline Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.249 — Below threshold (0.25 &lt; 0.35; BM25=0.58, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.002</code> — Tool</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.248 — Below threshold (0.25 &lt; 0.35; BM25=0.46, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1530</code> — Data from Cloud Storage</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.246 — Below threshold (0.25 &lt; 0.35; BM25=0.30, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1552.003</code> — Shell History</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.243 — Below threshold (0.24 &lt; 0.35; BM25=0.63, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1110.001</code> — Password Guessing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.241 — Below threshold (0.24 &lt; 0.35; BM25=0.47, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.015</code> — Compression</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.241 — Below threshold (0.24 &lt; 0.35; BM25=0.53, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1550</code> — Use Alternate Authentication Material</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.241 — Below threshold (0.24 &lt; 0.35; BM25=0.54, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1056.003</code> — Web Portal Capture</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.240 — Below threshold (0.24 &lt; 0.35; BM25=0.49, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1654</code> — Log Enumeration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.238 — Below threshold (0.24 &lt; 0.35; BM25=0.42, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1621</code> — Multi-Factor Authentication Request Generation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.238 — Below threshold (0.24 &lt; 0.35; BM25=0.44, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1548.005</code> — Temporary Elevated Cloud Access</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.237 — Below threshold (0.24 &lt; 0.35; BM25=0.45, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.009</code> — Conditional Access Policies</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.237 — Below threshold (0.24 &lt; 0.35; BM25=0.45, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1078.004</code> — Cloud Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.236 — Below threshold (0.24 &lt; 0.35; BM25=0.49, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1596.001</code> — DNS/Passive DNS</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.234 — Below threshold (0.23 &lt; 0.35; BM25=0.50, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.007</code> — Dynamic API Resolution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.234 — Below threshold (0.23 &lt; 0.35; BM25=0.52, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1485.001</code> — Lifecycle-Triggered Deletion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.233 — Below threshold (0.23 &lt; 0.35; BM25=0.45, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1675</code> — ESXi Administration Command</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.232 — Below threshold (0.23 &lt; 0.35; BM25=0.47, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1600</code> — Weaken Encryption</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.229 — Below threshold (0.23 &lt; 0.35; BM25=0.52, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1482</code> — Domain Trust Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.229 — Below threshold (0.23 &lt; 0.35; BM25=0.33, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1518.001</code> — Security Software Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.227 — Below threshold (0.23 &lt; 0.35; BM25=0.56, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1480.001</code> — Environmental Keying</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.227 — Below threshold (0.23 &lt; 0.35; BM25=0.52, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1098.007</code> — Additional Local or Domain Groups</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.225 — Below threshold (0.22 &lt; 0.35; BM25=0.48, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1030</code> — Data Transfer Size Limits</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.223 — Below threshold (0.22 &lt; 0.35; BM25=0.45, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219</code> — Remote Access Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.222 — Below threshold (0.22 &lt; 0.35; BM25=0.38, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1137.002</code> — Office Test</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.220 — Below threshold (0.22 &lt; 0.35; BM25=0.27, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1036.005</code> — Match Legitimate Resource Name or Location</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.219 — Below threshold (0.22 &lt; 0.35; BM25=0.39, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1554</code> — Compromise Host Software Binary</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.219 — Below threshold (0.22 &lt; 0.35; BM25=0.51, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.005</code> — Exploits</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.216 — Below threshold (0.22 &lt; 0.35; BM25=0.47, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1552.004</code> — Private Keys</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.216 — Below threshold (0.22 &lt; 0.35; BM25=0.51, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1689</code> — Downgrade Attack</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.214 — Below threshold (0.21 &lt; 0.35; BM25=0.48, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1547.015</code> — Login Items</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.213 — Below threshold (0.21 &lt; 0.35; BM25=0.37, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1010</code> — Application Window Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.211 — Below threshold (0.21 &lt; 0.35; BM25=0.46, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1070.005</code> — Network Share Connection Removal</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.210 — Below threshold (0.21 &lt; 0.35; BM25=0.49, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1078.001</code> — Default Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.210 — Below threshold (0.21 &lt; 0.35; BM25=0.48, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1036.010</code> — Masquerade Account Name</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.210 — Below threshold (0.21 &lt; 0.35; BM25=0.52, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1135</code> — Network Share Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.209 — Below threshold (0.21 &lt; 0.35; BM25=0.41, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1048.001</code> — Exfiltration Over Symmetric Encrypted Non-C2 Protocol</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.45, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1020</code> — Automated Exfiltration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.16, cos=0.23) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1003.003</code> — NTDS</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.38, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1176.002</code> — IDE Extensions</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.40, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1499.004</code> — Application or System Exploitation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.50, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1596.003</code> — Digital Certificates</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.207 — Below threshold (0.21 &lt; 0.35; BM25=0.47, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1567.004</code> — Exfiltration Over Webhook</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.204 — Below threshold (0.20 &lt; 0.35; BM25=0.41, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1687</code> — Exploitation for Defense Impairment</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.204 — Below threshold (0.20 &lt; 0.35; BM25=0.41, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1680</code> — Local Storage Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.203 — Below threshold (0.20 &lt; 0.35; BM25=0.47, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1546.001</code> — Change Default File Association</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.202 — Below threshold (0.20 &lt; 0.35; BM25=0.55, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1112</code> — Modify Registry</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.200 — Below threshold (0.20 &lt; 0.35; BM25=0.44, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.011</code> — Lua</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.200 — Below threshold (0.20 &lt; 0.35; BM25=0.47, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1195.001</code> — Compromise Software Dependencies and Development Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.199 — Below threshold (0.20 &lt; 0.35; BM25=0.48, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1114.002</code> — Remote Email Collection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.199 — Below threshold (0.20 &lt; 0.35; BM25=0.50, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685.004</code> — Disable or Modify Linux Audit System Log</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.199 — Below threshold (0.20 &lt; 0.35; BM25=0.37, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.006</code> — Vulnerabilities</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.197 — Below threshold (0.20 &lt; 0.35; BM25=0.37, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1590.006</code> — Network Security Appliances</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.197 — Below threshold (0.20 &lt; 0.35; BM25=0.43, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1029</code> — Scheduled Transfer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.196 — Below threshold (0.20 &lt; 0.35; BM25=0.16, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.007</code> — Artificial Intelligence</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.196 — Below threshold (0.20 &lt; 0.35; BM25=0.39, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1218.003</code> — CMSTP</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.42, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1596.002</code> — WHOIS</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.40, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.013</code> — Container CLI/API</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.39, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1119</code> — Automated Collection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.193 — Below threshold (0.19 &lt; 0.35; BM25=0.45, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1092</code> — Communication Through Removable Media</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.192 — Below threshold (0.19 &lt; 0.35; BM25=0.43, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1484.001</code> — Group Policy Modification</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.191 — Below threshold (0.19 &lt; 0.35; BM25=0.44, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1078.003</code> — Local Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.191 — Below threshold (0.19 &lt; 0.35; BM25=0.43, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.008</code> — Network Device CLI</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.191 — Below threshold (0.19 &lt; 0.35; BM25=0.33, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1496.002</code> — Bandwidth Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.45, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1053.005</code> — Scheduled Task</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.42, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1037.003</code> — Network Logon Script</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.189 — Below threshold (0.19 &lt; 0.35; BM25=0.38, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1518</code> — Software Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.189 — Below threshold (0.19 &lt; 0.35; BM25=0.49, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685.002</code> — Disable or Modify Cloud Log</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.187 — Below threshold (0.19 &lt; 0.35; BM25=0.34, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1078.002</code> — Domain Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.187 — Below threshold (0.19 &lt; 0.35; BM25=0.42, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1599.001</code> — Network Address Translation Traversal</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.187 — Below threshold (0.19 &lt; 0.35; BM25=0.45, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1612</code> — Build Image on Host</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.19 &lt; 0.35; BM25=0.38, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1569.001</code> — Launchctl</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.18 &lt; 0.35; BM25=0.39, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1221</code> — Template Injection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.18 &lt; 0.35; BM25=0.34, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1585.003</code> — Cloud Accounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.184 — Below threshold (0.18 &lt; 0.35; BM25=0.25, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1021.005</code> — VNC</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.183 — Below threshold (0.18 &lt; 0.35; BM25=0.35, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1040</code> — Network Sniffing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.183 — Below threshold (0.18 &lt; 0.35; BM25=0.36, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1090.004</code> — Domain Fronting</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.182 — Below threshold (0.18 &lt; 0.35; BM25=0.44, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1068</code> — Exploitation for Privilege Escalation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.182 — Below threshold (0.18 &lt; 0.35; BM25=0.42, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1071.004</code> — DNS</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.181 — Below threshold (0.18 &lt; 0.35; BM25=0.33, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1212</code> — Exploitation for Credential Access</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.181 — Below threshold (0.18 &lt; 0.35; BM25=0.41, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1599</code> — Network Boundary Bridging</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.181 — Below threshold (0.18 &lt; 0.35; BM25=0.43, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.017</code> — SVG Smuggling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.180 — Below threshold (0.18 &lt; 0.35; BM25=0.41, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.012</code> — LNK Icon Smuggling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.180 — Below threshold (0.18 &lt; 0.35; BM25=0.43, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1593.002</code> — Search Engines</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.180 — Below threshold (0.18 &lt; 0.35; BM25=0.38, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1578.004</code> — Revert Cloud Instance</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.179 — Below threshold (0.18 &lt; 0.35; BM25=0.43, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1203</code> — Exploitation for Client Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.178 — Below threshold (0.18 &lt; 0.35; BM25=0.29, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1555.003</code> — Credentials from Web Browsers</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.178 — Below threshold (0.18 &lt; 0.35; BM25=0.35, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1127.002</code> — ClickOnce</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.178 — Below threshold (0.18 &lt; 0.35; BM25=0.31, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1684</code> — Social Engineering</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.177 — Below threshold (0.18 &lt; 0.35; BM25=0.43, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1596.004</code> — CDNs</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.176 — Below threshold (0.18 &lt; 0.35; BM25=0.38, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1105</code> — Ingress Tool Transfer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.176 — Below threshold (0.18 &lt; 0.35; BM25=0.32, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.005</code> — Visual Basic</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.176 — Below threshold (0.18 &lt; 0.35; BM25=0.35, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1600.001</code> — Reduce Key Space</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.175 — Below threshold (0.18 &lt; 0.35; BM25=0.29, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1553.006</code> — Code Signing Policy Modification</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.175 — Below threshold (0.18 &lt; 0.35; BM25=0.22, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1546.013</code> — PowerShell Profile</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.174 — Below threshold (0.17 &lt; 0.35; BM25=0.30, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1216.002</code> — SyncAppvPublishingServer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.172 — Below threshold (0.17 &lt; 0.35; BM25=0.39, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1679</code> — Selective Exclusion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.171 — Below threshold (0.17 &lt; 0.35; BM25=0.35, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1113</code> — Screen Capture</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.171 — Below threshold (0.17 &lt; 0.35; BM25=0.27, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1547.004</code> — Winlogon Helper DLL</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.171 — Below threshold (0.17 &lt; 0.35; BM25=0.45, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1484.002</code> — Trust Modification</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.171 — Below threshold (0.17 &lt; 0.35; BM25=0.38, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219.001</code> — IDE Tunneling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.169 — Below threshold (0.17 &lt; 0.35; BM25=0.29, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1547.013</code> — XDG Autostart Entries</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.168 — Below threshold (0.17 &lt; 0.35; BM25=0.41, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.007</code> — Hybrid Identity</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.168 — Below threshold (0.17 &lt; 0.35; BM25=0.30, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1678</code> — Delay Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.168 — Below threshold (0.17 &lt; 0.35; BM25=0.31, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1003.005</code> — Cached Domain Credentials</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.34, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1036.003</code> — Rename Legitimate Utilities</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.40, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1553</code> — Subvert Trust Controls</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.40, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1608.002</code> — Upload Tool</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.39, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1564.013</code> — Bind Mounts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.166 — Below threshold (0.17 &lt; 0.35; BM25=0.34, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1564.006</code> — Run Virtual Instance</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.166 — Below threshold (0.17 &lt; 0.35; BM25=0.40, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1543.002</code> — Systemd Service</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.165 — Below threshold (0.16 &lt; 0.35; BM25=0.35, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1008</code> — Fallback Channels</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.164 — Below threshold (0.16 &lt; 0.35; BM25=0.37, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1696.001</code> — Automate CAPTCHA Completion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.164 — Below threshold (0.16 &lt; 0.35; BM25=0.25, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1550.004</code> — Web Session Cookie</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.163 — Below threshold (0.16 &lt; 0.35; BM25=0.38, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1602.002</code> — Network Device Configuration Dump</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.163 — Below threshold (0.16 &lt; 0.35; BM25=0.23, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1564.011</code> — Ignore Process Interrupts</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.163 — Below threshold (0.16 &lt; 0.35; BM25=0.40, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1546.004</code> — Unix Shell Configuration Modification</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.163 — Below threshold (0.16 &lt; 0.35; BM25=0.34, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1574.012</code> — COR_PROFILER</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.33, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1555</code> — Credentials from Password Stores</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.28, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1682</code> — Query Public AI Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.35, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1578.003</code> — Delete Cloud Instance</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.19, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1608.001</code> — Upload Malware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.35, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1608</code> — Stage Capabilities</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.33, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1574.009</code> — Path Interception by Unquoted Path</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.41, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1072</code> — Software Deployment Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.34, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1090</code> — Proxy</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.159 — Below threshold (0.16 &lt; 0.35; BM25=0.36, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1498.001</code> — Direct Network Flood</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.36, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1583</code> — Acquire Infrastructure</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.30, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1037.002</code> — Login Hook</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.29, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1098.002</code> — Additional Email Delegate Permissions</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.38, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.005</code> — Reversible Encryption</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.33, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1499.001</code> — OS Exhaustion Flood</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.157 — Below threshold (0.16 &lt; 0.35; BM25=0.41, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1574</code> — Hijack Execution Flow</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.156 — Below threshold (0.16 &lt; 0.35; BM25=0.36, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1055.001</code> — Dynamic-link Library Injection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.156 — Below threshold (0.16 &lt; 0.35; BM25=0.32, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1584.008</code> — Network Devices</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.155 — Below threshold (0.16 &lt; 0.35; BM25=0.27, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1218.007</code> — Msiexec</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.155 — Below threshold (0.16 &lt; 0.35; BM25=0.41, cos=0.04) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1531</code> — Account Access Removal</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.154 — Below threshold (0.15 &lt; 0.35; BM25=0.29, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1111</code> — Multi-Factor Authentication Interception</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.153 — Below threshold (0.15 &lt; 0.35; BM25=0.26, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1597.002</code> — Purchase Technical Data</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.153 — Below threshold (0.15 &lt; 0.35; BM25=0.32, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1667</code> — Email Bombing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.152 — Below threshold (0.15 &lt; 0.35; BM25=0.31, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1222.001</code> — Windows Permissions</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.152 — Below threshold (0.15 &lt; 0.35; BM25=0.36, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1211</code> — Exploitation for Stealth</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.152 — Below threshold (0.15 &lt; 0.35; BM25=0.29, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1213.001</code> — Confluence</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.151 — Below threshold (0.15 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1602</code> — Data from Configuration Repository</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.150 — Below threshold (0.15 &lt; 0.35; BM25=0.25, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1594</code> — Search Victim-Owned Websites</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.150 — Below threshold (0.15 &lt; 0.35; BM25=0.38, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1080</code> — Taint Shared Content</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.150 — Below threshold (0.15 &lt; 0.35; BM25=0.30, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+  </main>
+
+  <footer>
+    IDB30102 Group O — Explainable Hybrid CTI Extraction &amp; Verification Framework (Mode C Offline CPU Default)
+  </footer>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable Hybrid CTI Report — {{ doc_id }}</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #17212b;
+      --muted: #5a6875;
+      --border: #d8e0e8;
+      --ioc-bg: #dbeafe;
+      --ioc-fg: #1e40af;
+      --ttp-bg: #ccfbf1;
+      --ttp-fg: #115e59;
+      --benign-bg: #fef3c7;
+      --benign-fg: #92400e;
+      --accent: #0f3a60;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+      color: #fff;
+      padding: 24px 32px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header .subtitle { color: #cbd5e1; font-size: 0.92rem; margin: 0; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(254, 243, 199, 0.95);
+      color: #92400e;
+    }
+    main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .value.ok { color: var(--ok); }
+    .kpi .value.err { color: var(--err); }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+    }
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 0.85rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .swatch.ioc { background: var(--ioc-bg); }
+    .swatch.ttp { background: var(--ttp-bg); }
+    .swatch.benign { background: var(--benign-bg); }
+    .source-box {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    mark.hl-ioc {
+      background: var(--ioc-bg);
+      color: var(--ioc-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    mark.hl-ttp {
+      background: var(--ttp-bg);
+      color: var(--ttp-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    mark.hl-benign {
+      background: var(--benign-bg);
+      color: var(--benign-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: line-through;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
+    tr:hover td { background: #f8fafc; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
+    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
+    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
+    .pill.review { background: #e0e7ff; color: #3730a3; }
+    .snippet { color: #334155; font-size: 0.81rem; max-width: 420px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explainable Hybrid CTI Report: {{ doc_id }}</h1>
+    <p class="subtitle">Source: {{ source_path }} | Verifier: {{ verifier_mode }} | Generated: {{ generated_at }}</p>
+    <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified IoCs Retained</div>
+        <div class="value">{{ verified_iocs | length }}</div>
+        <div class="sub">Passed MISP warninglist gate</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benign IoCs Filtered</div>
+        <div class="value">{{ excluded_iocs | length }}</div>
+        <div class="sub">Quarantined with rule rationale</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Verified ATT&amp;CK TTPs</div>
+        <div class="value">{{ verified_ttps | length }}</div>
+        <div class="sub">{{ flagged_ttps | length }} flagged for analyst review</div>
+      </div>
+      <div class="kpi">
+        <div class="label">STIX 2.1 Validation</div>
+        <div class="value {% if schema_error_count == 0 %}ok{% else %}err{% endif %}">{{ schema_error_count }} errs</div>
+        <div class="sub">{% if schema_error_count == 0 %}OASIS STIX 2.1 compliant{% else %}Check quarantine log{% endif %}</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Evidence Grounding</div>
+        <div class="value {% if evidence_grounding_rate >= 100.0 %}ok{% else %}err{% endif %}">{{ "%.1f"|format(evidence_grounding_rate) }}%</div>
+        <div class="sub">Valid [start, end] char offsets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Processing Runtime</div>
+        <div class="value">{{ "%.2f"|format(runtime_seconds) }}s</div>
+        <div class="sub">Offline CPU-only (Mode C)</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+      <div class="legend">
+        <span><i class="swatch ioc"></i> Verified IoC (retained)</span>
+        <span><i class="swatch ttp"></i> Verified ATT&amp;CK TTP evidence sentence</span>
+        <span><i class="swatch benign"></i> Filtered benign IoC (hover for MISP warninglist reason)</span>
+      </div>
+      <div class="source-box">{{ highlighted_html | safe }}</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Verified IoCs ({{ verified_iocs | length }})</h2>
+      {% if verified_iocs %}
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Normalized Value</th>
+            <th>Raw Match</th>
+            <th>Char Span</th>
+            <th>Confidence</th>
+            <th>Evidence Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ioc in verified_iocs %}
+          <tr>
+            <td><span class="pill ioc">{{ ioc.ioc_type }}</span></td>
+            <td><code>{{ ioc.value }}</code></td>
+            <td><code>{{ ioc.raw_match }}</code></td>
+            <td><code>[{{ ioc.start_char }}, {{ ioc.end_char }}]</code></td>
+            <td>{{ "%.2f"|format(ioc.confidence) }}</td>
+            <td class="snippet">{{ ioc.source_sentence[:220] }}{% if ioc.source_sentence|length > 220 %}...{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No verified IoCs retained.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques ({{ verified_ttps | length }})</h2>
+      {% if verified_ttps %}
+      <table>
+        <thead>
+          <tr>
+            <th>Technique ID</th>
+            <th>Name</th>
+            <th>Tactic(s)</th>
+            <th>Confidence</th>
+            <th>Char Span</th>
+            <th>Justification &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ttp in verified_ttps %}
+          <tr>
+            <td><span class="pill ttp">{{ ttp.attack_id }}</span></td>
+            <td>{{ ttp.name }}</td>
+            <td>{{ ttp.tactic }}</td>
+            <td>{{ "%.3f"|format(ttp.confidence) }}</td>
+            <td><code>[{{ ttp.start_char }}, {{ ttp.end_char }}]</code></td>
+            <td class="snippet"><strong>{{ ttp.justification }}</strong><br/>{{ ttp.source_sentence[:200] }}{% if ttp.source_sentence|length > 200 %}...{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No ATT&amp;CK techniques exceeded the verification threshold.</p>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>4. Quarantined / Filtered Items (Benign IoCs &amp; Low-Confidence TTPs)</h2>
+      {% if excluded_iocs or flagged_ttps %}
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Item</th>
+            <th>Rule / Warninglist</th>
+            <th>Reason / Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in excluded_iocs %}
+          <tr>
+            <td><span class="pill benign">Benign {{ item.ioc_type }}</span></td>
+            <td><code>{{ item.value }}</code></td>
+            <td>{{ item.warninglist_name }}</td>
+            <td class="snippet">{{ item.reason }}</td>
+          </tr>
+          {% endfor %}
+          {% for ttp in flagged_ttps %}
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>{{ ttp.attack_id }}</code> — {{ ttp.name }}</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score={{ "%.3f"|format(ttp.confidence) }} — {{ ttp.justification }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>No items were quarantined or flagged for analyst review.</p>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer>
+    IDB30102 Group O — Explainable Hybrid CTI Extraction &amp; Verification Framework (Mode C Offline CPU Default)
+  </footer>
+</body>
+</html>

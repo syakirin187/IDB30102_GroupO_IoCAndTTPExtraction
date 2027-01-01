@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explainable Hybrid CTI Report — AA26-097A_plc</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --ink: #17212b;
+      --muted: #5a6875;
+      --border: #d8e0e8;
+      --ioc-bg: #dbeafe;
+      --ioc-fg: #1e40af;
+      --ttp-bg: #ccfbf1;
+      --ttp-fg: #115e59;
+      --benign-bg: #fef3c7;
+      --benign-fg: #92400e;
+      --accent: #0f3a60;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+      color: #fff;
+      padding: 24px 32px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header .subtitle { color: #cbd5e1; font-size: 0.92rem; margin: 0; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(254, 243, 199, 0.95);
+      color: #92400e;
+    }
+    main { max-width: 1220px; margin: 24px auto; padding: 0 20px 48px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .value.ok { color: var(--ok); }
+    .kpi .value.err { color: var(--err); }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+    }
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 0.85rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
+    .swatch.ioc { background: var(--ioc-bg); }
+    .swatch.ttp { background: var(--ttp-bg); }
+    .swatch.benign { background: var(--benign-bg); }
+    .source-box {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    mark.hl-ioc {
+      background: var(--ioc-bg);
+      color: var(--ioc-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    mark.hl-ttp {
+      background: var(--ttp-bg);
+      color: var(--ttp-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    mark.hl-benign {
+      background: var(--benign-bg);
+      color: var(--benign-fg);
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-decoration: line-through;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
+    tr:hover td { background: #f8fafc; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
+    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
+    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
+    .pill.review { background: #e0e7ff; color: #3730a3; }
+    .snippet { color: #334155; font-size: 0.81rem; max-width: 420px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Explainable Hybrid CTI Report: AA26-097A_plc</h1>
+    <p class="subtitle">Source: 05_Data_or_Sample_Input\advisories\AA26-097A_plc.txt | Verifier: tfidf | Generated: 2027-01-01 10:12:55 UTC</p>
+    <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified IoCs Retained</div>
+        <div class="value">21</div>
+        <div class="sub">Passed MISP warninglist gate</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benign IoCs Filtered</div>
+        <div class="value">0</div>
+        <div class="sub">Quarantined with rule rationale</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Verified ATT&amp;CK TTPs</div>
+        <div class="value">5</div>
+        <div class="sub">117 flagged for analyst review</div>
+      </div>
+      <div class="kpi">
+        <div class="label">STIX 2.1 Validation</div>
+        <div class="value ok">0 errs</div>
+        <div class="sub">OASIS STIX 2.1 compliant</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Evidence Grounding</div>
+        <div class="value ok">100.0%</div>
+        <div class="sub">Valid [start, end] char offsets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Processing Runtime</div>
+        <div class="value">2.93s</div>
+        <div class="sub">Offline CPU-only (Mode C)</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+      <div class="legend">
+        <span><i class="swatch ioc"></i> Verified IoC (retained)</span>
+        <span><i class="swatch ttp"></i> Verified ATT&amp;CK TTP evidence sentence</span>
+        <span><i class="swatch benign"></i> Filtered benign IoC (hover for MISP warninglist reason)</span>
+      </div>
+      <div class="source-box">Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure
+Advisory at a Glance
+Title | Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure
+Original Publication | April 7, 2026
+Last Update | July 22, 2026
+Executive Summary | The authoring agencies urgently warn U.S. organizations of ongoing Iranian-affiliated cyber targeting of internet-connected operational technology (OT) devices, including programmable logic controllers (PLCs). These actions disrupted PLCs across several U.S. critical infrastructure sectors through malicious project file interactions and manipulation of data on human machine interface (HMI) and supervisory control and data acquisition (SCADA) displays, resulting in operational disruption and financial loss.
+Last Update Description | This update adds new guidance on detecting malicious changes in reusable code modules exploited within Rockwell Automation PLC programs. It also expands scope to include observed targeting of Schneider Electric, Siemens, and potentially other branded/manufactured PLCs, emphasizing the importance of restricting direct internet access and providing best practices for secure deployment.
+Affected Products | Potentially all internet exposed PLCs, including Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and other branded/manufactured PLCs.
+Key Actions | Install PLCs consistent with manufacturers&#x27; guidelines and security best practices. Remove PLCs from direct internet exposure via secure gateway and firewall; work with IT/OT team members and/or integrators to perform this action. Query available logs for the provided indicators of compromise (IOCs) and check available logs for suspicious traffic on the ports associated with OT devices, including 44818 , 2222 , 102 , and 502 , especially traffic originating from foreign hosting providers. For Rockwell Automation devices, place the physical mode switch on the controller into run position. If you suspect your organization was targeted, including against other branded PLC devices, contact the authoring agencies and PLC manufacturer for guidance.
+Indicators of Compromise | For a downloadable copy of July 22, 2026 IOCs, see: AA26-097A STIX XML (July 2026) (29 KB) AA26-097A STIX JSON (July 2026) (30 KB) For a downloadable copy of historical April 7, 2026 IOCs, see: AA26-097A STIX XML (36 KB) AA26-097A STIX JSON (12 KB)
+Intended Audience | Organizations: Critical Infrastructure Sectors: Government Services and Facilities , Water and Wastewater Systems (WWS), and Energy Roles: Integrators, asset owners, defensive cybersecurity analysts , OT cybersecurity engineers , cybersecurity architects , secure systems developer
+Introduction
+Note: This advisory was originally published on April 7, 2026, to provide tactics, techniques, and procedures (TTPs) and indicators of compromise (IOCs) related to ongoing cyber exploitation of internet-connected operational technology (OT) devices by Iranian-affiliated advanced persistent threat (APT) actors. The authoring agencies updated this advisory on July 22, 2026, to add new guidance on detecting malicious changes in reusable code modules leveraged within Rockwell Automation PLC programs. It also expands the manufacturer scope to include observed targeting of Schneider Electric, Siemens, and potentially other branded/manufactured PLCs, emphasizing the importance of restricting direct internet access and providing best practice resources for secure deployment.
+The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command – Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the “authoring agencies”) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices—including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs—across multiple U.S. critical infrastructure sectors. As a result of this activity, organizations from multiple U.S. critical infrastructure sectors experienced disruptions through malicious interactions with PLC project files 1 and the manipulation of data displayed on human machine interface (HMI) and supervisory control and data acquisition (SCADA) displays. In a few cases, this activity caused operational disruption and financial loss.
+The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States. The group targeted devices spanning multiple U.S. critical infrastructure sectors, including Government Services and Facilities (to include local municipalities), Water and Wastewater Systems (WWS), and Energy Sectors. The authoring agencies previously reported on similar activity targeting PLCs by CyberAv3ngers (aka Shahid Kaveh Group)—a cyber threat actor affiliated with Iran’s Islamic Revolutionary Guard Corps (IRGC) Cyber Electronic Command (CEC).
+Due to the widespread use of these PLCs, and the potential for additional targeting of other branded OT devices across critical infrastructure, the authoring agencies recommend U.S. organizations urgently review the TTPs and IOCs in this advisory for indications of current or historical activity on their networks, and apply the recommendations listed in the Mitigations section of this advisory to reduce the risk of compromise.
+If owners and operators discover an affected internet-accessible device in their environment, additional technical measures may be necessary to evaluate the risk of compromise. Please engage your cyber incident response plans and contact the authoring agencies and applicable vendors through existing support channels available to customers and integrators (see Contact Information ) to receive support, mitigation, and investigation assistance.
+For more information on Iranian malicious cyber activity, see CISA’s Iran Threat Overview and Advisories webpage and the FBI’s Iran Threat and Iran Cyber Threat Overview webpages.
+Download the PDF version of this report:
+(New, July 22, 2026) For a downloadable copy of July 22, 2026 IOCs, see:
+- AA26-097A STIX XML (XML, 29 KB)
+- AA26-097A STIX JSON (JSON, 30 KB)
+For a downloadable copy of historical April 7, 2026 IOCs, see:
+Background Information
+Similar Historical Activity Targeting Programmable Logic Controllers
+During a similar campaign beginning in November 2023, the IRGC CEC-affiliated cyber threat actors known as &quot;CyberAv3ngers” targeted U.S.-based PLCs and HMIs, causing disruptive effects. Private industry and open sources also refer to this group as Hydro Kitten, Storm-0784, APT Iran, Bauxite, Mr. Soul, Soldiers of Solomon, UNC5691, and the Shahid Kaveh Group. These attacks compromised at least 75 devices, targeting U.S.-based Unitronics PLC devices with an HMI used across multiple critical infrastructure sectors, including the WWS. APT actors developed and deployed custom ladder logic code to these devices, replacing the valid ladder logic with malicious code that continues to be observed to date.
+For more information on this group’s activity, see the joint Cybersecurity Advisory IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities .
+Ongoing Threat Actor Activity Against U.S.-Based Programmable Logic Controllers
+The FBI observed Iranian-affiliated APT actors targeting internet-exposed PLCs with the intent to cause disruptions—including maliciously interacting with project files, and manipulating data displayed on HMI and SCADA displays—to U.S. critical infrastructure organizations. Iranian-affiliated APT targeting campaigns against U.S. critical infrastructure have recently escalated, likely in response to hostilities between Iran, and the United States and Israel.
+(New, July 22, 2026) At one U.S. victim, the FBI observed the APT actors download a malicious project file to a targeted PLC using configuration software. Analysis indicated the project file retained ladder logic for downstream function but added logic that overrode specific instruction sets responsible for maintaining safe operating parameters in the victim’s environment.
+Since at least March 2026, the authoring agencies identified (through engagements with victim organizations) an Iranian-affiliated APT group disrupted the function of PLCs. Organizations across several U.S. critical infrastructure sectors (including Government Services and Facilities , WWS , and Energy Sectors) deployed these PLCs within a wide variety of industrial automation processes. Some of the victims experienced operational disruption and financial loss.
+Technical Details
+Note: This advisory uses the MITRE ATT&amp;CK ® Matrix for Enterprise framework, version 19. See the MITRE ATT&amp;CK Tactics and Techniques section of this advisory for tables of the threat actors’ activity mapped to MITRE ATT&amp;CK tactics and techniques.
+Initial Access
+(Updated, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using several foreign-based IP addresses to access internet-facing PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs [ T0883 ]. The actors used leased, third-party hosted infrastructure and manufacturers’ PLC programming software to connect to misconfigured victim PLCs. Inbound malicious traffic has been observed targeting PLC devices on the following ports: 44818 , 2222 , 102 , and 502 , as well as targeting modems on port 22 . Targeted devices include:
+- Rockwell Automation: CompactLogix and Micro850 PLCs
+- Schneider Electric: BMX P34/Modicon M340 PLCs
+- Siemens: S7-1200 series PLCs
+Command and Control
+(Updated, July 22, 2026) The targeting of ports [ T0885 ] associated with other OT vendors’ protocols suggests these actors are opportunistically targeting devices manufactured by companies other than Rockwell Automation/Allen-Bradley, including Schneider Electric and Siemens. <mark class="hl-ttp" title="T1219 Remote Access Tools (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1219) cited in source text.">In one reported instance, the actors utilized Dropbear Secure Shell (SSH) software on victim modems to enable them to gain remote access through port 22 [ T1219 ].</mark>
+Exfiltration
+<mark class="hl-ttp" title="T1041 Exfiltration Over C2 Channel (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1041) cited in source text.">(New, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using configuration software—such as Rockwell Automation’s Studio 5000 Logix Designer, Schneider Electric’s EcoStruxure Control Expert, and Siemens’ Totally Integrated Automation (TIA) Portal—on leased, third-party hosted infrastructure to exfiltrate device project files from PLC devices to threat-actor-controlled infrastructure [ T1041 ].</mark>
+Impact
+<mark class="hl-ttp" title="T1565 Data Manipulation (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1565) cited in source text.">(Updated, July 22, 2026) After the actors extracted device project files, the FBI and CISA identified the modification and deletion of project file logic, to include Add-On Instructions (AOIs) and data manipulation on HMI and SCADA displays [ T1565 ].</mark> Additionally, the changes disabled critical shutdown and alarm logic, allowing systems to enter unsafe conditions without notifying operators of the anomalies.
+Note: An AOI is analogous to a “Function Block” or “User Defined Function Block” used in other PLC vendor programs.
+Indicators of Compromise
+See Table 1 and Table 2 for recent IP addresses used by the Iranian-affiliated APT actors to communicate with PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, and Siemens in the United States.
+Disclaimer: The FBI observed the threat actors using the IP addresses listed below in the specified time frames. This data is being provided for customers to query against logs for indications of historical targeting by the Iranian-affiliated APT actors. The authoring agencies recommend organizations investigate or vet these IP addresses prior to taking action, such as blocking.
+Indicator | Beginning of Actor Association | End of Actor Association
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.175 (conf=0.85)">185.82.73[.]175</mark> | September 2025 | February 2026
+<mark class="hl-ioc" title="Verified IPV4: 141.11.164.153 (conf=0.85)">141.11.164[.]153</mark> | January 2026 | June 2026
+<mark class="hl-ioc" title="Verified IPV4: 175.110.121.42 (conf=0.85)">175.110.121[.]42</mark> | February 2026 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 175.110.121.39 (conf=0.85)">175.110.121[.]39</mark> | February 2026 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 175.110.121.41 (conf=0.85)">175.110.121[.]41</mark> | February 2026 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 175.110.121.107 (conf=0.85)">175.110.121[.]107</mark> | February 2026 | February 2026
+<mark class="hl-ioc" title="Verified IPV4: 192.142.54.79 (conf=0.85)">192.142.54[.]79</mark> | May 2026 | June 2026
+<mark class="hl-ioc" title="Verified IPV4: 84.200.205.165 (conf=0.85)">84.200.205[.]165</mark> | May 2026 | June 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.225.17.225 (conf=1.00)">185.225.17[.]225</mark> | June 2026 | July 2026
+<mark class="hl-ioc" title="Verified IPV4: 79.133.46.209 (conf=0.85)">79.133.46[.]209</mark> | July 2026 | July 2026
+<mark class="hl-ioc" title="Verified IPV4: 88.80.150.199 (conf=0.85)">88.80.150[.]199</mark> | July 2026 | July 2026
+<mark class="hl-ioc" title="Verified IPV4: 88.80.150.200 (conf=0.85)">88.80.150[.]200</mark> | July 2026 | July 2026
+<mark class="hl-ioc" title="Verified IPV4: 88.80.150.202 (conf=0.85)">88.80.150[.]202</mark> | July 2026 | July 2026
+Indicator | Beginning of Actor Association | End of Actor Association
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.162 (conf=0.85)">185.82.73[.]162</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.164 (conf=0.85)">185.82.73[.]164</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.165 (conf=0.85)">185.82.73[.]165</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.167 (conf=0.85)">185.82.73[.]167</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.168 (conf=0.85)">185.82.73[.]168</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.170 (conf=0.85)">185.82.73[.]170</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 185.82.73.171 (conf=0.85)">185.82.73[.]171</mark> | January 2025 | March 2026
+<mark class="hl-ioc" title="Verified IPV4: 135.136.1.133 (conf=1.00)">135.136.1[.]133</mark> | March 2026 | March 2026
+MITRE ATT&amp;CK Tactics and Techniques
+See Table 3 to Table 6 for all referenced threat actor tactics and techniques in this advisory. The authoring agencies recommend organizations review historical TTPs for similar Iranian-affiliated cyber actor activity in IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities . For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s Best Practices for MITRE ATT&amp;CK Mapping and CISA’s Decider Tool .
+Technique Title | ID | Use
+Internet Accessible Device | T0883 | The actors accessed and interacted with publicly exposed, internet-accessible PLCs that lacked sufficient network and/or hardening security controls.
+Technique Title | ID | Use
+Commonly Used Port | T0885 | The actors leveraged commonly used OT ports to communicate with PLCs.
+Remote Access Tools | T1219 | The actors deployed Dropbear SSH software on victim modems to enable them to gain remote access through port 22 .
+Technique Title | ID | Use
+<mark class="hl-ttp" title="T1029 Scheduled Transfer (conf=0.37) — Stage 2A/2B TFIDF match (BM25=0.64, cos=0.25, conf=0.37 &gt;= 0.35).">Exfiltration Over C2 Channel | T1041 | The actors used remote, third-party hosted infrastructure as a C2 channel to transfer device project files out of victim environments.</mark>
+Technique Title | ID | Use
+Data Manipulation | T1565 | The actors maliciously interacted with project files, including modifying and deleting project file logic, and altered data displayed on HMI and SCADA displays.
+Mitigations
+The authoring agencies recommend organizations implement the mitigations below to improve your organization’s cybersecurity posture on the basis of the threat actors’ activity. These mitigations align with the Cross-Sector Cybersecurity Performance Goals (CPGs) developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats and TTPs. Visit CISA’s CPGs webpage for more information on the CPGs, including additional recommended baseline protections.
+Network Defenders
+The cyber threat actors accessed PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other branded/manufactured PLCs to cause disruptions to victim systems. To safeguard against this threat and threats to other types of PLCs, the authoring agencies urge organizations to consider the following mitigations.
+(Updated, July 22, 2026) In addition to contacting the authoring agencies, organizations and integrators operating PLCs from the manufacturers mentioned in this advisory should review the previously issued guidance to strengthen the security of their OT deployments:
+- Rockwell Automation: Contact the Rockwell Automation Product Security Incident Response Team (PSIRT) at PSIRT@rockwellautomation.com for questions regarding this guidance, or to report cyber incidents related to Rockwell Automation products.
+- Refer to Rockwell Automation Security Advisory SD1771 for recommended PLC hardening measures and configuration guidance.
+- Schneider Electric: Contact the Schneider Electric Corporate Product Cyber Emergency Response Team (CPCERT) at cpcert@se.com for questions regarding this guidance, or to report cyber incidents related to Schneider Electric products.
+- Refer to Schneider Electric’s Recommended Cybersecurity Best Practices and Cybersecurity User Guide for Modicon Controller Platform for guidance on securing and configuring PLCs.
+- Siemens: Contact Siemens ProductCERT at productcert@siemens.com for questions regarding this guidance, or to report cyber incidents and vulnerabilities related to Siemens products.
+- Refer to Siemens Security Bulletin 104599 for a list of security measures to harden PLCs and in-depth configuration guides.
+- Siemens users should review the Cybersecurity for Industry Operational Guidelines and implement defense-in-depth controls within their automation systems.
+Immediate steps to prevent the attack:
+- Disconnect the PLC from the public-facing internet [ CPG 3.S ]. Follow the joint guidance Secure connectivity principles for OT to safely allow remote access. Specifically, “remove inbound port exposure,” so the OT system is never directly exposed to the internet or external networks, and to ensure all access is mediated, monitored, and controlled. Do this through a secure gateway (jump host) that brokers the connection.
+- Ensure cellular modems, used for remote field connectivity and access, are secured with strong authentication and updated.
+- Enable logs for connected modems and regularly review for suspicious activity to detect intrusions and improve incident response speed.
+- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).
+- (New, July 22, 2026) Strictly control network access to PLC devices.
+- Configure firewall rules or access control list (ACL) security features on PLCs or programmable controllers to allow only authorized communications between expected control system devices. Block access from unauthorized or threat actor-controlled IP addresses, such as those associated with hosting providers.
+- For controllers with a physical mode switch, place the physical mode switch into run position to prevent remote modification. Devices should only be in the program or remote position when updating or downloading software online and immediately switched back to the run position when complete. (See Rockwell Automation’s 2 System Security Design Guidelines for manufacturer’s instructions.)
+- (New, July 22, 2026) Prior to switching the device to run mode, review and validate project files, as changing modes will lock in the current project file downloaded to the device.
+- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely. (See Siemens’ Cybersecurity for Industry Operational Guidelines for the manufacturer’s instructions.)
+Follow-up steps to strengthen security posture:
+- (New, July 22, 2026) Review project files running on PLCs for unauthorized changes. Use vendor-provided integrity checking tools and visually compare the running program to known good logic. Ensure reusable logic and input/output configurations are valid. For Rockwell Automation PLCs listed in the Customer Guidance to Disconnect Devices from the Internet , check the AOIs for any anomalous modifications.
+- If restoring from backups, verify the backup does not contain malicious logic before deployment.
+- Review logs and configurations on all connected devices, including modems, HMIs, and workstations, to assess potential lateral movement by threat actors. If it appears the actors connected to additional devices, reimage these devices to remove any potential malicious changes or access tools.
+- (New, July 22, 2026) Ensure device passwords are changed from their default and are configured to use complex, unique combinations of letters, numbers, and symbols that are not easily guessable. Implementing robust password practices remains a critical security measure that can help prevent unauthorized access and strengthen the overall security posture of OT devices.
+- (New, July 22, 2026) Take defensive measures to minimize the risk of exploitation. Conduct comprehensive impact analysis and risk assessments prior to deploying defensive measures.
+- Create and test strong backups of the logic and configurations of PLCs . Store backup files offline and secure the physical removal media to enable fast recovery.
+- Implement multifactor authentication (MFA) [ CPG 3.F ] for access to the OT network from an external network.
+- If remote access is required, implement a network proxy, gateway, firewall, and/or VPN in front of the PLC to control network access .
+- A VPN or gateway device can enable MFA for remote access even if the PLC does not support MFA. Implement security rules on these higher-level network security mechanisms to prevent the type of repeated and sustained login attempts seen during a brute force attack. When possible, implement a device control list for workstations sending messages or connecting to OT components.
+- Use the device control list to monitor for logon activity for unexpected or unusual access to devices from the internet.
+- Keep PLC devices updated with the latest software patches issued by the manufacturer. Use established downtime windows to install patches. Known Exploited Vulnerabilities may need to be prioritized outside a downtime window.
+- Configure external and internal firewalls to block traffic using common ports associated with network protocols that are unnecessary for the particular network segment.
+<mark class="hl-ttp" title="T1021.001 Remote Desktop Protocol (conf=0.41) — Stage 2A/2B TFIDF match (BM25=0.76, cos=0.26, conf=0.41 &gt;= 0.35).">- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and web services.</mark>
+- Monitor asset management systems for device configuration changes , which can be used to understand expected parameter settings.
+- Monitor the content of network traffic for the following:
+- Unusual logins to internet-connected devices or unexpected protocols to/from the internet.
+- Functions of industrial control systems management protocols that change an asset’s operating mode or modify programs.
+- (New, July 22, 2026) Ensure service providers are informed of active threats targeting internet-connected PLC devices. Owners and operators should communicate directly with service providers to address risks, especially when remote monitoring or maintenance is involved. Some service providers may rely on internet connectivity essential to monitor and maintain OT/ICS operations but may not be fully aware of active threats.
+In addition, the authoring agencies recommend network defenders apply the following mitigations to limit potential adversarial use of common system and network discovery techniques, as well as reduce the impact and risk of compromise by cyber threat actors:
+- Reduce risk exposure . CISA offers a range of services at no cost, including scanning and testing, to help organizations reduce exposure to threats via mitigating attack vectors. CISA’s Cyber Hygiene Services can help provide additional review of organizations’ internet-accessible assets.
+Device Manufacturers
+Note: The following guidance is general in nature and not specific to any OT vendor. Some of the features, settings, and practices may already be offered by certain vendors. The inclusion of this guidance should not be interpreted as an assertion that vendors referenced do not offer such security features. Also, this advisory is not highlighting a new vulnerability in the identified products, but instead discusses opportunistic targeting. Device manufacturers can make opportunistic attacks more difficult at scale by encouraging more secure behavior by default and in operations, as discussed below.
+Although critical infrastructure organizations using PLC devices can take steps to mitigate the risks, it is ultimately the responsibility of the device manufacturer to build products secured by design and default. The authoring agencies urge device manufacturers to take ownership of their customers’ security outcomes by following the principles in the joint guide Secure by Demand: Priority Considerations for OT Owners and Operators when Selecting Digital Products , primarily:
+- Change the manufacturers’ default settings to prevent exposing administrative interfaces to the internet.
+- Do not charge additional fees for basic security features needed to operate the product securely.
+- Support MFA, including via phishing-resistant methods.
+By using secure by design tactics, software manufacturers can make product lines secure “out of the box” without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.
+For more information on common misconfigurations and guidance on reducing their prevalence, see joint advisory NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations . For more information on secure by design, see CISA’s Secure by Design webpage and joint guide.
+Validate Security Controls
+In addition to applying mitigations, the authoring agencies recommend exercising, testing, and validating your organization&#x27;s security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory. The authoring agencies recommend testing your existing security controls inventory to assess how they perform against the ATT&amp;CK techniques described in this advisory.
+To get started:
+- Select an ATT&amp;CK technique described in this advisory (see Table 3 to Table 6 ).
+- Align your security technologies against the technique.
+- Test your technologies against the technique.
+- Analyze your detection and prevention technologies’ performance.
+- Repeat the process for all security technologies to obtain a set of comprehensive performance data.
+- Tune your security program, including people, processes, and technologies, based on the data generated by this process.
+The authoring agencies recommend continually testing your security program, at scale, in a production environment to ensure optimal performance against the ATT&amp;CK techniques identified in this advisory.
+Resources
+- Authoring Agencies: IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities
+- CISA: Bulletproof Defense: Mitigating Risks From Bulletproof Hosting Providers
+- EPA: Cybersecurity for the Water Sector
+- CISA: Water and Wastewater Cybersecurity
+- CISA: Exploitation of Unitronics PLCs used in Water and Wastewater Systems
+- CISA: Iran Threat Overview and Advisories
+- FBI: The Iran Threat and Cyber Threat Overview: Iran
+- CISA, MITRE: Best Practices for MITRE ATT&amp;CK Mapping
+- CISA: Decider Tool
+- CISA: Cross-Sector Cybersecurity Performance Goals 2.0
+- CISA: No-Cost Cybersecurity Services and Tools
+- CISA: Secure by Demand: Priority Considerations for OT Owners and Operators when Selecting Digital Products
+- NSA, CISA: NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations
+- CISA: Secure by Design
+- FBI, CISA: Primary Mitigations to Reduce Cyber Threats to Operational Technology
+- United Kingdom National Cyber Security Centre: Secure connectivity principles for operational technology
+Contact Information
+U.S. organizations are encouraged to report suspicious or criminal activity related to information in this advisory to CISA, the FBI, and/or NSA:
+- Contact CISA via CISA’s 24/7 Operations Center at contact@cisa.dhs.gov or 1-844-Say-CISA (1-844-729-2472). File a claim with FBI’s Internet Crime Complaint Center (IC3) or contact your local FBI field office . When available, please include the following information regarding the incident:
+- Date, time, and location of the incident;
+- Type of activity;
+- Number of people affected;
+- Type of equipment used for the activity; and
+- Name of the submitting company or organization, and a designated point of contact.
+- For NSA cybersecurity guidance inquiries, contact CybersecurityReports@nsa.gov .
+- Entities required to report incidents to DOE should follow established reporting requirements, as appropriate. For other energy sector inquiries, contact EnergySRMA@hq.doe.gov .
+- Contact the Rockwell Automation PSIRT for questions regarding their guidance or for reporting cyber incidents related to Rockwell Automation products at PSIRT@rockwellautomation.com .
+- Contact the Schneider Electric CPCERT at cpcert@se.com for questions regarding this guidance, or to report cyber incidents related to Schneider Electric products.
+- Contact Siemens ProductCERT for up-to-date information about the security of Siemens products or to report cybersecurity vulnerabilities at productcert@siemens.com . For support with increasing the security of installed Siemens PLCs, contact Siemens Industrial Cybersecurity Services at services.automation@siemens.com . See Siemens ProductCERT and Siemens CERT for more information.
+Disclaimer
+The information in this report is being provided “as is” for informational purposes only. CISA and the authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by CISA and the authoring agencies.
+Version History
+April 7, 2026 : Initial version.
+July 22, 2026 : Update includes new guidance on detecting malicious activity, expanded scope of observed targeting, and best practices for secure PLCs deployment.
+Notes
+1 Project file refers to the software file that contains ladder logic and configuration settings. On Rockwell Automation devices, it is referred to as an .ACD file.
+2 See CompactLogix 5370 Controllers (Chapter 5: “Select the Operating Mode of the Controller”) for more information on functions available for the switch.
+This product is provided subject to this Notification and this Privacy &amp; Use policy.
+Tags
+Please share your thoughts
+We recently updated our anonymous product survey ; we welcome your feedback.
+Related Advisories
+#StopRansomware: SafePay Ransomware
+Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data
+China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies
+A Tale of Two SOCs: Insights From Two Red Team Assessments
+</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Verified IoCs (21)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Normalized Value</th>
+            <th>Raw Match</th>
+            <th>Char Span</th>
+            <th>Confidence</th>
+            <th>Evidence Sentence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.175</code></td>
+            <td><code>185.82.73[.]175</code></td>
+            <td><code>[12060, 12075]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]175 | September 2025 | February 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>141.11.164.153</code></td>
+            <td><code>141.11.164[.]153</code></td>
+            <td><code>[12109, 12125]</code></td>
+            <td>0.85</td>
+            <td class="snippet">141.11.164[.]153 | January 2026 | June 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>175.110.121.42</code></td>
+            <td><code>175.110.121[.]42</code></td>
+            <td><code>[12153, 12169]</code></td>
+            <td>0.85</td>
+            <td class="snippet">175.110.121[.]42 | February 2026 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>175.110.121.39</code></td>
+            <td><code>175.110.121[.]39</code></td>
+            <td><code>[12199, 12215]</code></td>
+            <td>0.85</td>
+            <td class="snippet">175.110.121[.]39 | February 2026 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>175.110.121.41</code></td>
+            <td><code>175.110.121[.]41</code></td>
+            <td><code>[12245, 12261]</code></td>
+            <td>0.85</td>
+            <td class="snippet">175.110.121[.]41 | February 2026 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>175.110.121.107</code></td>
+            <td><code>175.110.121[.]107</code></td>
+            <td><code>[12291, 12308]</code></td>
+            <td>0.85</td>
+            <td class="snippet">175.110.121[.]107 | February 2026 | February 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>192.142.54.79</code></td>
+            <td><code>192.142.54[.]79</code></td>
+            <td><code>[12341, 12356]</code></td>
+            <td>0.85</td>
+            <td class="snippet">192.142.54[.]79 | May 2026 | June 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>84.200.205.165</code></td>
+            <td><code>84.200.205[.]165</code></td>
+            <td><code>[12380, 12396]</code></td>
+            <td>0.85</td>
+            <td class="snippet">84.200.205[.]165 | May 2026 | June 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.225.17.225</code></td>
+            <td><code>185.225.17[.]225</code></td>
+            <td><code>[12420, 12436]</code></td>
+            <td>1.00</td>
+            <td class="snippet">185.225.17[.]225 | June 2026 | July 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>79.133.46.209</code></td>
+            <td><code>79.133.46[.]209</code></td>
+            <td><code>[12461, 12476]</code></td>
+            <td>0.85</td>
+            <td class="snippet">79.133.46[.]209 | July 2026 | July 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>88.80.150.199</code></td>
+            <td><code>88.80.150[.]199</code></td>
+            <td><code>[12501, 12516]</code></td>
+            <td>0.85</td>
+            <td class="snippet">88.80.150[.]199 | July 2026 | July 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>88.80.150.200</code></td>
+            <td><code>88.80.150[.]200</code></td>
+            <td><code>[12541, 12556]</code></td>
+            <td>0.85</td>
+            <td class="snippet">88.80.150[.]200 | July 2026 | July 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>88.80.150.202</code></td>
+            <td><code>88.80.150[.]202</code></td>
+            <td><code>[12581, 12596]</code></td>
+            <td>0.85</td>
+            <td class="snippet">88.80.150[.]202 | July 2026 | July 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.162</code></td>
+            <td><code>185.82.73[.]162</code></td>
+            <td><code>[12691, 12706]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]162 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.164</code></td>
+            <td><code>185.82.73[.]164</code></td>
+            <td><code>[12735, 12750]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]164 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.165</code></td>
+            <td><code>185.82.73[.]165</code></td>
+            <td><code>[12779, 12794]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]165 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.167</code></td>
+            <td><code>185.82.73[.]167</code></td>
+            <td><code>[12823, 12838]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]167 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.168</code></td>
+            <td><code>185.82.73[.]168</code></td>
+            <td><code>[12867, 12882]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]168 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.170</code></td>
+            <td><code>185.82.73[.]170</code></td>
+            <td><code>[12911, 12926]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]170 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>185.82.73.171</code></td>
+            <td><code>185.82.73[.]171</code></td>
+            <td><code>[12955, 12970]</code></td>
+            <td>0.85</td>
+            <td class="snippet">185.82.73[.]171 | January 2025 | March 2026</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ioc">ipv4</span></td>
+            <td><code>135.136.1.133</code></td>
+            <td><code>135.136.1[.]133</code></td>
+            <td><code>[12999, 13014]</code></td>
+            <td>1.00</td>
+            <td class="snippet">135.136.1[.]133 | March 2026 | March 2026</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques (5)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Technique ID</th>
+            <th>Name</th>
+            <th>Tactic(s)</th>
+            <th>Confidence</th>
+            <th>Char Span</th>
+            <th>Justification &amp; Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pill ttp">T1219</span></td>
+            <td>Remote Access Tools</td>
+            <td>Command And Control</td>
+            <td>0.980</td>
+            <td><code>[10226, 10389]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1219) cited in source text.</strong><br/>In one reported instance, the actors utilized Dropbear Secure Shell (SSH) software on victim modems to enable them to gain remote access through port 22 [ T1219 ].</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1041</span></td>
+            <td>Exfiltration Over C2 Channel</td>
+            <td>Exfiltration</td>
+            <td>0.980</td>
+            <td><code>[10403, 10827]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1041) cited in source text.</strong><br/>(New, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using configuration software—such as Rockwell Automation’s Studio 5000 Logix Designer, Schneider Electric’s EcoStruxu...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1565</span></td>
+            <td>Data Manipulation</td>
+            <td>Impact</td>
+            <td>0.980</td>
+            <td><code>[10835, 11086]</code></td>
+            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1565) cited in source text.</strong><br/>(Updated, July 22, 2026) After the actors extracted device project files, the FBI and CISA identified the modification and deletion of project file logic, to include Add-On Instructions (AOIs) and dat...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1021.001</span></td>
+            <td>Remote Desktop Protocol</td>
+            <td>Lateral Movement</td>
+            <td>0.410</td>
+            <td><code>[22180, 22479]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.76, cos=0.26, conf=0.41 &gt;= 0.35).</strong><br/>- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfe...</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill ttp">T1029</span></td>
+            <td>Scheduled Transfer</td>
+            <td>Exfiltration</td>
+            <td>0.371</td>
+            <td><code>[14105, 14278]</code></td>
+            <td class="snippet"><strong>Stage 2A/2B TFIDF match (BM25=0.64, cos=0.25, conf=0.37 &gt;= 0.35).</strong><br/>Exfiltration Over C2 Channel | T1041 | The actors used remote, third-party hosted infrastructure as a C2 channel to transfer device project files out of victim environments.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section class="card">
+      <h2>4. Quarantined / Filtered Items (Benign IoCs &amp; Low-Confidence TTPs)</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Item</th>
+            <th>Rule / Warninglist</th>
+            <th>Reason / Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1021.005</code> — VNC</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.445 — Below threshold (0.44 &lt; 0.35; BM25=1.00, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1021</code> — Remote Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.392 — Below threshold (0.39 &lt; 0.35; BM25=0.80, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1020</code> — Automated Exfiltration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.368 — Below threshold (0.37 &lt; 0.35; BM25=0.67, cos=0.24) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1098.005</code> — Device Registration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.293 — Below threshold (0.29 &lt; 0.35; BM25=0.51, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1110.003</code> — Password Spraying</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.280 — Below threshold (0.28 &lt; 0.35; BM25=0.73, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219.003</code> — Remote Access Hardware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.277 — Below threshold (0.28 &lt; 0.35; BM25=0.46, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1697</code> — Steal Application Specific Passwords</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.271 — Below threshold (0.27 &lt; 0.35; BM25=0.42, cos=0.21) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1590.006</code> — Network Security Appliances</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.269 — Below threshold (0.27 &lt; 0.35; BM25=0.64, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1688</code> — Safe Mode Boot</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.251 — Below threshold (0.25 &lt; 0.35; BM25=0.51, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1213.005</code> — Messaging Applications</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.250 — Below threshold (0.25 &lt; 0.35; BM25=0.45, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1011</code> — Exfiltration Over Other Network Medium</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.242 — Below threshold (0.24 &lt; 0.35; BM25=0.64, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1110.004</code> — Credential Stuffing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.242 — Below threshold (0.24 &lt; 0.35; BM25=0.63, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1176.002</code> — IDE Extensions</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.237 — Below threshold (0.24 &lt; 0.35; BM25=0.59, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1546.001</code> — Change Default File Association</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.234 — Below threshold (0.23 &lt; 0.35; BM25=0.43, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1563.001</code> — SSH Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.232 — Below threshold (0.23 &lt; 0.35; BM25=0.40, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.006</code> — Multi-Factor Authentication</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.230 — Below threshold (0.23 &lt; 0.35; BM25=0.43, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1052</code> — Exfiltration Over Physical Medium</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.229 — Below threshold (0.23 &lt; 0.35; BM25=0.62, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1518.001</code> — Security Software Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.227 — Below threshold (0.23 &lt; 0.35; BM25=0.47, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1584.003</code> — Virtual Private Server</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.226 — Below threshold (0.23 &lt; 0.35; BM25=0.52, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1021.004</code> — SSH</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.225 — Below threshold (0.22 &lt; 0.35; BM25=0.40, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1092</code> — Communication Through Removable Media</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.222 — Below threshold (0.22 &lt; 0.35; BM25=0.22, cos=0.22) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1584.006</code> — Web Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.221 — Below threshold (0.22 &lt; 0.35; BM25=0.59, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1597.001</code> — Threat Intel Vendors</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.221 — Below threshold (0.22 &lt; 0.35; BM25=0.40, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1137.002</code> — Office Test</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.220 — Below threshold (0.22 &lt; 0.35; BM25=0.27, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1219.001</code> — IDE Tunneling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.219 — Below threshold (0.22 &lt; 0.35; BM25=0.46, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1557</code> — Adversary-in-the-Middle</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.217 — Below threshold (0.22 &lt; 0.35; BM25=0.45, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1571</code> — Non-Standard Port</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.216 — Below threshold (0.22 &lt; 0.35; BM25=0.31, cos=0.17) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1590.005</code> — IP Addresses</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.215 — Below threshold (0.22 &lt; 0.35; BM25=0.26, cos=0.19) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1091</code> — Replication Through Removable Media</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.215 — Below threshold (0.22 &lt; 0.35; BM25=0.43, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1136.001</code> — Local Account</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.212 — Below threshold (0.21 &lt; 0.35; BM25=0.42, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1686.002</code> — Network Device Firewall</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.210 — Below threshold (0.21 &lt; 0.35; BM25=0.41, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1584.008</code> — Network Devices</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.209 — Below threshold (0.21 &lt; 0.35; BM25=0.37, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1553.003</code> — SIP and Trust Provider Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.208 — Below threshold (0.21 &lt; 0.35; BM25=0.47, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1608.001</code> — Upload Malware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.207 — Below threshold (0.21 &lt; 0.35; BM25=0.47, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1684</code> — Social Engineering</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.206 — Below threshold (0.21 &lt; 0.35; BM25=0.49, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1689</code> — Downgrade Attack</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.206 — Below threshold (0.21 &lt; 0.35; BM25=0.45, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1205</code> — Traffic Signaling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.204 — Below threshold (0.20 &lt; 0.35; BM25=0.40, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1668</code> — Exclusive Control</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.203 — Below threshold (0.20 &lt; 0.35; BM25=0.30, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1210</code> — Exploitation of Remote Services</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.203 — Below threshold (0.20 &lt; 0.35; BM25=0.21, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.002</code> — Tool</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.202 — Below threshold (0.20 &lt; 0.35; BM25=0.39, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1049</code> — System Network Connections Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.199 — Below threshold (0.20 &lt; 0.35; BM25=0.50, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1677</code> — Poisoned Pipeline Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.197 — Below threshold (0.20 &lt; 0.35; BM25=0.31, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1204.005</code> — Malicious Library</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.197 — Below threshold (0.20 &lt; 0.35; BM25=0.42, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1221</code> — Template Injection</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.196 — Below threshold (0.20 &lt; 0.35; BM25=0.40, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1490</code> — Inhibit System Recovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.196 — Below threshold (0.20 &lt; 0.35; BM25=0.41, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.012</code> — LNK Icon Smuggling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.195 — Below threshold (0.20 &lt; 0.35; BM25=0.31, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1110</code> — Brute Force</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.195 — Below threshold (0.19 &lt; 0.35; BM25=0.33, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1696</code> — Anti-Automation Evasion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.18, cos=0.20) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1190</code> — Exploit Public-Facing Application</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.36, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1681</code> — Search Threat Vendor Data</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.194 — Below threshold (0.19 &lt; 0.35; BM25=0.32, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1205.001</code> — Port Knocking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.193 — Below threshold (0.19 &lt; 0.35; BM25=0.34, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1621</code> — Multi-Factor Authentication Request Generation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.33, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1588.006</code> — Vulnerabilities</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.31, cos=0.14) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1552.004</code> — Private Keys</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.51, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1595.001</code> — Scanning IP Blocks</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.190 — Below threshold (0.19 &lt; 0.35; BM25=0.37, cos=0.11) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1098.004</code> — SSH Authorized Keys</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.188 — Below threshold (0.19 &lt; 0.35; BM25=0.44, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1600.001</code> — Reduce Key Space</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.187 — Below threshold (0.19 &lt; 0.35; BM25=0.40, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1498</code> — Network Denial of Service</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.186 — Below threshold (0.19 &lt; 0.35; BM25=0.38, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1090.003</code> — Multi-hop Proxy</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.19 &lt; 0.35; BM25=0.40, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1203</code> — Exploitation for Client Execution</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.19 &lt; 0.35; BM25=0.19, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1222.002</code> — Linux and Mac Permissions</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.185 — Below threshold (0.19 &lt; 0.35; BM25=0.42, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1552.006</code> — Group Policy Preferences</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.184 — Below threshold (0.18 &lt; 0.35; BM25=0.40, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1599</code> — Network Boundary Bridging</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.184 — Below threshold (0.18 &lt; 0.35; BM25=0.38, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1220</code> — XSL Script Processing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.184 — Below threshold (0.18 &lt; 0.35; BM25=0.39, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1556.008</code> — Network Provider DLL</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.184 — Below threshold (0.18 &lt; 0.35; BM25=0.26, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1538</code> — Cloud Service Dashboard</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.183 — Below threshold (0.18 &lt; 0.35; BM25=0.48, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1687</code> — Exploitation for Defense Impairment</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.183 — Below threshold (0.18 &lt; 0.35; BM25=0.47, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1654</code> — Log Enumeration</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.182 — Below threshold (0.18 &lt; 0.35; BM25=0.33, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1553.006</code> — Code Signing Policy Modification</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.181 — Below threshold (0.18 &lt; 0.35; BM25=0.43, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1518</code> — Software Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.181 — Below threshold (0.18 &lt; 0.35; BM25=0.37, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1072</code> — Software Deployment Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.180 — Below threshold (0.18 &lt; 0.35; BM25=0.40, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1583</code> — Acquire Infrastructure</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.180 — Below threshold (0.18 &lt; 0.35; BM25=0.36, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1686.003</code> — Windows Host Firewall</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.179 — Below threshold (0.18 &lt; 0.35; BM25=0.35, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1059.010</code> — AutoHotKey &amp; AutoIT</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.178 — Below threshold (0.18 &lt; 0.35; BM25=0.36, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1561.002</code> — Disk Structure Wipe</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.178 — Below threshold (0.18 &lt; 0.35; BM25=0.35, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1591.001</code> — Determine Physical Locations</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.177 — Below threshold (0.18 &lt; 0.35; BM25=0.36, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1111</code> — Multi-Factor Authentication Interception</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.177 — Below threshold (0.18 &lt; 0.35; BM25=0.31, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1600.002</code> — Disable Crypto Hardware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.177 — Below threshold (0.18 &lt; 0.35; BM25=0.40, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1565.003</code> — Runtime Data Manipulation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.177 — Below threshold (0.18 &lt; 0.35; BM25=0.40, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1499.004</code> — Application or System Exploitation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.176 — Below threshold (0.18 &lt; 0.35; BM25=0.32, cos=0.12) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1070.010</code> — Relocate Malware</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.176 — Below threshold (0.18 &lt; 0.35; BM25=0.48, cos=0.04) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1496.003</code> — SMS Pumping</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.175 — Below threshold (0.18 &lt; 0.35; BM25=0.28, cos=0.13) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1212</code> — Exploitation for Credential Access</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.175 — Below threshold (0.17 &lt; 0.35; BM25=0.17, cos=0.18) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1211</code> — Exploitation for Stealth</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.174 — Below threshold (0.17 &lt; 0.35; BM25=0.45, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1600</code> — Weaken Encryption</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.174 — Below threshold (0.17 &lt; 0.35; BM25=0.38, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1127.001</code> — MSBuild</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.172 — Below threshold (0.17 &lt; 0.35; BM25=0.38, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1547.004</code> — Winlogon Helper DLL</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.170 — Below threshold (0.17 &lt; 0.35; BM25=0.45, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1496.002</code> — Bandwidth Hijacking</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.168 — Below threshold (0.17 &lt; 0.35; BM25=0.38, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.002</code> — Software Packing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.35, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1195.001</code> — Compromise Software Dependencies and Development Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.167 — Below threshold (0.17 &lt; 0.35; BM25=0.34, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1601.002</code> — Downgrade System Image</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.164 — Below threshold (0.16 &lt; 0.35; BM25=0.38, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1068</code> — Exploitation for Privilege Escalation</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.164 — Below threshold (0.16 &lt; 0.35; BM25=0.32, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1589</code> — Gather Victim Identity Information</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.164 — Below threshold (0.16 &lt; 0.35; BM25=0.18, cos=0.15) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1679</code> — Selective Exclusion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.17, cos=0.16) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1650</code> — Acquire Access</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.33, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1570</code> — Lateral Tool Transfer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.162 — Below threshold (0.16 &lt; 0.35; BM25=0.31, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1485.001</code> — Lifecycle-Triggered Deletion</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.36, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1137.006</code> — Add-ins</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.41, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1553</code> — Subvert Trust Controls</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.161 — Below threshold (0.16 &lt; 0.35; BM25=0.32, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1557.003</code> — DHCP Spoofing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.160 — Below threshold (0.16 &lt; 0.35; BM25=0.40, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1204.004</code> — Malicious Copy and Paste</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.159 — Below threshold (0.16 &lt; 0.35; BM25=0.35, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1542.004</code> — ROMMONkit</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.158 — Below threshold (0.16 &lt; 0.35; BM25=0.30, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1653</code> — Power Settings</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.157 — Below threshold (0.16 &lt; 0.35; BM25=0.28, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1657</code> — Financial Theft</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.157 — Below threshold (0.16 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1016.001</code> — Internet Connection Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.156 — Below threshold (0.16 &lt; 0.35; BM25=0.31, cos=0.09) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1040</code> — Network Sniffing</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.155 — Below threshold (0.16 &lt; 0.35; BM25=0.37, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1105</code> — Ingress Tool Transfer</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.154 — Below threshold (0.15 &lt; 0.35; BM25=0.28, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1480.001</code> — Environmental Keying</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.154 — Below threshold (0.15 &lt; 0.35; BM25=0.36, cos=0.06) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685.003</code> — Modify or Spoof Tool UI</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.154 — Below threshold (0.15 &lt; 0.35; BM25=0.40, cos=0.05) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1583.008</code> — Malvertising</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.154 — Below threshold (0.15 &lt; 0.35; BM25=0.33, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1578</code> — Modify Cloud Compute Infrastructure</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.153 — Below threshold (0.15 &lt; 0.35; BM25=0.36, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1568.001</code> — Fast Flux DNS</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.153 — Below threshold (0.15 &lt; 0.35; BM25=0.28, cos=0.10) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1567.004</code> — Exfiltration Over Webhook</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.153 — Below threshold (0.15 &lt; 0.35; BM25=0.33, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1027.017</code> — SVG Smuggling</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.152 — Below threshold (0.15 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1070.006</code> — Timestomp</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.151 — Below threshold (0.15 &lt; 0.35; BM25=0.35, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1120</code> — Peripheral Device Discovery</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.151 — Below threshold (0.15 &lt; 0.35; BM25=0.32, cos=0.08) — flagged for analyst review.</td>
+          </tr>
+          
+          <tr>
+            <td><span class="pill review">Needs Review</span></td>
+            <td><code>T1685</code> — Disable or Modify Tools</td>
+            <td>TTP Confidence Gate</td>
+            <td class="snippet">score=0.150 — Below threshold (0.15 &lt; 0.35; BM25=0.33, cos=0.07) — flagged for analyst review.</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+  </main>
+
+  <footer>
+    IDB30102 Group O — Explainable Hybrid CTI Extraction &amp; Verification Framework (Mode C Offline CPU Default)
+  </footer>
+</body>
+</html>
