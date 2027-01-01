@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-249A_russian_military by CTI-Verify v4.0. Verified=42, Review=219.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-249A_russian_military by CTI-Verify v4.0. Verified=40, Review=231.",
   "filters": {
     "platforms": [
       "Windows",
@@ -343,92 +343,74 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1195.002",
-      "tactic": "initial-access",
-      "score": 41,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.56, cos=0.35, conf=0.41 >= 0.35).\nEvidence [29549:29679]: - Software manufacturers, vendors, and consumers are encouraged to review CISA and NIST\u2019s Defending Against Supply Chain Attacks .",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1550",
-      "tactic": "lateral-movement",
-      "score": 41,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.62, cos=0.32, conf=0.41 >= 0.35).\nEvidence [24836:24970]: Use Alternate Authentication Material: Pass the Hash | T1550.002 | Unit 29155 cyber actors used Pass-the-Hash to authenticate via SMB.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1505",
-      "tactic": "persistence",
-      "score": 39,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.45, cos=0.37, conf=0.39 >= 0.35).\nEvidence [23627:23759]: Server Software Component: Web Shell | T1505.003 | Unit 29155 cyber actors use web shells to establish persistent access to systems.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1218.004",
-      "tactic": "stealth",
-      "score": 38,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.54, cos=0.32, conf=0.38 >= 0.35).\nEvidence [42653:42779]: InstallUtil.exe created and executed; files corrupted following execution | C:\\Users\\<user>\\AppData\\Local\\Temp\\InstallUtil.exe",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1567",
-      "tactic": "exfiltration",
-      "score": 38,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.55, cos=0.30, conf=0.38 >= 0.35).\nEvidence [26996:27190]: Exfiltration Over Web Service: Exfiltration to Cloud Storage | T1567.002 | Unit 29155 cyber actors exfiltrated data to the cloud storage and file hosting service, MEGA (mega[.]nz), using Rclone.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1071",
-      "tactic": "command-and-control",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.63, cos=0.26, conf=0.37 >= 0.35).\nEvidence [26215:26371]: Application Layer Protocol: DNS | T1071.004 | Unit 29155 cyber actors used DNS tunneling tools, such as dnscat/2 and Iodine, to tunnel IPv4 network traffic.",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1195",
-      "tactic": "initial-access",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.58, cos=0.28, conf=0.37 >= 0.35).\nEvidence [29549:29679]: - Software manufacturers, vendors, and consumers are encouraged to review CISA and NIST\u2019s Defending Against Supply Chain Attacks .",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
-      "techniqueID": "T1597.001",
+      "techniqueID": "T1596.001",
       "tactic": "reconnaissance",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.60, cos=0.27, conf=0.37 >= 0.35).\nEvidence [34501:34608]: - Microsoft Threat Intelligence Center: Cadet Blizzard Emerges as a Novel and Distinct Russian Threat Actor",
+      "score": 90,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.79, cos=0.92, conf=0.90 >= 0.82).\nEvidence [21276:21499]: Gather Victim Network Information: DNS | T1590.002 | Unit 29155 cyber actors have used Amass and VirusTotal to obtain information about victims\u2019 DNS for possible use during targeting, such as subdomains for target websit...",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1216.002",
-      "tactic": "stealth",
-      "score": 35,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.55, cos=0.27, conf=0.35 >= 0.35).\nEvidence [41950:42187]: Nmddfrqqrbyjeygggda.vbs created and executed within the %TEMP% directory | The Visual Basic Script (VBS) file contained the following command: CreateObject(\u201cWScript.Shell\u201d).Run \u201cpowershell Set-MpPreference -ExclusionPath...",
+      "techniqueID": "T1090",
+      "tactic": "command-and-control",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.79, cos=0.88, conf=0.87 >= 0.82).\nEvidence [17998:18244]: ProxyChains\u2014a tool used to route internal traffic through a series of proxies [ T1090.003 ]\u2014has been used to provide further anonymity and modify system configuration to force network traffic through chains of SOCKS5 pro...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1090.002",
+      "tactic": "command-and-control",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.49, cos=0.93, conf=0.86 >= 0.82).\nEvidence [25749:25910]: Proxy: Multi-hop Proxy | T1090.003 | Unit 29155 cyber actors executed commands via ProxyChains\u2014a tool used to route internal traffic through a series of proxies.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1195.003",
-      "tactic": "initial-access",
-      "score": 35,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.32, cos=0.37, conf=0.35 >= 0.35).\nEvidence [34274:34326]: - CISA, NIST: Defending Against Supply Chain Attacks",
+      "techniqueID": "T1090.001",
+      "tactic": "command-and-control",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.52, cos=0.92, conf=0.86 >= 0.82).\nEvidence [25749:25910]: Proxy: Multi-hop Proxy | T1090.003 | Unit 29155 cyber actors executed commands via ProxyChains\u2014a tool used to route internal traffic through a series of proxies.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.001",
+      "tactic": "collection",
+      "score": 85,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.68, cos=0.88, conf=0.85 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.002",
+      "tactic": "collection",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.87, conf=0.84 >= 0.82).\nEvidence [25510:25721]: Archive Collected Data | T1560 | Unit 29155 cyber actors compress victim data (e.g., the entire filesystem, select file system artifacts or user data, and/or database dumps) to send back to their infrastructure.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1621",
+      "tactic": "credential-access",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.55, cos=0.89, conf=0.84 >= 0.82).\nEvidence [1059:1263]: - Enable phishing-resistant multifactor authentication (MFA) for all externally facing account services, especially for webmail, virtual private networks (VPNs), and accounts that access critical systems.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1590.005",
+      "tactic": "reconnaissance",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.82 >= 0.82).\nEvidence [21636:21778]: Active Scanning: Scanning IP Blocks | T1595.001 | Unit 29155 cyber actors use various open source scanning tools to scan for victim IP ranges.",
       "enabled": true,
       "showSubtechniques": true
     }

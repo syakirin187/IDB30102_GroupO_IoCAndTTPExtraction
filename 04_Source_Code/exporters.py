@@ -559,40 +559,50 @@ def export_pyvis_graph(
 
 
 def export_benchmark_chart(eval_summary: Dict[str, Any], output_path: str | Path) -> Path:
-    b1 = eval_summary["aggregate"]["B1_Regex_Only"]
-    hyb = eval_summary["aggregate"]["Proposed_Hybrid"]
-    cmp_m = eval_summary["aggregate"]["comparison"]
+    agg = eval_summary["aggregate"]
+    b1 = agg["B1_Regex_Only"]
+    hyb = agg.get("Mode_C_ATTACK_BERT", agg.get("Mode_C_Fast_TFIDF", agg["Proposed_Hybrid"]))
+    hyb_label = "CTI-Verify v4.1 (ATTACK-BERT)" if "Mode_C_ATTACK_BERT" in agg else "CTI-Verify v4.1"
+    cmp_m = agg["comparison"]
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=160)
-    labels = ["IoC\nPrecision", "IoC\nRecall", "IoC\nF1", "TTP\nMacro-F1", "Evidence\nGrounding"]
-    b1_vals = [b1["ioc_precision"] * 100, b1["ioc_recall"] * 100, b1["ioc_f1"] * 100, b1["ttp_macro_f1"] * 100, b1["avg_evidence_grounding_rate_pct"]]
-    hyb_vals = [hyb["ioc_precision"] * 100, hyb["ioc_recall"] * 100, hyb["ioc_f1"] * 100, hyb["ttp_macro_f1"] * 100, hyb["avg_evidence_grounding_rate_pct"]]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.3), dpi=160)
+    labels = ["IoC\nPrecision", "IoC\nRecall", "IoC\nF1", "TTP Strict\nMacro-F1", "TTP Parent\nMacro-F1", "Evidence\nGrounding"]
+    b1_vals = [
+        b1["ioc_precision"] * 100, b1["ioc_recall"] * 100, b1["ioc_f1"] * 100,
+        b1["ttp_macro_f1"] * 100, b1.get("parent_ttp_macro_f1", b1["ttp_macro_f1"]) * 100,
+        b1["avg_evidence_grounding_rate_pct"],
+    ]
+    hyb_vals = [
+        hyb["ioc_precision"] * 100, hyb["ioc_recall"] * 100, hyb["ioc_f1"] * 100,
+        hyb["ttp_macro_f1"] * 100, hyb.get("parent_ttp_macro_f1", hyb["ttp_macro_f1"]) * 100,
+        hyb["avg_evidence_grounding_rate_pct"],
+    ]
     x = list(range(len(labels)))
     w = 0.36
     bars1 = ax1.bar([i - w / 2 for i in x], b1_vals, width=w, color="#94a3b8", label="B1: Regex-Only")
-    bars2 = ax1.bar([i + w / 2 for i in x], hyb_vals, width=w, color="#0d9488", label="CTI-Verify v4.0")
-    ax1.set_xticks(x); ax1.set_xticklabels(labels, fontsize=9.5); ax1.set_ylim(0, 114)
+    bars2 = ax1.bar([i + w / 2 for i in x], hyb_vals, width=w, color="#0d9488", label=hyb_label)
+    ax1.set_xticks(x); ax1.set_xticklabels(labels, fontsize=9); ax1.set_ylim(0, 114)
     ax1.set_ylabel("Score (%)"); ax1.set_title("Extraction, Mapping & Grounding Quality", fontweight="bold", color="#0f2942")
-    ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, loc="upper left")
-    for b in bars1: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.8, f"{b.get_height():.1f}%", ha="center", fontsize=7.5)
-    for b in bars2: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.8, f"{b.get_height():.1f}%", ha="center", fontsize=7.5, fontweight="bold", color="#0f766e")
+    ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, loc="upper left", fontsize=8.5)
+    for b in bars1: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.6, f"{b.get_height():.1f}", ha="center", fontsize=7)
+    for b in bars2: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.6, f"{b.get_height():.1f}", ha="center", fontsize=7, fontweight="bold", color="#0f766e")
 
     err_labels = ["Unsupported-IoC\nFalse Positives", "STIX 2.1 Schema\nError Rate (%)"]
     b1_errs = [b1["ioc_fp"], b1["avg_schema_error_rate_pct"]]
     hyb_errs = [hyb["ioc_fp"], hyb["avg_schema_error_rate_pct"]]
     eb1 = ax2.bar([0 - w / 2, 1 - w / 2], b1_errs, width=w, color="#f59e0b", label="B1: Regex-Only")
-    eb2 = ax2.bar([0 + w / 2, 1 + w / 2], hyb_errs, width=w, color="#15803d", label="CTI-Verify v4.0")
+    eb2 = ax2.bar([0 + w / 2, 1 + w / 2], hyb_errs, width=w, color="#15803d", label="CTI-Verify v4.1")
     ax2.set_xticks([0, 1]); ax2.set_xticklabels(err_labels, fontsize=9.5)
     ax2.set_ylim(0, max(max(b1_errs), 20) * 1.24)
     ax2.set_ylabel("Count / Error Rate (%)"); ax2.set_title("False Positives & Schema Errors (Lower = Better)", fontweight="bold", color="#0f2942")
-    ax2.grid(axis="y", linestyle="--", alpha=0.35); ax2.set_axisbelow(True); ax2.legend(frameon=False, loc="upper left")
+    ax2.grid(axis="y", linestyle="--", alpha=0.35); ax2.set_axisbelow(True); ax2.legend(frameon=False, loc="upper left", fontsize=8.5)
     for b in eb1: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 2.0, f"{b.get_height():.1f}", ha="center", fontsize=8)
     for b in eb2: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 2.0, f"{b.get_height():.1f}", ha="center", fontsize=8, fontweight="bold", color="#166534")
 
     fig.suptitle(
-        f"CTI-Verify v4.0 RO3 Benchmark ({eval_summary.get('advisory_count', 0)} CISA Advisories)  |  "
+        f"CTI-Verify v4.1 RO3 Benchmark ({eval_summary.get('advisory_count', 0)} CISA Advisories)  |  "
         f"Precision Gain: {cmp_m['ioc_precision_gain_abs_pct']:+.2f} pp  |  FP Reduction: {cmp_m['unsupported_ioc_fp_reduction_pct']:.1f}%",
         fontsize=12.5, fontweight="bold", color="#0f2942", y=0.99,
     )
@@ -606,64 +616,78 @@ def export_ablation_and_pr_chart(eval_summary: Dict[str, Any], output_path: str 
     b1 = agg["B1_Regex_Only"]
     tfidf = agg.get("Mode_C_Fast_TFIDF", agg["Proposed_Hybrid"])
     minilm = agg.get("Mode_C_Semantic_MiniLM")
+    ab = agg.get("Mode_C_ATTACK_BERT")
     pr_curves = eval_summary.get("pr_curves", {})
     out = Path(output_path); out.parent.mkdir(parents=True, exist_ok=True)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), dpi=160)
-    metrics = ["IoC\nPrecision", "IoC\nF1", "TTP\nPrecision", "TTP\nRecall", "TTP\nMacro-F1"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.2, 5.5), dpi=160)
+    metrics = ["IoC\nPrecision", "TTP\nPrecision", "TTP\nRecall", "TTP Strict\nMacro-F1", "TTP Parent\nMacro-F1"]
     x = list(range(len(metrics)))
     series = [
-        ("B1: Regex-Only", "#94a3b8", [b1["ioc_precision"] * 100, b1["ioc_f1"] * 100, b1["ttp_precision"] * 100, b1["ttp_recall"] * 100, b1["ttp_macro_f1"] * 100]),
-        ("Mode C-Fast (TF-IDF)", "#0d9488", [tfidf["ioc_precision"] * 100, tfidf["ioc_f1"] * 100, tfidf["ttp_precision"] * 100, tfidf["ttp_recall"] * 100, tfidf["ttp_macro_f1"] * 100]),
+        ("B1: Regex-Only", "#94a3b8", [b1["ioc_precision"] * 100, b1["ttp_precision"] * 100, b1["ttp_recall"] * 100, b1["ttp_macro_f1"] * 100, b1.get("parent_ttp_macro_f1", b1["ttp_macro_f1"]) * 100]),
+        ("TF-IDF", "#0d9488", [tfidf["ioc_precision"] * 100, tfidf["ttp_precision"] * 100, tfidf["ttp_recall"] * 100, tfidf["ttp_macro_f1"] * 100, tfidf.get("parent_ttp_macro_f1", tfidf["ttp_macro_f1"]) * 100]),
     ]
     if minilm is not None:
-        series.append(("Mode C-Semantic (MiniLM)", "#4f46e5", [minilm["ioc_precision"] * 100, minilm["ioc_f1"] * 100, minilm["ttp_precision"] * 100, minilm["ttp_recall"] * 100, minilm["ttp_macro_f1"] * 100]))
-    w = 0.78 / len(series)
+        series.append(("MiniLM", "#4f46e5", [minilm["ioc_precision"] * 100, minilm["ttp_precision"] * 100, minilm["ttp_recall"] * 100, minilm["ttp_macro_f1"] * 100, minilm.get("parent_ttp_macro_f1", minilm["ttp_macro_f1"]) * 100]))
+    if ab is not None:
+        series.append(("ATTACK-BERT", "#ea580c", [ab["ioc_precision"] * 100, ab["ttp_precision"] * 100, ab["ttp_recall"] * 100, ab["ttp_macro_f1"] * 100, ab.get("parent_ttp_macro_f1", ab["ttp_macro_f1"]) * 100]))
+    w = 0.80 / len(series)
     for si, (label, color, vals) in enumerate(series):
         offset = (si - (len(series) - 1) / 2) * w
         bars = ax1.bar([i + offset for i in x], vals, width=w, color=color, label=label)
-        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.4, f"{b.get_height():.1f}", ha="center", fontsize=6.5)
-    ax1.set_xticks(x); ax1.set_xticklabels(metrics, fontsize=9.5); ax1.set_ylim(0, 114)
-    ax1.set_ylabel("Score (%)"); ax1.set_title("3-Way Ablation (Standard CISA)", fontweight="bold", color="#0f2942")
-    ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, fontsize=8.5, loc="lower left")
+        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.4, f"{b.get_height():.1f}", ha="center", fontsize=6.0)
+    ax1.set_xticks(x); ax1.set_xticklabels(metrics, fontsize=9); ax1.set_ylim(0, 114)
+    ax1.set_ylabel("Score (%)"); ax1.set_title("Domain-Model Progression (Standard CISA)", fontweight="bold", color="#0f2942")
+    ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, fontsize=8, loc="lower left")
 
-    for key, label, color, style in [("tfidf", "Mode C-Fast (TF-IDF)", "#0d9488", "o-"), ("minilm", "Mode C-Semantic (MiniLM)", "#4f46e5", "s--")]:
-        pts = pr_curves.get(key) or []
+    pr_source = eval_summary.get("blind_pr_curves") or pr_curves
+    pr_title = "Blind-Prose PR Curve (Zero IDs / Tables)" if eval_summary.get("blind_pr_curves") else "Threshold-Sweep Precision–Recall Curve (TTPs)"
+    for key, label, color, style in [
+        ("tfidf", "TF-IDF", "#0d9488", "o-"),
+        ("minilm", "MiniLM", "#4f46e5", "s--"),
+        ("attack_bert", "ATTACK-BERT + Proc-Graph", "#ea580c", "^-"),
+    ]:
+        pts = pr_source.get(key) or []
         if not pts: continue
-        ax2.plot([p["recall"] * 100 for p in pts], [p["precision"] * 100 for p in pts], style, color=color, linewidth=2.0, markersize=5, label=label)
+        ax2.plot([p["recall"] * 100 for p in pts], [p["precision"] * 100 for p in pts], style, color=color, linewidth=2.1, markersize=5.5, label=label)
     ax2.set_xlabel("Enterprise ATT&CK Recall (%)"); ax2.set_ylabel("Enterprise ATT&CK Precision (%)")
     ax2.set_xlim(0, 105); ax2.set_ylim(0, 105)
-    ax2.set_title("Threshold-Sweep Precision–Recall Curve (TTPs)", fontweight="bold", color="#0f2942")
-    ax2.grid(True, linestyle="--", alpha=0.35); ax2.legend(frameon=False, fontsize=8.5, loc="lower left")
+    ax2.set_title(pr_title, fontweight="bold", color="#0f2942")
+    ax2.grid(True, linestyle="--", alpha=0.35); ax2.legend(frameon=False, fontsize=8.5, loc="upper right")
 
-    fig.suptitle(f"CTI-Verify v4.0 Semantic Ablation ({eval_summary.get('advisory_count', 0)} CISA Advisories)", fontsize=12.5, fontweight="bold", color="#0f2942", y=0.99)
+    fig.suptitle(f"CTI-Verify v4.1 Domain-Encoder Ablation ({eval_summary.get('advisory_count', 0)} CISA Advisories)", fontsize=12.5, fontweight="bold", color="#0f2942", y=0.99)
     plt.tight_layout(rect=[0, 0, 1, 0.94]); fig.savefig(out, dpi=160); plt.close(fig)
     return out
 
 
 def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: str | Path) -> Path:
-    """Export 2-panel Standard vs. Blind-Prose (Zero ATT&CK IDs/Tables) comparison PNG."""
+    """Export 2-panel Standard vs. Blind-Prose progression (Strict & Parent Macro-F1)."""
     std = eval_summary["aggregate"]
     blind = eval_summary.get("blind_benchmark", {}).get("aggregate", {})
     out = Path(output_path); out.parent.mkdir(parents=True, exist_ok=True)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4), dpi=160)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.6, 5.5), dpi=160)
 
     # Panel 1: Standard (with explicit CISA IDs & tables)
-    std_items = [
-        ("B1\nRegex", std["B1_Regex_Only"], "#94a3b8"),
-        ("Mode C-Fast\n(TF-IDF)", std.get("Mode_C_Fast_TFIDF", std["Proposed_Hybrid"]), "#0d9488"),
+    std_order = [
+        ("B1_Regex_Only", "B1\nRegex"),
+        ("Mode_C_Fast_TFIDF", "TF-IDF\nFast"),
+        ("Mode_C_Semantic_MiniLM", "MiniLM\nBi-Enc"),
+        ("Mode_C_ATTACK_BERT", "ATTACK-\nBERT"),
     ]
-    if "Mode_C_Semantic_MiniLM" in std:
-        std_items.append(("Mode C-Sem\n(MiniLM)", std["Mode_C_Semantic_MiniLM"], "#4f46e5"))
+    std_items = [(label, std[k]) for k, label in std_order if k in std]
     sx = list(range(len(std_items)))
     sw = 0.25
-    for mi, (mkey, mlabel, alpha) in enumerate([("ttp_precision", "Precision", 0.65), ("ttp_recall", "Recall", 0.85), ("ttp_macro_f1", "Macro-F1", 1.0)]):
-        vals = [it[1][mkey] * 100 for it in std_items]
-        bars = ax1.bar([i + (mi - 1) * sw for i in sx], vals, width=sw, label=mlabel, color=["#38bdf8", "#0d9488", "#0f2942"][mi], alpha=alpha)
-        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.5)
-    ax1.set_xticks(sx); ax1.set_xticklabels([it[0] for it in std_items], fontsize=9)
-    ax1.set_ylim(0, 112); ax1.set_ylabel("ATT&CK Score (%)")
+    for mi, (mkey, mlabel, clr) in enumerate([
+        ("ttp_precision", "Precision", "#38bdf8"),
+        ("ttp_macro_f1", "Strict Macro-F1", "#0d9488"),
+        ("parent_ttp_macro_f1", "Parent Macro-F1", "#0f2942"),
+    ]):
+        vals = [it[1].get(mkey, it[1]["ttp_macro_f1"]) * 100 for it in std_items]
+        bars = ax1.bar([i + (mi - 1) * sw for i in sx], vals, width=sw, label=mlabel, color=clr)
+        for b in bars: ax1.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.0)
+    ax1.set_xticks(sx); ax1.set_xticklabels([it[0] for it in std_items], fontsize=8.5)
+    ax1.set_ylim(0, 114); ax1.set_ylabel("ATT&CK Score (%)")
     ax1.set_title("Standard CISA Advisories (With IDs)", fontweight="bold", color="#0f2942")
     ax1.grid(axis="y", linestyle="--", alpha=0.35); ax1.set_axisbelow(True); ax1.legend(frameon=False, fontsize=8, loc="upper left")
 
@@ -672,25 +696,327 @@ def export_blind_vs_standard_chart(eval_summary: Dict[str, Any], output_path: st
         ("B1_Blind_Regex", "B1 Blind\nRegex"),
         ("Mode_C_Fast_TFIDF_Blind", "TF-IDF\nBlind"),
         ("Mode_C_Semantic_MiniLM_Blind", "MiniLM\nBlind"),
-        ("Mode_C_Rerank_Blind", "MiniLM+\nRerank"),
+        ("Mode_C_ATTACK_BERT_Blind", "ATTACK-\nBERT"),
+        ("Mode_C_SecureBERT2_Rerank_Blind", "SecureBERT2\nRerank"),
     ]
     bl_items = [(label, blind[k]) for k, label in bl_order if k in blind]
     if bl_items:
         bx = list(range(len(bl_items)))
-        for mi, (mkey, mlabel, alpha) in enumerate([("ttp_precision", "Precision", 0.65), ("ttp_recall", "Recall", 0.85), ("ttp_macro_f1", "Macro-F1", 1.0)]):
-            vals = [it[1][mkey] * 100 for it in bl_items]
-            bars = ax2.bar([i + (mi - 1) * sw for i in bx], vals, width=sw, label=mlabel, color=["#38bdf8", "#0d9488", "#4f46e5"][mi], alpha=alpha)
-            for b in bars: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.5)
-        ax2.set_xticks(bx); ax2.set_xticklabels([it[0] for it in bl_items], fontsize=9)
-        ax2.set_ylim(0, 112); ax2.set_ylabel("ATT&CK Score (%)")
+        for mi, (mkey, mlabel, clr) in enumerate([
+            ("ttp_precision", "Precision", "#38bdf8"),
+            ("ttp_macro_f1", "Strict Macro-F1", "#ea580c"),
+            ("parent_ttp_macro_f1", "Parent Macro-F1", "#4f46e5"),
+        ]):
+            vals = [it[1].get(mkey, it[1]["ttp_macro_f1"]) * 100 for it in bl_items]
+            bars = ax2.bar([i + (mi - 1) * sw for i in bx], vals, width=sw, label=mlabel, color=clr)
+            for b in bars: ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2, f"{b.get_height():.1f}", ha="center", fontsize=6.0)
+        ax2.set_xticks(bx); ax2.set_xticklabels([it[0] for it in bl_items], fontsize=8.5)
+        ax2.set_ylim(0, max(65, max(max(it[1].get("parent_ttp_macro_f1", 0), it[1]["ttp_precision"]) * 100 for it in bl_items) * 1.28))
+        ax2.set_ylabel("ATT&CK Score (%)")
         ax2.set_title("Blind-Prose Benchmark (ZERO ATT&CK IDs / Tables)", fontweight="bold", color="#b91c1c")
         ax2.grid(axis="y", linestyle="--", alpha=0.35); ax2.set_axisbelow(True); ax2.legend(frameon=False, fontsize=8, loc="upper left")
     else:
         ax2.text(0.5, 0.5, "Run `cti-verify eval --ablation --blind`", ha="center", va="center", transform=ax2.transAxes)
 
     fig.suptitle(
-        f"Leakage-Free Dual Evaluation: Standard vs. Blind-Prose ({eval_summary.get('advisory_count', 0)} CISA Advisories)",
+        f"CTI-Verify v4.1 Domain Progression: Standard vs. Blind-Prose ({eval_summary.get('advisory_count', 0)} CISA Advisories)",
         fontsize=12.5, fontweight="bold", color="#0f2942", y=0.99,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.94]); fig.savefig(out, dpi=160); plt.close(fig)
     return out
+
+
+def _esc(val: Any) -> str:
+    return (
+        str(val)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def export_executive_scorecard(
+    eval_summary: Dict[str, Any],
+    output_path: str | Path,
+    corr_summary: Optional[Dict[str, Any]] = None,
+    stress_summary: Optional[Dict[str, Any]] = None,
+    audit_dir: Optional[str | Path] = None,
+) -> Path:
+    """Generate a single self-contained dark-SOC `executive_scorecard.html` dashboard."""
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    base_dir = out.parent
+
+    if corr_summary is None:
+        cp = base_dir / "campaign_correlation" / "correlation_summary.json"
+        if cp.exists():
+            try:
+                corr_summary = json.loads(cp.read_text(encoding="utf-8"))
+            except Exception:
+                corr_summary = None
+    if stress_summary is None:
+        sp = base_dir / "stress_test_summary.json"
+        if sp.exists():
+            try:
+                stress_summary = json.loads(sp.read_text(encoding="utf-8"))
+            except Exception:
+                stress_summary = None
+
+    adir = Path(audit_dir) if audit_dir else (base_dir / "audit_logs")
+    stix_ok = yara_ok = sigma_ok = audit_count = 0
+    if adir.exists():
+        for ap in sorted(adir.glob("*_audit.json")):
+            try:
+                ad = json.loads(ap.read_text(encoding="utf-8"))
+                audit_count += 1
+                if ad.get("counts", {}).get("stix_schema_errors", 1) == 0:
+                    stix_ok += 1
+                if ad.get("yara_x_compiled"):
+                    yara_ok += 1
+                if ad.get("sigma_compiled"):
+                    sigma_ok += 1
+            except Exception:
+                pass
+
+    agg = eval_summary.get("aggregate", {})
+    blind = eval_summary.get("blind_benchmark", {}).get("aggregate", {})
+    tax = eval_summary.get("ioc_fp_taxonomy", {})
+    std_ref = agg.get("Mode_C_ATTACK_BERT") or agg.get("Mode_C_Fast_TFIDF") or agg.get("Proposed_Hybrid", {})
+    adv_n = eval_summary.get("advisory_count", 0)
+    gen_ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    # Build progression rows
+    def _rows_html(section: Dict[str, Any], order: List[Tuple[str, str]]) -> str:
+        buf = []
+        for key, label in order:
+            if key not in section:
+                continue
+            s = section[key]
+            buf.append(
+                f"<tr><td><strong>{_esc(label)}</strong></td>"
+                f"<td class='num'>{s['ttp_precision']*100:.1f}%</td>"
+                f"<td class='num'>{s['ttp_recall']*100:.1f}%</td>"
+                f"<td class='num accent'>{s['ttp_macro_f1']*100:.1f}%</td>"
+                f"<td class='num hi'>{s.get('parent_ttp_macro_f1', s['ttp_macro_f1'])*100:.1f}%</td>"
+                f"<td class='num'>{s['avg_evidence_grounding_rate_pct']:.1f}%</td>"
+                f"<td class='num'>{s['avg_runtime_seconds']:.2f}s</td></tr>"
+            )
+        return "\n".join(buf)
+
+    std_rows = _rows_html(agg, [
+        ("B1_Regex_Only", "B1 Regex-Only"),
+        ("Mode_C_Fast_TFIDF", "Mode C-Fast (BM25 + TF-IDF)"),
+        ("Mode_C_Semantic_MiniLM", "Mode C-Semantic (MiniLM)"),
+        ("Mode_C_ATTACK_BERT", "Mode C-Domain (ATTACK-BERT + Proc-Graph)"),
+    ])
+    bl_rows = _rows_html(blind, [
+        ("B1_Blind_Regex", "B1 Blind Regex (IDs stripped)"),
+        ("Mode_C_Fast_TFIDF_Blind", "TF-IDF Blind"),
+        ("Mode_C_Semantic_MiniLM_Blind", "MiniLM Blind"),
+        ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT + Proc-Graph Blind"),
+        ("Mode_C_SecureBERT2_Rerank_Blind", "ATTACK-BERT + SecureBERT 2.0 Rerank"),
+    ])
+
+    all_stats = {
+        **eval_summary.get("statistical_tests", {}),
+        **eval_summary.get("blind_benchmark", {}).get("statistical_tests", {}),
+    }
+    stat_rows = "\n".join(
+        f"<tr><td><code>{_esc(k)}</code></td>"
+        f"<td class='num'>{v['mean_diff']:+.4f}</td>"
+        f"<td class='num'>[{v['ci95_low']:+.4f}, {v['ci95_high']:+.4f}]</td>"
+        f"<td class='num'>{v['p_value']:.5f}</td>"
+        f"<td class='num'>{'<span class=\"pill ok\">YES</span>' if v['significant_p05'] else '<span class=\"pill warn\">NO</span>'}</td></tr>"
+        for k, v in all_stats.items()
+    )
+
+    # IoC FP Taxonomy bar
+    tp_n = tax.get("ioc_tp", std_ref.get("ioc_tp", 0))
+    c_n = tax.get("unlisted_narrative_cves_count", 0)
+    h_n = tax.get("unlisted_narrative_hashes_count", 0)
+    r_n = tax.get("true_residual_noise_fps_count", std_ref.get("ioc_fp", 0))
+    tot_pred = max(1, tp_n + c_n + h_n + r_n)
+
+    # Per-advisory table
+    per_rows = []
+    for row in eval_summary.get("per_advisory", []):
+        bp = row.get("blind_prose", {})
+        b_ab = bp.get("Mode_C_ATTACK_BERT_Blind", {})
+        b_rr = bp.get("Mode_C_SecureBERT2_Rerank_Blind", {})
+        hyb_i = row.get("Mode_C_Fast_TFIDF", {}).get("ioc", {})
+        per_rows.append(
+            f"<tr><td><strong>{_esc(row['advisory'])}</strong></td>"
+            f"<td class='num'>{row.get('gt_ioc_count', 0)}</td>"
+            f"<td class='num'>{hyb_i.get('tp', 0)}</td>"
+            f"<td class='num'>{row.get('benign_iocs_filtered', 0)}</td>"
+            f"<td class='num'>{row.get('lolrmm_dual_use_recovered', 0)}</td>"
+            f"<td class='num'>{row.get('gt_enterprise_ttp_count', 0)}</td>"
+            f"<td class='num accent'>{b_ab.get('f1', 0)*100:.1f}%</td>"
+            f"<td class='num hi'>{b_ab.get('parent_f1', 0)*100:.1f}%</td>"
+            f"<td class='num'>{b_rr.get('parent_f1', 0)*100:.1f}%</td></tr>"
+        )
+
+    corr_html = "<p class='muted'>Run <code>cti-verify correlate</code> to populate.</p>"
+    if corr_summary:
+        corr_html = (
+            f"<div class='mini-grid'>"
+            f"<div><span class='lbl'>Advisories</span><span class='val'>{corr_summary.get('advisory_count', 0)}</span></div>"
+            f"<div><span class='lbl'>Shared CVEs</span><span class='val'>{corr_summary.get('shared_cve_count', 0)}</span></div>"
+            f"<div><span class='lbl'>Shared TTPs</span><span class='val'>{corr_summary.get('shared_ttp_count', 0)}</span></div>"
+            f"<div><span class='lbl'>Shared IoCs</span><span class='val'>{corr_summary.get('shared_ioc_count', 0)}</span></div>"
+            f"</div>"
+        )
+
+    stress_html = "<p class='muted'>Run <code>cti-verify stress-test</code> to populate.</p>"
+    if stress_summary:
+        sb1 = stress_summary["aggregate"]["B1_Regex_Only"]
+        sh = stress_summary["aggregate"]["CTI_Verify"]
+        stress_html = (
+            f"<div class='mini-grid'>"
+            f"<div><span class='lbl'>FP Injection (v4.1 vs B1)</span><span class='val ok'>{sh['avg_fp_injection_rate_pct']:.1f}% <small>({sb1['avg_fp_injection_rate_pct']:.1f}%)</small></span></div>"
+            f"<div><span class='lbl'>TP Preservation</span><span class='val ok'>{sh['avg_tp_preservation_pct']:.1f}%</span></div>"
+            f"<div><span class='lbl'>STIX Rejection</span><span class='val ok'>{sh['avg_schema_rejection_rate_pct']:.1f}%</span></div>"
+            f"<div><span class='lbl'>Final STIX Err</span><span class='val ok'>{sh['avg_final_stix_error_rate_pct']:.1f}%</span></div>"
+            f"</div>"
+        )
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CTI-Verify v4.1 — Executive SOC Scorecard</title>
+<style>
+  :root {{
+    --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
+    --muted: #94A3B8; --teal: #14B8A6; --sky: #38BDF8; --indigo: #818CF8;
+    --orange: #F97316; --amber: #F59E0B; --green: #22C55E; --red: #EF4444;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px 28px 48px; line-height: 1.45; }}
+  header {{ display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }}
+  h1 {{ margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }}
+  h1 span {{ color: var(--teal); }}
+  .sub {{ color: var(--muted); font-size: 0.88rem; margin-top: 4px; }}
+  .badge {{ background: rgba(20,184,166,0.14); color: #5EEAD4; border: 1px solid rgba(20,184,166,0.35); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }}
+  .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }}
+  .kpi {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }}
+  .kpi .k {{ font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
+  .kpi .v {{ font-size: 1.55rem; font-weight: 700; margin-top: 4px; }}
+  .kpi .d {{ font-size: 0.76rem; color: var(--teal); margin-top: 2px; }}
+  .grid2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }}
+  @media (max-width: 980px) {{ .grid2 {{ grid-template-columns: 1fr; }} }}
+  .card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }}
+  .card h2 {{ margin: 0 0 12px; font-size: 1.02rem; color: #F8FAFC; display: flex; justify-content: space-between; align-items: center; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 0.82rem; }}
+  th, td {{ padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }}
+  th {{ color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }}
+  td.num, th.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
+  td.accent {{ color: #5EEAD4; font-weight: 600; }}
+  td.hi {{ color: #A5B4FC; font-weight: 600; }}
+  .pill {{ padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }}
+  .pill.ok {{ background: rgba(34,197,94,0.16); color: #86EFAC; }}
+  .pill.warn {{ background: rgba(245,158,11,0.16); color: #FCD34D; }}
+  .bar {{ display: flex; height: 22px; border-radius: 8px; overflow: hidden; margin: 10px 0 12px; border: 1px solid var(--border); }}
+  .seg {{ height: 100%; }}
+  .legend {{ display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.79rem; color: var(--muted); }}
+  .legend i {{ display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }}
+  .mini-grid {{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }}
+  .mini-grid > div {{ background: #0F172A; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }}
+  .mini-grid .lbl {{ display: block; font-size: 0.74rem; color: var(--muted); }}
+  .mini-grid .val {{ display: block; font-size: 1.25rem; font-weight: 700; margin-top: 2px; }}
+  .mini-grid .val.ok {{ color: #4ADE80; }}
+  .mini-grid small {{ font-size: 0.78rem; color: var(--muted); font-weight: 400; }}
+  .muted {{ color: var(--muted); font-size: 0.84rem; }}
+  code {{ background: #0F172A; padding: 1px 5px; border-radius: 4px; font-size: 0.78rem; color: #CBD5E1; }}
+  footer {{ text-align: center; color: var(--muted); font-size: 0.76rem; margin-top: 26px; }}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CTI-Verify <span>v4.1</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping &amp; Compiler-Gated Verification | Mode C Offline CPU</div>
+  </div>
+  <div class="badge">Preliminary PoC (RO3) &bull; Generated {_esc(gen_ts)}</div>
+</header>
+
+<section class="kpi-grid">
+  <div class="kpi"><div class="k">Paired CISA Corpus</div><div class="v">{adv_n}</div><div class="d">{eval_summary.get('kb_technique_count', 0)} ATT&CK techs &bull; {eval_summary.get('procedure_count', 0)} procs</div></div>
+  <div class="kpi"><div class="k">STIX 2.1 Gate</div><div class="v">{stix_ok}/{audit_count or adv_n}</div><div class="d">0 schema errors</div></div>
+  <div class="kpi"><div class="k">YARA-X Compiler</div><div class="v">{yara_ok}/{audit_count or adv_n}</div><div class="d">VirusTotal yara-x gate</div></div>
+  <div class="kpi"><div class="k">pySigma Compiler</div><div class="v">{sigma_ok}/{audit_count or adv_n}</div><div class="d">Splunk SPL + Elastic Lucene</div></div>
+  <div class="kpi"><div class="k">Evidence Grounding</div><div class="v">{std_ref.get('avg_evidence_grounding_rate_pct', 100.0):.1f}%</div><div class="d">Exact [start:end] offsets</div></div>
+  <div class="kpi"><div class="k">IoC Precision (Strict)</div><div class="v">{tax.get('strict_stix_precision', std_ref.get('ioc_precision', 0))*100:.1f}%</div><div class="d">Noise-only eff: {tax.get('effective_noise_only_precision_strict_tp', 0)*100:.1f}%</div></div>
+</section>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Standard CISA Benchmark (With Explicit IDs)</h2>
+    <table>
+      <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
+      <tbody>{std_rows}</tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Blind-Prose Benchmark (Zero ATT&CK IDs / Tables)</h2>
+    <table>
+      <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
+      <tbody>{bl_rows or '<tr><td colspan="7" class="muted">Run cti-verify eval --ablation --blind</td></tr>'}</tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>IoC False-Positive Taxonomy Audit (Strict STIX vs. Effective Noise-Only)</h2>
+  <div class="bar">
+    <div class="seg" style="width:{tp_n/tot_pred*100:.2f}%;background:var(--teal);" title="Strict STIX TP: {tp_n}"></div>
+    <div class="seg" style="width:{c_n/tot_pred*100:.2f}%;background:var(--sky);" title="Unlisted Narrative CVEs: {c_n}"></div>
+    <div class="seg" style="width:{h_n/tot_pred*100:.2f}%;background:var(--indigo);" title="Unlisted Narrative Hashes: {h_n}"></div>
+    <div class="seg" style="width:{r_n/tot_pred*100:.2f}%;background:var(--amber);" title="True Residual Noise FPs: {r_n}"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--teal)"></i>Strict STIX TP: <strong>{tp_n}</strong></span>
+    <span><i style="background:var(--sky)"></i>Unlisted Narrative CVEs: <strong>{c_n}</strong></span>
+    <span><i style="background:var(--indigo)"></i>Unlisted Narrative Hashes: <strong>{h_n}</strong></span>
+    <span><i style="background:var(--amber)"></i>True Residual Noise FPs: <strong>{r_n}</strong></span>
+    <span>&bull; Effective Noise-Only Precision (excl. narrative CVEs/hashes): <strong style="color:#5EEAD4">{tax.get('effective_noise_only_precision_strict_tp', 0)*100:.2f}%</strong></span>
+    <span>&bull; Incl. grounded narrative CVEs/hashes: <strong style="color:#86EFAC">{tax.get('effective_noise_only_precision_incl_narrative', 0)*100:.2f}%</strong></span>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Cross-Campaign Correlation</h2>
+    {corr_html}
+  </div>
+  <div class="card">
+    <h2>Adversarial Noise &amp; Malformed-STIX Stress Test</h2>
+    {stress_html}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Paired Wilcoxon Signed-Rank &amp; 1,000-Bootstrap 95% CI</h2>
+  <table>
+    <thead><tr><th>Comparison</th><th class="num">Mean Diff</th><th class="num">95% CI</th><th class="num">p-value</th><th class="num">Sig (p&lt;0.05)</th></tr></thead>
+    <tbody>{stat_rows}</tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Per-Advisory Breakdown ({adv_n} Advisories)</h2>
+  <table>
+    <thead><tr><th>Advisory</th><th class="num">GT IoCs</th><th class="num">TP IoCs</th><th class="num">Filtered</th><th class="num">LOLRMM</th><th class="num">GT TTPs</th><th class="num">AB Blind F1</th><th class="num">AB Parent F1</th><th class="num">SB2 Parent F1</th></tr></thead>
+    <tbody>{''.join(per_rows)}</tbody>
+  </table>
+</div>
+
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.1 (Offline CPU Mode C) &bull; Self-contained report (zero external CDN requests)</footer>
+</body>
+</html>
+"""
+    out.write_text(html, encoding="utf-8")
+    return out
+

@@ -1,15 +1,15 @@
-"""CTI-Verify v4.0 installable CLI (`typer` + `rich`) — Mode C Offline CPU Default.
+"""CTI-Verify v4.1 installable CLI (`typer` + `rich`) — Mode C Offline CPU Default.
 
 Subcommands:
-  cti-verify analyze <file_or_url>   Analyze PDF/TXT/MD/HTML/URL -> STIX, Nav, Sigma, Splunk/Elastic, YARA-X, MISP, ZIP
-  cti-verify batch                   Process an entire advisory directory
-  cti-verify eval [--ablation --blind]  Standard + Blind-Prose dual benchmark & PR curves
-  cti-verify fetch                   Download ATT&CK KB, LOLRMM & paired CISA advisories
-  cti-verify correlate               Cross-advisory CVE/TTP/IoC correlation & heatmap
-  cti-verify stress-test             Adversarial benign-decoy & malformed-STIX robustness test
-  cti-verify serve                   Launch FastAPI REST microservice (/docs OpenAPI)
-  cti-verify doctor                  Verify Python, 25+ deps, KB caches, YARA-X, pySigma & STIX validator
-  cti-verify ui                      Launch dark SOC 6-tab Streamlit Analyst Workbench
+  cti-verify analyze <file_or_url>      Analyze PDF/TXT/MD/HTML/URL -> STIX, Nav, Sigma, Splunk/Elastic, YARA-X, MISP, ZIP
+  cti-verify batch                      Process an entire advisory directory
+  cti-verify eval [--ablation --blind]  Standard + Blind-Prose dual benchmark, taxonomy & executive scorecard
+  cti-verify fetch                      Download ATT&CK KB, LOLRMM & paired CISA advisories
+  cti-verify correlate                  Cross-advisory CVE/TTP/IoC correlation & heatmap
+  cti-verify stress-test                Adversarial benign-decoy & malformed-STIX robustness test
+  cti-verify serve                      Launch FastAPI REST microservice (/docs OpenAPI)
+  cti-verify doctor                     Verify Python, deps, KB & domain model caches, YARA-X, pySigma & STIX
+  cti-verify ui                         Launch dark SOC 6-tab Streamlit Analyst Workbench
 """
 
 from __future__ import annotations
@@ -60,8 +60,8 @@ console = Console()
 app = typer.Typer(
     name="cti-verify",
     help=(
-        "CTI-Verify v4.0 — Explainable Hybrid Framework for Automated IoC & MITRE ATT&CK "
-        "Extraction, Verification, Compilation, Correlation & REST API (Mode C Offline CPU)."
+        "CTI-Verify v4.1 — Explainable Hybrid Framework for Section-Aware IoC & MITRE ATT&CK "
+        "Extraction (ATTACK-BERT + SecureBERT 2.0), Verification, Compilation & REST API (Mode C Offline CPU)."
     ),
     add_completion=False,
     no_args_is_help=True,
@@ -92,11 +92,18 @@ def run_pipeline_on_doc(
     )
 
     # Stage 2A & 2B
+    eff_thr = ttp_threshold
+    eff_cos = min_cosine
+    if blind_mode and mapper.verifier == "attack_bert":
+        if eff_thr is None:
+            eff_thr = 0.65
+        if eff_cos is None:
+            eff_cos = 0.65
     verified_ttps, flagged_ttps = mapper.map_document(
         doc,
         top_k=top_k,
-        threshold=ttp_threshold,
-        min_cosine=min_cosine,
+        threshold=eff_thr,
+        min_cosine=eff_cos,
     )
 
     # Stage 4: STIX 2.1 Bundle + Mandatory stix2-validator Gate
@@ -298,7 +305,7 @@ def process_advisory(
 
 
 def _render_batch_table(results: List[Dict[str, Any]]) -> None:
-    table = Table(title="CTI-Verify v4.0 Pipeline Summary (Mode C — Offline CPU)", show_lines=False)
+    table = Table(title="CTI-Verify v4.1 Pipeline Summary (Mode C — Offline CPU)", show_lines=False)
     table.add_column("Advisory", style="bold cyan")
     table.add_column("IoCs", justify="right")
     table.add_column("Filt.", justify="right", style="yellow")
@@ -327,6 +334,8 @@ def _init_engines(kb_path: Optional[str], verifier: str) -> tuple[BenignIoCFilte
         mapper = AttackMapper(kb_path=kb_path, verifier=eff_verifier)
     console.print(
         f"[green]Ready:[/green] [bold]{len(mapper.techniques)}[/bold] ATT&CK techniques, "
+        f"[bold]{mapper.procedure_count}[/bold] procedures, "
+        f"[bold]{len(mapper.tool_to_tids)}[/bold] tool priors, "
         f"[bold]{len(benign_filter._cidr_index)}[/bold] IPv4 CIDRs, "
         f"[bold]{len(benign_filter.lolrmm_domains)}[/bold] LOLRMM domains "
         f"(verifier=[bold]{mapper.verifier}[/bold])."
@@ -340,11 +349,11 @@ def cmd_analyze(
     url: Optional[str] = typer.Option(None, "--url"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | rerank | llm"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
     blind: bool = typer.Option(False, "--blind", help="Redact all ATT&CK IDs & summary tables before mapping."),
     ttp_threshold: Optional[float] = typer.Option(None, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
-    top_k: int = typer.Option(5, "--top-k"),
+    top_k: int = typer.Option(3, "--top-k"),
     soft_flag_shared_infra: bool = typer.Option(True, "--soft-flag-shared-infra/--hard-drop-shared-infra"),
     enable_lolrmm: bool = typer.Option(True, "--enable-lolrmm/--disable-lolrmm"),
     llm_baseline: bool = typer.Option(False, "--llm-baseline"),
@@ -374,11 +383,11 @@ def cmd_batch(
     input_dir: Path = typer.Option(_REPO_ROOT / "05_Data_or_Sample_Input" / "advisories", "--input-dir", "-i"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
     blind: bool = typer.Option(False, "--blind"),
     ttp_threshold: Optional[float] = typer.Option(None, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
-    top_k: int = typer.Option(5, "--top-k"),
+    top_k: int = typer.Option(3, "--top-k"),
     soft_flag_shared_infra: bool = typer.Option(True, "--soft-flag-shared-infra/--hard-drop-shared-infra"),
     enable_lolrmm: bool = typer.Option(True, "--enable-lolrmm/--disable-lolrmm"),
     llm_baseline: bool = typer.Option(False, "--llm-baseline"),
@@ -411,10 +420,10 @@ def cmd_eval(
     input_dir: Path = typer.Option(_REPO_ROOT / "05_Data_or_Sample_Input" / "advisories", "--input-dir", "-i"),
     output_dir: Path = typer.Option(_REPO_ROOT / "06_Results_or_Expected_Output", "--output-dir", "-o"),
     kb_path: Optional[str] = typer.Option(None, "--kb-path"),
-    verifier: str = typer.Option("tfidf", "--verifier"),
+    verifier: str = typer.Option("tfidf", "--verifier", help="tfidf | minilm | attack_bert | rerank | llm"),
     ttp_threshold: float = typer.Option(0.35, "--ttp-threshold"),
     min_cosine: Optional[float] = typer.Option(None, "--min-cosine"),
-    top_k: int = typer.Option(5, "--top-k"),
+    top_k: int = typer.Option(3, "--top-k"),
     soft_flag_shared_infra: bool = typer.Option(True, "--soft-flag-shared-infra/--hard-drop-shared-infra"),
     enable_lolrmm: bool = typer.Option(True, "--enable-lolrmm/--disable-lolrmm"),
     ablation: bool = typer.Option(False, "--ablation"),
@@ -431,33 +440,47 @@ def cmd_eval(
 
     agg = summary["aggregate"]
     t_std = Table(title=f"Standard CISA Benchmark ({summary['advisory_count']} advisories)")
-    for col in ("System", "IoC P", "IoC R", "IoC F1", "IoC FP", "TTP Macro-F1", "STIX Err %", "Ground.", "Avg Time"):
+    for col in ("System", "IoC P", "IoC F1", "IoC FP", "Strict F1", "Parent F1", "STIX Err %", "Ground.", "Avg Time"):
         t_std.add_column(col, justify="left" if col == "System" else "right")
-    for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM"):
+    for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT"):
         if k not in agg: continue
         s = agg[k]
-        t_std.add_row(k, f"{s['ioc_precision']:.4f}", f"{s['ioc_recall']:.4f}", f"{s['ioc_f1']:.4f}", str(s["ioc_fp"]), f"{s['ttp_macro_f1']:.4f}", f"{s['avg_schema_error_rate_pct']:.1f}%", f"{s['avg_evidence_grounding_rate_pct']:.1f}%", f"{s['avg_runtime_seconds']:.2f}s")
+        t_std.add_row(
+            k, f"{s['ioc_precision']:.4f}", f"{s['ioc_f1']:.4f}", str(s["ioc_fp"]),
+            f"{s['ttp_macro_f1']:.4f}", f"{s.get('parent_ttp_macro_f1', s['ttp_macro_f1']):.4f}",
+            f"{s['avg_schema_error_rate_pct']:.1f}%", f"{s['avg_evidence_grounding_rate_pct']:.1f}%",
+            f"{s['avg_runtime_seconds']:.2f}s",
+        )
     console.print(t_std)
 
     if summary.get("blind_benchmark"):
         bagg = summary["blind_benchmark"]["aggregate"]
         t_bl = Table(title="Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables)")
-        for col in ("System", "TTP P", "TTP R", "TTP Macro-F1", "Ground.", "Avg Time"):
+        for col in ("System", "TTP P", "TTP R", "Strict F1", "Parent F1", "Ground.", "Avg Time"):
             t_bl.add_column(col, justify="left" if col == "System" else "right")
-        for k in ("B1_Blind_Regex", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_Rerank_Blind"):
+        for k in ("B1_Blind_Regex", "Mode_C_Fast_TFIDF_Blind", "Mode_C_Semantic_MiniLM_Blind", "Mode_C_ATTACK_BERT_Blind", "Mode_C_SecureBERT2_Rerank_Blind"):
             if k not in bagg: continue
             s = bagg[k]
-            t_bl.add_row(k, f"{s['ttp_precision']:.4f}", f"{s['ttp_recall']:.4f}", f"{s['ttp_macro_f1']:.4f}", f"{s['avg_evidence_grounding_rate_pct']:.1f}%", f"{s['avg_runtime_seconds']:.2f}s")
+            t_bl.add_row(
+                k, f"{s['ttp_precision']:.4f}", f"{s['ttp_recall']:.4f}",
+                f"{s['ttp_macro_f1']:.4f}", f"{s.get('parent_ttp_macro_f1', s['ttp_macro_f1']):.4f}",
+                f"{s['avg_evidence_grounding_rate_pct']:.1f}%", f"{s['avg_runtime_seconds']:.2f}s",
+            )
         console.print(t_bl)
 
     cmp_m = agg["comparison"]
     st = summary["statistical_tests"]
+    tax = summary.get("ioc_fp_taxonomy", {})
     console.print(
         Panel.fit(
-            f"[bold]IoC Precision Gain:[/bold] [green]{cmp_m['ioc_precision_gain_abs_pct']:+.2f} pp[/green] "
-            f"(p={st['tfidf_vs_b1_ioc_precision']['p_value']:.4f})  |  "
-            f"[bold]FP Reduction:[/bold] [green]{cmp_m['unsupported_ioc_fp_reduction_pct']:.2f}%[/green]  |  "
-            f"[bold]LOLRMM Recovered:[/bold] {summary['total_lolrmm_recovered']}",
+            f"[bold]IoC Precision (Strict):[/bold] [green]{tax.get('strict_stix_precision', 0)*100:.2f}%[/green] "
+            f"(+{cmp_m['ioc_precision_gain_abs_pct']:.2f} pp, p={st['tfidf_vs_b1_ioc_precision']['p_value']:.4f})  |  "
+            f"[bold]FP Reduction:[/bold] [green]{cmp_m['unsupported_ioc_fp_reduction_pct']:.2f}%[/green]\n"
+            f"[bold]FP Taxonomy:[/bold] {tax.get('unlisted_narrative_cves_count', 0)} unlisted CVEs, "
+            f"{tax.get('unlisted_narrative_hashes_count', 0)} unlisted hashes, "
+            f"{tax.get('true_residual_noise_fps_count', 0)} residual noise FPs  |  "
+            f"[bold]Eff. Noise-Only P:[/bold] [cyan]{tax.get('effective_noise_only_precision_strict_tp', 0)*100:.2f}%[/cyan]\n"
+            f"[bold]Scorecard:[/bold] {summary.get('executive_scorecard', '')}",
             border_style="green",
         )
     )
@@ -487,7 +510,7 @@ def cmd_stress_test(
     for col in ("System", "FP Injection", "TP Preservation", "STIX Rejection", "Final STIX Err"):
         table.add_column(col, justify="left" if col == "System" else "right")
     table.add_row("B1 Regex-Only", f"{b1['avg_fp_injection_rate_pct']:.1f}%", f"{b1['avg_tp_preservation_pct']:.1f}%", f"{b1['avg_schema_rejection_rate_pct']:.1f}%", f"{b1['avg_final_stix_error_rate_pct']:.1f}%")
-    table.add_row("[bold cyan]CTI-Verify v4.0[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
+    table.add_row("[bold cyan]CTI-Verify v4.1[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
     console.print(table)
 
 
@@ -498,7 +521,7 @@ def cmd_serve(
 ) -> None:
     """Launch the FastAPI REST microservice with live Swagger UI at /docs."""
     import uvicorn
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.0 API[/bold]\nhttp://{host}:{port}/docs", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.1 API[/bold]\nhttp://{host}:{port}/docs", border_style="cyan"))
     uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
 
 
@@ -528,13 +551,26 @@ def cmd_doctor() -> None:
     # Local KB caches
     for label, path in [
         ("KB:enterprise-attack.json", _REPO_ROOT / "05_Data_or_Sample_Input" / "kb" / "enterprise-attack.json"),
+        ("KB:attack_bert_cache.npz", _REPO_ROOT / "05_Data_or_Sample_Input" / "kb" / "attack_bert_cache.npz"),
         ("KB:rmm_tools.json", _REPO_ROOT / "05_Data_or_Sample_Input" / "kb" / "rmm_tools.json"),
         ("Fallback:lolrmm_fallback.json", _REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures" / "lolrmm_fallback.json"),
     ]:
         if path.exists():
             checks.append((label, "[green]OK[/green]", f"{path.stat().st_size:,} bytes"))
         else:
-            checks.append((label, "[yellow]WARN[/yellow]", "missing (run cti-verify fetch)"))
+            checks.append((label, "[yellow]WARN[/yellow]", "missing (auto-built on first run / fetch)"))
+
+    # HuggingFace domain model caches
+    hf_hub = Path.home() / ".cache" / "huggingface" / "hub"
+    for label, folder in [
+        ("HF:basel/ATTACK-BERT", "models--basel--ATTACK-BERT"),
+        ("HF:cisco-ai/SecureBERT2.0-cross_encoder", "models--cisco-ai--SecureBERT2.0-cross_encoder"),
+    ]:
+        mp = hf_hub / folder
+        if mp.exists():
+            checks.append((label, "[green]OK[/green]", "cached locally"))
+        else:
+            checks.append((label, "[yellow]WARN[/yellow]", "not yet cached (downloads on first use)"))
 
     # Compiler gates self-test
     try:
@@ -562,7 +598,7 @@ def cmd_doctor() -> None:
     except Exception as exc:
         checks.append(("Gate:stix2-validator", "[red]FAIL[/red]", str(exc))); missing += 1
 
-    table = Table(title="CTI-Verify v4.0 Environment Doctor")
+    table = Table(title="CTI-Verify v4.1 Environment Doctor")
     table.add_column("Component", style="bold")
     table.add_column("Status")
     table.add_column("Details", style="dim")
@@ -587,7 +623,7 @@ def cmd_fetch(force: bool = typer.Option(False, "--force"), skip_kb: bool = type
 @app.command("ui")
 def cmd_ui(port: int = typer.Option(8501, "--port")) -> None:
     app_script = _THIS_DIR / "app.py"
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.0 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.1 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
     proc = subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_script), "--server.port", str(port)], check=False)
     raise typer.Exit(code=proc.returncode)
 

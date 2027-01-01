@@ -1,4 +1,4 @@
-"""CTI-Verify v4.0 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
+"""CTI-Verify v4.1 — Dark SOC 6-Tab Interactive Local Workbench (`cti-verify ui`)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from stress_test import run_stress_test
 ADVISORIES_DIR = _REPO_ROOT / "05_Data_or_Sample_Input" / "advisories"
 RESULTS_DIR = _REPO_ROOT / "06_Results_or_Expected_Output"
 
-st.set_page_config(page_title="CTI-Verify v4.0 — SOC Workbench", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="CTI-Verify v4.1 — SOC Workbench", page_icon="🛡️", layout="wide")
 
 
 @st.cache_resource(show_spinner="Loading MISP Warninglists, CIDR Index & LOLRMM...")
@@ -71,10 +71,10 @@ def _dark_css() -> str:
 
 
 def main() -> None:
-    st.title("CTI-Verify v4.0 — Explainable Hybrid CTI SOC Workbench")
+    st.title("CTI-Verify v4.1 — Explainable Hybrid CTI SOC Workbench")
     st.caption(
-        "Dark SOC Edition | Mode C Offline CPU | STIX 2.1 + YARA-X + pySigma (Splunk & Elastic) + "
-        "LOLRMM + Blind-Prose Cross-Encoder | IDB30102 Group O"
+        "Dark SOC Edition | Mode C Offline CPU | Section-Aware ATTACK-BERT + SecureBERT 2.0 + "
+        "STIX 2.1 + YARA-X + pySigma (Splunk & Elastic) + LOLRMM | IDB30102 Group O"
     )
     benign_filter = _load_filter()
 
@@ -100,16 +100,18 @@ def main() -> None:
         st.header("Verification Controls")
         verifier_choice = st.selectbox(
             "Stage 2B Verifier",
-            ["tfidf", "minilm", "rerank"],
+            ["tfidf", "minilm", "attack_bert", "rerank"],
+            index=2,
             format_func=lambda v: {
                 "tfidf": "TF-IDF (Fast <1s)",
-                "minilm": "MiniLM (Semantic Bi-Encoder)",
-                "rerank": "MiniLM + Cross-Encoder Reranker",
+                "minilm": "MiniLM (Generic Bi-Encoder)",
+                "attack_bert": "ATTACK-BERT (Cybersecurity Domain)",
+                "rerank": "ATTACK-BERT + SecureBERT 2.0 Reranker",
             }[v],
         )
         blind_mode = st.toggle("Blind Mode (Redact ATT&CK IDs & tables)", value=False, help="Strips all inline T-IDs, TA-IDs, and ATT&CK summary tables before running extraction!")
-        default_thr = {"tfidf": 0.35, "minilm": 0.65, "rerank": 0.42}[verifier_choice]
-        default_cos = {"tfidf": 0.25, "minilm": 0.65, "rerank": 0.40}[verifier_choice]
+        default_thr = {"tfidf": 0.35, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.62}[verifier_choice]
+        default_cos = {"tfidf": 0.25, "minilm": 0.65, "attack_bert": 0.65 if blind_mode else 0.82, "rerank": 0.50}[verifier_choice]
         ttp_threshold = st.slider("TTP Confidence Threshold", 0.15, 0.85, default_thr, 0.05)
         min_cosine = st.slider("Cosine / Rerank Floor", 0.05, 0.80, default_cos, 0.05)
         soft_flag = st.toggle("Soft-Flag Shared VPN/Cloud IPs", value=True)
@@ -192,7 +194,7 @@ def main() -> None:
         )
         st.markdown(_dark_css() + f'<div class="cti-src-box">{hl_html}</div>', unsafe_allow_html=True)
 
-        st.markdown("#### Side-by-Side Diff: Raw Regex B1 vs. CTI-Verify v4.0")
+        st.markdown("#### Side-by-Side Diff: Raw Regex B1 vs. CTI-Verify v4.1")
         dleft, dright = st.columns(2)
         with dleft:
             st.markdown("**:red[Raw Regex B1 Output (Unfiltered / Noisy)]**")
@@ -272,24 +274,61 @@ def main() -> None:
             with col_l:
                 agg = ev["aggregate"]
                 fig1 = go.Figure()
-                for k, lbl, clr in [("B1_Regex_Only", "B1 Regex", "#64748b"), ("Mode_C_Fast_TFIDF", "TF-IDF", "#14b8a6"), ("Mode_C_Semantic_MiniLM", "MiniLM", "#6366f1")]:
+                for k, lbl, clr in [
+                    ("B1_Regex_Only", "B1 Regex", "#64748b"),
+                    ("Mode_C_Fast_TFIDF", "TF-IDF", "#14b8a6"),
+                    ("Mode_C_Semantic_MiniLM", "MiniLM", "#6366f1"),
+                    ("Mode_C_ATTACK_BERT", "ATTACK-BERT", "#f97316"),
+                ]:
                     if k not in agg: continue
                     s = agg[k]
-                    fig1.add_trace(go.Bar(name=lbl, x=["IoC P", "IoC F1", "TTP P", "TTP R", "TTP Macro-F1"], y=[s["ioc_precision"]*100, s["ioc_f1"]*100, s["ttp_precision"]*100, s["ttp_recall"]*100, s["ttp_macro_f1"]*100], marker_color=clr))
+                    fig1.add_trace(go.Bar(
+                        name=lbl,
+                        x=["IoC P", "TTP P", "TTP R", "Strict F1", "Parent F1"],
+                        y=[
+                            s["ioc_precision"] * 100, s["ttp_precision"] * 100, s["ttp_recall"] * 100,
+                            s["ttp_macro_f1"] * 100, s.get("parent_ttp_macro_f1", s["ttp_macro_f1"]) * 100,
+                        ],
+                        marker_color=clr,
+                    ))
                 fig1.update_layout(barmode="group", title="Standard Benchmark (With IDs)", yaxis_range=[0, 110], template="plotly_dark", height=390)
                 st.plotly_chart(fig1, use_container_width=True)
             with col_r:
                 bagg = ev.get("blind_benchmark", {}).get("aggregate", {})
                 if bagg:
                     fig2 = go.Figure()
-                    for k, lbl, clr in [("B1_Blind_Regex", "B1 Blind", "#64748b"), ("Mode_C_Fast_TFIDF_Blind", "TF-IDF", "#14b8a6"), ("Mode_C_Semantic_MiniLM_Blind", "MiniLM", "#6366f1"), ("Mode_C_Rerank_Blind", "Rerank", "#f59e0b")]:
+                    for k, lbl, clr in [
+                        ("B1_Blind_Regex", "B1 Blind", "#64748b"),
+                        ("Mode_C_Fast_TFIDF_Blind", "TF-IDF", "#14b8a6"),
+                        ("Mode_C_Semantic_MiniLM_Blind", "MiniLM", "#6366f1"),
+                        ("Mode_C_ATTACK_BERT_Blind", "ATTACK-BERT", "#f97316"),
+                        ("Mode_C_SecureBERT2_Rerank_Blind", "SecureBERT2", "#f59e0b"),
+                    ]:
                         if k not in bagg: continue
                         s = bagg[k]
-                        fig2.add_trace(go.Bar(name=lbl, x=["TTP P", "TTP R", "TTP Macro-F1"], y=[s["ttp_precision"]*100, s["ttp_recall"]*100, s["ttp_macro_f1"]*100], marker_color=clr))
-                    fig2.update_layout(barmode="group", title="Blind-Prose Benchmark (ZERO IDs / Tables)", yaxis_range=[0, 110], template="plotly_dark", height=390)
+                        fig2.add_trace(go.Bar(
+                            name=lbl,
+                            x=["TTP P", "TTP R", "Strict F1", "Parent F1"],
+                            y=[
+                                s["ttp_precision"] * 100, s["ttp_recall"] * 100,
+                                s["ttp_macro_f1"] * 100, s.get("parent_ttp_macro_f1", s["ttp_macro_f1"]) * 100,
+                            ],
+                            marker_color=clr,
+                        ))
+                    fig2.update_layout(barmode="group", title="Blind-Prose Benchmark (ZERO IDs / Tables)", yaxis_range=[0, 100], template="plotly_dark", height=390)
                     st.plotly_chart(fig2, use_container_width=True)
                 else:
                     st.info("Run `cti-verify eval --ablation --blind` for Blind-Prose results.")
+
+            tax = ev.get("ioc_fp_taxonomy")
+            if tax:
+                st.markdown("#### IoC False-Positive Taxonomy Audit")
+                tc1, tc2, tc3, tc4, tc5 = st.columns(5)
+                tc1.metric("Strict STIX P", f"{tax['strict_stix_precision']*100:.2f}%")
+                tc2.metric("Unlisted CVEs", tax["unlisted_narrative_cves_count"])
+                tc3.metric("Unlisted Hashes", tax["unlisted_narrative_hashes_count"])
+                tc4.metric("True Noise FPs", tax["true_residual_noise_fps_count"])
+                tc5.metric("Noise-Only Eff. P", f"{tax['effective_noise_only_precision_strict_tp']*100:.2f}%")
 
             st.markdown("#### Paired Wilcoxon Signed-Rank Tests")
             all_stats = {**ev.get("statistical_tests", {}), **ev.get("blind_benchmark", {}).get("statistical_tests", {})}
@@ -325,7 +364,7 @@ def main() -> None:
             b1 = st_data["aggregate"]["B1_Regex_Only"]; hyb = st_data["aggregate"]["CTI_Verify"]
             fig_s = go.Figure(data=[
                 go.Bar(name="B1 Regex", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[b1["avg_fp_injection_rate_pct"], b1["avg_final_stix_error_rate_pct"], b1["avg_schema_rejection_rate_pct"], b1["avg_tp_preservation_pct"]], marker_color="#f59e0b"),
-                go.Bar(name="CTI-Verify v4.0", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[hyb["avg_fp_injection_rate_pct"], hyb["avg_final_stix_error_rate_pct"], hyb["avg_schema_rejection_rate_pct"], hyb["avg_tp_preservation_pct"]], marker_color="#14b8a6"),
+                go.Bar(name="CTI-Verify v4.1", x=["FP Inject % (↓)", "STIX Err % (↓)", "STIX Reject % (↑)", "TP Pres % (↑)"], y=[hyb["avg_fp_injection_rate_pct"], hyb["avg_final_stix_error_rate_pct"], hyb["avg_schema_rejection_rate_pct"], hyb["avg_tp_preservation_pct"]], marker_color="#14b8a6"),
             ])
             fig_s.update_layout(barmode="group", yaxis_range=[0, 115], template="plotly_dark", height=400)
             st.plotly_chart(fig_s, use_container_width=True)

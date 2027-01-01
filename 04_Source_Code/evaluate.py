@@ -1,30 +1,32 @@
-"""RO3 Dual Benchmark: Standard CISA + Blind-Prose (Zero ATT&CK IDs / Tables).
+"""RO3 Dual Benchmark: Standard CISA + Blind-Prose (Zero ATT&CK IDs / Tables) — v4.1.
 
-Evaluates:
+Evaluates full domain-model progression across paired CISA advisories:
 - Standard Benchmark:
   1. `B1_Regex_Only`
   2. `Mode_C_Fast_TFIDF` (also mirrored as `Proposed_Hybrid`)
-  3. `Mode_C_Semantic_MiniLM` (with `--ablation`)
+  3. `Mode_C_Semantic_MiniLM` (`all-MiniLM-L6-v2`)
+  4. `Mode_C_ATTACK_BERT` (`basel/ATTACK-BERT` + STIX `uses` procedure graph + tool priors)
 - Blind-Prose Benchmark (with `--blind`, ALL ATT&CK IDs & summary tables redacted):
   1. `B1_Blind_Regex`
   2. `Mode_C_Fast_TFIDF_Blind`
   3. `Mode_C_Semantic_MiniLM_Blind`
-  4. `Mode_C_Rerank_Blind` (BM25 + MiniLM bi-encoder + Cross-Encoder reranker)
+  4. `Mode_C_ATTACK_BERT_Blind`
+  5. `Mode_C_SecureBERT2_Rerank_Blind` (`ATTACK-BERT` + `cisco-ai/SecureBERT2.0-cross_encoder`)
 
-Computes paired Wilcoxon signed-rank tests + 1,000-resample bootstrap 95% CIs,
-threshold-sweep PR curves, and exports `evaluation_summary.json`,
-`evaluation_summary.csv`, `benchmark_comparison.png`,
-`ablation_and_pr_curve.png`, and `blind_vs_standard_ablation.png`.
+Reports both Strict Technique/Sub-Technique Macro-F1 and Hierarchical Parent-Technique
+Macro-F1 (`T1059.001 -> T1059`), paired Wilcoxon signed-rank tests + bootstrap 95% CIs,
+explicit IoC FP Taxonomy Audit, threshold-sweep PR curves, and auto-generates the
+self-contained dark-SOC `executive_scorecard.html`.
 """
 
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -44,6 +46,7 @@ from exporters import (
     export_ablation_and_pr_chart,
     export_benchmark_chart,
     export_blind_vs_standard_chart,
+    export_executive_scorecard,
 )
 from ingest import load_advisory, load_advisory_blind
 from ioc_extractor import extract_iocs
@@ -54,6 +57,11 @@ _PATTERN_CLAUSE_RE = re.compile(r"([a-z0-9\-_.:']+)\s*=\s*'([^']+)'", flags=re.I
 _ENT_TID_RE = re.compile(r"\b(T1\d{3}(?:\.\d{3})?)\b", flags=re.IGNORECASE)
 _ICS_TID_RE = re.compile(r"\b(T08\d{2}(?:\.\d{3})?)\b", flags=re.IGNORECASE)
 _CVE_RE = re.compile(r"\b(CVE-\d{4}-\d{4,7})\b", flags=re.IGNORECASE)
+
+
+def collapse_to_parent(tid: str) -> str:
+    """Collapse ATT&CK sub-technique ID to its parent technique (e.g., T1059.001 -> T1059)."""
+    return tid.strip().upper().split(".", 1)[0]
 
 
 def _normalize_ioc_pair(ioc_type: str, value: str) -> Tuple[str, str]:
@@ -141,6 +149,66 @@ def compute_set_metrics(predicted: Set[Any], truth: Set[Any]) -> Dict[str, Any]:
     }
 
 
+def compute_ttp_metrics(predicted: Set[str], truth: Set[str]) -> Dict[str, Any]:
+    """Compute both Strict (technique/sub-technique) and Parent-Technique metrics."""
+    strict = compute_set_metrics(predicted, truth)
+    parent = compute_set_metrics(
+        {collapse_to_parent(t) for t in predicted},
+        {collapse_to_parent(t) for t in truth},
+    )
+    return {
+        **strict,
+        "parent_tp": parent["tp"],
+        "parent_fp": parent["fp"],
+        "parent_fn": parent["fn"],
+        "parent_precision": parent["precision"],
+        "parent_recall": parent["recall"],
+        "parent_f1": parent["f1"],
+    }
+
+
+def audit_ioc_fp_taxonomy(
+    fp_records: List[Tuple[str, str, str]],
+    total_ioc_tp: int,
+) -> Dict[str, Any]:
+    """Classify strict-STIX IoC FPs into unlisted narrative CVEs, hashes, and residual noise."""
+    cves: List[Dict[str, str]] = []
+    hashes: List[Dict[str, str]] = []
+    residual: List[Dict[str, str]] = []
+    residual_by_type: Counter[str] = Counter()
+
+    for doc_id, ioc_type, value in fp_records:
+        item = {"advisory": doc_id, "ioc_type": ioc_type, "value": value}
+        if ioc_type == "cve":
+            cves.append(item)
+        elif ioc_type in {"md5", "sha1", "sha256"}:
+            hashes.append(item)
+        else:
+            residual.append(item)
+            residual_by_type[ioc_type] += 1
+
+    total_fps = len(fp_records)
+    strict_p = total_ioc_tp / max(1, total_ioc_tp + total_fps)
+    eff_strict_tp = total_ioc_tp / max(1, total_ioc_tp + len(residual))
+    adj_tp = total_ioc_tp + len(cves) + len(hashes)
+    eff_incl_narr = adj_tp / max(1, adj_tp + len(residual))
+
+    return {
+        "ioc_tp": total_ioc_tp,
+        "total_strict_fps": total_fps,
+        "unlisted_narrative_cves_count": len(cves),
+        "unlisted_narrative_hashes_count": len(hashes),
+        "true_residual_noise_fps_count": len(residual),
+        "true_residual_noise_by_type": dict(residual_by_type),
+        "strict_stix_precision": round(strict_p, 4),
+        "effective_noise_only_precision_strict_tp": round(eff_strict_tp, 4),
+        "effective_noise_only_precision_incl_narrative": round(eff_incl_narr, 4),
+        "sample_unlisted_cves": cves[:10],
+        "sample_unlisted_hashes": hashes[:10],
+        "sample_residual_noise": residual[:15],
+    }
+
+
 def find_advisory_pairs(input_dir: Path) -> List[Tuple[Path, Path]]:
     pairs: List[Tuple[Path, Path]] = []
     for txt in sorted(input_dir.glob("*.txt")):
@@ -183,18 +251,23 @@ def _new_tracker() -> Dict[str, Any]:
     return {
         "ioc_tp": 0, "ioc_fp": 0, "ioc_fn": 0,
         "ttp_tp": 0, "ttp_fp": 0, "ttp_fn": 0,
+        "pttp_tp": 0, "pttp_fp": 0, "pttp_fn": 0,
         "schema_errors": 0, "schema_rates": [],
         "grounding_rates": [], "runtimes": [],
-        "ioc_precs": [], "ioc_f1s": [], "ttp_f1s": [],
+        "ioc_precs": [], "ioc_f1s": [], "ttp_f1s": [], "pttp_f1s": [],
     }
 
 
 def _accumulate(a: Dict[str, Any], ioc_m: Dict[str, Any], ttp_m: Dict[str, Any], s_errs: int, s_rate: float, g_rate: float, rt: float) -> None:
     a["ioc_tp"] += ioc_m["tp"]; a["ioc_fp"] += ioc_m["fp"]; a["ioc_fn"] += ioc_m["fn"]
     a["ttp_tp"] += ttp_m["tp"]; a["ttp_fp"] += ttp_m["fp"]; a["ttp_fn"] += ttp_m["fn"]
+    a["pttp_tp"] += ttp_m.get("parent_tp", ttp_m["tp"])
+    a["pttp_fp"] += ttp_m.get("parent_fp", ttp_m["fp"])
+    a["pttp_fn"] += ttp_m.get("parent_fn", ttp_m["fn"])
     a["schema_errors"] += s_errs; a["schema_rates"].append(s_rate)
     a["grounding_rates"].append(g_rate); a["runtimes"].append(rt)
-    a["ioc_precs"].append(ioc_m["precision"]); a["ioc_f1s"].append(ioc_m["f1"]); a["ttp_f1s"].append(ttp_m["f1"])
+    a["ioc_precs"].append(ioc_m["precision"]); a["ioc_f1s"].append(ioc_m["f1"])
+    a["ttp_f1s"].append(ttp_m["f1"]); a["pttp_f1s"].append(ttp_m.get("parent_f1", ttp_m["f1"]))
 
 
 def _finalize(a: Dict[str, Any]) -> Dict[str, Any]:
@@ -204,6 +277,9 @@ def _finalize(a: Dict[str, Any]) -> Dict[str, Any]:
     ttp_p = a["ttp_tp"] / max(1, a["ttp_tp"] + a["ttp_fp"])
     ttp_r = a["ttp_tp"] / max(1, a["ttp_tp"] + a["ttp_fn"])
     ttp_f1 = (2 * ttp_p * ttp_r / (ttp_p + ttp_r)) if (ttp_p + ttp_r) > 0 else 0.0
+    pttp_p = a["pttp_tp"] / max(1, a["pttp_tp"] + a["pttp_fp"])
+    pttp_r = a["pttp_tp"] / max(1, a["pttp_tp"] + a["pttp_fn"])
+    pttp_f1 = (2 * pttp_p * pttp_r / (pttp_p + pttp_r)) if (pttp_p + pttp_r) > 0 else 0.0
     n = max(1, len(a["ioc_f1s"]))
     return {
         "ioc_tp": a["ioc_tp"], "ioc_fp": a["ioc_fp"], "ioc_fn": a["ioc_fn"],
@@ -212,6 +288,8 @@ def _finalize(a: Dict[str, Any]) -> Dict[str, Any]:
         "ttp_tp": a["ttp_tp"], "ttp_fp": a["ttp_fp"], "ttp_fn": a["ttp_fn"],
         "ttp_precision": round(ttp_p, 4), "ttp_recall": round(ttp_r, 4), "ttp_f1": round(ttp_f1, 4),
         "ttp_macro_f1": round(sum(a["ttp_f1s"]) / n, 4),
+        "parent_ttp_precision": round(pttp_p, 4), "parent_ttp_recall": round(pttp_r, 4),
+        "parent_ttp_f1": round(pttp_f1, 4), "parent_ttp_macro_f1": round(sum(a["pttp_f1s"]) / n, 4),
         "total_schema_errors": a["schema_errors"],
         "avg_schema_error_rate_pct": round(sum(a["schema_rates"]) / n, 2),
         "avg_evidence_grounding_rate_pct": round(sum(a["grounding_rates"]) / n, 2),
@@ -223,6 +301,7 @@ def _compute_pr_curve(
     mapper: AttackMapper,
     cached_candidates: List[Tuple[Dict[str, Any], List[Any], Set[str]]],
     thresholds: List[float],
+    cos_offset: float = 0.04,
 ) -> List[Dict[str, float]]:
     pts: List[Dict[str, float]] = []
     for thr in thresholds:
@@ -230,7 +309,9 @@ def _compute_pr_curve(
         for exp_map, imp_cands, gt_ttps in cached_candidates:
             if not gt_ttps:
                 continue
-            ver, _ = mapper.apply_thresholds(exp_map, imp_cands, threshold=thr, min_cosine=max(0.10, thr - 0.10))
+            ver, _ = mapper.apply_thresholds(
+                exp_map, imp_cands, threshold=thr, min_cosine=max(0.10, thr - cos_offset)
+            )
             pred = {t.attack_id for t in ver}
             tp_sum += len(pred & gt_ttps)
             fp_sum += len(pred - gt_ttps)
@@ -249,7 +330,7 @@ def evaluate_corpus(
     verifier: str = "tfidf",
     ttp_threshold: float = 0.35,
     min_cosine: Optional[float] = None,
-    top_k: int = 5,
+    top_k: int = 3,
     soft_flag_shared_infra: bool = True,
     enable_lolrmm_recovery: bool = True,
     ablation: bool = False,
@@ -266,7 +347,9 @@ def evaluate_corpus(
 
     benign_filter = BenignIoCFilter()
     tfidf_mapper = AttackMapper(kb_path=kb_path, verifier="tfidf")
-    minilm_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="minilm") if (ablation or blind or verifier == "minilm") else None
+    run_domain = bool(ablation or blind)
+    minilm_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="minilm") if (run_domain or verifier == "minilm") else None
+    ab_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="attack_bert") if (run_domain or verifier == "attack_bert") else None
     rerank_mapper: Optional[AttackMapper] = AttackMapper(kb_path=kb_path, verifier="rerank") if (blind or verifier == "rerank") else None
 
     eff_tf_cos = 0.25 if min_cosine is None else min_cosine
@@ -275,15 +358,23 @@ def evaluate_corpus(
     agg_b1 = _new_tracker()
     agg_tf = _new_tracker()
     agg_ml = _new_tracker() if minilm_mapper is not None else None
+    agg_ab = _new_tracker() if ab_mapper is not None else None
 
-    # Blind-prose trackers (zero ATT&CK IDs / summary tables)
     agg_bl_b1 = _new_tracker() if blind else None
     agg_bl_tf = _new_tracker() if blind else None
     agg_bl_ml = _new_tracker() if blind else None
+    agg_bl_ab = _new_tracker() if blind else None
     agg_bl_rr = _new_tracker() if blind else None
 
     tf_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
     ml_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
+    ab_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
+
+    bl_tf_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
+    bl_ml_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
+    bl_ab_pr_cache: List[Tuple[Dict[str, Any], List[Any], Set[str]]] = []
+
+    fp_records: List[Tuple[str, str, str]] = []
     per_advisory: List[Dict[str, Any]] = []
     b2_status = "not_requested"
     empty_ioc_m = {"tp": 0, "fp": 0, "fn": 0, "precision": 0.0, "recall": 0.0, "f1": 0.0}
@@ -299,7 +390,7 @@ def evaluate_corpus(
         b1 = run_regex_baseline(doc, tfidf_mapper.techniques)
         b1_iocs = {_normalize_ioc_pair(i["ioc_type"], i["value"]) for i in b1["iocs"]}
         b1_ioc_m = compute_set_metrics(b1_iocs, gt["iocs"])
-        b1_ttp_m = compute_set_metrics(set(b1["ttps"]), gt["enterprise_ttps"])
+        b1_ttp_m = compute_ttp_metrics(set(b1["ttps"]), gt["enterprise_ttps"])
         _accumulate(agg_b1, b1_ioc_m, b1_ttp_m, b1["schema_error_count"], b1["schema_error_rate_pct"], 0.0, b1["runtime_seconds"])
 
         # --- Standard Mode C-Fast (TF-IDF) ---
@@ -317,8 +408,11 @@ def evaluate_corpus(
         tf_rt = round(time.perf_counter() - t0, 4)
 
         hyb_iocs = {_normalize_ioc_pair(i["ioc_type"], i["value"]) for i in verified_iocs}
+        for ioc_type, val in sorted(hyb_iocs - gt["iocs"]):
+            fp_records.append((doc.doc_id, ioc_type, val))
+
         tf_ioc_m = compute_set_metrics(hyb_iocs, gt["iocs"])
-        tf_ttp_m = compute_set_metrics({t.attack_id for t in tf_ver}, gt["enterprise_ttps"])
+        tf_ttp_m = compute_ttp_metrics({t.attack_id for t in tf_ver}, gt["enterprise_ttps"])
         tf_schema_rate = 0.0 if tf_stix.schema_error_count == 0 else 100.0
         _accumulate(agg_tf, tf_ioc_m, tf_ttp_m, tf_stix.schema_error_count, tf_schema_rate, tf_ground, tf_rt)
         tf_pr_cache.append((tf_exp, tf_imp, gt["enterprise_ttps"]))
@@ -347,33 +441,67 @@ def evaluate_corpus(
             ml_ver, _ = minilm_mapper.apply_thresholds(ml_exp, ml_imp, threshold=max(ttp_threshold, 0.65), min_cosine=eff_ml_cos)
             ml_ground, _ = verify_grounding(doc.raw_text, verified_iocs, ml_ver)
             ml_rt = round(time.perf_counter() - tm0, 4)
-            ml_ttp_m = compute_set_metrics({t.attack_id for t in ml_ver}, gt["enterprise_ttps"])
+            ml_ttp_m = compute_ttp_metrics({t.attack_id for t in ml_ver}, gt["enterprise_ttps"])
             _accumulate(agg_ml, tf_ioc_m, ml_ttp_m, 0, 0.0, ml_ground, ml_rt)
             ml_pr_cache.append((ml_exp, ml_imp, gt["enterprise_ttps"]))
             row["Mode_C_Semantic_MiniLM"] = {"ioc": tf_ioc_m, "ttp_enterprise": ml_ttp_m, "schema_error_count": 0, "schema_error_rate_pct": 0.0, "evidence_grounding_rate_pct": ml_ground, "runtime_seconds": ml_rt}
 
+        # --- Standard Mode C-Domain (ATTACK-BERT + Procedure-Graph + Tool Priors) ---
+        if ab_mapper is not None and agg_ab is not None:
+            ta0 = time.perf_counter()
+            ab_exp, ab_imp = ab_mapper.score_document_candidates(doc, top_k=top_k)
+            ab_ver, _ = ab_mapper.apply_thresholds(
+                ab_exp, ab_imp,
+                threshold=default_threshold_for("attack_bert"),
+                min_cosine=default_min_cosine_for("attack_bert"),
+            )
+            ab_ground, _ = verify_grounding(doc.raw_text, verified_iocs, ab_ver)
+            ab_rt = round(time.perf_counter() - ta0, 4)
+            ab_ttp_m = compute_ttp_metrics({t.attack_id for t in ab_ver}, gt["enterprise_ttps"])
+            _accumulate(agg_ab, tf_ioc_m, ab_ttp_m, 0, 0.0, ab_ground, ab_rt)
+            ab_pr_cache.append((ab_exp, ab_imp, gt["enterprise_ttps"]))
+            row["Mode_C_ATTACK_BERT"] = {"ioc": tf_ioc_m, "ttp_enterprise": ab_ttp_m, "schema_error_count": 0, "schema_error_rate_pct": 0.0, "evidence_grounding_rate_pct": ab_ground, "runtime_seconds": ab_rt}
+
         # --- Blind-Prose Benchmark (ZERO ATT&CK IDs / Summary Tables) ---
-        if blind and agg_bl_b1 is not None and agg_bl_tf is not None and agg_bl_ml is not None and agg_bl_rr is not None:
+        if blind and agg_bl_b1 and agg_bl_tf and agg_bl_ml and agg_bl_ab and agg_bl_rr:
             bdoc = load_advisory_blind(doc)
 
             bl_b1 = run_regex_baseline(bdoc, tfidf_mapper.techniques)
-            bl_b1_m = compute_set_metrics(set(bl_b1["ttps"]), gt["enterprise_ttps"])
+            bl_b1_m = compute_ttp_metrics(set(bl_b1["ttps"]), gt["enterprise_ttps"])
             _accumulate(agg_bl_b1, empty_ioc_m, bl_b1_m, bl_b1["schema_error_count"], bl_b1["schema_error_rate_pct"], 0.0, bl_b1["runtime_seconds"])
 
             bt0 = time.perf_counter()
-            bl_tf_ver, _ = tfidf_mapper.map_document(bdoc, top_k=top_k, threshold=0.32, min_cosine=0.22)
+            bl_tf_exp, bl_tf_imp = tfidf_mapper.score_document_candidates(bdoc, top_k=top_k)
+            bl_tf_ver, _ = tfidf_mapper.apply_thresholds(bl_tf_exp, bl_tf_imp, threshold=0.32, min_cosine=0.22)
             bl_tf_rt = round(time.perf_counter() - bt0, 4)
             bl_tf_g, _ = verify_grounding(bdoc.raw_text, [], bl_tf_ver)
-            bl_tf_m = compute_set_metrics({t.attack_id for t in bl_tf_ver}, gt["enterprise_ttps"])
+            bl_tf_m = compute_ttp_metrics({t.attack_id for t in bl_tf_ver}, gt["enterprise_ttps"])
             _accumulate(agg_bl_tf, empty_ioc_m, bl_tf_m, 0, 0.0, bl_tf_g, bl_tf_rt)
+            bl_tf_pr_cache.append((bl_tf_exp, bl_tf_imp, gt["enterprise_ttps"]))
 
             bm0 = time.perf_counter()
             assert minilm_mapper is not None
-            bl_ml_ver, _ = minilm_mapper.map_document(bdoc, top_k=top_k, threshold=0.55, min_cosine=0.50)
+            bl_ml_exp, bl_ml_imp = minilm_mapper.score_document_candidates(bdoc, top_k=top_k)
+            bl_ml_ver, _ = minilm_mapper.apply_thresholds(bl_ml_exp, bl_ml_imp, threshold=0.50, min_cosine=0.48)
             bl_ml_rt = round(time.perf_counter() - bm0, 4)
             bl_ml_g, _ = verify_grounding(bdoc.raw_text, [], bl_ml_ver)
-            bl_ml_m = compute_set_metrics({t.attack_id for t in bl_ml_ver}, gt["enterprise_ttps"])
+            bl_ml_m = compute_ttp_metrics({t.attack_id for t in bl_ml_ver}, gt["enterprise_ttps"])
             _accumulate(agg_bl_ml, empty_ioc_m, bl_ml_m, 0, 0.0, bl_ml_g, bl_ml_rt)
+            bl_ml_pr_cache.append((bl_ml_exp, bl_ml_imp, gt["enterprise_ttps"]))
+
+            ba0 = time.perf_counter()
+            assert ab_mapper is not None
+            bl_ab_exp, bl_ab_imp = ab_mapper.score_document_candidates(bdoc, top_k=top_k)
+            bl_ab_ver, _ = ab_mapper.apply_thresholds(
+                bl_ab_exp, bl_ab_imp,
+                threshold=0.65,
+                min_cosine=0.65,
+            )
+            bl_ab_rt = round(time.perf_counter() - ba0, 4)
+            bl_ab_g, _ = verify_grounding(bdoc.raw_text, [], bl_ab_ver)
+            bl_ab_m = compute_ttp_metrics({t.attack_id for t in bl_ab_ver}, gt["enterprise_ttps"])
+            _accumulate(agg_bl_ab, empty_ioc_m, bl_ab_m, 0, 0.0, bl_ab_g, bl_ab_rt)
+            bl_ab_pr_cache.append((bl_ab_exp, bl_ab_imp, gt["enterprise_ttps"]))
 
             br0 = time.perf_counter()
             assert rerank_mapper is not None
@@ -385,14 +513,15 @@ def evaluate_corpus(
             )
             bl_rr_rt = round(time.perf_counter() - br0, 4)
             bl_rr_g, _ = verify_grounding(bdoc.raw_text, [], bl_rr_ver)
-            bl_rr_m = compute_set_metrics({t.attack_id for t in bl_rr_ver}, gt["enterprise_ttps"])
+            bl_rr_m = compute_ttp_metrics({t.attack_id for t in bl_rr_ver}, gt["enterprise_ttps"])
             _accumulate(agg_bl_rr, empty_ioc_m, bl_rr_m, 0, 0.0, bl_rr_g, bl_rr_rt)
 
             row["blind_prose"] = {
                 "B1_Blind_Regex": bl_b1_m,
                 "Mode_C_Fast_TFIDF_Blind": bl_tf_m,
                 "Mode_C_Semantic_MiniLM_Blind": bl_ml_m,
-                "Mode_C_Rerank_Blind": bl_rr_m,
+                "Mode_C_ATTACK_BERT_Blind": bl_ab_m,
+                "Mode_C_SecureBERT2_Rerank_Blind": bl_rr_m,
             }
 
         if run_llm:
@@ -405,6 +534,9 @@ def evaluate_corpus(
     b1_sum = _finalize(agg_b1)
     tf_sum = _finalize(agg_tf)
     ml_sum = _finalize(agg_ml) if agg_ml is not None else None
+    ab_sum = _finalize(agg_ab) if agg_ab is not None else None
+
+    ioc_fp_taxonomy = audit_ioc_fp_taxonomy(fp_records, tf_sum["ioc_tp"])
 
     stats_tests: Dict[str, Any] = {
         "tfidf_vs_b1_ioc_precision": _paired_stats(agg_tf["ioc_precs"], agg_b1["ioc_precs"]),
@@ -414,12 +546,19 @@ def evaluate_corpus(
     if agg_ml is not None:
         stats_tests["minilm_vs_b1_ttp_macro_f1"] = _paired_stats(agg_ml["ttp_f1s"], agg_b1["ttp_f1s"])
         stats_tests["minilm_vs_tfidf_ttp_macro_f1"] = _paired_stats(agg_ml["ttp_f1s"], agg_tf["ttp_f1s"])
+    if agg_ab is not None:
+        stats_tests["attack_bert_vs_b1_ttp_macro_f1"] = _paired_stats(agg_ab["ttp_f1s"], agg_b1["ttp_f1s"])
+        stats_tests["attack_bert_vs_b1_parent_ttp_macro_f1"] = _paired_stats(agg_ab["pttp_f1s"], agg_b1["pttp_f1s"])
+        if agg_ml is not None:
+            stats_tests["attack_bert_vs_minilm_ttp_macro_f1"] = _paired_stats(agg_ab["ttp_f1s"], agg_ml["ttp_f1s"])
 
     pr_curves: Dict[str, Any] = {
         "tfidf": _compute_pr_curve(tfidf_mapper, tf_pr_cache, [0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.55, 0.65]),
     }
     if minilm_mapper is not None:
         pr_curves["minilm"] = _compute_pr_curve(minilm_mapper, ml_pr_cache, [0.30, 0.40, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75])
+    if ab_mapper is not None:
+        pr_curves["attack_bert"] = _compute_pr_curve(ab_mapper, ab_pr_cache, [0.38, 0.44, 0.48, 0.52, 0.56, 0.60, 0.64, 0.70])
 
     fp_red = round(((b1_sum["ioc_fp"] - tf_sum["ioc_fp"]) / b1_sum["ioc_fp"]) * 100.0, 2) if b1_sum["ioc_fp"] > 0 else 0.0
     prec_gain = round((tf_sum["ioc_precision"] - b1_sum["ioc_precision"]) * 100.0, 2)
@@ -436,40 +575,62 @@ def evaluate_corpus(
     }
     if ml_sum is not None:
         aggregate_dict["Mode_C_Semantic_MiniLM"] = ml_sum
+    if ab_sum is not None:
+        aggregate_dict["Mode_C_ATTACK_BERT"] = ab_sum
 
     blind_section: Optional[Dict[str, Any]] = None
-    if blind and agg_bl_b1 and agg_bl_tf and agg_bl_ml and agg_bl_rr:
+    blind_pr_curves: Optional[Dict[str, Any]] = None
+    if blind and agg_bl_b1 and agg_bl_tf and agg_bl_ml and agg_bl_ab and agg_bl_rr:
         blind_section = {
             "aggregate": {
                 "B1_Blind_Regex": _finalize(agg_bl_b1),
                 "Mode_C_Fast_TFIDF_Blind": _finalize(agg_bl_tf),
                 "Mode_C_Semantic_MiniLM_Blind": _finalize(agg_bl_ml),
-                "Mode_C_Rerank_Blind": _finalize(agg_bl_rr),
+                "Mode_C_ATTACK_BERT_Blind": _finalize(agg_bl_ab),
+                "Mode_C_SecureBERT2_Rerank_Blind": _finalize(agg_bl_rr),
             },
             "statistical_tests": {
                 "blind_tfidf_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_tf["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
                 "blind_minilm_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ml["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+                "blind_attack_bert_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+                "blind_attack_bert_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_ab["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
+                "blind_attack_bert_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
+                "blind_attack_bert_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_ab["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
                 "blind_rerank_vs_b1_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_b1["ttp_f1s"]),
+                "blind_rerank_vs_b1_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_b1["pttp_f1s"]),
+                "blind_rerank_vs_minilm_ttp_macro_f1": _paired_stats(agg_bl_rr["ttp_f1s"], agg_bl_ml["ttp_f1s"]),
+                "blind_rerank_vs_minilm_parent_ttp_macro_f1": _paired_stats(agg_bl_rr["pttp_f1s"], agg_bl_ml["pttp_f1s"]),
             },
+        }
+        blind_pr_curves = {
+            "tfidf": _compute_pr_curve(tfidf_mapper, bl_tf_pr_cache, [0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.55], cos_offset=0.06),
+            "minilm": _compute_pr_curve(minilm_mapper, bl_ml_pr_cache, [0.35, 0.42, 0.48, 0.50, 0.55, 0.60, 0.65], cos_offset=0.02) if minilm_mapper else [],
+            "attack_bert": _compute_pr_curve(ab_mapper, bl_ab_pr_cache, [0.50, 0.55, 0.60, 0.62, 0.65, 0.68, 0.70, 0.74, 0.78], cos_offset=0.00) if ab_mapper else [],
         }
 
     summary: Dict[str, Any] = {
         "status": "preliminary_proof_of_concept",
+        "version": "4.1.0",
         "label": "Preliminary Proof-of-Concept / Expected Outputs (RO3)",
         "kb_path": str(tfidf_mapper.kb_path),
         "kb_technique_count": len(tfidf_mapper.techniques),
+        "procedure_count": tfidf_mapper.procedure_count,
+        "tool_prior_count": len(tfidf_mapper.tool_to_tids),
         "lolrmm_path": str(benign_filter.lolrmm_path),
         "lolrmm_domain_count": len(benign_filter.lolrmm_domains),
-        "ablation_enabled": bool(minilm_mapper is not None),
+        "ablation_enabled": bool(run_domain),
         "blind_enabled": bool(blind_section is not None),
         "minilm_effective_verifier": minilm_mapper.verifier if minilm_mapper else None,
+        "attack_bert_effective_verifier": ab_mapper.verifier if ab_mapper else None,
         "rerank_effective_verifier": rerank_mapper.verifier if rerank_mapper else None,
         "advisory_count": len(pairs),
         "total_lolrmm_recovered": sum(r["lolrmm_dual_use_recovered"] for r in per_advisory),
         "b2_llm_status": b2_status,
         "aggregate": aggregate_dict,
+        "ioc_fp_taxonomy": ioc_fp_taxonomy,
         "statistical_tests": stats_tests,
         "pr_curves": pr_curves,
+        **({"blind_pr_curves": blind_pr_curves} if blind_pr_curves else {}),
         **({"blind_benchmark": blind_section} if blind_section else {}),
         "per_advisory": per_advisory,
     }
@@ -477,17 +638,30 @@ def evaluate_corpus(
     csv_path = out_path / "evaluation_summary.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["System", "IoC_TP", "IoC_FP", "IoC_FN", "IoC_Precision", "IoC_Recall", "IoC_F1", "TTP_Precision", "TTP_Recall", "TTP_Macro_F1", "STIX_Err_Pct", "Grounding_Pct", "Avg_Runtime_Sec"])
-        for lbl, s in [(k, aggregate_dict[k]) for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM") if k in aggregate_dict]:
-            w.writerow([lbl, s["ioc_tp"], s["ioc_fp"], s["ioc_fn"], s["ioc_precision"], s["ioc_recall"], s["ioc_f1"], s["ttp_precision"], s["ttp_recall"], s["ttp_macro_f1"], s["avg_schema_error_rate_pct"], s["avg_evidence_grounding_rate_pct"], s["avg_runtime_seconds"]])
+        w.writerow([
+            "System", "IoC_TP", "IoC_FP", "IoC_FN", "IoC_Precision", "IoC_Recall", "IoC_F1",
+            "TTP_Precision", "TTP_Recall", "TTP_Strict_Macro_F1", "TTP_Parent_Macro_F1",
+            "STIX_Err_Pct", "Grounding_Pct", "Avg_Runtime_Sec",
+        ])
+        for lbl, s in [(k, aggregate_dict[k]) for k in ("B1_Regex_Only", "Mode_C_Fast_TFIDF", "Mode_C_Semantic_MiniLM", "Mode_C_ATTACK_BERT") if k in aggregate_dict]:
+            w.writerow([
+                lbl, s["ioc_tp"], s["ioc_fp"], s["ioc_fn"], s["ioc_precision"], s["ioc_recall"], s["ioc_f1"],
+                s["ttp_precision"], s["ttp_recall"], s["ttp_macro_f1"], s["parent_ttp_macro_f1"],
+                s["avg_schema_error_rate_pct"], s["avg_evidence_grounding_rate_pct"], s["avg_runtime_seconds"],
+            ])
         if blind_section:
             for lbl, s in blind_section["aggregate"].items():
-                w.writerow([lbl, s["ioc_tp"], s["ioc_fp"], s["ioc_fn"], s["ioc_precision"], s["ioc_recall"], s["ioc_f1"], s["ttp_precision"], s["ttp_recall"], s["ttp_macro_f1"], s["avg_schema_error_rate_pct"], s["avg_evidence_grounding_rate_pct"], s["avg_runtime_seconds"]])
+                w.writerow([
+                    lbl, s["ioc_tp"], s["ioc_fp"], s["ioc_fn"], s["ioc_precision"], s["ioc_recall"], s["ioc_f1"],
+                    s["ttp_precision"], s["ttp_recall"], s["ttp_macro_f1"], s["parent_ttp_macro_f1"],
+                    s["avg_schema_error_rate_pct"], s["avg_evidence_grounding_rate_pct"], s["avg_runtime_seconds"],
+                ])
 
     summary["benchmark_chart"] = str(export_benchmark_chart(summary, out_path / "benchmark_comparison.png"))
     summary["ablation_chart"] = str(export_ablation_and_pr_chart(summary, out_path / "ablation_and_pr_curve.png"))
     if blind_section:
         summary["blind_chart"] = str(export_blind_vs_standard_chart(summary, out_path / "blind_vs_standard_ablation.png"))
+    summary["executive_scorecard"] = str(export_executive_scorecard(summary, out_path / "executive_scorecard.html", audit_dir=out_path / "audit_logs"))
 
     (out_path / "evaluation_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary

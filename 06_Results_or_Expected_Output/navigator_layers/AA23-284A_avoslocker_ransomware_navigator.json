@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-284A_avoslocker_ransomware by CTI-Verify v4.0. Verified=11, Review=145.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-284A_avoslocker_ransomware by CTI-Verify v4.0. Verified=10, Review=94.",
   "filters": {
     "platforms": [
       "Windows",
@@ -100,38 +100,29 @@
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1685.005",
-      "tactic": "defense-impairment",
-      "score": 46,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.85, cos=0.29, conf=0.46 >= 0.35).\nEvidence [12058:12177]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
+      "techniqueID": "T1552.001",
+      "tactic": "credential-access",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.37, cos=0.88, conf=0.84 >= 0.82).\nEvidence [8300:8455]: Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1021.001",
-      "tactic": "lateral-movement",
-      "score": 43,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.50, cos=0.40, conf=0.43 >= 0.35).\nEvidence [10690:10757]: - Strictly limit the use of RDP and other remote desktop services .",
+      "techniqueID": "T1555.004",
+      "tactic": "credential-access",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.35, cos=0.88, conf=0.84 >= 0.82).\nEvidence [8300:8455]: Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.",
       "enabled": true,
       "showSubtechniques": true
     },
     {
-      "techniqueID": "T1685.001",
-      "tactic": "defense-impairment",
-      "score": 40,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.65, cos=0.29, conf=0.40 >= 0.35).\nEvidence [12058:12177]: - The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1563.002",
-      "tactic": "lateral-movement",
-      "score": 37,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.48, cos=0.32, conf=0.37 >= 0.35).\nEvidence [153:202]: Restricting RDP and other remote desktop services",
+      "techniqueID": "T1003.005",
+      "tactic": "credential-access",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.28, cos=0.89, conf=0.84 >= 0.82).\nEvidence [3393:3453]: - Lazagne and Mimikatz for harvesting credentials [ T1555 ].",
       "enabled": true,
       "showSubtechniques": true
     }

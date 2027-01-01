@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-241A_iran_based by CTI-Verify v4.0. Verified=19, Review=142.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-241A_iran_based by CTI-Verify v4.0. Verified=18, Review=148.",
   "filters": {
     "platforms": [
       "Windows",
@@ -280,38 +280,11 @@
       "showSubtechniques": false
     },
     {
-      "techniqueID": "T1053.005",
-      "tactic": "execution",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.99, cos=0.27, conf=0.49 >= 0.35).\nEvidence [14238:14413]: Scheduled Task/Job | T1053 | Iranian cyber actors implement a scheduled task that uses a DLL side-loading technique and a scheduled task that loads malware through back doors.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1053.005",
-      "tactic": "persistence",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.99, cos=0.27, conf=0.49 >= 0.35).\nEvidence [14238:14413]: Scheduled Task/Job | T1053 | Iranian cyber actors implement a scheduled task that uses a DLL side-loading technique and a scheduled task that loads malware through back doors.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1053.005",
-      "tactic": "privilege-escalation",
-      "score": 49,
-      "color": "#2dd4bf",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.99, cos=0.27, conf=0.49 >= 0.35).\nEvidence [14238:14413]: Scheduled Task/Job | T1053 | Iranian cyber actors implement a scheduled task that uses a DLL side-loading technique and a scheduled task that loads malware through back doors.",
-      "enabled": true,
-      "showSubtechniques": true
-    },
-    {
-      "techniqueID": "T1689",
+      "techniqueID": "T1685",
       "tactic": "defense-impairment",
-      "score": 44,
-      "color": "#99f6e4",
-      "comment": "Stage 2A/2B TFIDF match (BM25=0.74, cos=0.31, conf=0.44 >= 0.35).\nEvidence [15353:15471]: Impair Defenses: Downgrade Attack | T1562.010 | Iranian cyber actors lower PowerShell policies to a less secure level.",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.84, conf=0.82 >= 0.82).\nEvidence [15156:15352]: Impair Defenses: Disable or Modify Tools | T1562.001 | Iranian cyber actors attempt to enter security exemption tickets to the network security device or contractor to get their tools allowlisted.",
       "enabled": true,
       "showSubtechniques": false
     }

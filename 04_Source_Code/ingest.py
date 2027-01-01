@@ -40,6 +40,7 @@ class SentenceSpan:
     start_char: int
     end_char: int
     text: str
+    section_role: str = "threat_narrative"
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -161,6 +162,98 @@ def _safe_doc_id_from_url(url: str) -> str:
     return cleaned[:64] or "url_advisory"
 
 
+# --- Section-Aware Threat-Behaviour Classifier (v4.1) ---
+_DEFENSIVE_SECTION_RE = re.compile(
+    r"^\s*(?:#+\s*)?(?:\d+(?:\.\d+)*\.?\s+)?"
+    r"(?:recommended\s+)?(?:"
+    r"mitigations?|validate\s+security\s+controls|security\s+controls|"
+    r"additional\s+resources|resources|reporting(?:\s+and\s+notification)?|"
+    r"contact\s+information|contact(?:\s+us)?|disclaimer|"
+    r"version\s+history|document\s+history|revision\s+history|"
+    r"acknowledg(?:e)?ments?|related\s+advisories|"
+    r"notes?(?:\s*/\s*references)?|references|further\s+reading|"
+    r"table\s+of\s+contents|appendix(?:\s+[A-Z0-9]+)?|feedback|see\s+also|"
+    r"applying\s+mitigations|hardening|detection\s+and\s+mitigation|"
+    r"incident\s+response(?:\s+recommendations)?|response\s+recommendations|recommended\s+actions"
+    r")(?:\s*[:\-–—].{0,40})?\s*$",
+    flags=re.IGNORECASE,
+)
+
+_THREAT_SECTION_RE = re.compile(
+    r"^\s*(?:#+\s*)?(?:\d+(?:\.\d+)*\.?\s+)?"
+    r"(?:"
+    r"executive\s+summary|summary|background|overview|technical\s+details|"
+    r"threat\s+actor\s+(?:activity|overview|profile|infrastructure)|"
+    r"tactics,?\s+techniques,?\s+and\s+procedures|"
+    r"mitre\s+att&ck\s+tactics\s+and\s+techniques|att&ck\s+tactics\s+and\s+techniques|"
+    r"malware\s+analysis|initial\s+access|execution|persistence|"
+    r"privilege\s+escalation|defense\s+evasion|credential\s+access|"
+    r"discovery|lateral\s+movement|collection|command\s+and\s+control|"
+    r"exfiltration|impact|exploitation|attack\s+(?:chain|lifecycle|flow)|"
+    r"campaign(?:\s+overview)?|indicators?\s+of\s+compromise|key\s+findings|"
+    r"ransomware\s+activity|observed\s+activity|victimology"
+    r")(?:\s*[:\-–—].{0,40})?\s*$",
+    flags=re.IGNORECASE,
+)
+
+
+def classify_section_roles(spans: List[SentenceSpan]) -> List[SentenceSpan]:
+    """Tag each sentence span as `threat_narrative` or `defensive_boilerplate`.
+
+    Domain-general heading detector:
+    - Switches role on short standalone section headers (`len <= 95`, not a
+      pipe-delimited IoC table row, not a multi-clause prose sentence).
+    - If no section headers match anywhere in the document (e.g., raw pasted
+      prose), every sentence remains `threat_narrative`.
+    - Does NOT restrict IoC extraction; Stage 2 TTP inference uses this tag so
+      mitigation/reporting/reference prose does not trigger false-positive TTPs.
+    """
+    if not spans:
+        return spans
+
+    matched_any_header = False
+    roles: List[str] = []
+    current_role = "threat_narrative"
+
+    for span in spans:
+        txt = span.text.strip()
+        is_header_shape = (
+            3 <= len(txt) <= 95
+            and " | " not in txt
+            and not txt.startswith("- ")
+            and not re.search(r"[.!?]\s+[A-Z]", txt)
+            and not (txt.endswith(".") and len(txt.split()) > 6)
+        )
+        if is_header_shape:
+            # Remove trailing colon for matching
+            probe = txt.rstrip(":").strip()
+            if _DEFENSIVE_SECTION_RE.match(probe):
+                current_role = "defensive_boilerplate"
+                matched_any_header = True
+                roles.append("defensive_boilerplate")
+                continue
+            if _THREAT_SECTION_RE.match(probe):
+                current_role = "threat_narrative"
+                matched_any_header = True
+                roles.append("threat_narrative")
+                continue
+        roles.append(current_role)
+
+    if not matched_any_header:
+        return spans
+
+    return [
+        SentenceSpan(
+            sent_idx=s.sent_idx,
+            start_char=s.start_char,
+            end_char=s.end_char,
+            text=s.text,
+            section_role=r,
+        )
+        for s, r in zip(spans, roles)
+    ]
+
+
 def split_sentences(raw_text: str) -> List[SentenceSpan]:
     """Split text into sentence spans without breaking IPs, defangs, decimals, or T-IDs.
 
@@ -230,7 +323,7 @@ def split_sentences(raw_text: str) -> List[SentenceSpan]:
             break
         pos = nl + 1
 
-    return spans
+    return classify_section_roles(spans)
 
 
 def load_raw_text(

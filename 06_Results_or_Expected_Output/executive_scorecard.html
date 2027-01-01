@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CTI-Verify v4.1 — Executive SOC Scorecard</title>
+<style>
+  :root {
+    --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
+    --muted: #94A3B8; --teal: #14B8A6; --sky: #38BDF8; --indigo: #818CF8;
+    --orange: #F97316; --amber: #F59E0B; --green: #22C55E; --red: #EF4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px 28px 48px; line-height: 1.45; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+  h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+  h1 span { color: var(--teal); }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .badge { background: rgba(20,184,166,0.14); color: #5EEAD4; border: 1px solid rgba(20,184,166,0.35); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi .k { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .v { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+  .kpi .d { font-size: 0.76rem; color: var(--teal); margin-top: 2px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 980px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.02rem; color: #F8FAFC; display: flex; justify-content: space-between; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.accent { color: #5EEAD4; font-weight: 600; }
+  td.hi { color: #A5B4FC; font-weight: 600; }
+  .pill { padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+  .pill.ok { background: rgba(34,197,94,0.16); color: #86EFAC; }
+  .pill.warn { background: rgba(245,158,11,0.16); color: #FCD34D; }
+  .bar { display: flex; height: 22px; border-radius: 8px; overflow: hidden; margin: 10px 0 12px; border: 1px solid var(--border); }
+  .seg { height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.79rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .mini-grid > div { background: #0F172A; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .mini-grid .lbl { display: block; font-size: 0.74rem; color: var(--muted); }
+  .mini-grid .val { display: block; font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+  .mini-grid .val.ok { color: #4ADE80; }
+  .mini-grid small { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+  .muted { color: var(--muted); font-size: 0.84rem; }
+  code { background: #0F172A; padding: 1px 5px; border-radius: 4px; font-size: 0.78rem; color: #CBD5E1; }
+  footer { text-align: center; color: var(--muted); font-size: 0.76rem; margin-top: 26px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CTI-Verify <span>v4.1</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping &amp; Compiler-Gated Verification | Mode C Offline CPU</div>
+  </div>
+  <div class="badge">Preliminary PoC (RO3) &bull; Generated 2027-01-01 12:32 UTC</div>
+</header>
+
+<section class="kpi-grid">
+  <div class="kpi"><div class="k">Paired CISA Corpus</div><div class="v">17</div><div class="d">706 ATT&CK techs &bull; 4090 procs</div></div>
+  <div class="kpi"><div class="k">STIX 2.1 Gate</div><div class="v">17/17</div><div class="d">0 schema errors</div></div>
+  <div class="kpi"><div class="k">YARA-X Compiler</div><div class="v">17/17</div><div class="d">VirusTotal yara-x gate</div></div>
+  <div class="kpi"><div class="k">pySigma Compiler</div><div class="v">17/17</div><div class="d">Splunk SPL + Elastic Lucene</div></div>
+  <div class="kpi"><div class="k">Evidence Grounding</div><div class="v">100.0%</div><div class="d">Exact [start:end] offsets</div></div>
+  <div class="kpi"><div class="k">IoC Precision (Strict)</div><div class="v">89.9%</div><div class="d">Noise-only eff: 96.3%</div></div>
+</section>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Standard CISA Benchmark (With Explicit IDs)</h2>
+    <table>
+      <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
+      <tbody><tr><td><strong>B1 Regex-Only</strong></td><td class='num'>48.7%</td><td class='num'>92.0%</td><td class='num accent'>56.1%</td><td class='num hi'>63.3%</td><td class='num'>0.0%</td><td class='num'>0.18s</td></tr>
+<tr><td><strong>Mode C-Fast (BM25 + TF-IDF)</strong></td><td class='num'>78.5%</td><td class='num'>90.7%</td><td class='num accent'>80.2%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>0.95s</td></tr>
+<tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>86.4%</td><td class='num'>90.2%</td><td class='num accent'>84.9%</td><td class='num hi'>86.6%</td><td class='num'>100.0%</td><td class='num'>0.89s</td></tr>
+<tr><td><strong>Mode C-Domain (ATTACK-BERT + Proc-Graph)</strong></td><td class='num'>78.3%</td><td class='num'>89.9%</td><td class='num accent'>79.5%</td><td class='num hi'>84.2%</td><td class='num'>100.0%</td><td class='num'>5.31s</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Blind-Prose Benchmark (Zero ATT&CK IDs / Tables)</h2>
+    <table>
+      <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
+      <tbody><tr><td><strong>B1 Blind Regex (IDs stripped)</strong></td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num accent'>17.4%</td><td class='num hi'>25.2%</td><td class='num'>0.0%</td><td class='num'>0.15s</td></tr>
+<tr><td><strong>TF-IDF Blind</strong></td><td class='num'>40.6%</td><td class='num'>10.1%</td><td class='num accent'>10.8%</td><td class='num hi'>14.7%</td><td class='num'>100.0%</td><td class='num'>0.18s</td></tr>
+<tr><td><strong>MiniLM Blind</strong></td><td class='num'>25.7%</td><td class='num'>24.9%</td><td class='num accent'>18.9%</td><td class='num hi'>27.1%</td><td class='num'>100.0%</td><td class='num'>0.74s</td></tr>
+<tr><td><strong>ATTACK-BERT + Proc-Graph Blind</strong></td><td class='num'>18.8%</td><td class='num'>43.8%</td><td class='num accent'>20.9%</td><td class='num hi'>32.0%</td><td class='num'>100.0%</td><td class='num'>4.42s</td></tr>
+<tr><td><strong>ATTACK-BERT + SecureBERT 2.0 Rerank</strong></td><td class='num'>19.4%</td><td class='num'>45.3%</td><td class='num accent'>21.6%</td><td class='num hi'>32.5%</td><td class='num'>100.0%</td><td class='num'>6.57s</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>IoC False-Positive Taxonomy Audit (Strict STIX vs. Effective Noise-Only)</h2>
+  <div class="bar">
+    <div class="seg" style="width:89.91%;background:var(--teal);" title="Strict STIX TP: 1461"></div>
+    <div class="seg" style="width:4.06%;background:var(--sky);" title="Unlisted Narrative CVEs: 66"></div>
+    <div class="seg" style="width:2.58%;background:var(--indigo);" title="Unlisted Narrative Hashes: 42"></div>
+    <div class="seg" style="width:3.45%;background:var(--amber);" title="True Residual Noise FPs: 56"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--teal)"></i>Strict STIX TP: <strong>1461</strong></span>
+    <span><i style="background:var(--sky)"></i>Unlisted Narrative CVEs: <strong>66</strong></span>
+    <span><i style="background:var(--indigo)"></i>Unlisted Narrative Hashes: <strong>42</strong></span>
+    <span><i style="background:var(--amber)"></i>True Residual Noise FPs: <strong>56</strong></span>
+    <span>&bull; Effective Noise-Only Precision (excl. narrative CVEs/hashes): <strong style="color:#5EEAD4">96.31%</strong></span>
+    <span>&bull; Incl. grounded narrative CVEs/hashes: <strong style="color:#86EFAC">96.55%</strong></span>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Cross-Campaign Correlation</h2>
+    <div class='mini-grid'><div><span class='lbl'>Advisories</span><span class='val'>17</span></div><div><span class='lbl'>Shared CVEs</span><span class='val'>8</span></div><div><span class='lbl'>Shared TTPs</span><span class='val'>103</span></div><div><span class='lbl'>Shared IoCs</span><span class='val'>0</span></div></div>
+  </div>
+  <div class="card">
+    <h2>Adversarial Noise &amp; Malformed-STIX Stress Test</h2>
+    <div class='mini-grid'><div><span class='lbl'>FP Injection (v4.1 vs B1)</span><span class='val ok'>0.0% <small>(100.0%)</small></span></div><div><span class='lbl'>TP Preservation</span><span class='val ok'>100.0%</span></div><div><span class='lbl'>STIX Rejection</span><span class='val ok'>100.0%</span></div><div><span class='lbl'>Final STIX Err</span><span class='val ok'>0.0%</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Paired Wilcoxon Signed-Rank &amp; 1,000-Bootstrap 95% CI</h2>
+  <table>
+    <thead><tr><th>Comparison</th><th class="num">Mean Diff</th><th class="num">95% CI</th><th class="num">p-value</th><th class="num">Sig (p&lt;0.05)</th></tr></thead>
+    <tbody><tr><td><code>tfidf_vs_b1_ioc_precision</code></td><td class='num'>+0.1032</td><td class='num'>[+0.0667, +0.1415]</td><td class='num'>0.00065</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>tfidf_vs_b1_ioc_f1</code></td><td class='num'>+0.0555</td><td class='num'>[+0.0332, +0.0806]</td><td class='num'>0.00080</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>tfidf_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.2417</td><td class='num'>[+0.1793, +0.3164]</td><td class='num'>0.00002</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>minilm_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.2883</td><td class='num'>[+0.2201, +0.3647]</td><td class='num'>0.00002</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>minilm_vs_tfidf_ttp_macro_f1</code></td><td class='num'>+0.0466</td><td class='num'>[+0.0065, +0.0940]</td><td class='num'>0.05974</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>attack_bert_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.2349</td><td class='num'>[+0.1744, +0.3050]</td><td class='num'>0.00002</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>attack_bert_vs_b1_parent_ttp_macro_f1</code></td><td class='num'>+0.2088</td><td class='num'>[+0.1484, +0.2786]</td><td class='num'>0.00002</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>attack_bert_vs_minilm_ttp_macro_f1</code></td><td class='num'>-0.0533</td><td class='num'>[-0.1008, -0.0218]</td><td class='num'>0.00465</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_tfidf_vs_b1_ttp_macro_f1</code></td><td class='num'>-0.0658</td><td class='num'>[-0.1168, -0.0127]</td><td class='num'>0.03857</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_minilm_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.0151</td><td class='num'>[-0.0443, +0.0753]</td><td class='num'>0.60503</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.0350</td><td class='num'>[-0.0156, +0.0854]</td><td class='num'>0.20689</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_minilm_ttp_macro_f1</code></td><td class='num'>+0.0200</td><td class='num'>[-0.0177, +0.0529]</td><td class='num'>0.28053</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_b1_parent_ttp_macro_f1</code></td><td class='num'>+0.0682</td><td class='num'>[+0.0034, +0.1343]</td><td class='num'>0.07141</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_attack_bert_vs_minilm_parent_ttp_macro_f1</code></td><td class='num'>+0.0488</td><td class='num'>[+0.0058, +0.0927]</td><td class='num'>0.05347</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_rerank_vs_b1_ttp_macro_f1</code></td><td class='num'>+0.0424</td><td class='num'>[-0.0076, +0.0902]</td><td class='num'>0.10894</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_rerank_vs_b1_parent_ttp_macro_f1</code></td><td class='num'>+0.0728</td><td class='num'>[+0.0065, +0.1356]</td><td class='num'>0.04942</td><td class='num'><span class="pill ok">YES</span></td></tr>
+<tr><td><code>blind_rerank_vs_minilm_ttp_macro_f1</code></td><td class='num'>+0.0273</td><td class='num'>[-0.0162, +0.0642]</td><td class='num'>0.27871</td><td class='num'><span class="pill warn">NO</span></td></tr>
+<tr><td><code>blind_rerank_vs_minilm_parent_ttp_macro_f1</code></td><td class='num'>+0.0534</td><td class='num'>[+0.0001, +0.1044]</td><td class='num'>0.11177</td><td class='num'><span class="pill warn">NO</span></td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Per-Advisory Breakdown (17 Advisories)</h2>
+  <table>
+    <thead><tr><th>Advisory</th><th class="num">GT IoCs</th><th class="num">TP IoCs</th><th class="num">Filtered</th><th class="num">LOLRMM</th><th class="num">GT TTPs</th><th class="num">AB Blind F1</th><th class="num">AB Parent F1</th><th class="num">SB2 Parent F1</th></tr></thead>
+    <tbody><tr><td><strong>AA23-284A_avoslocker_ransomware</strong></td><td class='num'>21</td><td class='num'>20</td><td class='num'>2</td><td class='num'>0</td><td class='num'>12</td><td class='num accent'>17.1%</td><td class='num hi'>24.0%</td><td class='num'>24.0%</td></tr><tr><td><strong>AA23-325A_lockbit_3</strong></td><td class='num'>18</td><td class='num'>17</td><td class='num'>9</td><td class='num'>0</td><td class='num'>3</td><td class='num accent'>10.0%</td><td class='num hi'>14.3%</td><td class='num'>6.7%</td></tr><tr><td><strong>AA23-335A_irgc_affiliated</strong></td><td class='num'>5</td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td><td class='num'>1</td><td class='num accent'>0.0%</td><td class='num hi'>0.0%</td><td class='num'>0.0%</td></tr><tr><td><strong>AA23-353A_alphv_blackcat</strong></td><td class='num'>29</td><td class='num'>26</td><td class='num'>5</td><td class='num'>0</td><td class='num'>5</td><td class='num accent'>4.4%</td><td class='num hi'>11.1%</td><td class='num'>16.7%</td></tr><tr><td><strong>AA24-060A_phobos_ransomware</strong></td><td class='num'>43</td><td class='num'>19</td><td class='num'>1</td><td class='num'>1</td><td class='num'>42</td><td class='num accent'>28.6%</td><td class='num hi'>39.5%</td><td class='num'>43.2%</td></tr><tr><td><strong>AA24-109A_akira</strong></td><td class='num'>115</td><td class='num'>59</td><td class='num'>18</td><td class='num'>1</td><td class='num'>52</td><td class='num accent'>40.3%</td><td class='num hi'>59.1%</td><td class='num'>58.1%</td></tr><tr><td><strong>AA24-131A_blackbasta</strong></td><td class='num'>6</td><td class='num'>6</td><td class='num'>2</td><td class='num'>0</td><td class='num'>9</td><td class='num accent'>19.4%</td><td class='num hi'>25.0%</td><td class='num'>26.1%</td></tr><tr><td><strong>AA24-207A_north_korea</strong></td><td class='num'>302</td><td class='num'>152</td><td class='num'>25</td><td class='num'>0</td><td class='num'>22</td><td class='num accent'>17.4%</td><td class='num hi'>37.1%</td><td class='num'>37.1%</td></tr><tr><td><strong>AA24-241A_iran_based</strong></td><td class='num'>12</td><td class='num'>11</td><td class='num'>4</td><td class='num'>0</td><td class='num'>19</td><td class='num accent'>20.0%</td><td class='num hi'>33.3%</td><td class='num'>37.5%</td></tr><tr><td><strong>AA24-249A_russian_military</strong></td><td class='num'>267</td><td class='num'>213</td><td class='num'>11</td><td class='num'>1</td><td class='num'>30</td><td class='num accent'>29.8%</td><td class='num hi'>50.6%</td><td class='num'>51.8%</td></tr><tr><td><strong>AA25-071A_medusa</strong></td><td class='num'>45</td><td class='num'>34</td><td class='num'>8</td><td class='num'>0</td><td class='num'>51</td><td class='num accent'>29.0%</td><td class='num hi'>39.6%</td><td class='num'>42.0%</td></tr><tr><td><strong>AA25-203A_interlock</strong></td><td class='num'>51</td><td class='num'>33</td><td class='num'>10</td><td class='num'>0</td><td class='num'>24</td><td class='num accent'>29.3%</td><td class='num hi'>40.7%</td><td class='num'>36.1%</td></tr><tr><td><strong>AA26-097A_plc</strong></td><td class='num'>21</td><td class='num'>21</td><td class='num'>0</td><td class='num'>0</td><td class='num'>3</td><td class='num accent'>0.0%</td><td class='num hi'>0.0%</td><td class='num'>0.0%</td></tr><tr><td><strong>AA26-204A_russian_state</strong></td><td class='num'>28</td><td class='num'>28</td><td class='num'>12</td><td class='num'>0</td><td class='num'>37</td><td class='num accent'>30.1%</td><td class='num hi'>42.7%</td><td class='num'>49.4%</td></tr><tr><td><strong>AA26-222A_gunra_ransomware</strong></td><td class='num'>29</td><td class='num'>27</td><td class='num'>5</td><td class='num'>0</td><td class='num'>37</td><td class='num accent'>34.5%</td><td class='num hi'>52.9%</td><td class='num'>52.4%</td></tr><tr><td><strong>AA26-281A_chinese_government</strong></td><td class='num'>819</td><td class='num'>771</td><td class='num'>21</td><td class='num'>0</td><td class='num'>16</td><td class='num accent'>19.4%</td><td class='num hi'>38.3%</td><td class='num'>39.1%</td></tr><tr><td><strong>AA26-293A_safepay</strong></td><td class='num'>26</td><td class='num'>24</td><td class='num'>1</td><td class='num'>0</td><td class='num'>23</td><td class='num accent'>25.9%</td><td class='num hi'>36.1%</td><td class='num'>31.9%</td></tr></tbody>
+  </table>
+</div>
+
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.1 (Offline CPU Mode C) &bull; Self-contained report (zero external CDN requests)</footer>
+</body>
+</html>

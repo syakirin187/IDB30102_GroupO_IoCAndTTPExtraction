@@ -5,7 +5,7 @@ rule CTI_Verify_AA26_097A_plc
         author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_097A_plc"
-        mitre_attack = "T1021.001, T1029, T1041, T1219, T1565"
+        mitre_attack = "T1041, T1219, T1565"
         status = "preliminary_proof_of_concept"
     strings:
         $ipv4_1 = "185.82.73.175" ascii wide nocase
