@@ -6,190 +6,348 @@
   <title>CTI-Verify Report — AA23-284A_avoslocker_ransomware</title>
   <style>
     :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --ink: #17212b;
-      --muted: #5a6875;
-      --border: #d8e0e8;
-      --ioc-bg: #dbeafe;
-      --ioc-fg: #1e40af;
-      --ttp-bg: #ccfbf1;
-      --ttp-fg: #115e59;
-      --benign-bg: #fef3c7;
-      --benign-fg: #92400e;
-      --accent: #0f3a60;
-      --ok: #15803d;
-      --err: #b91c1c;
+      --bg: #070D19;
+      --surface: #0F172A;
+      --surface-2: #111C30;
+      --border: #1E293B;
+      --border-hi: #334155;
+      --ink: #E2E8F0;
+      --heading: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      color-scheme: dark;
     }
-    header {
-      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
-      color: #fff;
-      padding: 24px 32px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(7, 13, 25, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .brand span { color: var(--teal); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .topnav a:hover { background: var(--surface); color: var(--heading); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-wrap: nowrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    header .subtitle { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(254, 243, 199, 0.95);
-      color: #92400e;
+    .hero > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
     }
-    .summary-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      padding: 10px 16px;
+    .hero .subtitle {
+      overflow-wrap: anywhere;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+    .hero h1 code {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      color: var(--teal);
+      background: transparent;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
       font-size: 0.82rem;
-      text-align: right;
-      min-width: 220px;
     }
-    .summary-badge strong { color: #5eead4; }
-    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 48px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+    .meta-badge.teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.35); color: #5EEAD4; }
+    .summary-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 240px;
+      flex-shrink: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .summary-badge div { display: flex; justify-content: space-between; gap: 16px; }
+    .summary-badge strong { color: #6EE7B7; font-family: var(--mono); }
+    main { max-width: 1320px; margin: 22px auto; padding: 0 24px 60px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+      border-radius: 12px;
+      padding: 15px 16px;
     }
-    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
-    .kpi .value.ok { color: var(--ok); }
-    .kpi .value.err { color: var(--err); }
-    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi .label { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 5px; color: var(--heading); font-family: var(--mono); }
+    .kpi .value.ok { color: #34D399; }
+    .kpi .value.err { color: #FB7185; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
     section.card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 72px;
     }
     section.card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      color: var(--accent);
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .count-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5EEAD4;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .toggle-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.83rem;
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       user-select: none;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
-    .toggle-btn.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
-    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
-    .swatch.ioc { background: var(--ioc-bg); }
-    .swatch.ttp { background: var(--ttp-bg); }
-    .swatch.benign { background: var(--benign-bg); }
+    .toggle-btn:hover { color: var(--heading); }
+    .toggle-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #5EEAD4; }
+    .swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .swatch.ioc { background: var(--sky); }
+    .swatch.ttp { background: var(--emerald); }
+    .swatch.benign { background: var(--amber); }
     .source-box {
       white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      background: #f8fafc;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      background: #060B15;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 16px 18px;
       max-height: 520px;
       overflow-y: auto;
+      color: #CBD5E1;
     }
-    mark.hl-ioc { background: var(--ioc-bg); color: var(--ioc-fg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
-    mark.hl-ttp { background: var(--ttp-bg); color: var(--ttp-fg); padding: 1px 4px; border-radius: 4px; }
-    mark.hl-benign { background: var(--benign-bg); color: var(--benign-fg); padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
-    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
-    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; }
-    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
-    tr:hover td { background: #f8fafc; }
+    mark.hl-ioc { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; padding: 1px 4px; border-radius: 4px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.35); }
+    mark.hl-ttp { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; padding: 1px 4px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.32); }
+    mark.hl-benign { background: rgba(245, 158, 11, 0.16); color: #FCD34D; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; border: 1px solid rgba(245, 158, 11, 0.28); }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; border: none; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; border: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0B1324; font-weight: 700; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(20, 184, 166, 0.05); }
     tr.hidden-row { display: none; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    code { font-family: var(--mono); font-size: 0.78rem; color: #E2E8F0; background: rgba(2, 6, 23, 0.6); padding: 2px 5px; border-radius: 4px; word-break: break-all; }
     .pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.69rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
-    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
-    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
-    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
-    .pill.review { background: #e0e7ff; color: #3730a3; }
-    .snippet { color: #334155; font-size: 0.81rem; max-width: 440px; }
+    .pill.ioc { background: var(--sky-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .pill.ttp { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill.benign { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .pill.review { background: var(--violet-soft); color: #DDD6FE; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .snippet { color: #94A3B8; font-size: 0.79rem; max-width: 440px; }
+    .snippet strong { color: #CBD5E1; }
     .search-input {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      min-width: 240px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      min-width: 260px;
+      outline: none;
     }
+    .search-input:focus { border-color: var(--teal); }
     .btn {
       padding: 6px 14px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      border-radius: 6px;
-      font-size: 0.84rem;
+      border: 1px solid var(--teal);
+      background: var(--teal-soft);
+      color: #5EEAD4;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn.secondary { background: #fff; color: var(--accent); }
-    details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
-    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+    .btn:hover { background: rgba(20, 184, 166, 0.24); }
+    details summary { cursor: pointer; font-weight: 600; color: #5EEAD4; padding: 4px 0; font-size: 0.85rem; }
+    .empty { color: var(--dim); font-size: 0.84rem; margin: 0; }
+    td.nowrap, th.nowrap { white-space: nowrap; }
+    @media (max-width: 860px) {
+      .hero { flex-wrap: wrap; }
+    }
+    footer { text-align: center; color: var(--dim); font-size: 0.76rem; margin-top: 28px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070D19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
 <body>
-  <header>
+  <nav class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      CTI-Verify <span>v4.4</span>
+    </div>
+    <div class="topnav">
+      <a href="#evidence">Evidence</a>
+      <a href="#iocs">Verified IoCs</a>
+      <a href="#ttps">ATT&amp;CK TTPs</a>
+      <a href="#filtered">Suppressed FPs</a>
+      <a href="#review">Needs Review</a>
+    </div>
+    <div class="status-pill">0 STIX Err · 100.0% Grounded</div>
+  </nav>
+
+  <header class="hero">
     <div>
-      <h1>CTI-Verify Report: AA23-284A_avoslocker_ransomware</h1>
-      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA23-284A_avoslocker_ransomware.txt | Verifier: attack_bert | Generated: 2027-01-01 13:57:32 UTC</p>
-      <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+      <h1>Advisory Report: <code>AA23-284A_avoslocker_ransomware</code></h1>
+      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA23-284A_avoslocker_ransomware.txt &bull; Verifier: attack_bert &bull; Generated: 2027-01-01 16:24:29 UTC</p>
+      <div class="badge-row">
+        <span class="meta-badge teal">Offline CPU · Mode C Default</span>
+        <span class="meta-badge">Preliminary Proof-of-Concept · IDB30102 Group O</span>
+      </div>
     </div>
     <div class="summary-badge">
-      <div><strong>STIX 2.1:</strong> 0 schema errors</div>
-      <div><strong>Grounding:</strong> 100.0% span-verified</div>
-      <div><strong>Mode C Runtime:</strong> 3.54s (Offline CPU)</div>
+      <div><span>STIX 2.1 Gate</span><strong>0 errors</strong></div>
+      <div><span>Span Grounding</span><strong>100.0%</strong></div>
+      <div><span>Runtime</span><strong>3.34s</strong></div>
     </div>
   </header>
 
@@ -198,10 +356,10 @@
       <div class="kpi">
         <div class="label">Verified IoCs Retained</div>
         <div class="value">24</div>
-        <div class="sub">Passed MISP warninglist gate</div>
+        <div class="sub">Passed MISP &amp; LOLRMM gates</div>
       </div>
       <div class="kpi">
-        <div class="label">Benign IoCs Filtered</div>
+        <div class="label">Benign IoCs Suppressed</div>
         <div class="value">2</div>
         <div class="sub">Quarantined with rule rationale</div>
       </div>
@@ -218,17 +376,17 @@
       <div class="kpi">
         <div class="label">Evidence Grounding</div>
         <div class="value ok">100.0%</div>
-        <div class="sub">Valid [start, end] char offsets</div>
+        <div class="sub">Exact [start, end] offsets</div>
       </div>
       <div class="kpi">
         <div class="label">Processing Runtime</div>
-        <div class="value">3.54s</div>
-        <div class="sub">Offline CPU-only (Mode C)</div>
+        <div class="value">3.34s</div>
+        <div class="sub">Offline CPU-only pipeline</div>
       </div>
     </div>
 
-    <section class="card">
-      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+    <section id="evidence" class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution) <span class="count-tag">attack_bert</span></h2>
       <div class="toolbar">
         <div class="toggle-group">
           <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
@@ -241,7 +399,7 @@
             <i class="swatch benign"></i> Benign Filtered (2)
           </button>
         </div>
-        <span style="font-size:0.8rem;color:var(--muted);">Click badges above to toggle highlight layers</span>
+        <span style="font-size:0.78rem;color:var(--dim);">Click pills to toggle highlight layers</span>
       </div>
       <div id="source-box" class="source-box">#StopRansomware: AvosLocker Ransomware (Update)
 Actions to take today to mitigate cyber threats from AvosLocker ransomware:
@@ -400,541 +558,549 @@ A Tale of Two SOCs: Insights From Two Red Team Assessments
 </div>
     </section>
 
-    <section class="card">
-      <h2>2. Verified IoCs (24)</h2>
+    <section id="iocs" class="card">
+      <h2>2. Verified IoCs <span class="count-tag">24</span></h2>
       
-      <table>
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Normalized Value</th>
-            <th>Raw Match</th>
-            <th>Char Span</th>
-            <th>Confidence</th>
-            <th>Evidence Sentence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>829f2233a1cd77e9ec7de98596cd8165</code></td>
-            <td><code>829f2233a1cd77e9ec7de98596cd8165</code></td>
-            <td><code>[4075, 4107]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_im2hdxqi.g0k.ps1 | 829f2233a1cd77e9ec7de98596cd8165</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>6ebd7d7473f0ace3f52c483389cab93f</code></td>
-            <td><code>6ebd7d7473f0ace3f52c483389cab93f</code></td>
-            <td><code>[4146, 4178]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_lysyd03n.o10.ps1 | 6ebd7d7473f0ace3f52c483389cab93f</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>10ef090d2f4c8001faadb0a833d60089</code></td>
-            <td><code>10ef090d2f4c8001faadb0a833d60089</code></td>
-            <td><code>[4217, 4249]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_1bokrh3l.2nw.ps1 | 10ef090d2f4c8001faadb0a833d60089</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>8227af68552198a2d42de51cded2ce60</code></td>
-            <td><code>8227af68552198a2d42de51cded2ce60</code></td>
-            <td><code>[4288, 4320]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_nvuxllhd.fs4.ps1 | 8227af68552198a2d42de51cded2ce60</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>9d0b3796d1d174080cdfdbd4064bea3a</code></td>
-            <td><code>9d0b3796d1d174080cdfdbd4064bea3a</code></td>
-            <td><code>[4359, 4391]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_2by2p21u.4ej.ps1 | 9d0b3796d1d174080cdfdbd4064bea3a</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>af31b5a572b3208f81dbf42f6c143f99</code></td>
-            <td><code>af31b5a572b3208f81dbf42f6c143f99</code></td>
-            <td><code>[4430, 4462]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_te5sbsfv.new.ps1 | af31b5a572b3208f81dbf42f6c143f99</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>1892bd45671f17e9f7f63d3ed15e348e</code></td>
-            <td><code>1892bd45671f17e9f7f63d3ed15e348e</code></td>
-            <td><code>[4501, 4533]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_v3etgbxw.bmm.ps1 | 1892bd45671f17e9f7f63d3ed15e348e</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>cc68eaf36cb90c08308ad0ca3abc17c1</code></td>
-            <td><code>cc68eaf36cb90c08308ad0ca3abc17c1</code></td>
-            <td><code>[4572, 4604]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_fqa24ixq.dtc.ps1 | cc68eaf36cb90c08308ad0ca3abc17c1</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>646dc0b7335cffb671ae3dfd1ebefe47</code></td>
-            <td><code>646dc0b7335cffb671ae3dfd1ebefe47</code></td>
-            <td><code>[4643, 4675]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_jzjombgn.sol.ps1 | 646dc0b7335cffb671ae3dfd1ebefe47</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>609a925fd253e82c80262bad31637f19</code></td>
-            <td><code>609a925fd253e82c80262bad31637f19</code></td>
-            <td><code>[4714, 4746]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_rdm5qyy1.phg.ps1 | 609a925fd253e82c80262bad31637f19</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>c6a667619fff6cf44f447868d8edd681</code></td>
-            <td><code>c6a667619fff6cf44f447868d8edd681</code></td>
-            <td><code>[4785, 4817]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_endvm2zz.qlp.ps1 | c6a667619fff6cf44f447868d8edd681</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>3222c60b10e5a7c3158fd1cb3f513640</code></td>
-            <td><code>3222c60b10e5a7c3158fd1cb3f513640</code></td>
-            <td><code>[4856, 4888]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_s1mgcgdk.25n.ps1 | 3222c60b10e5a7c3158fd1cb3f513640</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>90ce10d9aca909a8d2524bc265ef2fa4</code></td>
-            <td><code>90ce10d9aca909a8d2524bc265ef2fa4</code></td>
-            <td><code>[4927, 4959]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_xnjvzu5o.fta.ps1 | 90ce10d9aca909a8d2524bc265ef2fa4</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>44a3561fb9e877a2841de36a3698abc0</code></td>
-            <td><code>44a3561fb9e877a2841de36a3698abc0</code></td>
-            <td><code>[4998, 5030]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_satzbifj.oli.ps1 | 44a3561fb9e877a2841de36a3698abc0</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>5cb3f10db11e1795c49ec6273c52b5f1</code></td>
-            <td><code>5cb3f10db11e1795c49ec6273c52b5f1</code></td>
-            <td><code>[5069, 5101]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_grjck50v.nyg.ps1 | 5cb3f10db11e1795c49ec6273c52b5f1</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>122ea6581a36f14ab5ab65475370107e</code></td>
-            <td><code>122ea6581a36f14ab5ab65475370107e</code></td>
-            <td><code>[5140, 5172]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_0bybivfe.x1t.ps1 | 122ea6581a36f14ab5ab65475370107e</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">md5</span></td>
-            <td><code>c82d7be7afdc9f3a0e474f019fb7b0f7</code></td>
-            <td><code>c82d7be7afdc9f3a0e474f019fb7b0f7</code></td>
-            <td><code>[5211, 5243]</code></td>
-            <td>1.00</td>
-            <td class="snippet">psscriptpolicytest_bzoicrns.kat.ps1 | c82d7be7afdc9f3a0e474f019fb7b0f7</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</code></td>
-            <td><code>e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</code></td>
-            <td><code>[5282, 5346]</code></td>
-            <td>1.00</td>
-            <td class="snippet">BEACON.PS1 | e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</code></td>
-            <td><code>ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</code></td>
-            <td><code>[5375, 5439]</code></td>
-            <td>1.00</td>
-            <td class="snippet">Encoded PowerShell script | ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</code></td>
-            <td><code>48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</code></td>
-            <td><code>[5468, 5532]</code></td>
-            <td>1.00</td>
-            <td class="snippet">Encoded PowerShell script | 48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha1</span></td>
-            <td><code>2d1ce0231cf8ff967c36bbfc931f3807ddba765c</code></td>
-            <td><code>2d1ce0231cf8ff967c36bbfc931f3807ddba765c</code></td>
-            <td><code>[5578, 5618]</code></td>
-            <td>1.00</td>
-            <td class="snippet">PowerShell backdoor | 2d1ce0231cf8ff967c36bbfc931f3807ddba765c</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</code></td>
-            <td><code>a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</code></td>
-            <td><code>[5686, 5750]</code></td>
-            <td>1.00</td>
-            <td class="snippet">a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</code></td>
-            <td><code>bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</code></td>
-            <td><code>[5751, 5815]</code></td>
-            <td>1.00</td>
-            <td class="snippet">bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</code></td>
-            <td><code>418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</code></td>
-            <td><code>[5816, 5880]</code></td>
-            <td>1.00</td>
-            <td class="snippet">418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>3. Verified MITRE ATT&amp;CK Techniques (11)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Technique ID</th>
-            <th>Name</th>
-            <th>Tactic(s)</th>
-            <th>Confidence</th>
-            <th>Char Span</th>
-            <th>Justification &amp; Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ttp">T1133</span></td>
-            <td>External Remote Services</td>
-            <td>Persistence, Initial Access</td>
-            <td>0.980</td>
-            <td><code>[3007, 3159]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1133) cited in source text.</strong><br/>- Remote system administration tools—Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent—as backdoor access vectors [ T1133 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1047</span></td>
-            <td>Windows Management Instrumentation</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[3160, 3250]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1047) cited in source text.</strong><br/>- Scripts to execute legitimate native Windows tools [ T1047 ], such as PsExec and Nltest.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1572</span></td>
-            <td>Protocol Tunneling</td>
-            <td>Command And Control</td>
-            <td>0.980</td>
-            <td><code>[3251, 3330]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1572) cited in source text.</strong><br/>- Open-source networking tunneling tools [ T1572 ] Ligolo[ 1 ] and Chisel[ 2 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1555</span></td>
-            <td>Credentials from Password Stores</td>
-            <td>Credential Access</td>
-            <td>0.980</td>
-            <td><code>[3393, 3453]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1555) cited in source text.</strong><br/>- Lazagne and Mimikatz for harvesting credentials [ T1555 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1059.001</span></td>
-            <td>PowerShell</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[3581, 3737]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.001) cited in source text.</strong><br/>- Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1059.003</span></td>
-            <td>Windows Command Shell</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[3581, 3737]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.</strong><br/>- Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1505.003</span></td>
-            <td>Web Shell</td>
-            <td>Persistence</td>
-            <td>0.980</td>
-            <td><code>[3738, 3811]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1505.003) cited in source text.</strong><br/>- Upload and use custom webshells to enable network access [ T1505.003 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1552.001</span></td>
-            <td>Credentials In Files</td>
-            <td>Credential Access</td>
-            <td>0.873</td>
-            <td><code>[8300, 8455]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.37, cos=0.88, conf=0.87 &gt;= 0.82).</strong><br/>Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1587.001</span></td>
-            <td>Malware</td>
-            <td>Resource Development</td>
-            <td>0.846</td>
-            <td><code>[2830, 2976]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.23, cos=0.85, conf=0.85 &gt;= 0.82).</strong><br/>AvosLocker affiliates use legitimate software and open-source tools during ransomware operations, which include exfiltration-based data extortion.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1555.004</span></td>
-            <td>Windows Credential Manager</td>
-            <td>Credential Access</td>
-            <td>0.843</td>
-            <td><code>[8300, 8455]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.35, cos=0.88, conf=0.84 &gt;= 0.82).</strong><br/>Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1003.005</span></td>
-            <td>Cached Domain Credentials</td>
-            <td>Credential Access</td>
-            <td>0.837</td>
-            <td><code>[3393, 3453]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.28, cos=0.89, conf=0.84 &gt;= 0.82).</strong><br/>- Lazagne and Mimikatz for harvesting credentials [ T1555 ].</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>4. Quarantined Benign IoCs (2)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Value</th>
-            <th>Warninglist / Filter</th>
-            <th>Reason</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>stopransomware.gov</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>ic3.gov</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Official cybersecurity advisory/reference domain (ic3.gov); not an adversarial IoC.</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>5. Needs Analyst Review — Flagged TTP Candidates (14)</h2>
-      
-      <details id="review-details" open>
-        <summary>Toggle Flagged TTP Candidates (showing top 25 of 14 by default)</summary>
-        <div class="toolbar" style="margin-top:10px;">
-          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
-          <div>
-            <span id="review-count" style="font-size:0.82rem;color:var(--muted);margin-right:10px;"></span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Normalized Value</th>
+              <th>Raw Match</th>
+              <th>Char Span</th>
+              <th>Confidence</th>
+              <th>Evidence Sentence</th>
+            </tr>
+          </thead>
+          <tbody>
             
-          </div>
-        </div>
-        <table id="review-table">
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>829f2233a1cd77e9ec7de98596cd8165</code></td>
+              <td><code>829f2233a1cd77e9ec7de98596cd8165</code></td>
+              <td class="nowrap"><code>[4075, 4107]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_im2hdxqi.g0k.ps1 | 829f2233a1cd77e9ec7de98596cd8165</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>6ebd7d7473f0ace3f52c483389cab93f</code></td>
+              <td><code>6ebd7d7473f0ace3f52c483389cab93f</code></td>
+              <td class="nowrap"><code>[4146, 4178]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_lysyd03n.o10.ps1 | 6ebd7d7473f0ace3f52c483389cab93f</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>10ef090d2f4c8001faadb0a833d60089</code></td>
+              <td><code>10ef090d2f4c8001faadb0a833d60089</code></td>
+              <td class="nowrap"><code>[4217, 4249]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_1bokrh3l.2nw.ps1 | 10ef090d2f4c8001faadb0a833d60089</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>8227af68552198a2d42de51cded2ce60</code></td>
+              <td><code>8227af68552198a2d42de51cded2ce60</code></td>
+              <td class="nowrap"><code>[4288, 4320]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_nvuxllhd.fs4.ps1 | 8227af68552198a2d42de51cded2ce60</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>9d0b3796d1d174080cdfdbd4064bea3a</code></td>
+              <td><code>9d0b3796d1d174080cdfdbd4064bea3a</code></td>
+              <td class="nowrap"><code>[4359, 4391]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_2by2p21u.4ej.ps1 | 9d0b3796d1d174080cdfdbd4064bea3a</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>af31b5a572b3208f81dbf42f6c143f99</code></td>
+              <td><code>af31b5a572b3208f81dbf42f6c143f99</code></td>
+              <td class="nowrap"><code>[4430, 4462]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_te5sbsfv.new.ps1 | af31b5a572b3208f81dbf42f6c143f99</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>1892bd45671f17e9f7f63d3ed15e348e</code></td>
+              <td><code>1892bd45671f17e9f7f63d3ed15e348e</code></td>
+              <td class="nowrap"><code>[4501, 4533]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_v3etgbxw.bmm.ps1 | 1892bd45671f17e9f7f63d3ed15e348e</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>cc68eaf36cb90c08308ad0ca3abc17c1</code></td>
+              <td><code>cc68eaf36cb90c08308ad0ca3abc17c1</code></td>
+              <td class="nowrap"><code>[4572, 4604]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_fqa24ixq.dtc.ps1 | cc68eaf36cb90c08308ad0ca3abc17c1</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>646dc0b7335cffb671ae3dfd1ebefe47</code></td>
+              <td><code>646dc0b7335cffb671ae3dfd1ebefe47</code></td>
+              <td class="nowrap"><code>[4643, 4675]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_jzjombgn.sol.ps1 | 646dc0b7335cffb671ae3dfd1ebefe47</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>609a925fd253e82c80262bad31637f19</code></td>
+              <td><code>609a925fd253e82c80262bad31637f19</code></td>
+              <td class="nowrap"><code>[4714, 4746]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_rdm5qyy1.phg.ps1 | 609a925fd253e82c80262bad31637f19</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>c6a667619fff6cf44f447868d8edd681</code></td>
+              <td><code>c6a667619fff6cf44f447868d8edd681</code></td>
+              <td class="nowrap"><code>[4785, 4817]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_endvm2zz.qlp.ps1 | c6a667619fff6cf44f447868d8edd681</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>3222c60b10e5a7c3158fd1cb3f513640</code></td>
+              <td><code>3222c60b10e5a7c3158fd1cb3f513640</code></td>
+              <td class="nowrap"><code>[4856, 4888]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_s1mgcgdk.25n.ps1 | 3222c60b10e5a7c3158fd1cb3f513640</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>90ce10d9aca909a8d2524bc265ef2fa4</code></td>
+              <td><code>90ce10d9aca909a8d2524bc265ef2fa4</code></td>
+              <td class="nowrap"><code>[4927, 4959]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_xnjvzu5o.fta.ps1 | 90ce10d9aca909a8d2524bc265ef2fa4</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>44a3561fb9e877a2841de36a3698abc0</code></td>
+              <td><code>44a3561fb9e877a2841de36a3698abc0</code></td>
+              <td class="nowrap"><code>[4998, 5030]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_satzbifj.oli.ps1 | 44a3561fb9e877a2841de36a3698abc0</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>5cb3f10db11e1795c49ec6273c52b5f1</code></td>
+              <td><code>5cb3f10db11e1795c49ec6273c52b5f1</code></td>
+              <td class="nowrap"><code>[5069, 5101]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_grjck50v.nyg.ps1 | 5cb3f10db11e1795c49ec6273c52b5f1</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>122ea6581a36f14ab5ab65475370107e</code></td>
+              <td><code>122ea6581a36f14ab5ab65475370107e</code></td>
+              <td class="nowrap"><code>[5140, 5172]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_0bybivfe.x1t.ps1 | 122ea6581a36f14ab5ab65475370107e</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">md5</span></td>
+              <td><code>c82d7be7afdc9f3a0e474f019fb7b0f7</code></td>
+              <td><code>c82d7be7afdc9f3a0e474f019fb7b0f7</code></td>
+              <td class="nowrap"><code>[5211, 5243]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">psscriptpolicytest_bzoicrns.kat.ps1 | c82d7be7afdc9f3a0e474f019fb7b0f7</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</code></td>
+              <td><code>e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</code></td>
+              <td class="nowrap"><code>[5282, 5346]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">BEACON.PS1 | e68f9c3314beee640cc32f08a8532aa8dcda613543c54a83680c21d7cd49ca0f</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</code></td>
+              <td><code>ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</code></td>
+              <td class="nowrap"><code>[5375, 5439]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">Encoded PowerShell script | ad5fd10aa2dc82731f3885553763dfd4548651ef3e28c69f77ad035166d63db7</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</code></td>
+              <td><code>48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</code></td>
+              <td class="nowrap"><code>[5468, 5532]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">Encoded PowerShell script | 48dd7d519dbb67b7a2bb2747729fc46e5832c30cafe15f76c1dbe3a249e5e731</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha1</span></td>
+              <td><code>2d1ce0231cf8ff967c36bbfc931f3807ddba765c</code></td>
+              <td><code>2d1ce0231cf8ff967c36bbfc931f3807ddba765c</code></td>
+              <td class="nowrap"><code>[5578, 5618]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">PowerShell backdoor | 2d1ce0231cf8ff967c36bbfc931f3807ddba765c</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</code></td>
+              <td><code>a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</code></td>
+              <td class="nowrap"><code>[5686, 5750]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">a6dedd35ad745641c52d6a9f8da1fb09101d152f01b4b0e85a64d21c2a0845ee</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</code></td>
+              <td><code>bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</code></td>
+              <td class="nowrap"><code>[5751, 5815]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">bfacebcafff00b94ad2bff96b718a416c353a4ae223aa47d4202cdbc31e09c92</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</code></td>
+              <td><code>418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</code></td>
+              <td class="nowrap"><code>[5816, 5880]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">418748c1862627cf91e829c64df9440d19f67f8a7628471d4b3a6cc5696944dd</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="ttps" class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques <span class="count-tag">11</span></h2>
+      
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
               <th>Technique ID</th>
               <th>Name</th>
               <th>Tactic(s)</th>
-              <th>Score</th>
-              <th>Review Rationale</th>
+              <th>Confidence</th>
+              <th>Char Span</th>
+              <th>Justification &amp; Evidence</th>
             </tr>
           </thead>
           <tbody>
             
-            <tr class="review-row " data-search="t1486 data encrypted for impact impact below cosine floor (cos=0.79 &lt; 0.82; combined=0.82, bm25=0.15) — flagged for analyst review.">
-              <td><span class="pill review">T1486</span></td>
-              <td>Data Encrypted for Impact</td>
-              <td>Impact</td>
-              <td>0.822</td>
-              <td class="snippet">Below cosine floor (cos=0.79 &lt; 0.82; combined=0.82, BM25=0.15) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1133</span></td>
+              <td>External Remote Services</td>
+              <td>Persistence, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3007, 3159]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1133) cited in source text.</strong><br/>- Remote system administration tools—Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent—as backdoor access vectors [ T1133 ].</td>
             </tr>
             
-            <tr class="review-row " data-search="t1555.005 password managers credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.35, cos=0.89) — flagged for analyst review.">
-              <td><span class="pill review">T1555.005</span></td>
-              <td>Password Managers</td>
-              <td>Credential Access</td>
-              <td>0.812</td>
-              <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.35, cos=0.89) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1047</span></td>
+              <td>Windows Management Instrumentation</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3160, 3250]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1047) cited in source text.</strong><br/>- Scripts to execute legitimate native Windows tools [ T1047 ], such as PsExec and Nltest.</td>
             </tr>
             
-            <tr class="review-row " data-search="t1567.002 exfiltration to cloud storage exfiltration below threshold (combined=0.80 &lt; 0.82; bm25=0.13, cos=0.87) — flagged for analyst review.">
-              <td><span class="pill review">T1567.002</span></td>
-              <td>Exfiltration to Cloud Storage</td>
-              <td>Exfiltration</td>
-              <td>0.803</td>
-              <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.13, cos=0.87) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1688 safe mode boot defense impairment below threshold (combined=0.78 &lt; 0.82; bm25=0.15, cos=0.73) — flagged for analyst review.">
-              <td><span class="pill review">T1688</span></td>
-              <td>Safe Mode Boot</td>
-              <td>Defense Impairment</td>
-              <td>0.776</td>
-              <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.15, cos=0.73) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1003.006 dcsync credential access below threshold (combined=0.77 &lt; 0.82; bm25=0.20, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1003.006</span></td>
-              <td>DCSync</td>
-              <td>Credential Access</td>
-              <td>0.772</td>
-              <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.20, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1048.002 exfiltration over asymmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.77 &lt; 0.82; bm25=0.11, cos=0.84) — flagged for analyst review.">
-              <td><span class="pill review">T1048.002</span></td>
-              <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
-              <td>Exfiltration</td>
-              <td>0.768</td>
-              <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.11, cos=0.84) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1548.002 bypass user account control privilege escalation below threshold (combined=0.77 &lt; 0.82; bm25=0.04, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1548.002</span></td>
-              <td>Bypass User Account Control</td>
-              <td>Privilege Escalation</td>
-              <td>0.767</td>
-              <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.04, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1657 financial theft impact below threshold (combined=0.75 &lt; 0.82; bm25=0.17, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1657</span></td>
-              <td>Financial Theft</td>
-              <td>Impact</td>
-              <td>0.751</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.17, cos=0.82) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1090.001 internal proxy command and control below threshold (combined=0.74 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1090.001</span></td>
-              <td>Internal Proxy</td>
+            <tr>
+              <td><span class="pill ttp">T1572</span></td>
+              <td>Protocol Tunneling</td>
               <td>Command And Control</td>
-              <td>0.742</td>
-              <td class="snippet">Below threshold (combined=0.74 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3251, 3330]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1572) cited in source text.</strong><br/>- Open-source networking tunneling tools [ T1572 ] Ligolo[ 1 ] and Chisel[ 2 ].</td>
             </tr>
             
-            <tr class="review-row " data-search="t1048.003 exfiltration over unencrypted non-c2 protocol exfiltration below threshold (combined=0.70 &lt; 0.82; bm25=0.13, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1048.003</span></td>
-              <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
-              <td>Exfiltration</td>
-              <td>0.698</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.13, cos=0.75) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1555</span></td>
+              <td>Credentials from Password Stores</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3393, 3453]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1555) cited in source text.</strong><br/>- Lazagne and Mimikatz for harvesting credentials [ T1555 ].</td>
             </tr>
             
-            <tr class="review-row " data-search="t1560.001 archive via utility collection below threshold (combined=0.69 &lt; 0.82; bm25=0.17, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1560.001</span></td>
-              <td>Archive via Utility</td>
-              <td>Collection</td>
-              <td>0.694</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.17, cos=0.74) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1059.001</span></td>
+              <td>PowerShell</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3581, 3737]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.001) cited in source text.</strong><br/>- Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.</td>
             </tr>
             
-            <tr class="review-row " data-search="t1218.005 mshta stealth below threshold (combined=0.65 &lt; 0.82; bm25=0.08, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1218.005</span></td>
-              <td>Mshta</td>
-              <td>Stealth</td>
-              <td>0.652</td>
-              <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.08, cos=0.75) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1059.003</span></td>
+              <td>Windows Command Shell</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3581, 3737]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.</strong><br/>- Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.</td>
             </tr>
             
-            <tr class="review-row " data-search="t1547.001 registry run keys / startup folder persistence, privilege escalation below threshold (combined=0.61 &lt; 0.82; bm25=0.09, cos=0.62) — flagged for analyst review.">
-              <td><span class="pill review">T1547.001</span></td>
-              <td>Registry Run Keys / Startup Folder</td>
-              <td>Persistence, Privilege Escalation</td>
-              <td>0.607</td>
-              <td class="snippet">Below threshold (combined=0.61 &lt; 0.82; BM25=0.09, cos=0.62) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1505.003</span></td>
+              <td>Web Shell</td>
+              <td>Persistence</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[3738, 3811]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1505.003) cited in source text.</strong><br/>- Upload and use custom webshells to enable network access [ T1505.003 ].</td>
             </tr>
             
-            <tr class="review-row " data-search="t1564.003 hidden window stealth below threshold (combined=0.53 &lt; 0.82; bm25=0.09, cos=0.56) — flagged for analyst review.">
-              <td><span class="pill review">T1564.003</span></td>
-              <td>Hidden Window</td>
-              <td>Stealth</td>
-              <td>0.530</td>
-              <td class="snippet">Below threshold (combined=0.53 &lt; 0.82; BM25=0.09, cos=0.56) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1552.001</span></td>
+              <td>Credentials In Files</td>
+              <td>Credential Access</td>
+              <td><code>0.873</code></td>
+              <td class="nowrap"><code>[8300, 8455]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.37, cos=0.88, conf=0.87 &gt;= 0.82).</strong><br/>Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1587.001</span></td>
+              <td>Malware</td>
+              <td>Resource Development</td>
+              <td><code>0.846</code></td>
+              <td class="nowrap"><code>[2830, 2976]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.23, cos=0.85, conf=0.85 &gt;= 0.82).</strong><br/>AvosLocker affiliates use legitimate software and open-source tools during ransomware operations, which include exfiltration-based data extortion.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1555.004</span></td>
+              <td>Windows Credential Manager</td>
+              <td>Credential Access</td>
+              <td><code>0.843</code></td>
+              <td class="nowrap"><code>[8300, 8455]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.35, cos=0.88, conf=0.84 &gt;= 0.82).</strong><br/>Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1003.005</span></td>
+              <td>Cached Domain Credentials</td>
+              <td>Credential Access</td>
+              <td><code>0.837</code></td>
+              <td class="nowrap"><code>[3393, 3453]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.28, cos=0.89, conf=0.84 &gt;= 0.82).</strong><br/>- Lazagne and Mimikatz for harvesting credentials [ T1555 ].</td>
             </tr>
             
           </tbody>
         </table>
+      </div>
+      
+    </section>
+
+    <section id="filtered" class="card">
+      <h2>4. Suppressed Benign IoCs (MISP Audit) <span class="count-tag">2</span></h2>
+      
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Value</th>
+              <th>Warninglist / Filter</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>stopransomware.gov</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>ic3.gov</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (ic3.gov); not an adversarial IoC.</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="review" class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates <span class="count-tag">14</span></h2>
+      
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of 14 by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="review-count" style="font-size:0.8rem;color:var(--muted);"></span>
+            
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="review-table">
+            <thead>
+              <tr>
+                <th>Technique ID</th>
+                <th>Name</th>
+                <th>Tactic(s)</th>
+                <th>Score</th>
+                <th>Review Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="review-row " data-search="t1486 data encrypted for impact impact below cosine floor (cos=0.79 &lt; 0.82; combined=0.82, bm25=0.15) — flagged for analyst review.">
+                <td><span class="pill review">T1486</span></td>
+                <td>Data Encrypted for Impact</td>
+                <td>Impact</td>
+                <td><code>0.822</code></td>
+                <td class="snippet">Below cosine floor (cos=0.79 &lt; 0.82; combined=0.82, BM25=0.15) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1555.005 password managers credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.35, cos=0.89) — flagged for analyst review.">
+                <td><span class="pill review">T1555.005</span></td>
+                <td>Password Managers</td>
+                <td>Credential Access</td>
+                <td><code>0.812</code></td>
+                <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.35, cos=0.89) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1567.002 exfiltration to cloud storage exfiltration below threshold (combined=0.80 &lt; 0.82; bm25=0.13, cos=0.87) — flagged for analyst review.">
+                <td><span class="pill review">T1567.002</span></td>
+                <td>Exfiltration to Cloud Storage</td>
+                <td>Exfiltration</td>
+                <td><code>0.803</code></td>
+                <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.13, cos=0.87) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1688 safe mode boot defense impairment below threshold (combined=0.78 &lt; 0.82; bm25=0.15, cos=0.73) — flagged for analyst review.">
+                <td><span class="pill review">T1688</span></td>
+                <td>Safe Mode Boot</td>
+                <td>Defense Impairment</td>
+                <td><code>0.776</code></td>
+                <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.15, cos=0.73) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1003.006 dcsync credential access below threshold (combined=0.77 &lt; 0.82; bm25=0.20, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1003.006</span></td>
+                <td>DCSync</td>
+                <td>Credential Access</td>
+                <td><code>0.772</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.20, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1048.002 exfiltration over asymmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.77 &lt; 0.82; bm25=0.11, cos=0.84) — flagged for analyst review.">
+                <td><span class="pill review">T1048.002</span></td>
+                <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
+                <td>Exfiltration</td>
+                <td><code>0.768</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.11, cos=0.84) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1548.002 bypass user account control privilege escalation below threshold (combined=0.77 &lt; 0.82; bm25=0.04, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1548.002</span></td>
+                <td>Bypass User Account Control</td>
+                <td>Privilege Escalation</td>
+                <td><code>0.767</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.04, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1657 financial theft impact below threshold (combined=0.75 &lt; 0.82; bm25=0.17, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1657</span></td>
+                <td>Financial Theft</td>
+                <td>Impact</td>
+                <td><code>0.751</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.17, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1090.001 internal proxy command and control below threshold (combined=0.74 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1090.001</span></td>
+                <td>Internal Proxy</td>
+                <td>Command And Control</td>
+                <td><code>0.742</code></td>
+                <td class="snippet">Below threshold (combined=0.74 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1048.003 exfiltration over unencrypted non-c2 protocol exfiltration below threshold (combined=0.70 &lt; 0.82; bm25=0.13, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1048.003</span></td>
+                <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
+                <td>Exfiltration</td>
+                <td><code>0.698</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.13, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1560.001 archive via utility collection below threshold (combined=0.69 &lt; 0.82; bm25=0.17, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1560.001</span></td>
+                <td>Archive via Utility</td>
+                <td>Collection</td>
+                <td><code>0.694</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.17, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1218.005 mshta stealth below threshold (combined=0.65 &lt; 0.82; bm25=0.08, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1218.005</span></td>
+                <td>Mshta</td>
+                <td>Stealth</td>
+                <td><code>0.652</code></td>
+                <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.08, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1547.001 registry run keys / startup folder persistence, privilege escalation below threshold (combined=0.61 &lt; 0.82; bm25=0.09, cos=0.62) — flagged for analyst review.">
+                <td><span class="pill review">T1547.001</span></td>
+                <td>Registry Run Keys / Startup Folder</td>
+                <td>Persistence, Privilege Escalation</td>
+                <td><code>0.607</code></td>
+                <td class="snippet">Below threshold (combined=0.61 &lt; 0.82; BM25=0.09, cos=0.62) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1564.003 hidden window stealth below threshold (combined=0.53 &lt; 0.82; bm25=0.09, cos=0.56) — flagged for analyst review.">
+                <td><span class="pill review">T1564.003</span></td>
+                <td>Hidden Window</td>
+                <td>Stealth</td>
+                <td><code>0.530</code></td>
+                <td class="snippet">Below threshold (combined=0.53 &lt; 0.82; BM25=0.09, cos=0.56) — flagged for analyst review.</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
       </details>
       
     </section>
   </main>
 
   <footer>
-    CTI-Verify v2.0 — IDB30102 Group O Explainable Hybrid CTI Workbench (Mode C Offline CPU Default)
+    CTI-Verify v4.4 — IDB30102 Group O Dark Obsidian SOC Report (100% Offline, Zero External CDN Requests)
   </footer>
 
   <script>

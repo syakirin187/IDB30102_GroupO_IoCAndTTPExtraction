@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cti-verify"
-version = "4.3.0"
+version = "4.4.0"
 description = "Explainable Hybrid CTI Extraction, Verification, STIX 2.1 & ATT&CK Workbench (Mode C Offline CPU)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -58,4 +58,4 @@ packages = ["cti_verify"]
 cti_verify = "04_Source_Code"
 
 [tool.setuptools.package-data]
-cti_verify = ["templates/*.j2"]
+cti_verify = ["templates/*.j2", "web/*", "web/vendor/*"]

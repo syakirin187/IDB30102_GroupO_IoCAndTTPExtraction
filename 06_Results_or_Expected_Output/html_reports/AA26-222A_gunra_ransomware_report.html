@@ -6,190 +6,348 @@
   <title>CTI-Verify Report — AA26-222A_gunra_ransomware</title>
   <style>
     :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --ink: #17212b;
-      --muted: #5a6875;
-      --border: #d8e0e8;
-      --ioc-bg: #dbeafe;
-      --ioc-fg: #1e40af;
-      --ttp-bg: #ccfbf1;
-      --ttp-fg: #115e59;
-      --benign-bg: #fef3c7;
-      --benign-fg: #92400e;
-      --accent: #0f3a60;
-      --ok: #15803d;
-      --err: #b91c1c;
+      --bg: #070D19;
+      --surface: #0F172A;
+      --surface-2: #111C30;
+      --border: #1E293B;
+      --border-hi: #334155;
+      --ink: #E2E8F0;
+      --heading: #F8FAFC;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      color-scheme: dark;
     }
-    header {
-      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
-      color: #fff;
-      padding: 24px 32px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(7, 13, 25, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .brand span { color: var(--teal); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .topnav a:hover { background: var(--surface); color: var(--heading); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-wrap: nowrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    header .subtitle { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(254, 243, 199, 0.95);
-      color: #92400e;
+    .hero > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
     }
-    .summary-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      padding: 10px 16px;
+    .hero .subtitle {
+      overflow-wrap: anywhere;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+    .hero h1 code {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      color: var(--teal);
+      background: transparent;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
       font-size: 0.82rem;
-      text-align: right;
-      min-width: 220px;
     }
-    .summary-badge strong { color: #5eead4; }
-    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 48px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+    .meta-badge.teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.35); color: #5EEAD4; }
+    .summary-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 240px;
+      flex-shrink: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .summary-badge div { display: flex; justify-content: space-between; gap: 16px; }
+    .summary-badge strong { color: #6EE7B7; font-family: var(--mono); }
+    main { max-width: 1320px; margin: 22px auto; padding: 0 24px 60px; }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+      border-radius: 12px;
+      padding: 15px 16px;
     }
-    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
-    .kpi .value.ok { color: var(--ok); }
-    .kpi .value.err { color: var(--err); }
-    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi .label { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 5px; color: var(--heading); font-family: var(--mono); }
+    .kpi .value.ok { color: #34D399; }
+    .kpi .value.err { color: #FB7185; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
     section.card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.04);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 72px;
     }
     section.card h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-      color: var(--accent);
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .count-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5EEAD4;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .toggle-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.83rem;
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
       user-select: none;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
     }
-    .toggle-btn.active { border-color: var(--accent); background: #eff6ff; font-weight: 600; }
-    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.12); }
-    .swatch.ioc { background: var(--ioc-bg); }
-    .swatch.ttp { background: var(--ttp-bg); }
-    .swatch.benign { background: var(--benign-bg); }
+    .toggle-btn:hover { color: var(--heading); }
+    .toggle-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #5EEAD4; }
+    .swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .swatch.ioc { background: var(--sky); }
+    .swatch.ttp { background: var(--emerald); }
+    .swatch.benign { background: var(--amber); }
     .source-box {
       white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      background: #f8fafc;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      background: #060B15;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
+      border-radius: 10px;
+      padding: 16px 18px;
       max-height: 520px;
       overflow-y: auto;
+      color: #CBD5E1;
     }
-    mark.hl-ioc { background: var(--ioc-bg); color: var(--ioc-fg); padding: 1px 4px; border-radius: 4px; font-weight: 600; }
-    mark.hl-ttp { background: var(--ttp-bg); color: var(--ttp-fg); padding: 1px 4px; border-radius: 4px; }
-    mark.hl-benign { background: var(--benign-bg); color: var(--benign-fg); padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
-    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; }
-    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; }
-    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: #f1f5f9; font-weight: 600; color: var(--accent); position: sticky; top: 0; }
-    tr:hover td { background: #f8fafc; }
+    mark.hl-ioc { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; padding: 1px 4px; border-radius: 4px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.35); }
+    mark.hl-ttp { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; padding: 1px 4px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.32); }
+    mark.hl-benign { background: rgba(245, 158, 11, 0.16); color: #FCD34D; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; border: 1px solid rgba(245, 158, 11, 0.28); }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; border: none; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; border: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0B1324; font-weight: 700; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(20, 184, 166, 0.05); }
     tr.hidden-row { display: none; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    code { font-family: var(--mono); font-size: 0.78rem; color: #E2E8F0; background: rgba(2, 6, 23, 0.6); padding: 2px 5px; border-radius: 4px; word-break: break-all; }
     .pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.69rem;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
-    .pill.ioc { background: var(--ioc-bg); color: var(--ioc-fg); }
-    .pill.ttp { background: var(--ttp-bg); color: var(--ttp-fg); }
-    .pill.benign { background: var(--benign-bg); color: var(--benign-fg); }
-    .pill.review { background: #e0e7ff; color: #3730a3; }
-    .snippet { color: #334155; font-size: 0.81rem; max-width: 440px; }
+    .pill.ioc { background: var(--sky-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .pill.ttp { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill.benign { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .pill.review { background: var(--violet-soft); color: #DDD6FE; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .snippet { color: #94A3B8; font-size: 0.79rem; max-width: 440px; }
+    .snippet strong { color: #CBD5E1; }
     .search-input {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      min-width: 240px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      min-width: 260px;
+      outline: none;
     }
+    .search-input:focus { border-color: var(--teal); }
     .btn {
       padding: 6px 14px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      border-radius: 6px;
-      font-size: 0.84rem;
+      border: 1px solid var(--teal);
+      background: var(--teal-soft);
+      color: #5EEAD4;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn.secondary { background: #fff; color: var(--accent); }
-    details summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 6px 0; }
-    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 32px; }
+    .btn:hover { background: rgba(20, 184, 166, 0.24); }
+    details summary { cursor: pointer; font-weight: 600; color: #5EEAD4; padding: 4px 0; font-size: 0.85rem; }
+    .empty { color: var(--dim); font-size: 0.84rem; margin: 0; }
+    td.nowrap, th.nowrap { white-space: nowrap; }
+    @media (max-width: 860px) {
+      .hero { flex-wrap: wrap; }
+    }
+    footer { text-align: center; color: var(--dim); font-size: 0.76rem; margin-top: 28px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070D19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
   </style>
 </head>
 <body>
-  <header>
+  <nav class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      CTI-Verify <span>v4.4</span>
+    </div>
+    <div class="topnav">
+      <a href="#evidence">Evidence</a>
+      <a href="#iocs">Verified IoCs</a>
+      <a href="#ttps">ATT&amp;CK TTPs</a>
+      <a href="#filtered">Suppressed FPs</a>
+      <a href="#review">Needs Review</a>
+    </div>
+    <div class="status-pill">0 STIX Err · 100.0% Grounded</div>
+  </nav>
+
+  <header class="hero">
     <div>
-      <h1>CTI-Verify Report: AA26-222A_gunra_ransomware</h1>
-      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA26-222A_gunra_ransomware.txt | Verifier: attack_bert | Generated: 2027-01-01 13:58:57 UTC</p>
-      <span class="badge">PRELIMINARY PROOF-OF-CONCEPT / EXPECTED OUTPUT — IDB30102 GROUP O</span>
+      <h1>Advisory Report: <code>AA26-222A_gunra_ransomware</code></h1>
+      <p class="subtitle">Source: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\05_Data_or_Sample_Input\advisories\AA26-222A_gunra_ransomware.txt &bull; Verifier: attack_bert &bull; Generated: 2027-01-01 16:25:48 UTC</p>
+      <div class="badge-row">
+        <span class="meta-badge teal">Offline CPU · Mode C Default</span>
+        <span class="meta-badge">Preliminary Proof-of-Concept · IDB30102 Group O</span>
+      </div>
     </div>
     <div class="summary-badge">
-      <div><strong>STIX 2.1:</strong> 0 schema errors</div>
-      <div><strong>Grounding:</strong> 100.0% span-verified</div>
-      <div><strong>Mode C Runtime:</strong> 4.78s (Offline CPU)</div>
+      <div><span>STIX 2.1 Gate</span><strong>0 errors</strong></div>
+      <div><span>Span Grounding</span><strong>100.0%</strong></div>
+      <div><span>Runtime</span><strong>4.47s</strong></div>
     </div>
   </header>
 
@@ -198,10 +356,10 @@
       <div class="kpi">
         <div class="label">Verified IoCs Retained</div>
         <div class="value">28</div>
-        <div class="sub">Passed MISP warninglist gate</div>
+        <div class="sub">Passed MISP &amp; LOLRMM gates</div>
       </div>
       <div class="kpi">
-        <div class="label">Benign IoCs Filtered</div>
+        <div class="label">Benign IoCs Suppressed</div>
         <div class="value">5</div>
         <div class="sub">Quarantined with rule rationale</div>
       </div>
@@ -218,17 +376,17 @@
       <div class="kpi">
         <div class="label">Evidence Grounding</div>
         <div class="value ok">100.0%</div>
-        <div class="sub">Valid [start, end] char offsets</div>
+        <div class="sub">Exact [start, end] offsets</div>
       </div>
       <div class="kpi">
         <div class="label">Processing Runtime</div>
-        <div class="value">4.78s</div>
-        <div class="sub">Offline CPU-only (Mode C)</div>
+        <div class="value">4.47s</div>
+        <div class="sub">Offline CPU-only pipeline</div>
       </div>
     </div>
 
-    <section class="card">
-      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution)</h2>
+    <section id="evidence" class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution) <span class="count-tag">attack_bert</span></h2>
       <div class="toolbar">
         <div class="toggle-group">
           <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
@@ -241,7 +399,7 @@
             <i class="swatch benign"></i> Benign Filtered (5)
           </button>
         </div>
-        <span style="font-size:0.8rem;color:var(--muted);">Click badges above to toggle highlight layers</span>
+        <span style="font-size:0.78rem;color:var(--dim);">Click pills to toggle highlight layers</span>
       </div>
       <div id="source-box" class="source-box">#StopRansomware: Gunra Ransomware
 Advisory at a Glance
@@ -507,1163 +665,1171 @@ A Tale of Two SOCs: Insights From Two Red Team Assessments
 </div>
     </section>
 
-    <section class="card">
-      <h2>2. Verified IoCs (28)</h2>
+    <section id="iocs" class="card">
+      <h2>2. Verified IoCs <span class="count-tag">28</span></h2>
       
-      <table>
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Normalized Value</th>
-            <th>Raw Match</th>
-            <th>Char Span</th>
-            <th>Confidence</th>
-            <th>Evidence Sentence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ioc">cve</span></td>
-            <td><code>CVE-2024-55591</code></td>
-            <td><code>CVE-2024-55591</code></td>
-            <td><code>[6872, 6886]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- CVE-2024-55591 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]: Authentication bypass vulnerability affecting specific FortiOS and FortiProxy versions (see CVE record for more details).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">cve</span></td>
-            <td><code>CVE-2025-24472</code></td>
-            <td><code>CVE-2025-24472</code></td>
-            <td><code>[7082, 7096]</code></td>
-            <td>1.00</td>
-            <td class="snippet">- CVE-2025-24472 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]: Authentication bypass vulnerability affecting specific FortiOS and FortiProxy versions (see CVE record for more details).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>datapub.news</code></td>
-            <td><code>datapub.news</code></td>
-            <td><code>[16272, 16284]</code></td>
-            <td>1.00</td>
-            <td class="snippet">Between June and July of 2025, Gunra actors operated a clearnet mirror of their Tor-based DLS at domain datapub.news .</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>23.239.119.2</code></td>
-            <td><code>23.239.119[.]2</code></td>
-            <td><code>[19533, 19547]</code></td>
-            <td>0.85</td>
-            <td class="snippet">23.239.119[.]2 | July 2025 | Nov. 6, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>23.239.119.3</code></td>
-            <td><code>23.239.119[.]3</code></td>
-            <td><code>[19575, 19589]</code></td>
-            <td>0.85</td>
-            <td class="snippet">23.239.119[.]3 | July 2025 | Nov. 6, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>23.239.119.4</code></td>
-            <td><code>23.239.119[.]4</code></td>
-            <td><code>[19617, 19631]</code></td>
-            <td>0.85</td>
-            <td class="snippet">23.239.119[.]4 | July 2025 | Nov. 6, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>23.239.119.5</code></td>
-            <td><code>23.239.119[.]5</code></td>
-            <td><code>[19659, 19673]</code></td>
-            <td>0.85</td>
-            <td class="snippet">23.239.119[.]5 | July 2025 | Nov. 6, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>23.239.119.6</code></td>
-            <td><code>23.239.119[.]6</code></td>
-            <td><code>[19701, 19715]</code></td>
-            <td>0.85</td>
-            <td class="snippet">23.239.119[.]6 | July 2025 | Nov. 6, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>86.54.28.216</code></td>
-            <td><code>86.54.28[.]216</code></td>
-            <td><code>[19743, 19757]</code></td>
-            <td>0.85</td>
-            <td class="snippet">86.54.28[.]216 | June 7, 2025 | July 23, 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>103.125.234.14</code></td>
-            <td><code>103.125.234[.]14</code></td>
-            <td><code>[19789, 19805]</code></td>
-            <td>1.00</td>
-            <td class="snippet">103.125.234[.]14 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>70.36.99.82</code></td>
-            <td><code>70.36.99[.]82</code></td>
-            <td><code>[19830, 19843]</code></td>
-            <td>1.00</td>
-            <td class="snippet">70.36.99[.]82 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>211.21.210.181</code></td>
-            <td><code>211.21.210[.]181</code></td>
-            <td><code>[19868, 19884]</code></td>
-            <td>1.00</td>
-            <td class="snippet">211.21.210[.]181 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>123.184.143.105</code></td>
-            <td><code>123.184.143[.]105</code></td>
-            <td><code>[19909, 19926]</code></td>
-            <td>1.00</td>
-            <td class="snippet">123.184.143[.]105 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>182.204.21.240</code></td>
-            <td><code>182.204.21[.]240</code></td>
-            <td><code>[19951, 19967]</code></td>
-            <td>1.00</td>
-            <td class="snippet">182.204.21[.]240 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>182.204.16.112</code></td>
-            <td><code>182.204.16[.]112</code></td>
-            <td><code>[19992, 20008]</code></td>
-            <td>1.00</td>
-            <td class="snippet">182.204.16[.]112 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>123.244.187.144</code></td>
-            <td><code>123.244.187[.]144</code></td>
-            <td><code>[20033, 20050]</code></td>
-            <td>1.00</td>
-            <td class="snippet">123.244.187[.]144 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>182.204.39.118</code></td>
-            <td><code>182.204.39[.]118</code></td>
-            <td><code>[20075, 20091]</code></td>
-            <td>1.00</td>
-            <td class="snippet">182.204.39[.]118 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>67.43.53.10</code></td>
-            <td><code>67.43.53[.]10</code></td>
-            <td><code>[20116, 20129]</code></td>
-            <td>0.85</td>
-            <td class="snippet">67.43.53[.]10 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>123.246.37.108</code></td>
-            <td><code>123.246.37[.]108</code></td>
-            <td><code>[20154, 20170]</code></td>
-            <td>1.00</td>
-            <td class="snippet">123.246.37[.]108 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">ipv4</span></td>
-            <td><code>91.201.66.146</code></td>
-            <td><code>91.201.66[.]146</code></td>
-            <td><code>[20195, 20210]</code></td>
-            <td>0.85</td>
-            <td class="snippet">91.201.66[.]146 | Nov. 2025 | Dec. 2025</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad.onion</code></td>
-            <td><code>gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad[.]onion</code></td>
-            <td><code>[20274, 20338]</code></td>
-            <td>1.00</td>
-            <td class="snippet">gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad[.]onion | Apr. 2025 | Feb. 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd.onion</code></td>
-            <td><code>lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd[.]onion</code></td>
-            <td><code>[20363, 20427]</code></td>
-            <td>1.00</td>
-            <td class="snippet">lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd[.]onion | Mar. 2026 | July 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">domain</span></td>
-            <td><code>nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd.onion</code></td>
-            <td><code>nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd[.]onion</code></td>
-            <td><code>[20452, 20516]</code></td>
-            <td>1.00</td>
-            <td class="snippet">nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd[.]onion | Jan. 2026 | Jan. 2026</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751</code></td>
-            <td><code>2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751</code></td>
-            <td><code>[21318, 21382]</code></td>
-            <td>1.00</td>
-            <td class="snippet">main.exe | 2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751 | Tool to exfil OneDrive and SharePoint</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1</code></td>
-            <td><code>834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1</code></td>
-            <td><code>[21434, 21498]</code></td>
-            <td>1.00</td>
-            <td class="snippet">main.exe | 834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1 | Tool to exfil OneDrive and SharePoint</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0</code></td>
-            <td><code>91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0</code></td>
-            <td><code>[21553, 21617]</code></td>
-            <td>1.00</td>
-            <td class="snippet">cryptor.exe | 91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0 | Malicious executable</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">sha256</span></td>
-            <td><code>a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9</code></td>
-            <td><code>a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9</code></td>
-            <td><code>[21652, 21716]</code></td>
-            <td>1.00</td>
-            <td class="snippet">msmp.exe | a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9 | Malicious executable</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ioc">url</span></td>
-            <td><code>https://intel.breakglass.tech/post/gunra-ransomware-s-linux-variant-has-a-fatal-flaw-time-seeded-rand-makes-encrypted-files-recoverable-without-paying</code></td>
-            <td><code>https://intel.breakglass.tech/post/gunra-ransomware-s-linux-variant-has-a-fatal-flaw-time-seeded-rand-makes-encrypted-files-recoverable-without-paying</code></td>
-            <td><code>[39576, 39726]</code></td>
-            <td>1.00</td>
-            <td class="snippet">2 Breakglass Intelligence, “Gunra Ransomware’s Linux Variant Has a Fatal Flaw: time()-Seeded rand() Makes Encrypted Files Recoverable Without Paying,” Breakglass Intelligence, March 12, 2026, https://intel.breakglass.tec...</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>3. Verified MITRE ATT&amp;CK Techniques (46)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Technique ID</th>
-            <th>Name</th>
-            <th>Tactic(s)</th>
-            <th>Confidence</th>
-            <th>Char Span</th>
-            <th>Justification &amp; Evidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill ttp">T1560.001</span></td>
-            <td>Archive via Utility</td>
-            <td>Collection</td>
-            <td>0.983</td>
-            <td><code>[27653, 27820]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.83, conf=0.98 &gt;= 0.82).</strong><br/>Archive Collected Data | T1560 | Gunra actors were observed utilizing tools such as 7-Zip, WinRAR, RClone, and others to copy and archive victim data for exfiltration.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1190</span></td>
-            <td>Exploit Public-Facing Application</td>
-            <td>Initial Access</td>
-            <td>0.980</td>
-            <td><code>[6573, 6775]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1190) cited in source text.</strong><br/>The FBI observed Gunra actors obtaining initial access [ TA0001 ] primarily through the exploitation of known vulnerabilities in internet-facing devices [ T1190 ], including firewall and VPN appliance...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1106</span></td>
-            <td>Native API</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[7676, 7916]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1106) cited in source text.</strong><br/>The binary uses the FindFirstFileW / FindNextFileW API calls [ T1106 ] to enumerate files and directories on all accessible drive letters (A through Z), enabling comprehensive traversal of the file sy...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1021.002</span></td>
-            <td>SMB/Windows Admin Shares</td>
-            <td>Lateral Movement</td>
-            <td>0.980</td>
-            <td><code>[7994, 8172]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.002) cited in source text.</strong><br/>Gunra actors regularly exploit Impacket libraries psexec.py and smbclient.py to move laterally across victim networks using the Server Message Block (SMB) protocol [ T1021.002 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1078.001</span></td>
-            <td>Default Accounts</td>
-            <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
-            <td>0.980</td>
-            <td><code>[8173, 8431]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078.001) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1078.002</span></td>
-            <td>Domain Accounts</td>
-            <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
-            <td>0.980</td>
-            <td><code>[8173, 8431]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078.002) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1133</span></td>
-            <td>External Remote Services</td>
-            <td>Persistence, Initial Access</td>
-            <td>0.980</td>
-            <td><code>[8173, 8431]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1133) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1105</span></td>
-            <td>Ingress Tool Transfer</td>
-            <td>Command And Control</td>
-            <td>0.980</td>
-            <td><code>[8432, 8669]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1105) cited in source text.</strong><br/>The actors subsequently downloaded OpenSSH (an SSH tunneling tool) [ T1105 ] from an external attacker-controlled server to establish connections between compromised systems and maintain persistence i...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1572</span></td>
-            <td>Protocol Tunneling</td>
-            <td>Command And Control</td>
-            <td>0.980</td>
-            <td><code>[8432, 8669]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1572) cited in source text.</strong><br/>The actors subsequently downloaded OpenSSH (an SSH tunneling tool) [ T1105 ] from an external attacker-controlled server to establish connections between compromised systems and maintain persistence i...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1098</span></td>
-            <td>Account Manipulation</td>
-            <td>Persistence, Privilege Escalation</td>
-            <td>0.980</td>
-            <td><code>[8932, 9119]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1098) cited in source text.</strong><br/>The actors modified the account configuration to bypass the mandatory password change requirement enforced on the account and subsequently leveraged it for malicious activities [ T1098 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1021.001</span></td>
-            <td>Remote Desktop Protocol</td>
-            <td>Lateral Movement</td>
-            <td>0.980</td>
-            <td><code>[9120, 9307]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.001) cited in source text.</strong><br/>Using stolen session information, Gunra actors gained initial access to the internal virtual desktop infrastructure (VDI) environment and conducted lateral movement via RDP [ T1021.001 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1003.003</span></td>
-            <td>NTDS</td>
-            <td>Credential Access</td>
-            <td>0.980</td>
-            <td><code>[9510, 9783]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1003.003) cited in source text.</strong><br/>The FBI observed multiple instances of Gunra actors using secretsdump.py (another Impacket library) to conduct OS credential dumping [ T1003.003 ] against compromised domain controllers to extract pas...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1550.002</span></td>
-            <td>Pass the Hash</td>
-            <td>Lateral Movement</td>
-            <td>0.980</td>
-            <td><code>[9784, 9917]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.002) cited in source text.</strong><br/>This enabled pass-the-hash [ T1550.002 ] or pass-the-ticket [ T1550.003 ] attacks for lateral movement into other privileged systems.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1550.003</span></td>
-            <td>Pass the Ticket</td>
-            <td>Lateral Movement</td>
-            <td>0.980</td>
-            <td><code>[9784, 9917]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.003) cited in source text.</strong><br/>This enabled pass-the-hash [ T1550.002 ] or pass-the-ticket [ T1550.003 ] attacks for lateral movement into other privileged systems.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1040</span></td>
-            <td>Network Sniffing</td>
-            <td>Credential Access, Discovery</td>
-            <td>0.980</td>
-            <td><code>[9918, 10159]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1040) cited in source text.</strong><br/>For one victim, Gunra actors manipulated the network traffic control functionality of an SSL-VPN appliance to collect credentials and session information transmitted by users authenticating to a corpo...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1539</span></td>
-            <td>Steal Web Session Cookie</td>
-            <td>Credential Access</td>
-            <td>0.980</td>
-            <td><code>[10160, 10314]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1539) cited in source text.</strong><br/>The actors then used stolen session cookies to conduct session hijacking [ T1539 ], impersonating legitimate users to gain access to the internal network.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1556.006</span></td>
-            <td>Multi-Factor Authentication</td>
-            <td>Defense Impairment, Persistence, Credential Access</td>
-            <td>0.980</td>
-            <td><code>[10315, 10646]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1556.006) cited in source text.</strong><br/>For the same victim, the Gunra actors modified authentication processing files on the corporate VDI authentication portal server to allow successful authentication when a specific, Gunra-designated on...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1003</span></td>
-            <td>OS Credential Dumping</td>
-            <td>Credential Access</td>
-            <td>0.980</td>
-            <td><code>[10821, 11039]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1003) cited in source text.</strong><br/>The stolen key enabled the actors to decrypt passwords for enterprise server accounts stored within the database [ T1555 ] and perform credential dumping of credentials associated with all enterprise ...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1555</span></td>
-            <td>Credentials from Password Stores</td>
-            <td>Credential Access</td>
-            <td>0.980</td>
-            <td><code>[10821, 11039]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1555) cited in source text.</strong><br/>The stolen key enabled the actors to decrypt passwords for enterprise server accounts stored within the database [ T1555 ] and perform credential dumping of credentials associated with all enterprise ...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1070.003</span></td>
-            <td>Clear Command History</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[11182, 11365]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1070.003) cited in source text.</strong><br/>While active within victim networks, Gunra actors typically attempt to mask their presence by deleting system/network access logs [ T1685 ] and clearing command history [ T1070.003 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1685</span></td>
-            <td>Disable or Modify Tools</td>
-            <td>Defense Impairment</td>
-            <td>0.980</td>
-            <td><code>[11182, 11365]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1685) cited in source text.</strong><br/>While active within victim networks, Gunra actors typically attempt to mask their presence by deleting system/network access logs [ T1685 ] and clearing command history [ T1070.003 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1049</span></td>
-            <td>System Network Connections Discovery</td>
-            <td>Discovery</td>
-            <td>0.980</td>
-            <td><code>[11366, 11597]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1049) cited in source text.</strong><br/>Additionally, to evade administrator detection, Gunra actors primarily conduct malicious activities and internal infrastructure reconnaissance [ T1049 ] during late-night and early-morning hours (10:0...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1678</span></td>
-            <td>Delay Execution</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[11366, 11597]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1678) cited in source text.</strong><br/>Additionally, to evade administrator detection, Gunra actors primarily conduct malicious activities and internal infrastructure reconnaissance [ T1049 ] during late-night and early-morning hours (10:0...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1622</span></td>
-            <td>Debugger Evasion</td>
-            <td>Stealth, Discovery</td>
-            <td>0.980</td>
-            <td><code>[11598, 11916]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1622) cited in source text.</strong><br/>The ransomware binary is self-contained and performs full volume encryption without observable network indicators (e.g., domain name system, HTTP). 6 The Windows binary includes the IsDebuggerPresent ...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1679</span></td>
-            <td>Selective Exclusion</td>
-            <td>Stealth</td>
-            <td>0.980</td>
-            <td><code>[11917, 12164]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1679) cited in source text.</strong><br/>To avoid dedicating encryption resources to non-critical files, the binary includes filtering logic to exclude common system directories (e.g., C:\Windows , C:\Program Files , C:\Program Files (x86) )...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1083</span></td>
-            <td>File and Directory Discovery</td>
-            <td>Discovery</td>
-            <td>0.980</td>
-            <td><code>[12510, 12675]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1083) cited in source text.</strong><br/>Prior to encryption, Gunra performs file and directory discovery across all accessible drive letters (A through Z) to identify victim data for targeting [ T1083 ]. 9</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1114</span></td>
-            <td>Email Collection</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[12817, 13022]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114) cited in source text.</strong><br/>The FBI observed actors collecting files from victims that included business-critical documents, databases, personally identifiable information (PII), and internal email communications [ TA0009 ][ T11...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1005</span></td>
-            <td>Data from Local System</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[13023, 13235]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1005) cited in source text.</strong><br/>Gunra actors’ custom support for filtering redundant system files during initial discovery/file system reconnaissance streamlines the actors’ collection of user-specific data from local victim machine...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1530</span></td>
-            <td>Data from Cloud Storage</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[13236, 13381]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1530) cited in source text.</strong><br/>The FBI observed Gunra actors use a malicious executable ( main.exe ) to exfiltrate victim data from Microsoft OneDrive and SharePoint [ T1530 ].</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1560</span></td>
-            <td>Archive Collected Data</td>
-            <td>Collection</td>
-            <td>0.980</td>
-            <td><code>[13382, 13628]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560) cited in source text.</strong><br/>For at least one known Gunra victim, the actors generated compressed archives with sensitive data [ T1560 ] and exfiltrated the archives to the file-sharing service Mega [ T1567 ]; the volume of exfil...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1567</span></td>
-            <td>Exfiltration Over Web Service</td>
-            <td>Exfiltration</td>
-            <td>0.980</td>
-            <td><code>[13382, 13628]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1567) cited in source text.</strong><br/>For at least one known Gunra victim, the actors generated compressed archives with sensitive data [ T1560 ] and exfiltrated the archives to the file-sharing service Mega [ T1567 ]; the volume of exfil...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1486</span></td>
-            <td>Data Encrypted for Impact</td>
-            <td>Impact</td>
-            <td>0.980</td>
-            <td><code>[13891, 14114]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1486) cited in source text.</strong><br/>The actors then leveraged enterprise server credentials stolen from a system access control server to deploy ransomware to encrypt key assets, including database servers and network attached storage (...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1048</span></td>
-            <td>Exfiltration Over Alternative Protocol</td>
-            <td>Exfiltration</td>
-            <td>0.980</td>
-            <td><code>[14115, 14391]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048) cited in source text.</strong><br/>The FBI observed several common open source tools on Gunra infrastructure that Gunra actors use to facilitate collection and exfiltration of data, including 7-Zip, RClone, and FileZilla [ T1048 ] (see...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1657</span></td>
-            <td>Financial Theft</td>
-            <td>Impact</td>
-            <td>0.980</td>
-            <td><code>[15662, 15880]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1657) cited in source text.</strong><br/>Gunra actors instructed victims to send ransom payments to specific cryptocurrency wallet addresses [ T1657 ] and generally started negotiations at arbitrarily high ransom amounts (over tens of millio...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1047</span></td>
-            <td>Windows Management Instrumentation</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[16555, 16837]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1047) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1059.003</span></td>
-            <td>Windows Command Shell</td>
-            <td>Execution</td>
-            <td>0.980</td>
-            <td><code>[16555, 16837]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1490</span></td>
-            <td>Inhibit System Recovery</td>
-            <td>Impact</td>
-            <td>0.980</td>
-            <td><code>[16555, 16837]</code></td>
-            <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1490) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1550</span></td>
-            <td>Use Alternate Authentication Material</td>
-            <td>Lateral Movement</td>
-            <td>0.916</td>
-            <td><code>[27186, 27333]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.92 &gt;= 0.82).</strong><br/>Use Alternate Authentication Material: Pass the Hash | T1550.002 | Gunra actors used pass-the-hash methods to move laterally to privileged systems.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1059.001</span></td>
-            <td>PowerShell</td>
-            <td>Execution</td>
-            <td>0.916</td>
-            <td><code>[22654, 22809]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.44, cos=0.93, conf=0.92 &gt;= 0.82).</strong><br/>Windows Management Instrumentation | T1047 | The Gunra ransomware binary contained specific WMI commands to delete volume shadow copies on victim machines.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1550.004</span></td>
-            <td>Web Session Cookie</td>
-            <td>Lateral Movement</td>
-            <td>0.906</td>
-            <td><code>[25394, 25637]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.85, conf=0.91 &gt;= 0.82).</strong><br/>Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legit...</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1567.002</span></td>
-            <td>Exfiltration to Cloud Storage</td>
-            <td>Exfiltration</td>
-            <td>0.861</td>
-            <td><code>[27821, 28014]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.56, cos=0.84, conf=0.86 &gt;= 0.82).</strong><br/>Data from Cloud Storage | T1530 | Gunra actors launched a malicious application ( main.exe ) that specifically targeted Microsoft Cloud Services (OneDrive and SharePoint) for data exfiltration.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1552.006</span></td>
-            <td>Group Policy Preferences</td>
-            <td>Credential Access</td>
-            <td>0.857</td>
-            <td><code>[25825, 26007]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.42, cos=0.86, conf=0.86 &gt;= 0.82).</strong><br/>OS Credential Dumping | T1003 | Gunra actors used a stolen symmetric encryption key from a Hiware system access control server to decrypt and dump stored enterprise server passwords.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1027</span></td>
-            <td>Obfuscated Files or Information</td>
-            <td>Stealth</td>
-            <td>0.853</td>
-            <td><code>[29241, 29408]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.14, cos=0.87, conf=0.85 &gt;= 0.82).</strong><br/>Data Encrypted for Impact | T1486 | Gunra actors encrypt victim data using combined ChaCha20 + RSA-4096 algorithms to prevent victim access to critical business files.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1114.001</span></td>
-            <td>Local Email Collection</td>
-            <td>Collection</td>
-            <td>0.836</td>
-            <td><code>[28406, 28486]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.36, cos=0.88, conf=0.84 &gt;= 0.82).</strong><br/>Email Collection | T1114 | Gunra actors collected internal email communications.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1690</span></td>
-            <td>Prevent Command History Logging</td>
-            <td>Defense Impairment</td>
-            <td>0.831</td>
-            <td><code>[24129, 24295]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.80, cos=0.84, conf=0.83 &gt;= 0.82).</strong><br/>Indicator Removal: Clear Command History | T1070.003 | Gunra actors cleared command history files on victim machines to prevent detection of their malicious activity.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill ttp">T1114.002</span></td>
-            <td>Remote Email Collection</td>
-            <td>Collection</td>
-            <td>0.823</td>
-            <td><code>[28406, 28486]</code></td>
-            <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.33, cos=0.87, conf=0.82 &gt;= 0.82).</strong><br/>Email Collection | T1114 | Gunra actors collected internal email communications.</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>4. Quarantined Benign IoCs (5)</h2>
-      
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Value</th>
-            <th>Warninglist / Filter</th>
-            <th>Reason</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-          <tr>
-            <td><span class="pill benign">Benign domain</span></td>
-            <td><code>stopransomware.gov</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.trendmicro.com/en_us/research/25/g/gunra-ransomware-linux-variant.html</code></td>
-            <td>google-chrome-crux-1million</td>
-            <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.cyfirma.com/research/gunra-ransomware-a-brief-analysis/</code></td>
-            <td>Top 1,000,000 most-used sites from Tranco</td>
-            <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.cloudsek.com/blog/inside-gunra-raas-from-affiliate-recruitment-on-the-dark-web-to-full-technical-dissection-of-their-locker</code></td>
-            <td>advisory_reference_filter</td>
-            <td class="snippet">Security vendor blog/news/documentation citation URL (www.cloudsek.com); not an adversarial payload IoC.</td>
-          </tr>
-          
-          <tr>
-            <td><span class="pill benign">Benign url</span></td>
-            <td><code>https://www.virustotal.com/gui/file/91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0/details</code></td>
-            <td>google-chrome-crux-1million</td>
-            <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
-          </tr>
-          
-        </tbody>
-      </table>
-      
-    </section>
-
-    <section class="card">
-      <h2>5. Needs Analyst Review — Flagged TTP Candidates (45)</h2>
-      
-      <details id="review-details" open>
-        <summary>Toggle Flagged TTP Candidates (showing top 25 of 45 by default)</summary>
-        <div class="toolbar" style="margin-top:10px;">
-          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
-          <div>
-            <span id="review-count" style="font-size:0.82rem;color:var(--muted);margin-right:10px;"></span>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Normalized Value</th>
+              <th>Raw Match</th>
+              <th>Char Span</th>
+              <th>Confidence</th>
+              <th>Evidence Sentence</th>
+            </tr>
+          </thead>
+          <tbody>
             
-            <button id="expand-btn" type="button" class="btn secondary" onclick="toggleExpandAll()">Expand All (45)</button>
+            <tr>
+              <td><span class="pill ioc">cve</span></td>
+              <td><code>CVE-2024-55591</code></td>
+              <td><code>CVE-2024-55591</code></td>
+              <td class="nowrap"><code>[6872, 6886]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- CVE-2024-55591 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]: Authentication bypass vulnerability affecting specific FortiOS and FortiProxy versions (see CVE record for more details).</td>
+            </tr>
             
-          </div>
-        </div>
-        <table id="review-table">
+            <tr>
+              <td><span class="pill ioc">cve</span></td>
+              <td><code>CVE-2025-24472</code></td>
+              <td><code>CVE-2025-24472</code></td>
+              <td class="nowrap"><code>[7082, 7096]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">- CVE-2025-24472 [ CWE-288: Authentication Bypass Using an Alternate Path or Channel ]: Authentication bypass vulnerability affecting specific FortiOS and FortiProxy versions (see CVE record for more details).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>datapub.news</code></td>
+              <td><code>datapub.news</code></td>
+              <td class="nowrap"><code>[16272, 16284]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">Between June and July of 2025, Gunra actors operated a clearnet mirror of their Tor-based DLS at domain datapub.news .</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>23.239.119.2</code></td>
+              <td><code>23.239.119[.]2</code></td>
+              <td class="nowrap"><code>[19533, 19547]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">23.239.119[.]2 | July 2025 | Nov. 6, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>23.239.119.3</code></td>
+              <td><code>23.239.119[.]3</code></td>
+              <td class="nowrap"><code>[19575, 19589]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">23.239.119[.]3 | July 2025 | Nov. 6, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>23.239.119.4</code></td>
+              <td><code>23.239.119[.]4</code></td>
+              <td class="nowrap"><code>[19617, 19631]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">23.239.119[.]4 | July 2025 | Nov. 6, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>23.239.119.5</code></td>
+              <td><code>23.239.119[.]5</code></td>
+              <td class="nowrap"><code>[19659, 19673]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">23.239.119[.]5 | July 2025 | Nov. 6, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>23.239.119.6</code></td>
+              <td><code>23.239.119[.]6</code></td>
+              <td class="nowrap"><code>[19701, 19715]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">23.239.119[.]6 | July 2025 | Nov. 6, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>86.54.28.216</code></td>
+              <td><code>86.54.28[.]216</code></td>
+              <td class="nowrap"><code>[19743, 19757]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">86.54.28[.]216 | June 7, 2025 | July 23, 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>103.125.234.14</code></td>
+              <td><code>103.125.234[.]14</code></td>
+              <td class="nowrap"><code>[19789, 19805]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">103.125.234[.]14 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>70.36.99.82</code></td>
+              <td><code>70.36.99[.]82</code></td>
+              <td class="nowrap"><code>[19830, 19843]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">70.36.99[.]82 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>211.21.210.181</code></td>
+              <td><code>211.21.210[.]181</code></td>
+              <td class="nowrap"><code>[19868, 19884]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">211.21.210[.]181 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>123.184.143.105</code></td>
+              <td><code>123.184.143[.]105</code></td>
+              <td class="nowrap"><code>[19909, 19926]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">123.184.143[.]105 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>182.204.21.240</code></td>
+              <td><code>182.204.21[.]240</code></td>
+              <td class="nowrap"><code>[19951, 19967]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">182.204.21[.]240 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>182.204.16.112</code></td>
+              <td><code>182.204.16[.]112</code></td>
+              <td class="nowrap"><code>[19992, 20008]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">182.204.16[.]112 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>123.244.187.144</code></td>
+              <td><code>123.244.187[.]144</code></td>
+              <td class="nowrap"><code>[20033, 20050]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">123.244.187[.]144 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>182.204.39.118</code></td>
+              <td><code>182.204.39[.]118</code></td>
+              <td class="nowrap"><code>[20075, 20091]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">182.204.39[.]118 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>67.43.53.10</code></td>
+              <td><code>67.43.53[.]10</code></td>
+              <td class="nowrap"><code>[20116, 20129]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">67.43.53[.]10 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>123.246.37.108</code></td>
+              <td><code>123.246.37[.]108</code></td>
+              <td class="nowrap"><code>[20154, 20170]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">123.246.37[.]108 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">ipv4</span></td>
+              <td><code>91.201.66.146</code></td>
+              <td><code>91.201.66[.]146</code></td>
+              <td class="nowrap"><code>[20195, 20210]</code></td>
+              <td class="nowrap"><code>0.85</code></td>
+              <td class="snippet">91.201.66[.]146 | Nov. 2025 | Dec. 2025</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad.onion</code></td>
+              <td><code>gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad[.]onion</code></td>
+              <td class="nowrap"><code>[20274, 20338]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">gunrabxbig445sjqa535uaymzerj6fp4nwc6ngc2xughf2pedjdhk4ad[.]onion | Apr. 2025 | Feb. 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd.onion</code></td>
+              <td><code>lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd[.]onion</code></td>
+              <td class="nowrap"><code>[20363, 20427]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">lgiil72vkmdtbc3qv4tyq6wedyjxqr2qd4ze7xl2cxgerdnymxj7soqd[.]onion | Mar. 2026 | July 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">domain</span></td>
+              <td><code>nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd.onion</code></td>
+              <td><code>nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd[.]onion</code></td>
+              <td class="nowrap"><code>[20452, 20516]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">nsnhzysbntsqdwpys6mhml33muccsvterxewh5rkbmcab7bg2ttevjqd[.]onion | Jan. 2026 | Jan. 2026</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751</code></td>
+              <td><code>2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751</code></td>
+              <td class="nowrap"><code>[21318, 21382]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">main.exe | 2dc70a12d158d437e45a55b1d52f3d61c6082a1e1667573302ba3b62813e2751 | Tool to exfil OneDrive and SharePoint</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1</code></td>
+              <td><code>834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1</code></td>
+              <td class="nowrap"><code>[21434, 21498]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">main.exe | 834efe9b392c6c000877ea5613a079445affc16fe8af5997d68c55cafc95e5d1 | Tool to exfil OneDrive and SharePoint</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0</code></td>
+              <td><code>91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0</code></td>
+              <td class="nowrap"><code>[21553, 21617]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">cryptor.exe | 91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0 | Malicious executable</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">sha256</span></td>
+              <td><code>a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9</code></td>
+              <td><code>a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9</code></td>
+              <td class="nowrap"><code>[21652, 21716]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">msmp.exe | a82e496b7b5279cb6b93393ec167dd3f50aff1557366784b25f9e51cb23689d9 | Malicious executable</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ioc">url</span></td>
+              <td><code>https://intel.breakglass.tech/post/gunra-ransomware-s-linux-variant-has-a-fatal-flaw-time-seeded-rand-makes-encrypted-files-recoverable-without-paying</code></td>
+              <td><code>https://intel.breakglass.tech/post/gunra-ransomware-s-linux-variant-has-a-fatal-flaw-time-seeded-rand-makes-encrypted-files-recoverable-without-paying</code></td>
+              <td class="nowrap"><code>[39576, 39726]</code></td>
+              <td class="nowrap"><code>1.00</code></td>
+              <td class="snippet">2 Breakglass Intelligence, “Gunra Ransomware’s Linux Variant Has a Fatal Flaw: time()-Seeded rand() Makes Encrypted Files Recoverable Without Paying,” Breakglass Intelligence, March 12, 2026, https://intel.breakglass.tec...</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="ttps" class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques <span class="count-tag">46</span></h2>
+      
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
               <th>Technique ID</th>
               <th>Name</th>
               <th>Tactic(s)</th>
-              <th>Score</th>
-              <th>Review Rationale</th>
+              <th>Confidence</th>
+              <th>Char Span</th>
+              <th>Justification &amp; Evidence</th>
             </tr>
           </thead>
           <tbody>
             
-            <tr class="review-row " data-search="t1048.003 exfiltration over unencrypted non-c2 protocol exfiltration below cosine floor (cos=0.80 &lt; 0.82; combined=0.82, bm25=0.25) — flagged for analyst review.">
-              <td><span class="pill review">T1048.003</span></td>
-              <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
-              <td>Exfiltration</td>
-              <td>0.820</td>
-              <td class="snippet">Below cosine floor (cos=0.80 &lt; 0.82; combined=0.82, BM25=0.25) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1003.004 lsa secrets credential access below threshold (combined=0.82 &lt; 0.82; bm25=0.39, cos=0.85) — flagged for analyst review.">
-              <td><span class="pill review">T1003.004</span></td>
-              <td>LSA Secrets</td>
-              <td>Credential Access</td>
-              <td>0.816</td>
-              <td class="snippet">Below threshold (combined=0.82 &lt; 0.82; BM25=0.39, cos=0.85) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1003.008 /etc/passwd and /etc/shadow credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.40, cos=0.88) — flagged for analyst review.">
-              <td><span class="pill review">T1003.008</span></td>
-              <td>/etc/passwd and /etc/shadow</td>
-              <td>Credential Access</td>
-              <td>0.810</td>
-              <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.40, cos=0.88) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1219.001 ide tunneling command and control below threshold (combined=0.81 &lt; 0.82; bm25=0.69, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1219.001</span></td>
-              <td>IDE Tunneling</td>
-              <td>Command And Control</td>
-              <td>0.808</td>
-              <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.69, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1219.002 remote desktop software command and control below threshold (combined=0.81 &lt; 0.82; bm25=0.78, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1219.002</span></td>
-              <td>Remote Desktop Software</td>
-              <td>Command And Control</td>
-              <td>0.807</td>
-              <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.78, cos=0.74) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1685.006 clear linux or mac system logs defense impairment below threshold (combined=0.80 &lt; 0.82; bm25=0.29, cos=0.86) — flagged for analyst review.">
-              <td><span class="pill review">T1685.006</span></td>
-              <td>Clear Linux or Mac System Logs</td>
-              <td>Defense Impairment</td>
-              <td>0.804</td>
-              <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.29, cos=0.86) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1021.004 ssh lateral movement below threshold (combined=0.80 &lt; 0.82; bm25=0.43, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1021.004</span></td>
-              <td>SSH</td>
-              <td>Lateral Movement</td>
-              <td>0.803</td>
-              <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.43, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1048.002 exfiltration over asymmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.80 &lt; 0.82; bm25=0.25, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1048.002</span></td>
-              <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
-              <td>Exfiltration</td>
-              <td>0.797</td>
-              <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.25, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1074 data staged collection below threshold (combined=0.80 &lt; 0.82; bm25=0.65, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1074</span></td>
-              <td>Data Staged</td>
+            <tr>
+              <td><span class="pill ttp">T1560.001</span></td>
+              <td>Archive via Utility</td>
               <td>Collection</td>
-              <td>0.795</td>
-              <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.65, cos=0.82) — flagged for analyst review.</td>
+              <td><code>0.983</code></td>
+              <td class="nowrap"><code>[27653, 27820]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.83, conf=0.98 &gt;= 0.82).</strong><br/>Archive Collected Data | T1560 | Gunra actors were observed utilizing tools such as 7-Zip, WinRAR, RClone, and others to copy and archive victim data for exfiltration.</td>
             </tr>
             
-            <tr class="review-row " data-search="t1016 system network configuration discovery discovery below threshold (combined=0.79 &lt; 0.82; bm25=0.26, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1016</span></td>
-              <td>System Network Configuration Discovery</td>
-              <td>Discovery</td>
-              <td>0.793</td>
-              <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.26, cos=0.82) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1567.004 exfiltration over webhook exfiltration below threshold (combined=0.79 &lt; 0.82; bm25=0.27, cos=0.88) — flagged for analyst review.">
-              <td><span class="pill review">T1567.004</span></td>
-              <td>Exfiltration Over Webhook</td>
-              <td>Exfiltration</td>
-              <td>0.789</td>
-              <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.27, cos=0.88) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1587.001 malware resource development below threshold (combined=0.78 &lt; 0.82; bm25=0.04, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1587.001</span></td>
-              <td>Malware</td>
-              <td>Resource Development</td>
-              <td>0.783</td>
-              <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.04, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1003.001 lsass memory credential access below threshold (combined=0.78 &lt; 0.82; bm25=0.43, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1003.001</span></td>
-              <td>LSASS Memory</td>
-              <td>Credential Access</td>
-              <td>0.782</td>
-              <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.43, cos=0.80) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1563.002 rdp hijacking lateral movement below threshold (combined=0.77 &lt; 0.82; bm25=0.73, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1563.002</span></td>
-              <td>RDP Hijacking</td>
-              <td>Lateral Movement</td>
-              <td>0.771</td>
-              <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.73, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1546.014 emond privilege escalation, persistence below threshold (combined=0.77 &lt; 0.82; bm25=0.18, cos=0.87) — flagged for analyst review.">
-              <td><span class="pill review">T1546.014</span></td>
-              <td>Emond</td>
-              <td>Privilege Escalation, Persistence</td>
-              <td>0.770</td>
-              <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.18, cos=0.87) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1555.004 windows credential manager credential access below threshold (combined=0.76 &lt; 0.82; bm25=0.27, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1555.004</span></td>
-              <td>Windows Credential Manager</td>
-              <td>Credential Access</td>
-              <td>0.761</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.27, cos=0.80) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1529 system shutdown/reboot impact below threshold (combined=0.76 &lt; 0.82; bm25=0.03, cos=0.85) — flagged for analyst review.">
-              <td><span class="pill review">T1529</span></td>
-              <td>System Shutdown/Reboot</td>
-              <td>Impact</td>
-              <td>0.760</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.03, cos=0.85) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1119 automated collection collection below threshold (combined=0.76 &lt; 0.82; bm25=0.34, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1119</span></td>
-              <td>Automated Collection</td>
-              <td>Collection</td>
-              <td>0.756</td>
-              <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.34, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1071.002 file transfer protocols command and control below threshold (combined=0.75 &lt; 0.82; bm25=0.24, cos=0.84) — flagged for analyst review.">
-              <td><span class="pill review">T1071.002</span></td>
-              <td>File Transfer Protocols</td>
-              <td>Command And Control</td>
-              <td>0.750</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.24, cos=0.84) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1590 gather victim network information reconnaissance below threshold (combined=0.75 &lt; 0.82; bm25=0.26, cos=0.84) — flagged for analyst review.">
-              <td><span class="pill review">T1590</span></td>
-              <td>Gather Victim Network Information</td>
-              <td>Reconnaissance</td>
-              <td>0.749</td>
-              <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.26, cos=0.84) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1555.002 securityd memory credential access below threshold (combined=0.74 &lt; 0.82; bm25=0.31, cos=0.82) — flagged for analyst review.">
-              <td><span class="pill review">T1555.002</span></td>
-              <td>Securityd Memory</td>
-              <td>Credential Access</td>
-              <td>0.742</td>
-              <td class="snippet">Below threshold (combined=0.74 &lt; 0.82; BM25=0.31, cos=0.82) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1027.013 encrypted/encoded file stealth below threshold (combined=0.73 &lt; 0.82; bm25=0.02, cos=0.86) — flagged for analyst review.">
-              <td><span class="pill review">T1027.013</span></td>
-              <td>Encrypted/Encoded File</td>
-              <td>Stealth</td>
-              <td>0.731</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.02, cos=0.86) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1597.002 purchase technical data reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.25, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1597.002</span></td>
-              <td>Purchase Technical Data</td>
-              <td>Reconnaissance</td>
-              <td>0.728</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.25, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1546 event triggered execution privilege escalation, persistence below threshold (combined=0.73 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1546</span></td>
-              <td>Event Triggered Execution</td>
-              <td>Privilege Escalation, Persistence</td>
-              <td>0.726</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row " data-search="t1213 data from information repositories collection below threshold (combined=0.73 &lt; 0.82; bm25=0.28, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1213</span></td>
-              <td>Data from Information Repositories</td>
-              <td>Collection</td>
-              <td>0.725</td>
-              <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.28, cos=0.80) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1685.004 disable or modify linux audit system log defense impairment below threshold (combined=0.72 &lt; 0.82; bm25=0.34, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1685.004</span></td>
-              <td>Disable or Modify Linux Audit System Log</td>
-              <td>Defense Impairment</td>
-              <td>0.725</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.34, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1070.004 file deletion stealth below threshold (combined=0.72 &lt; 0.82; bm25=0.17, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1070.004</span></td>
-              <td>File Deletion</td>
-              <td>Stealth</td>
-              <td>0.724</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.17, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1491.001 internal defacement impact below threshold (combined=0.72 &lt; 0.82; bm25=0.12, cos=0.83) — flagged for analyst review.">
-              <td><span class="pill review">T1491.001</span></td>
-              <td>Internal Defacement</td>
-              <td>Impact</td>
-              <td>0.721</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.12, cos=0.83) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1680 local storage discovery discovery below threshold (combined=0.72 &lt; 0.82; bm25=0.20, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1680</span></td>
-              <td>Local Storage Discovery</td>
-              <td>Discovery</td>
-              <td>0.719</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.20, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1078 valid accounts stealth, persistence, privilege escalation, initial access below threshold (combined=0.72 &lt; 0.82; bm25=0.59, cos=0.70) — flagged for analyst review.">
-              <td><span class="pill review">T1078</span></td>
-              <td>Valid Accounts</td>
-              <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
-              <td>0.717</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.59, cos=0.70) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1048.001 exfiltration over symmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.72 &lt; 0.82; bm25=0.34, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1048.001</span></td>
-              <td>Exfiltration Over Symmetric Encrypted Non-C2 Protocol</td>
-              <td>Exfiltration</td>
-              <td>0.716</td>
-              <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.34, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1537 transfer data to cloud account exfiltration below threshold (combined=0.71 &lt; 0.82; bm25=0.30, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1537</span></td>
-              <td>Transfer Data to Cloud Account</td>
-              <td>Exfiltration</td>
-              <td>0.714</td>
-              <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.30, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1560.002 archive via library collection below threshold (combined=0.71 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
-              <td><span class="pill review">T1560.002</span></td>
-              <td>Archive via Library</td>
-              <td>Collection</td>
-              <td>0.711</td>
-              <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1564.012 file/path exclusions stealth below threshold (combined=0.70 &lt; 0.82; bm25=0.14, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1564.012</span></td>
-              <td>File/Path Exclusions</td>
-              <td>Stealth</td>
-              <td>0.703</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.14, cos=0.80) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1589.002 email addresses reconnaissance below threshold (combined=0.70 &lt; 0.82; bm25=0.20, cos=0.79) — flagged for analyst review.">
-              <td><span class="pill review">T1589.002</span></td>
-              <td>Email Addresses</td>
-              <td>Reconnaissance</td>
-              <td>0.702</td>
-              <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.20, cos=0.79) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1587.004 exploits resource development below threshold (combined=0.69 &lt; 0.82; bm25=0.26, cos=0.73) — flagged for analyst review.">
-              <td><span class="pill review">T1587.004</span></td>
-              <td>Exploits</td>
-              <td>Resource Development</td>
-              <td>0.689</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.26, cos=0.73) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1110.003 password spraying credential access below threshold (combined=0.69 &lt; 0.82; bm25=0.25, cos=0.77) — flagged for analyst review.">
-              <td><span class="pill review">T1110.003</span></td>
-              <td>Password Spraying</td>
-              <td>Credential Access</td>
-              <td>0.688</td>
-              <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.25, cos=0.77) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1136 create account persistence below threshold (combined=0.68 &lt; 0.82; bm25=0.13, cos=0.78) — flagged for analyst review.">
-              <td><span class="pill review">T1136</span></td>
-              <td>Create Account</td>
-              <td>Persistence</td>
-              <td>0.685</td>
-              <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.13, cos=0.78) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1135 network share discovery discovery below threshold (combined=0.68 &lt; 0.82; bm25=0.02, cos=0.80) — flagged for analyst review.">
-              <td><span class="pill review">T1135</span></td>
-              <td>Network Share Discovery</td>
-              <td>Discovery</td>
-              <td>0.679</td>
-              <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.02, cos=0.80) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1021.006 windows remote management lateral movement below threshold (combined=0.67 &lt; 0.82; bm25=0.21, cos=0.75) — flagged for analyst review.">
-              <td><span class="pill review">T1021.006</span></td>
-              <td>Windows Remote Management</td>
-              <td>Lateral Movement</td>
-              <td>0.669</td>
-              <td class="snippet">Below threshold (combined=0.67 &lt; 0.82; BM25=0.21, cos=0.75) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1092 communication through removable media command and control below threshold (combined=0.67 &lt; 0.82; bm25=0.33, cos=0.73) — flagged for analyst review.">
-              <td><span class="pill review">T1092</span></td>
-              <td>Communication Through Removable Media</td>
-              <td>Command And Control</td>
-              <td>0.667</td>
-              <td class="snippet">Below threshold (combined=0.67 &lt; 0.82; BM25=0.33, cos=0.73) — flagged for analyst review.</td>
-            </tr>
-            
-            <tr class="review-row capped-row hidden-row" data-search="t1566 phishing initial access below threshold (combined=0.66 &lt; 0.82; bm25=0.11, cos=0.76) — flagged for analyst review.">
-              <td><span class="pill review">T1566</span></td>
-              <td>Phishing</td>
+            <tr>
+              <td><span class="pill ttp">T1190</span></td>
+              <td>Exploit Public-Facing Application</td>
               <td>Initial Access</td>
-              <td>0.664</td>
-              <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.11, cos=0.76) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[6573, 6775]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1190) cited in source text.</strong><br/>The FBI observed Gunra actors obtaining initial access [ TA0001 ] primarily through the exploitation of known vulnerabilities in internet-facing devices [ T1190 ], including firewall and VPN appliance...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1599 network boundary bridging defense impairment below threshold (combined=0.65 &lt; 0.82; bm25=0.18, cos=0.70) — flagged for analyst review.">
-              <td><span class="pill review">T1599</span></td>
-              <td>Network Boundary Bridging</td>
-              <td>Defense Impairment</td>
-              <td>0.654</td>
-              <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.18, cos=0.70) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1106</span></td>
+              <td>Native API</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7676, 7916]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1106) cited in source text.</strong><br/>The binary uses the FindFirstFileW / FindNextFileW API calls [ T1106 ] to enumerate files and directories on all accessible drive letters (A through Z), enabling comprehensive traversal of the file sy...</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1596 search open technical databases reconnaissance below threshold (combined=0.63 &lt; 0.82; bm25=0.00, cos=0.74) — flagged for analyst review.">
-              <td><span class="pill review">T1596</span></td>
-              <td>Search Open Technical Databases</td>
-              <td>Reconnaissance</td>
-              <td>0.629</td>
-              <td class="snippet">Below threshold (combined=0.63 &lt; 0.82; BM25=0.00, cos=0.74) — flagged for analyst review.</td>
+            <tr>
+              <td><span class="pill ttp">T1021.002</span></td>
+              <td>SMB/Windows Admin Shares</td>
+              <td>Lateral Movement</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7994, 8172]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.002) cited in source text.</strong><br/>Gunra actors regularly exploit Impacket libraries psexec.py and smbclient.py to move laterally across victim networks using the Server Message Block (SMB) protocol [ T1021.002 ].</td>
             </tr>
             
-            <tr class="review-row capped-row hidden-row" data-search="t1027.016 junk code insertion stealth below threshold (combined=0.53 &lt; 0.82; bm25=0.11, cos=0.56) — flagged for analyst review.">
-              <td><span class="pill review">T1027.016</span></td>
-              <td>Junk Code Insertion</td>
+            <tr>
+              <td><span class="pill ttp">T1078.001</span></td>
+              <td>Default Accounts</td>
+              <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8173, 8431]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078.001) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1078.002</span></td>
+              <td>Domain Accounts</td>
+              <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8173, 8431]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078.002) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1133</span></td>
+              <td>External Remote Services</td>
+              <td>Persistence, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8173, 8431]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1133) cited in source text.</strong><br/>KPNA observed that against one victim, Gunra actors gained access to an administrator account for a secure socket layer (SSL)-VPN appliance [ T1133 ] by exploiting default credentials when account loc...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1105</span></td>
+              <td>Ingress Tool Transfer</td>
+              <td>Command And Control</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8432, 8669]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1105) cited in source text.</strong><br/>The actors subsequently downloaded OpenSSH (an SSH tunneling tool) [ T1105 ] from an external attacker-controlled server to establish connections between compromised systems and maintain persistence i...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1572</span></td>
+              <td>Protocol Tunneling</td>
+              <td>Command And Control</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8432, 8669]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1572) cited in source text.</strong><br/>The actors subsequently downloaded OpenSSH (an SSH tunneling tool) [ T1105 ] from an external attacker-controlled server to establish connections between compromised systems and maintain persistence i...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1098</span></td>
+              <td>Account Manipulation</td>
+              <td>Persistence, Privilege Escalation</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8932, 9119]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1098) cited in source text.</strong><br/>The actors modified the account configuration to bypass the mandatory password change requirement enforced on the account and subsequently leveraged it for malicious activities [ T1098 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1021.001</span></td>
+              <td>Remote Desktop Protocol</td>
+              <td>Lateral Movement</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9120, 9307]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1021.001) cited in source text.</strong><br/>Using stolen session information, Gunra actors gained initial access to the internal virtual desktop infrastructure (VDI) environment and conducted lateral movement via RDP [ T1021.001 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1003.003</span></td>
+              <td>NTDS</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9510, 9783]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1003.003) cited in source text.</strong><br/>The FBI observed multiple instances of Gunra actors using secretsdump.py (another Impacket library) to conduct OS credential dumping [ T1003.003 ] against compromised domain controllers to extract pas...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1550.002</span></td>
+              <td>Pass the Hash</td>
+              <td>Lateral Movement</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9784, 9917]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.002) cited in source text.</strong><br/>This enabled pass-the-hash [ T1550.002 ] or pass-the-ticket [ T1550.003 ] attacks for lateral movement into other privileged systems.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1550.003</span></td>
+              <td>Pass the Ticket</td>
+              <td>Lateral Movement</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9784, 9917]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1550.003) cited in source text.</strong><br/>This enabled pass-the-hash [ T1550.002 ] or pass-the-ticket [ T1550.003 ] attacks for lateral movement into other privileged systems.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1040</span></td>
+              <td>Network Sniffing</td>
+              <td>Credential Access, Discovery</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9918, 10159]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1040) cited in source text.</strong><br/>For one victim, Gunra actors manipulated the network traffic control functionality of an SSL-VPN appliance to collect credentials and session information transmitted by users authenticating to a corpo...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1539</span></td>
+              <td>Steal Web Session Cookie</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10160, 10314]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1539) cited in source text.</strong><br/>The actors then used stolen session cookies to conduct session hijacking [ T1539 ], impersonating legitimate users to gain access to the internal network.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1556.006</span></td>
+              <td>Multi-Factor Authentication</td>
+              <td>Defense Impairment, Persistence, Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10315, 10646]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1556.006) cited in source text.</strong><br/>For the same victim, the Gunra actors modified authentication processing files on the corporate VDI authentication portal server to allow successful authentication when a specific, Gunra-designated on...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1003</span></td>
+              <td>OS Credential Dumping</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10821, 11039]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1003) cited in source text.</strong><br/>The stolen key enabled the actors to decrypt passwords for enterprise server accounts stored within the database [ T1555 ] and perform credential dumping of credentials associated with all enterprise ...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1555</span></td>
+              <td>Credentials from Password Stores</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[10821, 11039]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1555) cited in source text.</strong><br/>The stolen key enabled the actors to decrypt passwords for enterprise server accounts stored within the database [ T1555 ] and perform credential dumping of credentials associated with all enterprise ...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1070.003</span></td>
+              <td>Clear Command History</td>
               <td>Stealth</td>
-              <td>0.526</td>
-              <td class="snippet">Below threshold (combined=0.53 &lt; 0.82; BM25=0.11, cos=0.56) — flagged for analyst review.</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11182, 11365]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1070.003) cited in source text.</strong><br/>While active within victim networks, Gunra actors typically attempt to mask their presence by deleting system/network access logs [ T1685 ] and clearing command history [ T1070.003 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1685</span></td>
+              <td>Disable or Modify Tools</td>
+              <td>Defense Impairment</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11182, 11365]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1685) cited in source text.</strong><br/>While active within victim networks, Gunra actors typically attempt to mask their presence by deleting system/network access logs [ T1685 ] and clearing command history [ T1070.003 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1049</span></td>
+              <td>System Network Connections Discovery</td>
+              <td>Discovery</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11366, 11597]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1049) cited in source text.</strong><br/>Additionally, to evade administrator detection, Gunra actors primarily conduct malicious activities and internal infrastructure reconnaissance [ T1049 ] during late-night and early-morning hours (10:0...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1678</span></td>
+              <td>Delay Execution</td>
+              <td>Stealth</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11366, 11597]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1678) cited in source text.</strong><br/>Additionally, to evade administrator detection, Gunra actors primarily conduct malicious activities and internal infrastructure reconnaissance [ T1049 ] during late-night and early-morning hours (10:0...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1622</span></td>
+              <td>Debugger Evasion</td>
+              <td>Stealth, Discovery</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11598, 11916]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1622) cited in source text.</strong><br/>The ransomware binary is self-contained and performs full volume encryption without observable network indicators (e.g., domain name system, HTTP). 6 The Windows binary includes the IsDebuggerPresent ...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1679</span></td>
+              <td>Selective Exclusion</td>
+              <td>Stealth</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[11917, 12164]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1679) cited in source text.</strong><br/>To avoid dedicating encryption resources to non-critical files, the binary includes filtering logic to exclude common system directories (e.g., C:\Windows , C:\Program Files , C:\Program Files (x86) )...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1083</span></td>
+              <td>File and Directory Discovery</td>
+              <td>Discovery</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[12510, 12675]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1083) cited in source text.</strong><br/>Prior to encryption, Gunra performs file and directory discovery across all accessible drive letters (A through Z) to identify victim data for targeting [ T1083 ]. 9</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1114</span></td>
+              <td>Email Collection</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[12817, 13022]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1114) cited in source text.</strong><br/>The FBI observed actors collecting files from victims that included business-critical documents, databases, personally identifiable information (PII), and internal email communications [ TA0009 ][ T11...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1005</span></td>
+              <td>Data from Local System</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13023, 13235]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1005) cited in source text.</strong><br/>Gunra actors’ custom support for filtering redundant system files during initial discovery/file system reconnaissance streamlines the actors’ collection of user-specific data from local victim machine...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1530</span></td>
+              <td>Data from Cloud Storage</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13236, 13381]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1530) cited in source text.</strong><br/>The FBI observed Gunra actors use a malicious executable ( main.exe ) to exfiltrate victim data from Microsoft OneDrive and SharePoint [ T1530 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1560</span></td>
+              <td>Archive Collected Data</td>
+              <td>Collection</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13382, 13628]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1560) cited in source text.</strong><br/>For at least one known Gunra victim, the actors generated compressed archives with sensitive data [ T1560 ] and exfiltrated the archives to the file-sharing service Mega [ T1567 ]; the volume of exfil...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1567</span></td>
+              <td>Exfiltration Over Web Service</td>
+              <td>Exfiltration</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13382, 13628]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1567) cited in source text.</strong><br/>For at least one known Gunra victim, the actors generated compressed archives with sensitive data [ T1560 ] and exfiltrated the archives to the file-sharing service Mega [ T1567 ]; the volume of exfil...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1486</span></td>
+              <td>Data Encrypted for Impact</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[13891, 14114]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1486) cited in source text.</strong><br/>The actors then leveraged enterprise server credentials stolen from a system access control server to deploy ransomware to encrypt key assets, including database servers and network attached storage (...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1048</span></td>
+              <td>Exfiltration Over Alternative Protocol</td>
+              <td>Exfiltration</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[14115, 14391]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1048) cited in source text.</strong><br/>The FBI observed several common open source tools on Gunra infrastructure that Gunra actors use to facilitate collection and exfiltration of data, including 7-Zip, RClone, and FileZilla [ T1048 ] (see...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1657</span></td>
+              <td>Financial Theft</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[15662, 15880]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1657) cited in source text.</strong><br/>Gunra actors instructed victims to send ransom payments to specific cryptocurrency wallet addresses [ T1657 ] and generally started negotiations at arbitrarily high ransom amounts (over tens of millio...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1047</span></td>
+              <td>Windows Management Instrumentation</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[16555, 16837]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1047) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1059.003</span></td>
+              <td>Windows Command Shell</td>
+              <td>Execution</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[16555, 16837]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1059.003) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1490</span></td>
+              <td>Inhibit System Recovery</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[16555, 16837]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1490) cited in source text.</strong><br/>To increase the likelihood of ransom payment and prevent system recovery [ T1490 ], Gunra actors also used Windows Management Instrumentation (WMI) [ T1047 ] to initiate deletion of volume shadow copi...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1550</span></td>
+              <td>Use Alternate Authentication Material</td>
+              <td>Lateral Movement</td>
+              <td><code>0.916</code></td>
+              <td class="nowrap"><code>[27186, 27333]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.74, cos=0.84, conf=0.92 &gt;= 0.82).</strong><br/>Use Alternate Authentication Material: Pass the Hash | T1550.002 | Gunra actors used pass-the-hash methods to move laterally to privileged systems.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1059.001</span></td>
+              <td>PowerShell</td>
+              <td>Execution</td>
+              <td><code>0.916</code></td>
+              <td class="nowrap"><code>[22654, 22809]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.44, cos=0.93, conf=0.92 &gt;= 0.82).</strong><br/>Windows Management Instrumentation | T1047 | The Gunra ransomware binary contained specific WMI commands to delete volume shadow copies on victim machines.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1550.004</span></td>
+              <td>Web Session Cookie</td>
+              <td>Lateral Movement</td>
+              <td><code>0.906</code></td>
+              <td class="nowrap"><code>[25394, 25637]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.85, conf=0.91 &gt;= 0.82).</strong><br/>Steal Web Session Cookie | T1539 | Gunra actors captured legitimate VDI session data for a victim, which allowed them to steal and reuse session cookies to hijack active sessions and impersonate legit...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1567.002</span></td>
+              <td>Exfiltration to Cloud Storage</td>
+              <td>Exfiltration</td>
+              <td><code>0.861</code></td>
+              <td class="nowrap"><code>[27821, 28014]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.56, cos=0.84, conf=0.86 &gt;= 0.82).</strong><br/>Data from Cloud Storage | T1530 | Gunra actors launched a malicious application ( main.exe ) that specifically targeted Microsoft Cloud Services (OneDrive and SharePoint) for data exfiltration.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1552.006</span></td>
+              <td>Group Policy Preferences</td>
+              <td>Credential Access</td>
+              <td><code>0.857</code></td>
+              <td class="nowrap"><code>[25825, 26007]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.42, cos=0.86, conf=0.86 &gt;= 0.82).</strong><br/>OS Credential Dumping | T1003 | Gunra actors used a stolen symmetric encryption key from a Hiware system access control server to decrypt and dump stored enterprise server passwords.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1027</span></td>
+              <td>Obfuscated Files or Information</td>
+              <td>Stealth</td>
+              <td><code>0.853</code></td>
+              <td class="nowrap"><code>[29241, 29408]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.14, cos=0.87, conf=0.85 &gt;= 0.82).</strong><br/>Data Encrypted for Impact | T1486 | Gunra actors encrypt victim data using combined ChaCha20 + RSA-4096 algorithms to prevent victim access to critical business files.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1114.001</span></td>
+              <td>Local Email Collection</td>
+              <td>Collection</td>
+              <td><code>0.836</code></td>
+              <td class="nowrap"><code>[28406, 28486]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.36, cos=0.88, conf=0.84 &gt;= 0.82).</strong><br/>Email Collection | T1114 | Gunra actors collected internal email communications.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1690</span></td>
+              <td>Prevent Command History Logging</td>
+              <td>Defense Impairment</td>
+              <td><code>0.831</code></td>
+              <td class="nowrap"><code>[24129, 24295]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.80, cos=0.84, conf=0.83 &gt;= 0.82).</strong><br/>Indicator Removal: Clear Command History | T1070.003 | Gunra actors cleared command history files on victim machines to prevent detection of their malicious activity.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1114.002</span></td>
+              <td>Remote Email Collection</td>
+              <td>Collection</td>
+              <td><code>0.823</code></td>
+              <td class="nowrap"><code>[28406, 28486]</code></td>
+              <td class="snippet"><strong>Stage 2A/2B ATTACK_BERT match (BM25=0.33, cos=0.87, conf=0.82 &gt;= 0.82).</strong><br/>Email Collection | T1114 | Gunra actors collected internal email communications.</td>
             </tr>
             
           </tbody>
         </table>
+      </div>
+      
+    </section>
+
+    <section id="filtered" class="card">
+      <h2>4. Suppressed Benign IoCs (MISP Audit) <span class="count-tag">5</span></h2>
+      
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Value</th>
+              <th>Warninglist / Filter</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="pill benign">Benign domain</span></td>
+              <td><code>stopransomware.gov</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.trendmicro.com/en_us/research/25/g/gunra-ransomware-linux-variant.html</code></td>
+              <td>google-chrome-crux-1million</td>
+              <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.cyfirma.com/research/gunra-ransomware-a-brief-analysis/</code></td>
+              <td>Top 1,000,000 most-used sites from Tranco</td>
+              <td class="snippet">Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/).</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.cloudsek.com/blog/inside-gunra-raas-from-affiliate-recruitment-on-the-dark-web-to-full-technical-dissection-of-their-locker</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Security vendor blog/news/documentation citation URL (www.cloudsek.com); not an adversarial payload IoC.</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://www.virustotal.com/gui/file/91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0/details</code></td>
+              <td>google-chrome-crux-1million</td>
+              <td class="snippet">Cached Chrome Top Million Websites - top 1 million</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="review" class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates <span class="count-tag">45</span></h2>
+      
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of 45 by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="review-count" style="font-size:0.8rem;color:var(--muted);"></span>
+            
+            <button id="expand-btn" type="button" class="btn" onclick="toggleExpandAll()">Expand All (45)</button>
+            
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="review-table">
+            <thead>
+              <tr>
+                <th>Technique ID</th>
+                <th>Name</th>
+                <th>Tactic(s)</th>
+                <th>Score</th>
+                <th>Review Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="review-row " data-search="t1048.003 exfiltration over unencrypted non-c2 protocol exfiltration below cosine floor (cos=0.80 &lt; 0.82; combined=0.82, bm25=0.25) — flagged for analyst review.">
+                <td><span class="pill review">T1048.003</span></td>
+                <td>Exfiltration Over Unencrypted Non-C2 Protocol</td>
+                <td>Exfiltration</td>
+                <td><code>0.820</code></td>
+                <td class="snippet">Below cosine floor (cos=0.80 &lt; 0.82; combined=0.82, BM25=0.25) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1003.004 lsa secrets credential access below threshold (combined=0.82 &lt; 0.82; bm25=0.39, cos=0.85) — flagged for analyst review.">
+                <td><span class="pill review">T1003.004</span></td>
+                <td>LSA Secrets</td>
+                <td>Credential Access</td>
+                <td><code>0.816</code></td>
+                <td class="snippet">Below threshold (combined=0.82 &lt; 0.82; BM25=0.39, cos=0.85) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1003.008 /etc/passwd and /etc/shadow credential access below threshold (combined=0.81 &lt; 0.82; bm25=0.40, cos=0.88) — flagged for analyst review.">
+                <td><span class="pill review">T1003.008</span></td>
+                <td>/etc/passwd and /etc/shadow</td>
+                <td>Credential Access</td>
+                <td><code>0.810</code></td>
+                <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.40, cos=0.88) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1219.001 ide tunneling command and control below threshold (combined=0.81 &lt; 0.82; bm25=0.69, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1219.001</span></td>
+                <td>IDE Tunneling</td>
+                <td>Command And Control</td>
+                <td><code>0.808</code></td>
+                <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.69, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1219.002 remote desktop software command and control below threshold (combined=0.81 &lt; 0.82; bm25=0.78, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1219.002</span></td>
+                <td>Remote Desktop Software</td>
+                <td>Command And Control</td>
+                <td><code>0.807</code></td>
+                <td class="snippet">Below threshold (combined=0.81 &lt; 0.82; BM25=0.78, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1685.006 clear linux or mac system logs defense impairment below threshold (combined=0.80 &lt; 0.82; bm25=0.29, cos=0.86) — flagged for analyst review.">
+                <td><span class="pill review">T1685.006</span></td>
+                <td>Clear Linux or Mac System Logs</td>
+                <td>Defense Impairment</td>
+                <td><code>0.804</code></td>
+                <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.29, cos=0.86) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1021.004 ssh lateral movement below threshold (combined=0.80 &lt; 0.82; bm25=0.43, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1021.004</span></td>
+                <td>SSH</td>
+                <td>Lateral Movement</td>
+                <td><code>0.803</code></td>
+                <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.43, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1048.002 exfiltration over asymmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.80 &lt; 0.82; bm25=0.25, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1048.002</span></td>
+                <td>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</td>
+                <td>Exfiltration</td>
+                <td><code>0.797</code></td>
+                <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.25, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1074 data staged collection below threshold (combined=0.80 &lt; 0.82; bm25=0.65, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1074</span></td>
+                <td>Data Staged</td>
+                <td>Collection</td>
+                <td><code>0.795</code></td>
+                <td class="snippet">Below threshold (combined=0.80 &lt; 0.82; BM25=0.65, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1016 system network configuration discovery discovery below threshold (combined=0.79 &lt; 0.82; bm25=0.26, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1016</span></td>
+                <td>System Network Configuration Discovery</td>
+                <td>Discovery</td>
+                <td><code>0.793</code></td>
+                <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.26, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1567.004 exfiltration over webhook exfiltration below threshold (combined=0.79 &lt; 0.82; bm25=0.27, cos=0.88) — flagged for analyst review.">
+                <td><span class="pill review">T1567.004</span></td>
+                <td>Exfiltration Over Webhook</td>
+                <td>Exfiltration</td>
+                <td><code>0.789</code></td>
+                <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.27, cos=0.88) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1587.001 malware resource development below threshold (combined=0.78 &lt; 0.82; bm25=0.04, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1587.001</span></td>
+                <td>Malware</td>
+                <td>Resource Development</td>
+                <td><code>0.783</code></td>
+                <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.04, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1003.001 lsass memory credential access below threshold (combined=0.78 &lt; 0.82; bm25=0.43, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1003.001</span></td>
+                <td>LSASS Memory</td>
+                <td>Credential Access</td>
+                <td><code>0.782</code></td>
+                <td class="snippet">Below threshold (combined=0.78 &lt; 0.82; BM25=0.43, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1563.002 rdp hijacking lateral movement below threshold (combined=0.77 &lt; 0.82; bm25=0.73, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1563.002</span></td>
+                <td>RDP Hijacking</td>
+                <td>Lateral Movement</td>
+                <td><code>0.771</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.73, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1546.014 emond privilege escalation, persistence below threshold (combined=0.77 &lt; 0.82; bm25=0.18, cos=0.87) — flagged for analyst review.">
+                <td><span class="pill review">T1546.014</span></td>
+                <td>Emond</td>
+                <td>Privilege Escalation, Persistence</td>
+                <td><code>0.770</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.18, cos=0.87) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1555.004 windows credential manager credential access below threshold (combined=0.76 &lt; 0.82; bm25=0.27, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1555.004</span></td>
+                <td>Windows Credential Manager</td>
+                <td>Credential Access</td>
+                <td><code>0.761</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.27, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1529 system shutdown/reboot impact below threshold (combined=0.76 &lt; 0.82; bm25=0.03, cos=0.85) — flagged for analyst review.">
+                <td><span class="pill review">T1529</span></td>
+                <td>System Shutdown/Reboot</td>
+                <td>Impact</td>
+                <td><code>0.760</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.03, cos=0.85) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1119 automated collection collection below threshold (combined=0.76 &lt; 0.82; bm25=0.34, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1119</span></td>
+                <td>Automated Collection</td>
+                <td>Collection</td>
+                <td><code>0.756</code></td>
+                <td class="snippet">Below threshold (combined=0.76 &lt; 0.82; BM25=0.34, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1071.002 file transfer protocols command and control below threshold (combined=0.75 &lt; 0.82; bm25=0.24, cos=0.84) — flagged for analyst review.">
+                <td><span class="pill review">T1071.002</span></td>
+                <td>File Transfer Protocols</td>
+                <td>Command And Control</td>
+                <td><code>0.750</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.24, cos=0.84) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1590 gather victim network information reconnaissance below threshold (combined=0.75 &lt; 0.82; bm25=0.26, cos=0.84) — flagged for analyst review.">
+                <td><span class="pill review">T1590</span></td>
+                <td>Gather Victim Network Information</td>
+                <td>Reconnaissance</td>
+                <td><code>0.749</code></td>
+                <td class="snippet">Below threshold (combined=0.75 &lt; 0.82; BM25=0.26, cos=0.84) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1555.002 securityd memory credential access below threshold (combined=0.74 &lt; 0.82; bm25=0.31, cos=0.82) — flagged for analyst review.">
+                <td><span class="pill review">T1555.002</span></td>
+                <td>Securityd Memory</td>
+                <td>Credential Access</td>
+                <td><code>0.742</code></td>
+                <td class="snippet">Below threshold (combined=0.74 &lt; 0.82; BM25=0.31, cos=0.82) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1027.013 encrypted/encoded file stealth below threshold (combined=0.73 &lt; 0.82; bm25=0.02, cos=0.86) — flagged for analyst review.">
+                <td><span class="pill review">T1027.013</span></td>
+                <td>Encrypted/Encoded File</td>
+                <td>Stealth</td>
+                <td><code>0.731</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.02, cos=0.86) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1597.002 purchase technical data reconnaissance below threshold (combined=0.73 &lt; 0.82; bm25=0.25, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1597.002</span></td>
+                <td>Purchase Technical Data</td>
+                <td>Reconnaissance</td>
+                <td><code>0.728</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.25, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1546 event triggered execution privilege escalation, persistence below threshold (combined=0.73 &lt; 0.82; bm25=0.13, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1546</span></td>
+                <td>Event Triggered Execution</td>
+                <td>Privilege Escalation, Persistence</td>
+                <td><code>0.726</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.13, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1213 data from information repositories collection below threshold (combined=0.73 &lt; 0.82; bm25=0.28, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1213</span></td>
+                <td>Data from Information Repositories</td>
+                <td>Collection</td>
+                <td><code>0.725</code></td>
+                <td class="snippet">Below threshold (combined=0.73 &lt; 0.82; BM25=0.28, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1685.004 disable or modify linux audit system log defense impairment below threshold (combined=0.72 &lt; 0.82; bm25=0.34, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1685.004</span></td>
+                <td>Disable or Modify Linux Audit System Log</td>
+                <td>Defense Impairment</td>
+                <td><code>0.725</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.34, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1070.004 file deletion stealth below threshold (combined=0.72 &lt; 0.82; bm25=0.17, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1070.004</span></td>
+                <td>File Deletion</td>
+                <td>Stealth</td>
+                <td><code>0.724</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.17, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1491.001 internal defacement impact below threshold (combined=0.72 &lt; 0.82; bm25=0.12, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1491.001</span></td>
+                <td>Internal Defacement</td>
+                <td>Impact</td>
+                <td><code>0.721</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.12, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1680 local storage discovery discovery below threshold (combined=0.72 &lt; 0.82; bm25=0.20, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1680</span></td>
+                <td>Local Storage Discovery</td>
+                <td>Discovery</td>
+                <td><code>0.719</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.20, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1078 valid accounts stealth, persistence, privilege escalation, initial access below threshold (combined=0.72 &lt; 0.82; bm25=0.59, cos=0.70) — flagged for analyst review.">
+                <td><span class="pill review">T1078</span></td>
+                <td>Valid Accounts</td>
+                <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
+                <td><code>0.717</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.59, cos=0.70) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1048.001 exfiltration over symmetric encrypted non-c2 protocol exfiltration below threshold (combined=0.72 &lt; 0.82; bm25=0.34, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1048.001</span></td>
+                <td>Exfiltration Over Symmetric Encrypted Non-C2 Protocol</td>
+                <td>Exfiltration</td>
+                <td><code>0.716</code></td>
+                <td class="snippet">Below threshold (combined=0.72 &lt; 0.82; BM25=0.34, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1537 transfer data to cloud account exfiltration below threshold (combined=0.71 &lt; 0.82; bm25=0.30, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1537</span></td>
+                <td>Transfer Data to Cloud Account</td>
+                <td>Exfiltration</td>
+                <td><code>0.714</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.30, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1560.002 archive via library collection below threshold (combined=0.71 &lt; 0.82; bm25=0.14, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1560.002</span></td>
+                <td>Archive via Library</td>
+                <td>Collection</td>
+                <td><code>0.711</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.14, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1564.012 file/path exclusions stealth below threshold (combined=0.70 &lt; 0.82; bm25=0.14, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1564.012</span></td>
+                <td>File/Path Exclusions</td>
+                <td>Stealth</td>
+                <td><code>0.703</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.14, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1589.002 email addresses reconnaissance below threshold (combined=0.70 &lt; 0.82; bm25=0.20, cos=0.79) — flagged for analyst review.">
+                <td><span class="pill review">T1589.002</span></td>
+                <td>Email Addresses</td>
+                <td>Reconnaissance</td>
+                <td><code>0.702</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.20, cos=0.79) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1587.004 exploits resource development below threshold (combined=0.69 &lt; 0.82; bm25=0.26, cos=0.73) — flagged for analyst review.">
+                <td><span class="pill review">T1587.004</span></td>
+                <td>Exploits</td>
+                <td>Resource Development</td>
+                <td><code>0.689</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.26, cos=0.73) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1110.003 password spraying credential access below threshold (combined=0.69 &lt; 0.82; bm25=0.25, cos=0.77) — flagged for analyst review.">
+                <td><span class="pill review">T1110.003</span></td>
+                <td>Password Spraying</td>
+                <td>Credential Access</td>
+                <td><code>0.688</code></td>
+                <td class="snippet">Below threshold (combined=0.69 &lt; 0.82; BM25=0.25, cos=0.77) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1136 create account persistence below threshold (combined=0.68 &lt; 0.82; bm25=0.13, cos=0.78) — flagged for analyst review.">
+                <td><span class="pill review">T1136</span></td>
+                <td>Create Account</td>
+                <td>Persistence</td>
+                <td><code>0.685</code></td>
+                <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.13, cos=0.78) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1135 network share discovery discovery below threshold (combined=0.68 &lt; 0.82; bm25=0.02, cos=0.80) — flagged for analyst review.">
+                <td><span class="pill review">T1135</span></td>
+                <td>Network Share Discovery</td>
+                <td>Discovery</td>
+                <td><code>0.679</code></td>
+                <td class="snippet">Below threshold (combined=0.68 &lt; 0.82; BM25=0.02, cos=0.80) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1021.006 windows remote management lateral movement below threshold (combined=0.67 &lt; 0.82; bm25=0.21, cos=0.75) — flagged for analyst review.">
+                <td><span class="pill review">T1021.006</span></td>
+                <td>Windows Remote Management</td>
+                <td>Lateral Movement</td>
+                <td><code>0.669</code></td>
+                <td class="snippet">Below threshold (combined=0.67 &lt; 0.82; BM25=0.21, cos=0.75) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1092 communication through removable media command and control below threshold (combined=0.67 &lt; 0.82; bm25=0.33, cos=0.73) — flagged for analyst review.">
+                <td><span class="pill review">T1092</span></td>
+                <td>Communication Through Removable Media</td>
+                <td>Command And Control</td>
+                <td><code>0.667</code></td>
+                <td class="snippet">Below threshold (combined=0.67 &lt; 0.82; BM25=0.33, cos=0.73) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1566 phishing initial access below threshold (combined=0.66 &lt; 0.82; bm25=0.11, cos=0.76) — flagged for analyst review.">
+                <td><span class="pill review">T1566</span></td>
+                <td>Phishing</td>
+                <td>Initial Access</td>
+                <td><code>0.664</code></td>
+                <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.11, cos=0.76) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1599 network boundary bridging defense impairment below threshold (combined=0.65 &lt; 0.82; bm25=0.18, cos=0.70) — flagged for analyst review.">
+                <td><span class="pill review">T1599</span></td>
+                <td>Network Boundary Bridging</td>
+                <td>Defense Impairment</td>
+                <td><code>0.654</code></td>
+                <td class="snippet">Below threshold (combined=0.65 &lt; 0.82; BM25=0.18, cos=0.70) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1596 search open technical databases reconnaissance below threshold (combined=0.63 &lt; 0.82; bm25=0.00, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1596</span></td>
+                <td>Search Open Technical Databases</td>
+                <td>Reconnaissance</td>
+                <td><code>0.629</code></td>
+                <td class="snippet">Below threshold (combined=0.63 &lt; 0.82; BM25=0.00, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row capped-row hidden-row" data-search="t1027.016 junk code insertion stealth below threshold (combined=0.53 &lt; 0.82; bm25=0.11, cos=0.56) — flagged for analyst review.">
+                <td><span class="pill review">T1027.016</span></td>
+                <td>Junk Code Insertion</td>
+                <td>Stealth</td>
+                <td><code>0.526</code></td>
+                <td class="snippet">Below threshold (combined=0.53 &lt; 0.82; BM25=0.11, cos=0.56) — flagged for analyst review.</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
       </details>
       
     </section>
   </main>
 
   <footer>
-    CTI-Verify v2.0 — IDB30102 Group O Explainable Hybrid CTI Workbench (Mode C Offline CPU Default)
+    CTI-Verify v4.4 — IDB30102 Group O Dark Obsidian SOC Report (100% Offline, Zero External CDN Requests)
   </footer>
 
   <script>

@@ -7,6 +7,7 @@ Subcommands:
   cti-verify fetch                      Download ATT&CK KB, LOLRMM & paired CISA advisories
   cti-verify correlate                  Cross-advisory CVE/TTP/IoC correlation & heatmap
   cti-verify stress-test                Adversarial benign-decoy & malformed-STIX robustness test
+  cti-verify web                        Launch dark obsidian SOC Web Console (FastAPI + offline UI)
   cti-verify serve                      Launch FastAPI REST microservice (/docs OpenAPI)
   cti-verify doctor                     Verify Python, deps, KB & domain model caches, YARA-X, pySigma & STIX
   cti-verify ui                         Launch dark SOC 6-tab Streamlit Analyst Workbench
@@ -132,7 +133,13 @@ def run_pipeline_on_doc(
 
     graph = build_stix_graph(doc.doc_id, verified_iocs, verified_ttps)
     graph_out = (output_dir / "threat_graphs" / f"{doc.doc_id}_graph.html") if output_dir else None
-    graph_html = export_pyvis_graph(graph, output_path=graph_out, dark_mode=True)
+    graph_html = export_pyvis_graph(
+        graph,
+        output_path=graph_out,
+        dark_mode=True,
+        title=f"{doc.doc_id} — Threat Graph",
+        subtitle=f"{len(verified_iocs)} IoCs · {len(verified_ttps)} TTPs · Offline Dark SOC",
+    )
 
     runtime_seconds = round(time.perf_counter() - t0, 4)
 
@@ -547,7 +554,31 @@ def cmd_serve(
 ) -> None:
     """Launch the FastAPI REST microservice with live Swagger UI at /docs."""
     import uvicorn
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.2 API[/bold]\nhttp://{host}:{port}/docs", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.4 API[/bold]\nConsole: http://{host}:{port}/\nSwagger: http://{host}:{port}/docs", border_style="cyan"))
+    uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
+
+
+@app.command("web")
+def cmd_web(
+    host: str = typer.Option("127.0.0.1", "--host"),
+    port: int = typer.Option(8000, "--port"),
+    no_open: bool = typer.Option(False, "--no-open", help="Do not auto-open the browser tab."),
+) -> None:
+    """Launch the bespoke Dark Obsidian SOC Web Console served by FastAPI (100% offline)."""
+    import threading
+    import webbrowser
+    import uvicorn
+
+    url = f"http://{host}:{port}/"
+    console.print(
+        Panel.fit(
+            f"[bold cyan]CTI-Verify v4.4 — Dark Obsidian SOC Web Console[/bold cyan]\n"
+            f"Console: [bold]{url}[/bold]\nSwagger: {url}docs\nMode: Offline CPU · Zero CDNs",
+            border_style="cyan",
+        )
+    )
+    if not no_open:
+        threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
 
 
