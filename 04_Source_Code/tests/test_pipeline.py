@@ -1,4 +1,4 @@
-"""Offline pytest suite verifying Increments I1–I4, 0 STIX errors, and 100% grounding."""
+"""Offline pytest suite verifying Increments I1–I4 & CTI-Verify Workbench upgrades."""
 
 from __future__ import annotations
 
@@ -13,11 +13,18 @@ FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from typer.testing import CliRunner
+
 from attack_mapper import AttackMapper
 from baselines import run_llm_baseline, run_regex_baseline
+from cli import app as cli_app
 from evaluate import evaluate_corpus, load_cisa_ground_truth
 from explainer import render_html_report, verify_grounding
-from ingest import load_advisory
+from exporters import build_stix_graph, export_attack_navigator_layer, export_pyvis_graph
+from ingest import load_advisory, load_raw_text
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
 from stix_builder import build_stix_bundle, validate_and_quarantine_bundle
@@ -114,6 +121,8 @@ def test_i3_explainer_grounding_and_html(tmp_path: Path) -> None:
     assert "hl-benign" in rendered
     assert "hl-ttp" in rendered
     assert "PRELIMINARY PROOF-OF-CONCEPT" in rendered
+    assert "toggleHighlight" in rendered
+    assert "updateReviewVisibility" in rendered
 
 
 def test_i4_stix_bundle_zero_errors_and_quarantine(tmp_path: Path) -> None:
@@ -173,6 +182,7 @@ def test_i4_evaluation_harness_and_baselines(tmp_path: Path) -> None:
     assert hyb["avg_evidence_grounding_rate_pct"] == 100.0
     assert (tmp_path / "evaluation_summary.json").exists()
     assert (tmp_path / "evaluation_summary.csv").exists()
+    assert (tmp_path / "benchmark_comparison.png").exists()
 
     # B2 graceful skip (offline default) + deterministic mock test
     doc = load_advisory(MINI_ADVISORY)
@@ -189,3 +199,104 @@ def test_i4_evaluation_harness_and_baselines(tmp_path: Path) -> None:
     mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
     b1_raw = run_regex_baseline(doc, mapper.techniques)
     assert b1_raw["schema_error_count"] > 0
+
+
+def test_u1_attack_mapper_cosine_floor_rationale() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    # Set a low threshold and high cosine floor so implicit matches hit the cosine-floor branch
+    _verified, flagged = mapper.map_document(doc, top_k=5, threshold=0.20, review_floor=0.15, min_cosine=0.95)
+    cos_floor_hits = [t for t in flagged if "Below cosine floor (cos=" in t.justification]
+    assert len(cos_floor_hits) >= 1, "Expected at least one flagged TTP with cosine-floor rationale"
+    assert "combined=" in cos_floor_hits[0].justification
+    assert "BM25=" in cos_floor_hits[0].justification
+
+
+def test_u2_pdf_and_raw_text_ingestion(tmp_path: Path) -> None:
+    # Raw pasted text ingestion
+    raw_doc = load_raw_text(
+        "Threat actors abused PowerShell (T1059.001) to connect to 45.142.212[.]100.",
+        doc_id="raw_note",
+    )
+    assert raw_doc.doc_id == "raw_note"
+    iocs_raw = extract_iocs(raw_doc)
+    assert any(i.value == "45.142.212.100" for i in iocs_raw)
+
+    # Create a real 1-page PDF using matplotlib (no extra dependency) and parse via pypdf
+    pdf_path = tmp_path / "mini_report.pdf"
+    fig = plt.figure(figsize=(8.5, 11))
+    fig.text(
+        0.1,
+        0.8,
+        "CTI PDF Fixture\n"
+        "Actors leveraged T1486 ransomware and contacted 45.142.212.100.\n"
+        "Reference portal: cisa.gov and internal host 192.168.1.10.",
+        fontsize=11,
+    )
+    fig.savefig(pdf_path, format="pdf")
+    plt.close(fig)
+
+    pdf_doc = load_advisory(pdf_path)
+    assert len(pdf_doc.raw_text.strip()) > 20
+    for s in pdf_doc.sentences:
+        assert 0 <= s.start_char < s.end_char <= len(pdf_doc.raw_text)
+    pdf_iocs = extract_iocs(pdf_doc)
+    assert any(i.value == "45.142.212.100" for i in pdf_iocs)
+
+
+def test_u3_navigator_layer_and_pyvis_graph(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    raw_iocs = extract_iocs(doc)
+    verified_iocs, _ = BenignIoCFilter().filter_iocs(raw_iocs)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    verified_ttps, flagged_ttps = mapper.map_document(doc)
+
+    # Official MITRE ATT&CK Navigator v4.5 Layer JSON
+    nav_path = tmp_path / "mini_navigator.json"
+    layer = export_attack_navigator_layer(
+        doc_id=doc.doc_id,
+        verified_ttps=verified_ttps,
+        flagged_ttps=flagged_ttps,
+        output_path=nav_path,
+    )
+    assert nav_path.exists()
+    assert layer["versions"]["navigator"] == "4.5"
+    assert layer["versions"]["layer"] == "4.5"
+    assert layer["domain"] == "enterprise-attack"
+    assert len(layer["techniques"]) >= 5
+    first = layer["techniques"][0]
+    assert first["techniqueID"].startswith("T")
+    assert 0 <= first["score"] <= 100
+    assert first["comment"]
+
+    # NetworkX + PyVis offline HTML graph
+    graph = build_stix_graph(doc.doc_id, verified_iocs, verified_ttps)
+    assert graph.number_of_nodes() >= 5
+    assert graph.number_of_edges() >= 4
+    graph_path = tmp_path / "mini_graph.html"
+    graph_html = export_pyvis_graph(graph, output_path=graph_path)
+    assert graph_path.exists()
+    assert "vis-network" in graph_html.lower() or "network" in graph_html.lower()
+
+
+def test_u4_cli_typer_invocation(tmp_path: Path) -> None:
+    runner = CliRunner()
+    res = runner.invoke(
+        cli_app,
+        [
+            "analyze",
+            str(MINI_ADVISORY),
+            "--output-dir",
+            str(tmp_path),
+            "--kb-path",
+            str(MINI_ATTACK_KB),
+        ],
+    )
+    assert res.exit_code == 0, f"CLI failed:\n{res.stdout}"
+    assert (tmp_path / "stix_bundles" / "sample_advisory_mini_stix21.json").exists()
+    assert (tmp_path / "navigator_layers" / "sample_advisory_mini_navigator.json").exists()
+    assert (tmp_path / "threat_graphs" / "sample_advisory_mini_graph.html").exists()
+    assert (tmp_path / "html_reports" / "sample_advisory_mini_report.html").exists()
+    audit = json.loads((tmp_path / "audit_logs" / "sample_advisory_mini_audit.json").read_text(encoding="utf-8"))
+    assert audit["counts"]["stix_schema_errors"] == 0
+    assert audit["evidence_grounding_rate_pct"] == 100.0

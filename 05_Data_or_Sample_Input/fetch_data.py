@@ -29,6 +29,7 @@ MITRE_ENTERPRISE_URL = (
 )
 
 DEFAULT_ADVISORIES: List[Dict[str, str]] = [
+    # 3 anchor CISA advisories
     {
         "id": "AA26-293A",
         "stem": "AA26-293A_safepay",
@@ -46,6 +47,25 @@ DEFAULT_ADVISORIES: List[Dict[str, str]] = [
         "stem": "AA25-203A_interlock",
         "stix_name": "AA25-203A_stix.json",
         "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a",
+    },
+    # Additional recent paired CISA STIX advisories
+    {
+        "id": "AA25-071A",
+        "stem": "AA25-071A_medusa",
+        "stix_name": "AA25-071A_stix.json",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-071a",
+    },
+    {
+        "id": "AA24-109A",
+        "stem": "AA24-109A_akira",
+        "stix_name": "AA24-109A_stix.json",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a",
+    },
+    {
+        "id": "AA24-131A",
+        "stem": "AA24-131A_blackbasta",
+        "stix_name": "AA24-131A_stix.json",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-131a",
     },
 ]
 

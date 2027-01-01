@@ -1,4 +1,13 @@
-"""IDB30102_GroupO_ExplainableHybridCTI — 4-stage reuse-first hybrid CTI pipeline."""
+"""CTI-Verify (`IDB30102_GroupO_ExplainableHybridCTI`) — 4-stage reuse-first hybrid CTI workbench."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+_SRC_DIR = str(Path(__file__).resolve().parent)
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
 __all__ = [
     "ingest",
@@ -7,6 +16,8 @@ __all__ = [
     "attack_mapper",
     "explainer",
     "stix_builder",
+    "exporters",
     "baselines",
     "evaluate",
+    "cli",
 ]

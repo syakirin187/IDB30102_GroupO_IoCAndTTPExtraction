@@ -1,17 +1,35 @@
-"""Advisory ingestion, sentence splitting, and exact character-offset indexing.
+"""Multi-format advisory ingestion, sentence splitting, and char-offset indexing.
 
-Preserves raw advisory text while supporting defanged indicator lookup back to
-exact `[start_char, end_char]` spans inside the source document.
+Supports:
+- Local `.txt`, `.md`, `.html`/`.htm` files
+- Multi-page `.pdf` threat reports (via `pypdf`)
+- Live HTTP/HTTPS advisory URLs (via `requests` + `beautifulsoup4`, with
+  automatic `curl.exe`/`curl` fallback on HTTP 403)
+- Raw pasted text (`load_raw_text`)
+
+Preserves exact `[start_char, end_char]` spans inside the source document while
+supporting defanged indicator lookup.
 """
 
 from __future__ import annotations
 
+import io
 import re
-from dataclasses import dataclass, asdict
+import shutil
+import subprocess
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
+import requests
+from bs4 import BeautifulSoup, Tag
+from pypdf import PdfReader
+
+_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
 
 
 @dataclass(frozen=True)
@@ -58,11 +76,89 @@ _ABBREVIATIONS = {
 
 
 def _strip_html(html: str) -> str:
+    """Extract clean narrative text from HTML, preserving table cell boundaries."""
     soup = BeautifulSoup(html, "html.parser")
-    main = soup.find("main") or soup.find("article") or soup.body or soup
-    for tag in main.find_all(["script", "style", "noscript"]):
+    main = soup.find("main", id="main") or soup.find("main") or soup.find("article") or soup.body or soup
+    for tag in main.find_all(["script", "style", "noscript", "nav", "header", "footer", "form", "svg"]):
         tag.decompose()
-    return main.get_text("\n", strip=False)
+    for selector in [".c-breadcrumbs", ".c-sidebar", ".l-sidebar", ".usa-breadcrumb", ".c-share"]:
+        for tag in main.select(selector):
+            tag.decompose()
+
+    lines: List[str] = []
+    block_tags = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "tr", "pre", "blockquote"}
+
+    def _clean(text: str) -> str:
+        return re.sub(r"[ \t\r\f\v]+", " ", text).strip()
+
+    for elem in main.descendants:
+        if not isinstance(elem, Tag):
+            continue
+        name = elem.name.lower()
+        if name not in block_tags:
+            continue
+        if name in {"p", "li"} and elem.find_parent("tr") is not None:
+            continue
+        if name == "tr":
+            cells = [_clean(cell.get_text(" ", strip=True)) for cell in elem.find_all(["th", "td"])]
+            cells = [c for c in cells if c]
+            if cells:
+                lines.append(" | ".join(cells))
+            continue
+        text = _clean(elem.get_text(" ", strip=True))
+        if not text:
+            continue
+        lines.append(f"- {text}" if name == "li" else text)
+
+    if not lines:
+        return main.get_text("\n", strip=True)
+
+    deduped: List[str] = []
+    for line in lines:
+        if not deduped or deduped[-1] != line:
+            deduped.append(line)
+    return "\n".join(deduped) + "\n"
+
+
+def _fetch_url_bytes(url: str, timeout: int = 45) -> Tuple[bytes, str]:
+    """Download URL bytes + content-type via requests, falling back to curl on HTTP 403."""
+    session = requests.Session()
+    session.headers.update(
+        {
+            "User-Agent": _BROWSER_UA,
+            "Accept": "text/html,application/pdf,application/xhtml+xml,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+    )
+    try:
+        resp = session.get(url, timeout=timeout)
+        if resp.status_code == 200:
+            return resp.content, resp.headers.get("Content-Type", "")
+        if resp.status_code != 403:
+            resp.raise_for_status()
+    except requests.RequestException:
+        pass
+
+    curl_bin = shutil.which("curl.exe") or shutil.which("curl")
+    if not curl_bin:
+        raise RuntimeError(f"Failed to fetch URL {url}: HTTP blocked and curl unavailable.")
+    proc = subprocess.run(
+        [curl_bin, "-fsSL", "--max-time", str(timeout), "-A", _BROWSER_UA, url],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(f"curl failed for {url} (rc={proc.returncode}): {err}")
+    ctype = "application/pdf" if url.lower().endswith(".pdf") or proc.stdout[:4] == b"%PDF" else "text/html"
+    return proc.stdout, ctype
+
+
+def _safe_doc_id_from_url(url: str) -> str:
+    parsed = urlparse(url)
+    tail = Path(parsed.path.rstrip("/")).stem or parsed.netloc
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", tail).strip("_")
+    return cleaned[:64] or "url_advisory"
 
 
 def split_sentences(raw_text: str) -> List[SentenceSpan]:
@@ -76,31 +172,27 @@ def split_sentences(raw_text: str) -> List[SentenceSpan]:
     n = len(raw_text)
 
     while pos < n:
-        # Process line-by-line (preserve paragraph & table row boundaries)
         nl = raw_text.find("\n", pos)
         line_end = n if nl == -1 else nl
         line = raw_text[pos:line_end]
 
         if line.strip():
-            # Split inside the line on sentence-ending punctuation followed by whitespace + uppercase/digit/open-paren
             seg_start = 0
             for m in re.finditer(r"([.!?]+)(\s+)(?=[\"'(A-Z\[])", line):
                 punct_pos = m.start()
                 punct_char = m.group(1)[0]
                 if punct_char == ".":
-                    # Avoid splitting on abbreviations, decimals, IPs, domains, or sub-technique IDs
                     prefix = line[max(0, punct_pos - 12) : punct_pos]
                     word_match = re.search(r"([A-Za-z0-9._\[\]]+)$", prefix)
                     if word_match:
                         token = word_match.group(1).lower()
-                        if token in _ABBREVIATIONS or len(token) == 1 and token.isalpha():
+                        if token in _ABBREVIATIONS or (len(token) == 1 and token.isalpha()):
                             continue
                         if re.fullmatch(r"\d+", token):
                             continue
                 seg_end = m.end(1)
                 abs_start = pos + seg_start
                 abs_end = pos + seg_end
-                # Trim outer whitespace while keeping exact offsets
                 while abs_start < abs_end and raw_text[abs_start].isspace():
                     abs_start += 1
                 while abs_end > abs_start and raw_text[abs_end - 1].isspace():
@@ -117,7 +209,6 @@ def split_sentences(raw_text: str) -> List[SentenceSpan]:
                     sent_idx += 1
                 seg_start = m.end()
 
-            # Trailing segment of the line
             abs_start = pos + seg_start
             abs_end = line_end
             while abs_start < abs_end and raw_text[abs_start].isspace():
@@ -142,19 +233,66 @@ def split_sentences(raw_text: str) -> List[SentenceSpan]:
     return spans
 
 
-def load_advisory(path: str | Path) -> AdvisoryDocument:
-    """Load `.txt`, `.md`, or `.html` advisory and index sentence spans."""
-    file_path = Path(path)
-    raw = file_path.read_text(encoding="utf-8", errors="replace")
-    if file_path.suffix.lower() in {".html", ".htm"}:
-        raw = _strip_html(raw)
-    sentences = split_sentences(raw)
+def load_raw_text(
+    raw_text: str,
+    doc_id: str = "pasted_advisory",
+    source_path: str = "<raw_text>",
+) -> AdvisoryDocument:
+    """Build an `AdvisoryDocument` directly from raw pasted or decoded text."""
+    text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+    sentences = split_sentences(text)
     return AdvisoryDocument(
-        doc_id=file_path.stem,
-        source_path=str(file_path),
-        raw_text=raw,
+        doc_id=doc_id,
+        source_path=source_path,
+        raw_text=text,
         sentences=sentences,
     )
+
+
+def load_pdf_bytes(
+    data: bytes,
+    doc_id: str = "uploaded_pdf",
+    source_path: str = "<uploaded.pdf>",
+) -> AdvisoryDocument:
+    """Extract text from PDF bytes using `pypdf` and index exact sentence offsets."""
+    reader = PdfReader(io.BytesIO(data))
+    pages: List[str] = []
+    for page in reader.pages:
+        extracted = page.extract_text() or ""
+        if extracted.strip():
+            pages.append(extracted.strip())
+    combined = "\n\n".join(pages) + ("\n" if pages else "")
+    return load_raw_text(combined, doc_id=doc_id, source_path=source_path)
+
+
+def load_url(url: str, timeout: int = 45, doc_id: Optional[str] = None) -> AdvisoryDocument:
+    """Fetch a live HTTP/HTTPS advisory (HTML or PDF) and return an `AdvisoryDocument`."""
+    raw_bytes, ctype = _fetch_url_bytes(url, timeout=timeout)
+    resolved_id = doc_id or _safe_doc_id_from_url(url)
+    if "pdf" in ctype.lower() or raw_bytes[:4] == b"%PDF" or url.lower().endswith(".pdf"):
+        return load_pdf_bytes(raw_bytes, doc_id=resolved_id, source_path=url)
+    html = raw_bytes.decode("utf-8", errors="replace")
+    text = _strip_html(html)
+    return load_raw_text(text, doc_id=resolved_id, source_path=url)
+
+
+def load_advisory(source: str | Path, doc_id: Optional[str] = None) -> AdvisoryDocument:
+    """Auto-route `.txt`, `.md`, `.html`, `.pdf`, or live HTTP/HTTPS URL into `AdvisoryDocument`."""
+    src_str = str(source).strip()
+    if src_str.lower().startswith(("http://", "https://")):
+        return load_url(src_str, doc_id=doc_id)
+
+    file_path = Path(src_str)
+    resolved_id = doc_id or file_path.stem
+    suffix = file_path.suffix.lower()
+
+    if suffix == ".pdf":
+        return load_pdf_bytes(file_path.read_bytes(), doc_id=resolved_id, source_path=str(file_path))
+
+    raw = file_path.read_text(encoding="utf-8", errors="replace")
+    if suffix in {".html", ".htm"}:
+        raw = _strip_html(raw)
+    return load_raw_text(raw, doc_id=resolved_id, source_path=str(file_path))
 
 
 def _defang_token_pattern(value: str, ioc_type: str) -> re.Pattern[str]:
@@ -164,7 +302,6 @@ def _defang_token_pattern(value: str, ioc_type: str) -> re.Pattern[str]:
     at_pat = r"(?:@|\[@\]|\[at\])"
     slash_pat = r"(?:/|\[/\])"
 
-    # Special scheme handling for URLs
     parts: List[str] = []
     text = value
     if ioc_type == "url":
@@ -189,7 +326,6 @@ def _defang_token_pattern(value: str, ioc_type: str) -> re.Pattern[str]:
 
     body = "".join(parts)
     if ioc_type in {"ipv4", "md5", "sha1", "sha256", "cve"}:
-        # Prevent matching substrings inside longer identifiers/IPs
         pattern = rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9])"
     elif ioc_type == "domain":
         pattern = rf"(?<![A-Za-z0-9\-]){body}(?![A-Za-z0-9\-])"
@@ -209,25 +345,21 @@ def find_exact_span(
     if not normalized_value:
         return None
 
-    # Fast exact/case-insensitive search first
     idx = raw_text.find(normalized_value, start_hint)
     if idx != -1:
         end = idx + len(normalized_value)
         return (idx, end, raw_text[idx:end])
 
-    # Defang-aware regex match
     regex = _defang_token_pattern(normalized_value, ioc_type)
     match = regex.search(raw_text, start_hint)
     if match:
         return (match.start(), match.end(), match.group(0))
 
-    # Retry from start if hint skipped an earlier match
     if start_hint > 0:
         match = regex.search(raw_text)
         if match:
             return (match.start(), match.end(), match.group(0))
 
-    # For URLs, strip trailing slash if parser added one
     if ioc_type == "url" and normalized_value.endswith("/"):
         trimmed = normalized_value.rstrip("/")
         return find_exact_span(raw_text, trimmed, ioc_type, 0)
@@ -240,7 +372,6 @@ def locate_sentence(sentences: List[SentenceSpan], start_char: int) -> SentenceS
     for span in sentences:
         if span.start_char <= start_char < span.end_char:
             return span
-    # Fallback to nearest preceding sentence
     best = sentences[0]
     for span in sentences:
         if span.start_char <= start_char:

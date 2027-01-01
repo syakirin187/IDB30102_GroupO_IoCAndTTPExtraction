@@ -306,6 +306,7 @@ class AttackMapper:
         top_k: int = 5,
         threshold: float = 0.35,
         review_floor: float = 0.15,
+        min_cosine: float = 0.25,
     ) -> Tuple[List[MappedTTP], List[MappedTTP]]:
         """Map advisory sentences to `(verified_ttps, flagged_ttps)`."""
         best_verified: Dict[str, MappedTTP] = {}
@@ -317,6 +318,7 @@ class AttackMapper:
                 top_k=top_k,
                 threshold=threshold,
                 review_floor=review_floor,
+                min_cosine=min_cosine,
                 best_verified=best_verified,
                 best_flagged=best_flagged,
             )
@@ -336,6 +338,7 @@ class AttackMapper:
         top_k: int,
         threshold: float,
         review_floor: float,
+        min_cosine: float,
         best_verified: Dict[str, MappedTTP],
         best_flagged: Dict[str, MappedTTP],
     ) -> None:
@@ -377,7 +380,7 @@ class AttackMapper:
             if tech.attack_id in explicit_ids:
                 continue
             # Require genuine contextual cosine overlap for implicit matches
-            if conf >= threshold and sem >= 0.25:
+            if conf >= threshold and sem >= min_cosine:
                 cand = MappedTTP(
                     attack_id=tech.attack_id,
                     name=tech.name,
@@ -400,6 +403,16 @@ class AttackMapper:
                 if prev is None or (prev.match_method != "explicit_id" and cand.confidence > prev.confidence):
                     best_verified[tech.attack_id] = cand
             elif conf >= review_floor and tech.attack_id not in best_verified:
+                if conf >= threshold and sem < min_cosine:
+                    reason = (
+                        f"Below cosine floor (cos={sem:.2f} < {min_cosine:.2f}; "
+                        f"combined={conf:.2f}, BM25={norm_b:.2f}) — flagged for analyst review."
+                    )
+                else:
+                    reason = (
+                        f"Below threshold (combined={conf:.2f} < {threshold:.2f}; "
+                        f"BM25={norm_b:.2f}, cos={sem:.2f}) — flagged for analyst review."
+                    )
                 cand = MappedTTP(
                     attack_id=tech.attack_id,
                     name=tech.name,
@@ -413,10 +426,7 @@ class AttackMapper:
                     end_char=sent.end_char,
                     sentence_idx=sent.sent_idx,
                     source_sentence=text,
-                    justification=(
-                        f"Below threshold ({conf:.2f} < {threshold:.2f}; "
-                        f"BM25={norm_b:.2f}, cos={sem:.2f}) — flagged for analyst review."
-                    ),
+                    justification=reason,
                 )
                 prev = best_flagged.get(tech.attack_id)
                 if prev is None or cand.confidence > prev.confidence:

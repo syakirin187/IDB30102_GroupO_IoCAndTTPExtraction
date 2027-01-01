@@ -4,7 +4,10 @@
   "source_path": "05_Data_or_Sample_Input\\advisories\\AA26-097A_plc.txt",
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "verifier": "tfidf",
-  "runtime_seconds": 2.9313,
+  "ttp_threshold": 0.35,
+  "min_cosine": 0.25,
+  "soft_flag_shared_infra": true,
+  "runtime_seconds": 2.9445,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
@@ -15,7 +18,10 @@
     "flagged_ttps": 117,
     "stix_objects": 49,
     "stix_schema_errors": 0,
-    "stix_quarantined_objects": 0
+    "stix_quarantined_objects": 0,
+    "navigator_techniques": 5,
+    "graph_nodes": 31,
+    "graph_edges": 52
   },
   "excluded_iocs": [],
   "flagged_ttps": [
@@ -32,7 +38,7 @@
       "end_char": 22479,
       "sentence_idx": 169,
       "source_sentence": "- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and web services.",
-      "justification": "Below threshold (0.44 < 0.35; BM25=1.00, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.21 < 0.25; combined=0.44, BM25=1.00) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021",
@@ -47,7 +53,7 @@
       "end_char": 22479,
       "sentence_idx": 169,
       "source_sentence": "- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and web services.",
-      "justification": "Below threshold (0.39 < 0.35; BM25=0.80, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.22 < 0.25; combined=0.39, BM25=0.80) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1020",
@@ -62,7 +68,7 @@
       "end_char": 14278,
       "sentence_idx": 108,
       "source_sentence": "Exfiltration Over C2 Channel | T1041 | The actors used remote, third-party hosted infrastructure as a C2 channel to transfer device project files out of victim environments.",
-      "justification": "Below threshold (0.37 < 0.35; BM25=0.67, cos=0.24) \u2014 flagged for analyst review."
+      "justification": "Below cosine floor (cos=0.24 < 0.25; combined=0.37, BM25=0.67) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.005",
@@ -77,7 +83,7 @@
       "end_char": 21141,
       "sentence_idx": 159,
       "source_sentence": "- Implement multifactor authentication (MFA) [ CPG 3.F ] for access to the OT network from an external network.",
-      "justification": "Below threshold (0.29 < 0.35; BM25=0.51, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.51, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.003",
@@ -92,7 +98,7 @@
       "end_char": 22479,
       "sentence_idx": 169,
       "source_sentence": "- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and web services.",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.73, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.73, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.003",
@@ -107,7 +113,7 @@
       "end_char": 14077,
       "sentence_idx": 106,
       "source_sentence": "Remote Access Tools | T1219 | The actors deployed Dropbear SSH software on victim modems to enable them to gain remote access through port 22 .",
-      "justification": "Below threshold (0.28 < 0.35; BM25=0.46, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.46, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1697",
@@ -122,7 +128,7 @@
       "end_char": 21141,
       "sentence_idx": 159,
       "source_sentence": "- Implement multifactor authentication (MFA) [ CPG 3.F ] for access to the OT network from an external network.",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.42, cos=0.21) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.42, cos=0.21) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1590.006",
@@ -137,7 +143,7 @@
       "end_char": 2763,
       "sentence_idx": 16,
       "source_sentence": "Intended Audience | Organizations: Critical Infrastructure Sectors: Government Services and Facilities , Water and Wastewater Systems (WWS), and Energy Roles: Integrators, asset owners, defensive cybersecurity analysts , OT cybersecurity engineers , cybersecurity architects , secure systems developer",
-      "justification": "Below threshold (0.27 < 0.35; BM25=0.64, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.64, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1688",
@@ -152,7 +158,7 @@
       "end_char": 18744,
       "sentence_idx": 139,
       "source_sentence": "- For controllers with a physical mode switch, place the physical mode switch into run position to prevent remote modification.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.51, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.51, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1213.005",
@@ -167,7 +173,7 @@
       "end_char": 17847,
       "sentence_idx": 134,
       "source_sentence": "- Enable logs for connected modems and regularly review for suspicious activity to detect intrusions and improve incident response speed.",
-      "justification": "Below threshold (0.25 < 0.35; BM25=0.45, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.45, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1011",
@@ -182,7 +188,7 @@
       "end_char": 18233,
       "sentence_idx": 135,
       "source_sentence": "- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.64, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.64, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.004",
@@ -197,7 +203,7 @@
       "end_char": 22479,
       "sentence_idx": 169,
       "source_sentence": "- Disable any unused authentication methods, logic, or features, such as default authentication keys and passwords, as well as unused or needed services such as Teletype Network (Telnet), File Transfer Protocol (FTP), Remote Desktop Protocol (RDP), Virtual Network Computing (VNC), and web services.",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.63, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.63, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1176.002",
@@ -212,7 +218,7 @@
       "end_char": 10827,
       "sentence_idx": 65,
       "source_sentence": "(New, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using configuration software\u2014such as Rockwell Automation\u2019s Studio 5000 Logix Designer, Schneider Electric\u2019s EcoStruxure Control Expert, and Siemens\u2019 Totally Integrated Automation (TIA) Portal\u2014on leased, third-party hosted infrastructure to exfiltrate device project files from PLC devices to threat-actor-controlled infrastructure [ T1041 ].",
-      "justification": "Below threshold (0.24 < 0.35; BM25=0.59, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.59, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.001",
@@ -227,7 +233,7 @@
       "end_char": 12059,
       "sentence_idx": 75,
       "source_sentence": "Indicator | Beginning of Actor Association | End of Actor Association",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.43, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.43, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1563.001",
@@ -242,7 +248,7 @@
       "end_char": 10389,
       "sentence_idx": 63,
       "source_sentence": "In one reported instance, the actors utilized Dropbear Secure Shell (SSH) software on victim modems to enable them to gain remote access through port 22 [ T1219 ].",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.40, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.40, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.006",
@@ -257,7 +263,7 @@
       "end_char": 21375,
       "sentence_idx": 161,
       "source_sentence": "- A VPN or gateway device can enable MFA for remote access even if the PLC does not support MFA.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.43, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.43, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1052",
@@ -272,7 +278,7 @@
       "end_char": 18233,
       "sentence_idx": 135,
       "source_sentence": "- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.62, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.62, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518.001",
@@ -287,7 +293,7 @@
       "end_char": 25514,
       "sentence_idx": 192,
       "source_sentence": "By using secure by design tactics, software manufacturers can make product lines secure \u201cout of the box\u201d without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.47, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.003",
@@ -302,7 +308,7 @@
       "end_char": 18233,
       "sentence_idx": 135,
       "source_sentence": "- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).",
-      "justification": "Below threshold (0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1021.004",
@@ -317,7 +323,7 @@
       "end_char": 10389,
       "sentence_idx": 63,
       "source_sentence": "In one reported instance, the actors utilized Dropbear Secure Shell (SSH) software on victim modems to enable them to gain remote access through port 22 [ T1219 ].",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.40, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.40, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1092",
@@ -332,7 +338,7 @@
       "end_char": 22763,
       "sentence_idx": 172,
       "source_sentence": "- Unusual logins to internet-connected devices or unexpected protocols to/from the internet.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.22, cos=0.22) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.22, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.006",
@@ -347,7 +353,7 @@
       "end_char": 4206,
       "sentence_idx": 21,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command \u2013 Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the \u201cauthoring agencies\u201d) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices\u2014including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs\u2014across multiple U.S. critical infrastructure sectors.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.59, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.59, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1597.001",
@@ -362,7 +368,7 @@
       "end_char": 5205,
       "sentence_idx": 26,
       "source_sentence": "The authoring agencies previously reported on similar activity targeting PLCs by CyberAv3ngers (aka Shahid Kaveh Group)\u2014a cyber threat actor affiliated with Iran\u2019s Islamic Revolutionary Guard Corps (IRGC) Cyber Electronic Command (CEC).",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.40, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.40, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1137.002",
@@ -377,7 +383,7 @@
       "end_char": 26442,
       "sentence_idx": 201,
       "source_sentence": "- Test your technologies against the technique.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.27, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.27, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.001",
@@ -392,7 +398,7 @@
       "end_char": 14077,
       "sentence_idx": 106,
       "source_sentence": "Remote Access Tools | T1219 | The actors deployed Dropbear SSH software on victim modems to enable them to gain remote access through port 22 .",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.46, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.46, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557",
@@ -407,7 +413,7 @@
       "end_char": 18911,
       "sentence_idx": 140,
       "source_sentence": "Devices should only be in the program or remote position when updating or downloading software online and immediately switched back to the run position when complete.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.45, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.45, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1571",
@@ -422,7 +428,7 @@
       "end_char": 13933,
       "sentence_idx": 105,
       "source_sentence": "Commonly Used Port | T0885 | The actors leveraged commonly used OT ports to communicate with PLCs.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.31, cos=0.17) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.31, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1590.005",
@@ -437,7 +443,7 @@
       "end_char": 18616,
       "sentence_idx": 138,
       "source_sentence": "Block access from unauthorized or threat actor-controlled IP addresses, such as those associated with hosting providers.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.26, cos=0.19) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.26, cos=0.19) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1091",
@@ -452,7 +458,7 @@
       "end_char": 20169,
       "sentence_idx": 151,
       "source_sentence": "- Review logs and configurations on all connected devices, including modems, HMIs, and workstations, to assess potential lateral movement by threat actors.",
-      "justification": "Below threshold (0.22 < 0.35; BM25=0.43, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.43, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1136.001",
@@ -467,7 +473,7 @@
       "end_char": 14077,
       "sentence_idx": 106,
       "source_sentence": "Remote Access Tools | T1219 | The actors deployed Dropbear SSH software on victim modems to enable them to gain remote access through port 22 .",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.42, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.42, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686.002",
@@ -482,7 +488,7 @@
       "end_char": 13807,
       "sentence_idx": 103,
       "source_sentence": "Internet Accessible Device | T0883 | The actors accessed and interacted with publicly exposed, internet-accessible PLCs that lacked sufficient network and/or hardening security controls.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.41, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.41, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1584.008",
@@ -497,7 +503,7 @@
       "end_char": 7138,
       "sentence_idx": 40,
       "source_sentence": "These attacks compromised at least 75 devices, targeting U.S.-based Unitronics PLC devices with an HMI used across multiple critical infrastructure sectors, including the WWS.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.37, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.37, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553.003",
@@ -512,7 +518,7 @@
       "end_char": 8427,
       "sentence_idx": 47,
       "source_sentence": "Analysis indicated the project file retained ladder logic for downstream function but added logic that overrode specific instruction sets responsible for maintaining safe operating parameters in the victim\u2019s environment.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1608.001",
@@ -527,7 +533,7 @@
       "end_char": 10827,
       "sentence_idx": 65,
       "source_sentence": "(New, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using configuration software\u2014such as Rockwell Automation\u2019s Studio 5000 Logix Designer, Schneider Electric\u2019s EcoStruxure Control Expert, and Siemens\u2019 Totally Integrated Automation (TIA) Portal\u2014on leased, third-party hosted infrastructure to exfiltrate device project files from PLC devices to threat-actor-controlled infrastructure [ T1041 ].",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.47, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1684",
@@ -542,7 +548,7 @@
       "end_char": 25514,
       "sentence_idx": 192,
       "source_sentence": "By using secure by design tactics, software manufacturers can make product lines secure \u201cout of the box\u201d without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.49, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.49, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1689",
@@ -557,7 +563,7 @@
       "end_char": 21545,
       "sentence_idx": 162,
       "source_sentence": "Implement security rules on these higher-level network security mechanisms to prevent the type of repeated and sustained login attempts seen during a brute force attack.",
-      "justification": "Below threshold (0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.45, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1205",
@@ -572,7 +578,7 @@
       "end_char": 13933,
       "sentence_idx": 105,
       "source_sentence": "Commonly Used Port | T0885 | The actors leveraged commonly used OT ports to communicate with PLCs.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.40, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.40, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1668",
@@ -587,7 +593,7 @@
       "end_char": 7589,
       "sentence_idx": 43,
       "source_sentence": "Ongoing Threat Actor Activity Against U.S.-Based Programmable Logic Controllers",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.30, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.30, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1210",
@@ -602,7 +608,7 @@
       "end_char": 27327,
       "sentence_idx": 211,
       "source_sentence": "- CISA: Exploitation of Unitronics PLCs used in Water and Wastewater Systems",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.21, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.21, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.002",
@@ -617,7 +623,7 @@
       "end_char": 29984,
       "sentence_idx": 243,
       "source_sentence": "CISA and the authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.39, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.39, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1049",
@@ -632,7 +638,7 @@
       "end_char": 18233,
       "sentence_idx": 135,
       "source_sentence": "- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.50, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.50, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1677",
@@ -647,7 +653,7 @@
       "end_char": 7589,
       "sentence_idx": 43,
       "source_sentence": "Ongoing Threat Actor Activity Against U.S.-Based Programmable Logic Controllers",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.31, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.31, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204.005",
@@ -662,7 +668,7 @@
       "end_char": 23570,
       "sentence_idx": 177,
       "source_sentence": "In addition, the authoring agencies recommend network defenders apply the following mitigations to limit potential adversarial use of common system and network discovery techniques, as well as reduce the impact and risk of compromise by cyber threat actors:",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.42, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.42, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1221",
@@ -677,7 +683,7 @@
       "end_char": 2461,
       "sentence_idx": 15,
       "source_sentence": "Indicators of Compromise | For a downloadable copy of July 22, 2026 IOCs, see: AA26-097A STIX XML (July 2026) (29 KB) AA26-097A STIX JSON (July 2026) (30 KB) For a downloadable copy of historical April 7, 2026 IOCs, see: AA26-097A STIX XML (36 KB) AA26-097A STIX JSON (12 KB)",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.40, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.40, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1490",
@@ -692,7 +698,7 @@
       "end_char": 21029,
       "sentence_idx": 158,
       "source_sentence": "Store backup files offline and secure the physical removal media to enable fast recovery.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.41, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.012",
@@ -707,7 +713,7 @@
       "end_char": 8206,
       "sentence_idx": 46,
       "source_sentence": "(New, July 22, 2026) At one U.S. victim, the FBI observed the APT actors download a malicious project file to a targeted PLC using configuration software.",
-      "justification": "Below threshold (0.20 < 0.35; BM25=0.31, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.31, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110",
@@ -722,7 +728,7 @@
       "end_char": 21545,
       "sentence_idx": 162,
       "source_sentence": "Implement security rules on these higher-level network security mechanisms to prevent the type of repeated and sustained login attempts seen during a brute force attack.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1696",
@@ -737,7 +743,7 @@
       "end_char": 9848,
       "sentence_idx": 58,
       "source_sentence": "- Rockwell Automation: CompactLogix and Micro850 PLCs",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.18, cos=0.20) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.18, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1190",
@@ -752,7 +758,7 @@
       "end_char": 13807,
       "sentence_idx": 103,
       "source_sentence": "Internet Accessible Device | T0883 | The actors accessed and interacted with publicly exposed, internet-accessible PLCs that lacked sufficient network and/or hardening security controls.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.36, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.36, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1681",
@@ -767,7 +773,7 @@
       "end_char": 27426,
       "sentence_idx": 213,
       "source_sentence": "- FBI: The Iran Threat and Cyber Threat Overview: Iran",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.32, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.32, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1205.001",
@@ -782,7 +788,7 @@
       "end_char": 13933,
       "sentence_idx": 105,
       "source_sentence": "Commonly Used Port | T0885 | The actors leveraged commonly used OT ports to communicate with PLCs.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.34, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1621",
@@ -797,7 +803,7 @@
       "end_char": 21141,
       "sentence_idx": 159,
       "source_sentence": "- Implement multifactor authentication (MFA) [ CPG 3.F ] for access to the OT network from an external network.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.33, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.006",
@@ -812,7 +818,7 @@
       "end_char": 22008,
       "sentence_idx": 167,
       "source_sentence": "Known Exploited Vulnerabilities may need to be prioritized outside a downtime window.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.31, cos=0.14) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.31, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.004",
@@ -827,7 +833,7 @@
       "end_char": 18233,
       "sentence_idx": 135,
       "source_sentence": "- (New, July 22, 2026) To mitigate unauthorized access to OT via cellular modems, organizations should consider implementing isolated architectures, such as private Access Point Name (APN), 5G Public Network Integrated Non-Public Network (PNI-NPN), cellular Software-Defined Wide Area Network (SD-WAN), Zero Trust Network Access (ZTNA), or a site-to-site virtual private network (VPN).",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.51, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.51, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1595.001",
@@ -842,7 +848,7 @@
       "end_char": 23751,
       "sentence_idx": 179,
       "source_sentence": "CISA offers a range of services at no cost, including scanning and testing, to help organizations reduce exposure to threats via mitigating attack vectors.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.37, cos=0.11) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.37, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1098.004",
@@ -857,7 +863,7 @@
       "end_char": 10389,
       "sentence_idx": 63,
       "source_sentence": "In one reported instance, the actors utilized Dropbear Secure Shell (SSH) software on victim modems to enable them to gain remote access through port 22 [ T1219 ].",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.44, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.44, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600.001",
@@ -872,7 +878,7 @@
       "end_char": 19355,
       "sentence_idx": 143,
       "source_sentence": "- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.40, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.40, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1498",
@@ -887,7 +893,7 @@
       "end_char": 7138,
       "sentence_idx": 40,
       "source_sentence": "These attacks compromised at least 75 devices, targeting U.S.-based Unitronics PLC devices with an HMI used across multiple critical infrastructure sectors, including the WWS.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1090.003",
@@ -902,7 +908,7 @@
       "end_char": 7138,
       "sentence_idx": 40,
       "source_sentence": "These attacks compromised at least 75 devices, targeting U.S.-based Unitronics PLC devices with an HMI used across multiple critical infrastructure sectors, including the WWS.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1203",
@@ -917,7 +923,7 @@
       "end_char": 27327,
       "sentence_idx": 211,
       "source_sentence": "- CISA: Exploitation of Unitronics PLCs used in Water and Wastewater Systems",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.19, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.19, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1222.002",
@@ -932,7 +938,7 @@
       "end_char": 19191,
       "sentence_idx": 142,
       "source_sentence": "- (New, July 22, 2026) Prior to switching the device to run mode, review and validate project files, as changing modes will lock in the current project file downloaded to the device.",
-      "justification": "Below threshold (0.19 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.42, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1552.006",
@@ -947,7 +953,7 @@
       "end_char": 2461,
       "sentence_idx": 15,
       "source_sentence": "Indicators of Compromise | For a downloadable copy of July 22, 2026 IOCs, see: AA26-097A STIX XML (July 2026) (29 KB) AA26-097A STIX JSON (July 2026) (30 KB) For a downloadable copy of historical April 7, 2026 IOCs, see: AA26-097A STIX XML (36 KB) AA26-097A STIX JSON (12 KB)",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1599",
@@ -962,7 +968,7 @@
       "end_char": 5636,
       "sentence_idx": 27,
       "source_sentence": "Due to the widespread use of these PLCs, and the potential for additional targeting of other branded OT devices across critical infrastructure, the authoring agencies recommend U.S. organizations urgently review the TTPs and IOCs in this advisory for indications of current or historical activity on their networks, and apply the recommendations listed in the Mitigations section of this advisory to reduce the risk of compromise.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1220",
@@ -977,7 +983,7 @@
       "end_char": 2461,
       "sentence_idx": 15,
       "source_sentence": "Indicators of Compromise | For a downloadable copy of July 22, 2026 IOCs, see: AA26-097A STIX XML (July 2026) (29 KB) AA26-097A STIX JSON (July 2026) (30 KB) For a downloadable copy of historical April 7, 2026 IOCs, see: AA26-097A STIX XML (36 KB) AA26-097A STIX JSON (12 KB)",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.39, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.39, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.008",
@@ -992,7 +998,7 @@
       "end_char": 21781,
       "sentence_idx": 164,
       "source_sentence": "- Use the device control list to monitor for logon activity for unexpected or unusual access to devices from the internet.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.26, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.26, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1538",
@@ -1007,7 +1013,7 @@
       "end_char": 25514,
       "sentence_idx": 192,
       "source_sentence": "By using secure by design tactics, software manufacturers can make product lines secure \u201cout of the box\u201d without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.48, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.48, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1687",
@@ -1022,7 +1028,7 @@
       "end_char": 4206,
       "sentence_idx": 21,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command \u2013 Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the \u201cauthoring agencies\u201d) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices\u2014including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs\u2014across multiple U.S. critical infrastructure sectors.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.47, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.47, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1654",
@@ -1037,7 +1043,7 @@
       "end_char": 17847,
       "sentence_idx": 134,
       "source_sentence": "- Enable logs for connected modems and regularly review for suspicious activity to detect intrusions and improve incident response speed.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.33, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.33, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553.006",
@@ -1052,7 +1058,7 @@
       "end_char": 18744,
       "sentence_idx": 139,
       "source_sentence": "- For controllers with a physical mode switch, place the physical mode switch into run position to prevent remote modification.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1518",
@@ -1067,7 +1073,7 @@
       "end_char": 19355,
       "sentence_idx": 143,
       "source_sentence": "- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.37, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.37, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1072",
@@ -1082,7 +1088,7 @@
       "end_char": 19355,
       "sentence_idx": 143,
       "source_sentence": "- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583",
@@ -1097,7 +1103,7 @@
       "end_char": 8818,
       "sentence_idx": 49,
       "source_sentence": "Organizations across several U.S. critical infrastructure sectors (including Government Services and Facilities , WWS , and Energy Sectors) deployed these PLCs within a wide variety of industrial automation processes.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686.003",
@@ -1112,7 +1118,7 @@
       "end_char": 21278,
       "sentence_idx": 160,
       "source_sentence": "- If remote access is required, implement a network proxy, gateway, firewall, and/or VPN in front of the PLC to control network access .",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059.010",
@@ -1127,7 +1133,7 @@
       "end_char": 8818,
       "sentence_idx": 49,
       "source_sentence": "Organizations across several U.S. critical infrastructure sectors (including Government Services and Facilities , WWS , and Energy Sectors) deployed these PLCs within a wide variety of industrial automation processes.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1561.002",
@@ -1142,7 +1148,7 @@
       "end_char": 7138,
       "sentence_idx": 40,
       "source_sentence": "These attacks compromised at least 75 devices, targeting U.S.-based Unitronics PLC devices with an HMI used across multiple critical infrastructure sectors, including the WWS.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1591.001",
@@ -1157,7 +1163,7 @@
       "end_char": 18744,
       "sentence_idx": 139,
       "source_sentence": "- For controllers with a physical mode switch, place the physical mode switch into run position to prevent remote modification.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.36, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1111",
@@ -1172,7 +1178,7 @@
       "end_char": 21141,
       "sentence_idx": 159,
       "source_sentence": "- Implement multifactor authentication (MFA) [ CPG 3.F ] for access to the OT network from an external network.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.31, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.31, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600.002",
@@ -1187,7 +1193,7 @@
       "end_char": 19355,
       "sentence_idx": 143,
       "source_sentence": "- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1565.003",
@@ -1202,7 +1208,7 @@
       "end_char": 12059,
       "sentence_idx": 75,
       "source_sentence": "Indicator | Beginning of Actor Association | End of Actor Association",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1499.004",
@@ -1217,7 +1223,7 @@
       "end_char": 104,
       "sentence_idx": 0,
       "source_sentence": "Iranian-Affiliated Cyber Actors Exploit Programmable Logic Controllers Across US Critical Infrastructure",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.32, cos=0.12) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.32, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070.010",
@@ -1232,7 +1238,7 @@
       "end_char": 8427,
       "sentence_idx": 47,
       "source_sentence": "Analysis indicated the project file retained ladder logic for downstream function but added logic that overrode specific instruction sets responsible for maintaining safe operating parameters in the victim\u2019s environment.",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.48, cos=0.04) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.48, cos=0.04) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1496.003",
@@ -1247,7 +1253,7 @@
       "end_char": 7589,
       "sentence_idx": 43,
       "source_sentence": "Ongoing Threat Actor Activity Against U.S.-Based Programmable Logic Controllers",
-      "justification": "Below threshold (0.18 < 0.35; BM25=0.28, cos=0.13) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.28, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1212",
@@ -1262,7 +1268,7 @@
       "end_char": 27327,
       "sentence_idx": 211,
       "source_sentence": "- CISA: Exploitation of Unitronics PLCs used in Water and Wastewater Systems",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.17, cos=0.18) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.17, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1211",
@@ -1277,7 +1283,7 @@
       "end_char": 4206,
       "sentence_idx": 21,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command \u2013 Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the \u201cauthoring agencies\u201d) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices\u2014including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs\u2014across multiple U.S. critical infrastructure sectors.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.45, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.45, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1600",
@@ -1292,7 +1298,7 @@
       "end_char": 15113,
       "sentence_idx": 115,
       "source_sentence": "CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats and TTPs.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.001",
@@ -1307,7 +1313,7 @@
       "end_char": 19191,
       "sentence_idx": 142,
       "source_sentence": "- (New, July 22, 2026) Prior to switching the device to run mode, review and validate project files, as changing modes will lock in the current project file downloaded to the device.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1547.004",
@@ -1322,7 +1328,7 @@
       "end_char": 25514,
       "sentence_idx": 192,
       "source_sentence": "By using secure by design tactics, software manufacturers can make product lines secure \u201cout of the box\u201d without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.45, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.45, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1496.002",
@@ -1337,7 +1343,7 @@
       "end_char": 23570,
       "sentence_idx": 177,
       "source_sentence": "In addition, the authoring agencies recommend network defenders apply the following mitigations to limit potential adversarial use of common system and network discovery techniques, as well as reduce the impact and risk of compromise by cyber threat actors:",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.002",
@@ -1352,7 +1358,7 @@
       "end_char": 19355,
       "sentence_idx": 143,
       "source_sentence": "- For devices that allow software key switching, enable programming protection in PLC configuration software (S7 TIA Portal) to limit who can modify PLCs remotely.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1195.001",
@@ -1367,7 +1373,7 @@
       "end_char": 6787,
       "sentence_idx": 38,
       "source_sentence": "During a similar campaign beginning in November 2023, the IRGC CEC-affiliated cyber threat actors known as \"CyberAv3ngers\u201d targeted U.S.-based PLCs and HMIs, causing disruptive effects.",
-      "justification": "Below threshold (0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.34, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1601.002",
@@ -1382,7 +1388,7 @@
       "end_char": 18911,
       "sentence_idx": 140,
       "source_sentence": "Devices should only be in the program or remote position when updating or downloading software online and immediately switched back to the run position when complete.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.38, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.38, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1068",
@@ -1397,7 +1403,7 @@
       "end_char": 22008,
       "sentence_idx": 167,
       "source_sentence": "Known Exploited Vulnerabilities may need to be prioritized outside a downtime window.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.32, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1589",
@@ -1412,7 +1418,7 @@
       "end_char": 25235,
       "sentence_idx": 191,
       "source_sentence": "- Support MFA, including via phishing-resistant methods.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.18, cos=0.15) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.18, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1679",
@@ -1427,7 +1433,7 @@
       "end_char": 31013,
       "sentence_idx": 257,
       "source_sentence": "#StopRansomware: SafePay Ransomware",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.17, cos=0.16) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.17, cos=0.16) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1650",
@@ -1442,7 +1448,7 @@
       "end_char": 8818,
       "sentence_idx": 49,
       "source_sentence": "Organizations across several U.S. critical infrastructure sectors (including Government Services and Facilities , WWS , and Energy Sectors) deployed these PLCs within a wide variety of industrial automation processes.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.33, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1570",
@@ -1457,7 +1463,7 @@
       "end_char": 20169,
       "sentence_idx": 151,
       "source_sentence": "- Review logs and configurations on all connected devices, including modems, HMIs, and workstations, to assess potential lateral movement by threat actors.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.31, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1485.001",
@@ -1472,7 +1478,7 @@
       "end_char": 12059,
       "sentence_idx": 75,
       "source_sentence": "Indicator | Beginning of Actor Association | End of Actor Association",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1137.006",
@@ -1487,7 +1493,7 @@
       "end_char": 10827,
       "sentence_idx": 65,
       "source_sentence": "(New, July 22, 2026) The authoring agencies observed Iranian-affiliated APT actors using configuration software\u2014such as Rockwell Automation\u2019s Studio 5000 Logix Designer, Schneider Electric\u2019s EcoStruxure Control Expert, and Siemens\u2019 Totally Integrated Automation (TIA) Portal\u2014on leased, third-party hosted infrastructure to exfiltrate device project files from PLC devices to threat-actor-controlled infrastructure [ T1041 ].",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553",
@@ -1502,7 +1508,7 @@
       "end_char": 13807,
       "sentence_idx": 103,
       "source_sentence": "Internet Accessible Device | T0883 | The actors accessed and interacted with publicly exposed, internet-accessible PLCs that lacked sufficient network and/or hardening security controls.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557.003",
@@ -1517,7 +1523,7 @@
       "end_char": 1926,
       "sentence_idx": 12,
       "source_sentence": "Query available logs for the provided indicators of compromise (IOCs) and check available logs for suspicious traffic on the ports associated with OT devices, including 44818 , 2222 , 102 , and 502 , especially traffic originating from foreign hosting providers.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1204.004",
@@ -1532,7 +1538,7 @@
       "end_char": 2461,
       "sentence_idx": 15,
       "source_sentence": "Indicators of Compromise | For a downloadable copy of July 22, 2026 IOCs, see: AA26-097A STIX XML (July 2026) (29 KB) AA26-097A STIX JSON (July 2026) (30 KB) For a downloadable copy of historical April 7, 2026 IOCs, see: AA26-097A STIX XML (36 KB) AA26-097A STIX JSON (12 KB)",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542.004",
@@ -1547,7 +1553,7 @@
       "end_char": 24488,
       "sentence_idx": 186,
       "source_sentence": "Device manufacturers can make opportunistic attacks more difficult at scale by encouraging more secure behavior by default and in operations, as discussed below.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.30, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.30, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1653",
@@ -1562,7 +1568,7 @@
       "end_char": 30542,
       "sentence_idx": 249,
       "source_sentence": "1 Project file refers to the software file that contains ladder logic and configuration settings.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1657",
@@ -1577,7 +1583,7 @@
       "end_char": 835,
       "sentence_idx": 6,
       "source_sentence": "These actions disrupted PLCs across several U.S. critical infrastructure sectors through malicious project file interactions and manipulation of data on human machine interface (HMI) and supervisory control and data acquisition (SCADA) displays, resulting in operational disruption and financial loss.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1016.001",
@@ -1592,7 +1598,7 @@
       "end_char": 23312,
       "sentence_idx": 176,
       "source_sentence": "Some service providers may rely on internet connectivity essential to monitor and maintain OT/ICS operations but may not be fully aware of active threats.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1040",
@@ -1607,7 +1613,7 @@
       "end_char": 1926,
       "sentence_idx": 12,
       "source_sentence": "Query available logs for the provided indicators of compromise (IOCs) and check available logs for suspicious traffic on the ports associated with OT devices, including 44818 , 2222 , 102 , and 502 , especially traffic originating from foreign hosting providers.",
-      "justification": "Below threshold (0.16 < 0.35; BM25=0.37, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1105",
@@ -1622,7 +1628,7 @@
       "end_char": 19698,
       "sentence_idx": 147,
       "source_sentence": "Use vendor-provided integrity checking tools and visually compare the running program to known good logic.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1480.001",
@@ -1637,7 +1643,7 @@
       "end_char": 4206,
       "sentence_idx": 21,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command \u2013 Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the \u201cauthoring agencies\u201d) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices\u2014including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs\u2014across multiple U.S. critical infrastructure sectors.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.36, cos=0.06) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.36, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685.003",
@@ -1652,7 +1658,7 @@
       "end_char": 4206,
       "sentence_idx": 21,
       "source_sentence": "The Federal Bureau of Investigation (FBI), Cybersecurity and Infrastructure Security Agency (CISA), National Security Agency (NSA), Environmental Protection Agency (EPA), Department of Energy (DOE), United States Cyber Command \u2013 Cyber National Mission Force (CNMF), and Department of the Treasury (Treasury) (hereafter referred to as the \u201cauthoring agencies\u201d) are urgently warning U.S. organizations of ongoing cyber exploitation of internet-connected OT devices\u2014including PLCs manufactured by Rockwell Automation/Allen-Bradley, Schneider Electric, Siemens, and potentially other manufactured PLCs\u2014across multiple U.S. critical infrastructure sectors.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.40, cos=0.05) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.40, cos=0.05) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1583.008",
@@ -1667,7 +1673,7 @@
       "end_char": 18911,
       "sentence_idx": 140,
       "source_sentence": "Devices should only be in the program or remote position when updating or downloading software online and immediately switched back to the run position when complete.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1578",
@@ -1682,7 +1688,7 @@
       "end_char": 11086,
       "sentence_idx": 67,
       "source_sentence": "(Updated, July 22, 2026) After the actors extracted device project files, the FBI and CISA identified the modification and deletion of project file logic, to include Add-On Instructions (AOIs) and data manipulation on HMI and SCADA displays [ T1565 ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.36, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1568.001",
@@ -1697,7 +1703,7 @@
       "end_char": 21029,
       "sentence_idx": 158,
       "source_sentence": "Store backup files offline and secure the physical removal media to enable fast recovery.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1567.004",
@@ -1712,7 +1718,7 @@
       "end_char": 29984,
       "sentence_idx": 243,
       "source_sentence": "CISA and the authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.017",
@@ -1727,7 +1733,7 @@
       "end_char": 11086,
       "sentence_idx": 67,
       "source_sentence": "(Updated, July 22, 2026) After the actors extracted device project files, the FBI and CISA identified the modification and deletion of project file logic, to include Add-On Instructions (AOIs) and data manipulation on HMI and SCADA displays [ T1565 ].",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1070.006",
@@ -1742,7 +1748,7 @@
       "end_char": 14494,
       "sentence_idx": 110,
       "source_sentence": "Data Manipulation | T1565 | The actors maliciously interacted with project files, including modifying and deleting project file logic, and altered data displayed on HMI and SCADA displays.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1120",
@@ -1757,7 +1763,7 @@
       "end_char": 20308,
       "sentence_idx": 152,
       "source_sentence": "If it appears the actors connected to additional devices, reimage these devices to remove any potential malicious changes or access tools.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1685",
@@ -1772,7 +1778,7 @@
       "end_char": 14494,
       "sentence_idx": 110,
       "source_sentence": "Data Manipulation | T1565 | The actors maliciously interacted with project files, including modifying and deleting project file logic, and altered data displayed on HMI and SCADA displays.",
-      "justification": "Below threshold (0.15 < 0.35; BM25=0.33, cos=0.07) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.07) \u2014 flagged for analyst review."
     }
   ],
   "stix_validation": {
@@ -1787,6 +1793,8 @@
   },
   "outputs": {
     "stix_bundle": "06_Results_or_Expected_Output\\stix_bundles\\AA26-097A_plc_stix21.json",
-    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA26-097A_plc_report.html"
+    "html_report": "06_Results_or_Expected_Output\\html_reports\\AA26-097A_plc_report.html",
+    "navigator_layer": "06_Results_or_Expected_Output\\navigator_layers\\AA26-097A_plc_navigator.json",
+    "threat_graph": "06_Results_or_Expected_Output\\threat_graphs\\AA26-097A_plc_graph.html"
   }
 }

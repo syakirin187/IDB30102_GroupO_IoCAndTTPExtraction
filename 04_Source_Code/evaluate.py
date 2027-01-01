@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+import ioc_fanger
 from sklearn.metrics import precision_recall_fscore_support
 
 _THIS_DIR = Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ if str(_THIS_DIR) not in sys.path:
 from attack_mapper import AttackMapper
 from baselines import run_llm_baseline, run_regex_baseline
 from explainer import verify_grounding
+from exporters import export_benchmark_chart
 from ingest import load_advisory
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
@@ -175,7 +177,9 @@ def evaluate_corpus(
     kb_path: Optional[str | Path] = None,
     verifier: str = "tfidf",
     ttp_threshold: float = 0.35,
+    min_cosine: float = 0.25,
     top_k: int = 5,
+    soft_flag_shared_infra: bool = True,
     run_llm: bool = False,
 ) -> Dict[str, Any]:
     """Run B1, Proposed Hybrid (and optional B2) across all paired advisories."""
@@ -215,11 +219,17 @@ def evaluate_corpus(
         doc = load_advisory(txt_path)
         gt = load_cisa_ground_truth(stix_path)
 
-        # Narrative-achievable GT IoCs (filter to IoCs actually present in text for recall context)
-        raw_text_low = doc.raw_text.lower()
+        # Narrative-achievable GT IoCs (refang text so defanged IPs/URLs/domains count accurately)
+        refanged_text_low = (
+            ioc_fanger.fang(doc.raw_text)
+            .lower()
+            .replace("[.]", ".")
+            .replace("(.)", ".")
+            .replace("{.}", ".")
+        )
         gt_iocs_in_text = {
             pair for pair in gt["iocs"]
-            if pair[1].lower() in raw_text_low or pair[1].replace(".", "[.]").lower() in raw_text_low
+            if pair[1].lower() in refanged_text_low
         }
 
         # --- Baseline B1 ---
@@ -232,8 +242,12 @@ def evaluate_corpus(
         # --- Proposed Hybrid ---
         t0 = time.perf_counter()
         raw_iocs = extract_iocs(doc)
-        verified_iocs, excluded_iocs = benign_filter.filter_iocs(raw_iocs)
-        verified_ttps, flagged_ttps = mapper.map_document(doc, top_k=top_k, threshold=ttp_threshold)
+        verified_iocs, excluded_iocs = benign_filter.filter_iocs(
+            raw_iocs, soft_flag_shared_infra=soft_flag_shared_infra
+        )
+        verified_ttps, flagged_ttps = mapper.map_document(
+            doc, top_k=top_k, threshold=ttp_threshold, min_cosine=min_cosine
+        )
         stix_res = build_stix_bundle(
             doc_id=doc.doc_id,
             source_path=str(txt_path),
@@ -359,6 +373,8 @@ def evaluate_corpus(
         "kb_technique_count": len(mapper.techniques),
         "verifier": mapper.verifier,
         "ttp_threshold": ttp_threshold,
+        "min_cosine": min_cosine,
+        "soft_flag_shared_infra": soft_flag_shared_infra,
         "advisory_count": len(pairs),
         "b2_llm_status": b2_status,
         "aggregate": {
@@ -421,6 +437,12 @@ def evaluate_corpus(
                     s["avg_runtime_seconds"],
                 ]
             )
+
+    # Export publication-ready benchmark comparison PNG
+    chart_path = out_path / "benchmark_comparison.png"
+    export_benchmark_chart(summary, chart_path)
+    summary["benchmark_chart"] = str(chart_path)
+    json_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     return summary
 
