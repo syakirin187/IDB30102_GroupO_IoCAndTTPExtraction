@@ -5,26 +5,31 @@
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "lolrmm_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\rmm_tools.json",
   "verifier": "tfidf",
-  "ttp_threshold": 0.35,
+  "blind_mode": false,
+  "ttp_threshold": null,
   "min_cosine": null,
   "soft_flag_shared_infra": true,
   "enable_lolrmm_recovery": true,
-  "runtime_seconds": 5.698,
+  "yara_x_compiled": true,
+  "yara_x_errors": [],
+  "sigma_compiled": true,
+  "sigma_errors": [],
+  "runtime_seconds": 0.5158,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
-    "raw_iocs": 43,
-    "verified_iocs": 34,
+    "raw_iocs": 42,
+    "verified_iocs": 33,
     "lolrmm_recovered_iocs": 0,
     "excluded_benign_iocs": 9,
     "verified_ttps": 13,
     "flagged_ttps": 184,
-    "stix_objects": 82,
+    "stix_objects": 80,
     "stix_schema_errors": 0,
     "stix_quarantined_objects": 0,
     "navigator_techniques": 17,
-    "graph_nodes": 56,
-    "graph_edges": 98
+    "graph_nodes": 55,
+    "graph_edges": 96
   },
   "excluded_iocs": [
     {
@@ -89,8 +94,8 @@
       "source_sentence": "domain | eu1-dms.zoho[.]eu | zoho assist",
       "verdict": "excluded_benign",
       "confidence": 1.0,
-      "warninglist_name": "Top 1,000,000 most-used sites from Tranco",
-      "reason": "Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
+      "warninglist_name": "Top 20 000 websites from Cisco Umbrella",
+      "reason": "Event contains one or more entries from the top 20 000 of the most used websites (Cisco Umbrella)."
     },
     {
       "value": "fixme.it",
@@ -402,21 +407,6 @@
       "justification": "Below threshold (combined=0.30 < 0.35; BM25=0.59, cos=0.18) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1563.001",
-      "name": "SSH Hijacking",
-      "tactic": "Lateral Movement",
-      "confidence": 0.2929,
-      "bm25_score": 0.6752,
-      "semantic_score": 0.129,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 1948,
-      "end_char": 2252,
-      "sentence_idx": 11,
-      "source_sentence": "Citrix Bleed, known to be leveraged by LockBit 3.0 affiliates, allows threat actors to bypass password requirements and multifactor authentication (MFA), leading to successful session hijacking of legitimate user sessions on Citrix NetScaler web application delivery control (ADC) and Gateway appliances.",
-      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.68, cos=0.13) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1219.001",
       "name": "IDE Tunneling",
       "tactic": "Command And Control",
@@ -430,6 +420,21 @@
       "sentence_idx": 81,
       "source_sentence": "Plink can be used to automate SSH actions and for remote SSH tunneling on Windows.",
       "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.55, cos=0.18) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1556.001",
+      "name": "Domain Controller Authentication",
+      "tactic": "Defense Impairment, Persistence, Credential Access",
+      "confidence": 0.2901,
+      "bm25_score": 0.6905,
+      "semantic_score": 0.1185,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 14934,
+      "end_char": 15225,
+      "sentence_idx": 155,
+      "source_sentence": "Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, harvest credentials, and move laterally, which enables persistent access.",
+      "justification": "Below threshold (combined=0.29 < 0.35; BM25=0.69, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1212",
@@ -475,6 +480,21 @@
       "sentence_idx": 81,
       "source_sentence": "Plink can be used to automate SSH actions and for remote SSH tunneling on Windows.",
       "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.51, cos=0.19) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1554",
+      "name": "Compromise Host Software Binary",
+      "tactic": "Persistence",
+      "confidence": 0.2844,
+      "bm25_score": 0.6415,
+      "semantic_score": 0.1313,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 14934,
+      "end_char": 15225,
+      "sentence_idx": 155,
+      "source_sentence": "Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, harvest credentials, and move laterally, which enables persistent access.",
+      "justification": "Below threshold (combined=0.28 < 0.35; BM25=0.64, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1211",
@@ -552,21 +572,6 @@
       "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.48, cos=0.18) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1556.003",
-      "name": "Pluggable Authentication Modules",
-      "tactic": "Defense Impairment, Persistence, Credential Access",
-      "confidence": 0.2713,
-      "bm25_score": 0.7102,
-      "semantic_score": 0.0832,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14934,
-      "end_char": 15225,
-      "sentence_idx": 155,
-      "source_sentence": "Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, harvest credentials, and move laterally, which enables persistent access.",
-      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.71, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1059.001",
       "name": "PowerShell",
       "tactic": "Execution",
@@ -612,19 +617,19 @@
       "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.59, cos=0.13) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1098.004",
-      "name": "SSH Authorized Keys",
-      "tactic": "Persistence, Privilege Escalation",
+      "attack_id": "T1078.002",
+      "name": "Domain Accounts",
+      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
       "confidence": 0.2682,
-      "bm25_score": 0.7113,
-      "semantic_score": 0.0782,
+      "bm25_score": 0.5585,
+      "semantic_score": 0.1438,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14934,
-      "end_char": 15225,
-      "sentence_idx": 155,
-      "source_sentence": "Modify Authentication Process: Multifactor Authentication | T1556.006 | Threat actors leverage vulnerabilities found within CVE- to compromise, modify, and/or bypass multifactor authentication to hijack user sessions, harvest credentials, and move laterally, which enables persistent access.",
-      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.71, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 30262,
+      "end_char": 30451,
+      "sentence_idx": 260,
+      "source_sentence": "- Require all accounts with password logins (e.g., service account, admin accounts, and domain admin accounts) to comply with NIST's standards for developing and managing password policies.",
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1587.004",
@@ -717,21 +722,6 @@
       "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.41, cos=0.18) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1110.003",
-      "name": "Password Spraying",
-      "tactic": "Credential Access",
-      "confidence": 0.2484,
-      "bm25_score": 0.6375,
-      "semantic_score": 0.0816,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 30262,
-      "end_char": 30451,
-      "sentence_idx": 260,
-      "source_sentence": "- Require all accounts with password logins (e.g., service account, admin accounts, and domain admin accounts) to comply with NIST's standards for developing and managing password policies.",
-      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.64, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1036.006",
       "name": "Space after Filename",
       "tactic": "Stealth",
@@ -760,6 +750,21 @@
       "sentence_idx": 207,
       "source_sentence": "This file is a Python script called a.py that attempts to leverage WinRM to establish a session.",
       "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.35, cos=0.20) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1563.001",
+      "name": "SSH Hijacking",
+      "tactic": "Lateral Movement",
+      "confidence": 0.2438,
+      "bm25_score": 0.5233,
+      "semantic_score": 0.124,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 2253,
+      "end_char": 2419,
+      "sentence_idx": 12,
+      "source_sentence": "Through the takeover of legitimate user sessions, malicious actors acquire elevated permissions to harvest credentials, move laterally, and access data and resources.",
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.001",
@@ -822,6 +827,21 @@
       "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.52, cos=0.12) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1185",
+      "name": "Browser Session Hijacking",
+      "tactic": "Collection",
+      "confidence": 0.2375,
+      "bm25_score": 0.4488,
+      "semantic_score": 0.147,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 1948,
+      "end_char": 2252,
+      "sentence_idx": 11,
+      "source_sentence": "Citrix Bleed, known to be leveraged by LockBit 3.0 affiliates, allows threat actors to bypass password requirements and multifactor authentication (MFA), leading to successful session hijacking of legitimate user sessions on Citrix NetScaler web application delivery control (ADC) and Gateway appliances.",
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.45, cos=0.15) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1134.003",
       "name": "Make and Impersonate Token",
       "tactic": "Stealth, Privilege Escalation",
@@ -865,6 +885,21 @@
       "sentence_idx": 29,
       "source_sentence": "Based on widely available public exploits and evidence of active exploitation, CISA added this vulnerability to the Known Exploited Vulnerabilities (KEVs) Catalog .",
       "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.50, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1590.005",
+      "name": "IP Addresses",
+      "tactic": "Reconnaissance",
+      "confidence": 0.2339,
+      "bm25_score": 0.2317,
+      "semantic_score": 0.2348,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 16127,
+      "end_char": 16286,
+      "sentence_idx": 165,
+      "source_sentence": "- If logging VPN authentication, identify if users are associated with two or more public IP addresses while in a different subnet or geographically dispersed.",
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.23, cos=0.23) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1546.001",
@@ -972,6 +1007,21 @@
       "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.29, cos=0.20) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1218.013",
+      "name": "Mavinject",
+      "tactic": "Stealth",
+      "confidence": 0.2277,
+      "bm25_score": 0.2556,
+      "semantic_score": 0.2158,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 17675,
+      "end_char": 17712,
+      "sentence_idx": 181,
+      "source_sentence": "- Windows Dynamic Link Library (.dll)",
+      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.26, cos=0.22) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1069.002",
       "name": "Domain Groups",
       "tactic": "Discovery",
@@ -1002,6 +1052,21 @@
       "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.52, cos=0.10) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1564.010",
+      "name": "Process Argument Spoofing",
+      "tactic": "Stealth",
+      "confidence": 0.2241,
+      "bm25_score": 0.2669,
+      "semantic_score": 0.2057,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 23566,
+      "end_char": 23710,
+      "sentence_idx": 210,
+      "source_sentence": "Once a WinRM session is established with the remote machine, the script has the ability to execute command line arguments on the remote machine.",
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.27, cos=0.21) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1578.002",
       "name": "Create Cloud Instance",
       "tactic": "Defense Impairment",
@@ -1017,6 +1082,21 @@
       "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.28, cos=0.20) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1003.004",
+      "name": "LSA Secrets",
+      "tactic": "Credential Access",
+      "confidence": 0.2235,
+      "bm25_score": 0.4556,
+      "semantic_score": 0.124,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 17354,
+      "end_char": 17599,
+      "sentence_idx": 177,
+      "source_sentence": "CISA received four files for analysis that show files being used to save registry hives, dump the Local Security Authority Subsystem Service (LSASS) process memory to disk, and attempt to establish sessions via Windows Remote Management (WinRM).",
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.46, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1574.009",
       "name": "Path Interception by Unquoted Path",
       "tactic": "Stealth, Execution",
@@ -1030,21 +1110,6 @@
       "sentence_idx": 205,
       "source_sentence": "Once this is complete, the file a.bat specifies that the file a.png is used to create the cabinet file called a.cab in the path C:\\Windows\\Tasks.",
       "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.42, cos=0.14) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1685.004",
-      "name": "Disable or Modify Linux Audit System Log",
-      "tactic": "Defense Impairment",
-      "confidence": 0.2229,
-      "bm25_score": 0.5144,
-      "semantic_score": 0.098,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 29424,
-      "end_char": 29543,
-      "sentence_idx": 254,
-      "source_sentence": "- The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
-      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.51, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1016",
@@ -1242,21 +1307,6 @@
       "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.14, cos=0.23) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1027.007",
-      "name": "Dynamic API Resolution",
-      "tactic": "Stealth",
-      "confidence": 0.207,
-      "bm25_score": 0.5502,
-      "semantic_score": 0.0599,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 18570,
-      "end_char": 18705,
-      "sentence_idx": 184,
-      "source_sentence": "This file is a Windows batch file called a.bat that is used to execute the file called a.exe with the file called a.dll as an argument.",
-      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.55, cos=0.06) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1597.001",
       "name": "Threat Intel Vendors",
       "tactic": "Reconnaissance",
@@ -1270,21 +1320,6 @@
       "sentence_idx": 252,
       "source_sentence": "- PowerShell logs contain valuable data, including historical OS and registry interaction and possible TTPs of a threat actor\u2019s PowerShell use.",
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.38, cos=0.13) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1027.002",
-      "name": "Software Packing",
-      "tactic": "Stealth",
-      "confidence": 0.2046,
-      "bm25_score": 0.5345,
-      "semantic_score": 0.0632,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 18570,
-      "end_char": 18705,
-      "sentence_idx": 184,
-      "source_sentence": "This file is a Windows batch file called a.bat that is used to execute the file called a.exe with the file called a.dll as an argument.",
-      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.53, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.003",
@@ -1315,36 +1350,6 @@
       "sentence_idx": 149,
       "source_sentence": "domain | unattended.techinline[.]net | fixme it",
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.23, cos=0.19) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1550",
-      "name": "Use Alternate Authentication Material",
-      "tactic": "Lateral Movement",
-      "confidence": 0.2029,
-      "bm25_score": 0.4415,
-      "semantic_score": 0.1006,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 3992,
-      "end_char": 4186,
-      "sentence_idx": 25,
-      "source_sentence": "After acquiring access to valid cookies, LockBit 3.0 affiliates establish an authenticated session within the NetScaler appliance without a username, password, or access to MFA tokens [ T1539 ].",
-      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.44, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1021",
-      "name": "Remote Services",
-      "tactic": "Lateral Movement",
-      "confidence": 0.2004,
-      "bm25_score": 0.405,
-      "semantic_score": 0.1128,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 9404,
-      "end_char": 9486,
-      "sentence_idx": 81,
-      "source_sentence": "Plink can be used to automate SSH actions and for remote SSH tunneling on Windows.",
-      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.41, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1657",
@@ -1407,6 +1412,21 @@
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.39, cos=0.12) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1574.001",
+      "name": "DLL",
+      "tactic": "Stealth, Execution",
+      "confidence": 0.1974,
+      "bm25_score": 0.2234,
+      "semantic_score": 0.1863,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 17675,
+      "end_char": 17712,
+      "sentence_idx": 181,
+      "source_sentence": "- Windows Dynamic Link Library (.dll)",
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.22, cos=0.19) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1621",
       "name": "Multi-Factor Authentication Request Generation",
       "tactic": "Credential Access",
@@ -1450,6 +1470,21 @@
       "sentence_idx": 287,
       "source_sentence": "- Cyber Hygiene Services and Ransomware Readiness Assessment provide no-cost cyber hygiene and ransomware readiness assessment services.",
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.46, cos=0.08) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1036.011",
+      "name": "Overwrite Process Arguments",
+      "tactic": "Stealth",
+      "confidence": 0.1963,
+      "bm25_score": 0.2396,
+      "semantic_score": 0.1778,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 23566,
+      "end_char": 23710,
+      "sentence_idx": 210,
+      "source_sentence": "Once a WinRM session is established with the remote machine, the script has the ability to execute command line arguments on the remote machine.",
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.24, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1112",
@@ -1512,6 +1547,21 @@
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1021",
+      "name": "Remote Services",
+      "tactic": "Lateral Movement",
+      "confidence": 0.1954,
+      "bm25_score": 0.3349,
+      "semantic_score": 0.1356,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 28134,
+      "end_char": 28201,
+      "sentence_idx": 240,
+      "source_sentence": "- Strictly limit the use of RDP and other remote desktop services .",
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.33, cos=0.14) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1685.003",
       "name": "Modify or Spoof Tool UI",
       "tactic": "Defense Impairment",
@@ -1527,6 +1577,21 @@
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.50, cos=0.06) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1482",
+      "name": "Domain Trust Discovery",
+      "tactic": "Discovery",
+      "confidence": 0.195,
+      "bm25_score": 0.2208,
+      "semantic_score": 0.184,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 14537,
+      "end_char": 14584,
+      "sentence_idx": 149,
+      "source_sentence": "domain | unattended.techinline[.]net | fixme it",
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.22, cos=0.18) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1090.004",
       "name": "Domain Fronting",
       "tactic": "Command And Control",
@@ -1540,21 +1605,6 @@
       "sentence_idx": 26,
       "source_sentence": "Affiliates acquire this by sending an HTTP GET request with a crafted HTTP Host header, leading to a vulnerable appliance returning system memory information [ T1082 ].",
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.30, cos=0.15) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.004",
-      "name": "Unix Shell",
-      "tactic": "Execution",
-      "confidence": 0.1927,
-      "bm25_score": 0.3873,
-      "semantic_score": 0.1093,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 9185,
-      "end_char": 9300,
-      "sentence_idx": 79,
-      "source_sentence": "Plink.exe | Command interpreter | High | Plink (PuTTY Link) is a command-line connection tool, similar to UNIX SSH.",
-      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.39, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1620",
@@ -1617,21 +1667,6 @@
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.29, cos=0.15) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1078.002",
-      "name": "Domain Accounts",
-      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
-      "confidence": 0.1903,
-      "bm25_score": 0.1337,
-      "semantic_score": 0.2145,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14506,
-      "end_char": 14536,
-      "sentence_idx": 148,
-      "source_sentence": "domain | fixme[.]it | fixme it",
-      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.13, cos=0.21) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1496.002",
       "name": "Bandwidth Hijacking",
       "tactic": "Impact",
@@ -1662,21 +1697,6 @@
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.28, cos=0.15) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1220",
-      "name": "XSL Script Processing",
-      "tactic": "Stealth",
-      "confidence": 0.1881,
-      "bm25_score": 0.4217,
-      "semantic_score": 0.088,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 23566,
-      "end_char": 23710,
-      "sentence_idx": 210,
-      "source_sentence": "Once a WinRM session is established with the remote machine, the script has the ability to execute command line arguments on the remote machine.",
-      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.42, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1546.017",
       "name": "Udev Rules",
       "tactic": "Persistence, Privilege Escalation",
@@ -1690,6 +1710,36 @@
       "sentence_idx": 213,
       "source_sentence": "Import \"pe\" rule M_Hunting_Backdoor_FREEFIRE { meta: author = \"Mandiant\" description = \"This is a hunting rule to detect FREEFIRE samples using OP code sequences in getLastRecord method\" md5 = \"eb842a9509dece779d138d2e6b0f6949\" malware_family = \"FREEFIRE\" strings: $s1 = { 72 ?? ?? ?? ?? 7E ?? ?? ?? ?? 72 ?? ?? ?? ?? 28 ?? ?? ?? ?? 28 ?? ?? ?? ?? 74 ?? ?? ?? ?? 25 72 ?? ?? ?? ?? 6F ?? ?? ?? ?? 25 72 ?? ?? ?? ?? 6F ?? ?? ?? ?? 25 6F ?? ?? ?? ?? 72 ?? ?? ?? ?? 72 ?? ?? ?? ?? 7E ?? ?? ?? ?? 28 ?? ?? ?? ?? 6F ?? ?? ?? ?? 6F ?? ?? ?? ?? 74 ?? ?? ?? ?? 25 6F ?? ?? ?? ?? 73 ?? ?? ?? ?? 6F ?? ?? ?? ?? ?? 6F ?? ?? ?? ?? 7E ?? ?? ?? ?? ?? 6F ?? ?? ?? ?? 72 ?? ?? ?? ?? ?? 6F ?? ?? ?? ?? ?? } condition: uint16(0) == 0x5A4D and filesize >= 5KB and pe.imports(\"mscoree.dll\") and all of them }",
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.47, cos=0.07) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1552.003",
+      "name": "Shell History",
+      "tactic": "Credential Access",
+      "confidence": 0.186,
+      "bm25_score": 0.3475,
+      "semantic_score": 0.1169,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 28778,
+      "end_char": 28893,
+      "sentence_idx": 249,
+      "source_sentence": "- Update Windows PowerShell or PowerShell Core to the latest version and uninstall all earlier PowerShell versions.",
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.35, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1595.001",
+      "name": "Scanning IP Blocks",
+      "tactic": "Reconnaissance",
+      "confidence": 0.1856,
+      "bm25_score": 0.1963,
+      "semantic_score": 0.181,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 16127,
+      "end_char": 16286,
+      "sentence_idx": 165,
+      "source_sentence": "- If logging VPN authentication, identify if users are associated with two or more public IP addresses while in a different subnet or geographically dispersed.",
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.20, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.005",
@@ -1707,6 +1757,36 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.24, cos=0.16) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1027.007",
+      "name": "Dynamic API Resolution",
+      "tactic": "Stealth",
+      "confidence": 0.1848,
+      "bm25_score": 0.4108,
+      "semantic_score": 0.088,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 22003,
+      "end_char": 22110,
+      "sentence_idx": 202,
+      "source_sentence": "The file a.dll calls the Windows API CreateFileW to create a file called a.png in the path C:\\Users\\Public.",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.09) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1218.011",
+      "name": "Rundll32",
+      "tactic": "Stealth",
+      "confidence": 0.1847,
+      "bm25_score": 0.2313,
+      "semantic_score": 0.1648,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 5952,
+      "end_char": 6046,
+      "sentence_idx": 42,
+      "source_sentence": "The resulting file ( adobelib.dll ) is then executed by the PowerShell script using rundll32 .",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.23, cos=0.16) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1685.002",
       "name": "Disable or Modify Cloud Log",
       "tactic": "Defense Impairment",
@@ -1722,36 +1802,6 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1482",
-      "name": "Domain Trust Discovery",
-      "tactic": "Discovery",
-      "confidence": 0.184,
-      "bm25_score": 0.1357,
-      "semantic_score": 0.2046,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14506,
-      "end_char": 14536,
-      "sentence_idx": 148,
-      "source_sentence": "domain | fixme[.]it | fixme it",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.14, cos=0.20) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1098.007",
-      "name": "Additional Local or Domain Groups",
-      "tactic": "Persistence, Privilege Escalation",
-      "confidence": 0.1837,
-      "bm25_score": 0.2253,
-      "semantic_score": 0.1659,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14537,
-      "end_char": 14584,
-      "sentence_idx": 149,
-      "source_sentence": "domain | unattended.techinline[.]net | fixme it",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.23, cos=0.17) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1036.008",
       "name": "Masquerade File Type",
       "tactic": "Stealth",
@@ -1765,21 +1815,6 @@
       "sentence_idx": 40,
       "source_sentence": "Malware identified in this campaign is generated beginning with the execution of a PowerShell script ( 123.ps1 ) which concatenates two base64 strings together, converts them to bytes, and writes them to the designated file path.",
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.41, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.003",
-      "name": "Windows Command Shell",
-      "tactic": "Execution",
-      "confidence": 0.1833,
-      "bm25_score": 0.4258,
-      "semantic_score": 0.0794,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 6732,
-      "end_char": 7034,
-      "sentence_idx": 47,
-      "source_sentence": "For example, LockBit 3.0 affiliates have been observed using AnyDesk and Splashtop remote management and monitoring (RMM), Batch and PowerShell scripts, the execution of HTA files using the Windows native utility mshta.exe and other common software tools typically associated with ransomware incidents.",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.43, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1679",
@@ -1917,6 +1952,21 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1218.002",
+      "name": "Control Panel",
+      "tactic": "Stealth",
+      "confidence": 0.1786,
+      "bm25_score": 0.2465,
+      "semantic_score": 0.1494,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 17675,
+      "end_char": 17712,
+      "sentence_idx": 181,
+      "source_sentence": "- Windows Dynamic Link Library (.dll)",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.25, cos=0.15) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1218.003",
       "name": "CMSTP",
       "tactic": "Stealth",
@@ -1992,21 +2042,6 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.30, cos=0.12) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1559.002",
-      "name": "Dynamic Data Exchange",
-      "tactic": "Execution",
-      "confidence": 0.1754,
-      "bm25_score": 0.3078,
-      "semantic_score": 0.1187,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 17675,
-      "end_char": 17712,
-      "sentence_idx": 181,
-      "source_sentence": "- Windows Dynamic Link Library (.dll)",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.31, cos=0.12) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1553.006",
       "name": "Code Signing Policy Modification",
       "tactic": "Defense Impairment",
@@ -2037,6 +2072,21 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.23, cos=0.15) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1546.016",
+      "name": "Installer Packages",
+      "tactic": "Privilege Escalation, Persistence",
+      "confidence": 0.1748,
+      "bm25_score": 0.2962,
+      "semantic_score": 0.1228,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 2253,
+      "end_char": 2419,
+      "sentence_idx": 12,
+      "source_sentence": "Through the takeover of legitimate user sessions, malicious actors acquire elevated permissions to harvest credentials, move laterally, and access data and resources.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1505.003",
       "name": "Web Shell",
       "tactic": "Persistence",
@@ -2052,6 +2102,21 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.37, cos=0.09) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1561.001",
+      "name": "Disk Content Wipe",
+      "tactic": "Impact",
+      "confidence": 0.1746,
+      "bm25_score": 0.3867,
+      "semantic_score": 0.0837,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 30043,
+      "end_char": 30261,
+      "sentence_idx": 259,
+      "source_sentence": "- Implement a recovery plan to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, or the cloud).",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1558.001",
       "name": "Golden Ticket",
       "tactic": "Credential Access",
@@ -2065,51 +2130,6 @@
       "sentence_idx": 7,
       "source_sentence": "Boeing observed LockBit 3.0 affiliates exploiting CVE-2023-4966, to obtain initial access to Boeing Distribution Inc., its parts and distribution business that maintains a separate environment.",
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1027.013",
-      "name": "Encrypted/Encoded File",
-      "tactic": "Stealth",
-      "confidence": 0.1741,
-      "bm25_score": 0.3997,
-      "semantic_score": 0.0775,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 33180,
-      "end_char": 33471,
-      "sentence_idx": 290,
-      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with LockBit 3.0 affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1055.004",
-      "name": "Asynchronous Procedure Call",
-      "tactic": "Stealth, Privilege Escalation",
-      "confidence": 0.1735,
-      "bm25_score": 0.3973,
-      "semantic_score": 0.0777,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 20478,
-      "end_char": 20629,
-      "sentence_idx": 196,
-      "source_sentence": "This file issues the remote procedure call (RPC) ncalrpc:[lsasspirpc] to the RPC end point to provide a file path to the LSASS on the infected machine.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.008",
-      "name": "Network Device CLI",
-      "tactic": "Execution",
-      "confidence": 0.173,
-      "bm25_score": 0.3336,
-      "semantic_score": 0.1041,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 9185,
-      "end_char": 9300,
-      "sentence_idx": 79,
-      "source_sentence": "Plink.exe | Command interpreter | High | Plink (PuTTY Link) is a command-line connection tool, similar to UNIX SSH.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.33, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1003.003",
@@ -2142,21 +2162,6 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.33, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1667",
-      "name": "Email Bombing",
-      "tactic": "Impact",
-      "confidence": 0.1724,
-      "bm25_score": 0.446,
-      "semantic_score": 0.0551,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 32921,
-      "end_char": 33169,
-      "sentence_idx": 288,
-      "source_sentence": "- For more resources to help aid in the mitigation of cyber threats and ransomware attacks visit Strategies to Mitigate Cyber Security Incidents , Protect yourself from Ransomware , and How the ASD\u2019s ACSC can help during a Cyber Security Incident .",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.45, cos=0.06) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1105",
       "name": "Ingress Tool Transfer",
       "tactic": "Command And Control",
@@ -2172,19 +2177,34 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.36, cos=0.09) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1036.011",
-      "name": "Overwrite Process Arguments",
-      "tactic": "Stealth",
-      "confidence": 0.171,
-      "bm25_score": 0.355,
-      "semantic_score": 0.0922,
+      "attack_id": "T1007",
+      "name": "System Service Discovery",
+      "tactic": "Discovery",
+      "confidence": 0.1708,
+      "bm25_score": 0.3235,
+      "semantic_score": 0.1053,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 5719,
-      "end_char": 5951,
-      "sentence_idx": 41,
-      "source_sentence": "$y = \"TVqQAAMA...<long base64 string>\" $x = \"RyEHABFQ...<long base64 string>\" $filePath = \"C:\\Users\\Public\\adobelib.dll\" $fileBytes = [System.Convert]::FromBase64String($y + $x) [System.IO.File]::WriteAllBytes($filePath, $fileBytes)",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.09) \u2014 flagged for analyst review."
+      "start_char": 14745,
+      "end_char": 14906,
+      "sentence_idx": 153,
+      "source_sentence": "System Information Discovery | T1082 | Threat actors will attempt to obtain information about the operating system and hardware, including versions, and patches.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.32, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1134.002",
+      "name": "Create Process with Token",
+      "tactic": "Stealth, Privilege Escalation",
+      "confidence": 0.1708,
+      "bm25_score": 0.1846,
+      "semantic_score": 0.165,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 25160,
+      "end_char": 25193,
+      "sentence_idx": 219,
+      "source_sentence": "- Create new account credentials.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.18, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1535",
@@ -2202,49 +2222,19 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.23, cos=0.14) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1556.008",
-      "name": "Network Provider DLL",
-      "tactic": "Defense Impairment, Persistence, Credential Access",
-      "confidence": 0.1707,
-      "bm25_score": 0.3084,
-      "semantic_score": 0.1117,
+      "attack_id": "T1677",
+      "name": "Poisoned Pipeline Execution",
+      "tactic": "Execution",
+      "confidence": 0.1702,
+      "bm25_score": 0.3127,
+      "semantic_score": 0.1092,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 17675,
-      "end_char": 17712,
-      "sentence_idx": 181,
-      "source_sentence": "- Windows Dynamic Link Library (.dll)",
+      "start_char": 29142,
+      "end_char": 29285,
+      "sentence_idx": 252,
+      "source_sentence": "- PowerShell logs contain valuable data, including historical OS and registry interaction and possible TTPs of a threat actor\u2019s PowerShell use.",
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1602.002",
-      "name": "Network Device Configuration Dump",
-      "tactic": "Collection",
-      "confidence": 0.1706,
-      "bm25_score": 0.3898,
-      "semantic_score": 0.0767,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 30043,
-      "end_char": 30261,
-      "sentence_idx": 259,
-      "source_sentence": "- Implement a recovery plan to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, or the cloud).",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1134.005",
-      "name": "SID-History Injection",
-      "tactic": "Stealth, Privilege Escalation",
-      "confidence": 0.17,
-      "bm25_score": 0.4256,
-      "semantic_score": 0.0605,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 29852,
-      "end_char": 30042,
-      "sentence_idx": 258,
-      "source_sentence": "- Configure the Windows Registry to require User Account Control (UAC) approval for any PsExec operations requiring administrator privileges to reduce the risk of lateral movement by PsExec.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.43, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1557.002",
@@ -2277,19 +2267,34 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.18, cos=0.17) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1518",
-      "name": "Software Discovery",
+      "attack_id": "T1685.004",
+      "name": "Disable or Modify Linux Audit System Log",
+      "tactic": "Defense Impairment",
+      "confidence": 0.1686,
+      "bm25_score": 0.2638,
+      "semantic_score": 0.1278,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 28281,
+      "end_char": 28323,
+      "sentence_idx": 242,
+      "source_sentence": "- Audit the network for systems using RDP.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.26, cos=0.13) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1012",
+      "name": "Query Registry",
       "tactic": "Discovery",
-      "confidence": 0.1683,
-      "bm25_score": 0.3761,
-      "semantic_score": 0.0792,
+      "confidence": 0.1678,
+      "bm25_score": 0.2986,
+      "semantic_score": 0.1118,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
       "start_char": 14745,
       "end_char": 14906,
       "sentence_idx": 153,
       "source_sentence": "System Information Discovery | T1082 | Threat actors will attempt to obtain information about the operating system and hardware, including versions, and patches.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1684",
@@ -2322,19 +2327,19 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1592.001",
-      "name": "Hardware",
-      "tactic": "Reconnaissance",
-      "confidence": 0.1644,
-      "bm25_score": 0.3729,
-      "semantic_score": 0.0751,
+      "attack_id": "T1057",
+      "name": "Process Discovery",
+      "tactic": "Discovery",
+      "confidence": 0.1654,
+      "bm25_score": 0.1415,
+      "semantic_score": 0.1756,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14745,
-      "end_char": 14906,
-      "sentence_idx": 153,
-      "source_sentence": "System Information Discovery | T1082 | Threat actors will attempt to obtain information about the operating system and hardware, including versions, and patches.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 25194,
+      "end_char": 25317,
+      "sentence_idx": 220,
+      "source_sentence": "- Collect and review artifacts such as running processes/services, unusual authentications, and recent network connections.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.14, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1030",
@@ -2365,6 +2370,36 @@
       "sentence_idx": 160,
       "source_sentence": "This will aid the hunt for suspicious activity such as installing tools on the system (e.g., putty, rClone ), new account creation, log item failure, or running commands such as hostname, quser, whoami, net, and taskkill.",
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.08) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1202",
+      "name": "Indirect Command Execution",
+      "tactic": "Stealth",
+      "confidence": 0.1634,
+      "bm25_score": 0.2314,
+      "semantic_score": 0.1343,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 9185,
+      "end_char": 9300,
+      "sentence_idx": 79,
+      "source_sentence": "Plink.exe | Command interpreter | High | Plink (PuTTY Link) is a command-line connection tool, similar to UNIX SSH.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.23, cos=0.13) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1036.002",
+      "name": "Right-to-Left Override",
+      "tactic": "Stealth",
+      "confidence": 0.1633,
+      "bm25_score": 0.2857,
+      "semantic_score": 0.1109,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 19173,
+      "end_char": 19342,
+      "sentence_idx": 189,
+      "source_sentence": "Next, a.bat runs three makecab commands to create three cabinet (.cab) files from the previously mentioned saved registry hives and one file named C:\\Users\\Public\\a.png.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.29, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1055.011",
@@ -2412,6 +2447,21 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.28, cos=0.11) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1548.006",
+      "name": "TCC Manipulation",
+      "tactic": "Privilege Escalation",
+      "confidence": 0.1618,
+      "bm25_score": 0.2701,
+      "semantic_score": 0.1154,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 2253,
+      "end_char": 2419,
+      "sentence_idx": 12,
+      "source_sentence": "Through the takeover of legitimate user sessions, malicious actors acquire elevated permissions to harvest credentials, move laterally, and access data and resources.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.27, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1218.014",
       "name": "MMC",
       "tactic": "Stealth",
@@ -2425,36 +2475,6 @@
       "sentence_idx": 187,
       "source_sentence": "The next command it runs is reg save to save the HKLM\\SYSTEM registry hive into the C:\\Windows\\tasks\\em directory.",
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1677",
-      "name": "Poisoned Pipeline Execution",
-      "tactic": "Execution",
-      "confidence": 0.1611,
-      "bm25_score": 0.3127,
-      "semantic_score": 0.0961,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 26525,
-      "end_char": 26826,
-      "sentence_idx": 229,
-      "source_sentence": "The authoring organizations of this CSA recommend organizations implement the mitigations below to improve your cybersecurity posture on the basis of the threat actor activity and to reduce the risk of compromise associated with Citrix CVE 2023-4966 and LockBit 3.0 ransomware & ransomware affiliates.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1547.005",
-      "name": "Security Support Provider",
-      "tactic": "Persistence, Privilege Escalation",
-      "confidence": 0.1609,
-      "bm25_score": 0.4004,
-      "semantic_score": 0.0583,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 18878,
-      "end_char": 18992,
-      "sentence_idx": 187,
-      "source_sentence": "The next command it runs is reg save to save the HKLM\\SYSTEM registry hive into the C:\\Windows\\tasks\\em directory.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1601",
@@ -2472,49 +2492,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1111",
-      "name": "Multi-Factor Authentication Interception",
-      "tactic": "Credential Access",
-      "confidence": 0.1607,
-      "bm25_score": 0.2593,
-      "semantic_score": 0.1185,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 28415,
-      "end_char": 28476,
-      "sentence_idx": 245,
-      "source_sentence": "- Apply phishing-resistant multifactor authentication (MFA) .",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.26, cos=0.12) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1202",
-      "name": "Indirect Command Execution",
-      "tactic": "Stealth",
-      "confidence": 0.1606,
-      "bm25_score": 0.1544,
-      "semantic_score": 0.1632,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 11007,
-      "end_char": 11299,
-      "sentence_idx": 98,
-      "source_sentence": "cmd.exe /q /c taskkill /f /im sqlwriter.exe /im winmysqladmin.exe /im w3sqlmgr.exe /im sqlwb.exe /im sqltob.exe /im sqlservr.exe /im sqlserver.exe /im sqlscan.exe /im sqlbrowser.exe /im sqlrep.exe /im sqlmangr.exe /im sqlexp3.exe /im sqlexp2.exe /im sqlex | Command | High | wmiexec.exe usage",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.15, cos=0.16) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.007",
-      "name": "JavaScript",
-      "tactic": "Execution",
+      "attack_id": "T1055.004",
+      "name": "Asynchronous Procedure Call",
+      "tactic": "Stealth, Privilege Escalation",
       "confidence": 0.1605,
-      "bm25_score": 0.3957,
-      "semantic_score": 0.0597,
+      "bm25_score": 0.3173,
+      "semantic_score": 0.0933,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 6732,
-      "end_char": 7034,
-      "sentence_idx": 47,
-      "source_sentence": "For example, LockBit 3.0 affiliates have been observed using AnyDesk and Splashtop remote management and monitoring (RMM), Batch and PowerShell scripts, the execution of HTA files using the Windows native utility mshta.exe and other common software tools typically associated with ransomware incidents.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.40, cos=0.06) \u2014 flagged for analyst review."
+      "start_char": 22111,
+      "end_char": 22219,
+      "sentence_idx": 203,
+      "source_sentence": "Next, a.dll loads DbgCore.dll then utilizes MiniDumpWriteDump function to dump LSASS process memory to disk.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1553",
@@ -2532,19 +2522,49 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.15, cos=0.16) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1218.002",
-      "name": "Control Panel",
-      "tactic": "Stealth",
-      "confidence": 0.1602,
-      "bm25_score": 0.3152,
-      "semantic_score": 0.0937,
+      "attack_id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "confidence": 0.1603,
+      "bm25_score": 0.2385,
+      "semantic_score": 0.1268,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 21808,
-      "end_char": 21915,
-      "sentence_idx": 200,
-      "source_sentence": "This file is a 64-bit Windows DLL called a.dll that is executed by a.bat as a parameter for the file a.exe.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
+      "start_char": 9185,
+      "end_char": 9300,
+      "sentence_idx": 79,
+      "source_sentence": "Plink.exe | Command interpreter | High | Plink (PuTTY Link) is a command-line connection tool, similar to UNIX SSH.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.24, cos=0.13) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1029",
+      "name": "Scheduled Transfer",
+      "tactic": "Exfiltration",
+      "confidence": 0.1603,
+      "bm25_score": 0.2113,
+      "semantic_score": 0.1384,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 10005,
+      "end_char": 10055,
+      "sentence_idx": 87,
+      "source_sentence": "Scheduled task: \\MEGA\\MEGAcmd | Persistence | High",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.21, cos=0.14) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1537",
+      "name": "Transfer Data to Cloud Account",
+      "tactic": "Exfiltration",
+      "confidence": 0.1603,
+      "bm25_score": 0.1895,
+      "semantic_score": 0.1478,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 14191,
+      "end_char": 14320,
+      "sentence_idx": 145,
+      "source_sentence": "filename | c:\\windows\\temp\\screenconnect\\23.8.5.8707\\files\\azure.msi | zoho remote assist used to transfer data via screenconnect",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.19, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1213.002",
@@ -2592,36 +2612,6 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1119",
-      "name": "Automated Collection",
-      "tactic": "Collection",
-      "confidence": 0.1594,
-      "bm25_score": 0.3807,
-      "semantic_score": 0.0646,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 23566,
-      "end_char": 23710,
-      "sentence_idx": 210,
-      "source_sentence": "Once a WinRM session is established with the remote machine, the script has the ability to execute command line arguments on the remote machine.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1560.001",
-      "name": "Archive via Utility",
-      "tactic": "Collection",
-      "confidence": 0.1592,
-      "bm25_score": 0.4967,
-      "semantic_score": 0.0146,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 19173,
-      "end_char": 19342,
-      "sentence_idx": 189,
-      "source_sentence": "Next, a.bat runs three makecab commands to create three cabinet (.cab) files from the previously mentioned saved registry hives and one file named C:\\Users\\Public\\a.png.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.50, cos=0.01) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1614.001",
       "name": "System Language Discovery",
       "tactic": "Discovery",
@@ -2652,21 +2642,6 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1037.002",
-      "name": "Login Hook",
-      "tactic": "Persistence, Privilege Escalation",
-      "confidence": 0.1582,
-      "bm25_score": 0.2859,
-      "semantic_score": 0.1034,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 30605,
-      "end_char": 30661,
-      "sentence_idx": 263,
-      "source_sentence": "- Add password user \u201csalts\u201d to shared login credentials.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1547.007",
       "name": "Re-opened Applications",
       "tactic": "Persistence, Privilege Escalation",
@@ -2682,6 +2657,21 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1547.005",
+      "name": "Security Support Provider",
+      "tactic": "Persistence, Privilege Escalation",
+      "confidence": 0.1568,
+      "bm25_score": 0.2444,
+      "semantic_score": 0.1192,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 16856,
+      "end_char": 16921,
+      "sentence_idx": 172,
+      "source_sentence": "- Hunt for suspicious virtual desktop agent Windows Registry keys",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.24, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1486",
       "name": "Data Encrypted for Impact",
       "tactic": "Impact",
@@ -2695,6 +2685,21 @@
       "sentence_idx": 286,
       "source_sentence": "- The Joint Ransomware Guide provides preparation, prevention, and mitigation best practices as well as a ransomware response checklist.",
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1589.001",
+      "name": "Credentials",
+      "tactic": "Reconnaissance",
+      "confidence": 0.1564,
+      "bm25_score": 0.2294,
+      "semantic_score": 0.1252,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 28415,
+      "end_char": 28476,
+      "sentence_idx": 245,
+      "source_sentence": "- Apply phishing-resistant multifactor authentication (MFA) .",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.23, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1011",
@@ -2727,6 +2732,21 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1665",
+      "name": "Hide Infrastructure",
+      "tactic": "Command And Control",
+      "confidence": 0.1554,
+      "bm25_score": 0.1046,
+      "semantic_score": 0.1772,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 7892,
+      "end_char": 7959,
+      "sentence_idx": 59,
+      "source_sentence": "192.229.221[.]95 | IP | Low | Mag.dll calls out to this IP address.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.10, cos=0.18) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1048.002",
       "name": "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol",
       "tactic": "Exfiltration",
@@ -2739,21 +2759,6 @@
       "end_char": 6108,
       "sentence_idx": 43,
       "source_sentence": "rundll32 C:\\Users\\Public\\adobelib.dll,main <104 hex char key>",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1559.001",
-      "name": "Component Object Model",
-      "tactic": "Execution",
-      "confidence": 0.154,
-      "bm25_score": 0.3,
-      "semantic_score": 0.0915,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 17675,
-      "end_char": 17712,
-      "sentence_idx": 181,
-      "source_sentence": "- Windows Dynamic Link Library (.dll)",
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.30, cos=0.09) \u2014 flagged for analyst review."
     },
     {
@@ -2787,19 +2792,19 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.24, cos=0.12) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1686.001",
-      "name": "Cloud Firewall",
-      "tactic": "Defense Impairment",
-      "confidence": 0.1532,
-      "bm25_score": 0.3985,
-      "semantic_score": 0.048,
+      "attack_id": "T1496.003",
+      "name": "SMS Pumping",
+      "tactic": "Impact",
+      "confidence": 0.1531,
+      "bm25_score": 0.278,
+      "semantic_score": 0.0996,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 2253,
-      "end_char": 2419,
-      "sentence_idx": 12,
-      "source_sentence": "Through the takeover of legitimate user sessions, malicious actors acquire elevated permissions to harvest credentials, move laterally, and access data and resources.",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.40, cos=0.05) \u2014 flagged for analyst review."
+      "start_char": 29142,
+      "end_char": 29285,
+      "sentence_idx": 252,
+      "source_sentence": "- PowerShell logs contain valuable data, including historical OS and registry interaction and possible TTPs of a threat actor\u2019s PowerShell use.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1127.002",
@@ -2817,19 +2822,19 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.24, cos=0.11) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1547.001",
-      "name": "Registry Run Keys / Startup Folder",
-      "tactic": "Persistence, Privilege Escalation",
-      "confidence": 0.1517,
-      "bm25_score": 0.3125,
-      "semantic_score": 0.0828,
+      "attack_id": "T1049",
+      "name": "System Network Connections Discovery",
+      "tactic": "Discovery",
+      "confidence": 0.1521,
+      "bm25_score": 0.1562,
+      "semantic_score": 0.1504,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 16856,
-      "end_char": 16921,
-      "sentence_idx": 172,
-      "source_sentence": "- Hunt for suspicious virtual desktop agent Windows Registry keys",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.31, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 25194,
+      "end_char": 25317,
+      "sentence_idx": 220,
+      "source_sentence": "- Collect and review artifacts such as running processes/services, unusual authentications, and recent network connections.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.16, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1114.001",
@@ -2862,19 +2867,19 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1556.001",
-      "name": "Domain Controller Authentication",
-      "tactic": "Defense Impairment, Persistence, Credential Access",
-      "confidence": 0.1513,
-      "bm25_score": 0.1296,
-      "semantic_score": 0.1606,
+      "attack_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "tactic": "Stealth",
+      "confidence": 0.1514,
+      "bm25_score": 0.2495,
+      "semantic_score": 0.1094,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14506,
-      "end_char": 14536,
-      "sentence_idx": 148,
-      "source_sentence": "domain | fixme[.]it | fixme it",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.13, cos=0.16) \u2014 flagged for analyst review."
+      "start_char": 33180,
+      "end_char": 33471,
+      "sentence_idx": 290,
+      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with LockBit 3.0 affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1596.003",
@@ -2909,10 +2914,10 @@
   ],
   "stix_validation": {
     "bundle_id": "bundle--de5fddd0-2a90-5001-9f89-06cc71b64480",
-    "object_count": 82,
+    "object_count": 80,
     "initial_error_count": 0,
     "schema_error_count": 0,
-    "schema_warning_count": 144,
+    "schema_warning_count": 141,
     "quarantined_count": 0,
     "schema_errors": [],
     "quarantined_objects": []
@@ -2923,7 +2928,9 @@
     "navigator_layer": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\navigator_layers\\AA23-325A_lockbit_3_navigator.json",
     "threat_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\threat_graphs\\AA23-325A_lockbit_3_graph.html",
     "sigma_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\sigma_rules\\AA23-325A_lockbit_3_sigma.yml",
+    "siem_queries": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\siem_queries\\AA23-325A_lockbit_3_queries.json",
     "yara_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\yara_rules\\AA23-325A_lockbit_3.yar",
-    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA23-325A_lockbit_3_misp.json"
+    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA23-325A_lockbit_3_misp.json",
+    "case_pack_zip": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\case_packs\\AA23-325A_lockbit_3_case_pack.zip"
   }
 }

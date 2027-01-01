@@ -75,6 +75,13 @@ NON_DOMAIN_EXTENSIONS: Set[str] = {
     "tmp",
     "bak",
     "old",
+    "new",
+    "lock",
+    "pid",
+    "out",
+    "err",
+    "enc",
+    "config",
     "png",
     "jpg",
     "jpeg",
@@ -119,6 +126,31 @@ NON_DOMAIN_EXTENSIONS: Set[str] = {
     "iso",
     "img",
     "cab",
+    "local",
+    "internal",
+    "lan",
+    "corp",
+    "home",
+    "arpa",
+}
+
+# Common programming/framework namespace tokens misparsed as domains
+NON_DOMAIN_NAMESPACES: Set[str] = {
+    "system.io",
+    "system.net",
+    "system.text",
+    "system.xml",
+    "system.data",
+    "system.web",
+    "system.reflection",
+    "system.security",
+    "system.threading",
+    "system.diagnostics",
+    "microsoft.win32",
+    "os.path",
+    "javax.net",
+    "java.io",
+    "java.net",
 }
 
 _IOC_TYPE_MAP: List[Tuple[str, str]] = [
@@ -161,14 +193,18 @@ def _normalize_value(raw_val: str, ioc_type: str) -> str:
 
 
 def _is_valid_domain(domain: str) -> bool:
-    """Validate domain using tldextract and reject common executable/document filenames."""
+    """Validate domain using tldextract and reject filenames, invalid labels & code namespaces."""
     if not domain or len(domain) > 253 or "." not in domain:
         return False
-    # Reject bare filenames such as malware.exe or script.ps1
-    last_label = domain.rsplit(".", 1)[-1].lower()
+    low = domain.lower().strip(".")
+    # Reject RFC-invalid hostname underscores & programming namespaces (e.g., system.io)
+    if "_" in low or low in NON_DOMAIN_NAMESPACES:
+        return False
+    # Reject bare filenames / non-routable local TLDs
+    last_label = low.rsplit(".", 1)[-1]
     if last_label in NON_DOMAIN_EXTENSIONS:
         return False
-    ext = _TLD_EXTRACT(domain)
+    ext = _TLD_EXTRACT(low)
     if not ext.domain or not ext.suffix:
         return False
     if ext.suffix.lower() in NON_DOMAIN_EXTENSIONS:

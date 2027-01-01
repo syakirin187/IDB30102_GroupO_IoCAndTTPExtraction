@@ -1,17 +1,17 @@
 rule CTI_Verify_AA25_071A_medusa
 {
     meta:
-        description = "Verified indicators extracted from AA25-071A_medusa by CTI-Verify v3.0"
-        author = "CTI-Verify v3.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA25_071A_medusa by CTI-Verify v4.0"
+        author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
-        source_advisory = "AA25-071A_medusa"
+        source_advisory = "AA25_071A_medusa"
         mitre_attack = "T1003.001, T1003.003, T1006, T1016, T1021.001, T1027, T1027.005, T1027.013, T1033, T1046, T1047, T1049, T1059.001, T1059.003, T1069, T1069.001, T1069.002, T1070, T1070.003, T1071, T1071.001, T1071.002, T1071.003, T1072, T1082"
         status = "preliminary_proof_of_concept"
     strings:
-        $domain_1 = "system.io" ascii wide nocase
-        $ipv4_2 = "83.138.53.139" ascii wide nocase
-        $ipv4_3 = "143.244.47.89" ascii wide nocase
-        $ipv4_4 = "167.88.166.173" ascii wide nocase
+        $ipv4_1 = "83.138.53.139" ascii wide nocase
+        $ipv4_2 = "143.244.47.89" ascii wide nocase
+        $ipv4_3 = "167.88.166.173" ascii wide nocase
+        $url_4 = "https://3324.requestcatcher.com/hihi" ascii wide nocase
         $ipv4_5 = "143.110.243.154" ascii wide nocase
         $domain_6 = "erp.ranasons.com" ascii wide nocase
         $ipv4_7 = "185.238.231.16" ascii wide nocase
@@ -37,6 +37,7 @@ rule CTI_Verify_AA25_071A_medusa
         $md5_27 = "44370f5c977e415981febf7dbb87a85c" ascii wide nocase
         $md5_28 = "8f11d9067da087cb4185fa804caac2df" ascii wide nocase
         $sha1_29 = "2df705c9be0465f1c73a9f5d35147723deb16b5e" ascii wide nocase
+        $url_30 = "http://45.61.150.94:8000/storm.exe" ascii wide nocase
     condition:
         any of them
 }

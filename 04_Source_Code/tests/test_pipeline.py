@@ -19,7 +19,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import yaml
 from typer.testing import CliRunner
+from fastapi.testclient import TestClient
 
+from api import api_app
 from attack_mapper import AttackMapper
 from baselines import run_llm_baseline, run_regex_baseline
 from cli import app as cli_app
@@ -29,12 +31,13 @@ from explainer import render_html_report, verify_grounding
 from exporters import (
     build_stix_graph,
     export_attack_navigator_layer,
+    export_case_pack_zip,
     export_misp_event,
     export_pyvis_graph,
     export_sigma_rule,
     export_yara_rule,
 )
-from ingest import load_advisory, load_raw_text
+from ingest import load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
 from stix_builder import build_stix_bundle, validate_and_quarantine_bundle
@@ -389,3 +392,149 @@ def test_v3_stress_test_and_cli_subcommands(tmp_path: Path) -> None:
     assert r_corr.exit_code == 0, r_corr.stdout
     r_st = runner.invoke(cli_app, ["stress-test", "--input-dir", str(FIXTURES_DIR), "--output-dir", str(tmp_path / "s2"), "--sample-count", "1", "--noise-count", "6", "--kb-path", str(MINI_ATTACK_KB)])
     assert r_st.exit_code == 0, r_st.stdout
+
+
+# --- CTI-Verify v4.0 Tests ---
+
+def test_v4_tfidf_speed_regression() -> None:
+    import time
+    safepay = REPO_ROOT / "05_Data_or_Sample_Input" / "advisories" / "AA26-293A_safepay.txt"
+    if not safepay.exists():
+        safepay = MINI_ADVISORY
+    flt = BenignIoCFilter()
+    mapper = AttackMapper(verifier="tfidf")
+    doc = load_advisory(safepay)
+    t0 = time.perf_counter()
+    raw = extract_iocs(doc)
+    ver, _ = flt.filter_iocs(raw)
+    vt, _ = mapper.map_document(doc)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 2.0, f"TF-IDF + MISP pipeline regressed to {elapsed:.2f}s (target <2.0s)"
+    assert len(ver) >= 1 and len(vt) >= 1
+
+
+def test_v4_blind_redaction_and_prose_ttp_extraction() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    blind_doc = load_advisory_blind(doc)
+    # Zero inline ATT&CK IDs remain
+    assert not re.search(r"\bT1\d{3}(?:\.\d{3})?\b", blind_doc.raw_text)
+    assert not re.search(r"\bTA\d{4}\b", blind_doc.raw_text)
+
+    # Redaction also strips summary table sections
+    sample_tbl = "Summary\nRansomware encrypted files.\nMITRE ATT&CK Tactics and Techniques\nTactic | Technique | ID\nImpact | Data Encrypted | T1486\nIndicators of Compromise\n45.142.212.100\n"
+    red = redact_attack_markers(sample_tbl)
+    assert "T1486" not in red
+    assert "45.142.212.100" in red
+
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    ver, _ = mapper.map_document(blind_doc, top_k=5, threshold=0.30, min_cosine=0.20)
+    assert len(ver) >= 1
+    for t in ver:
+        assert t.match_method != "explicit_id"
+        assert 0 <= t.start_char < t.end_char <= len(blind_doc.raw_text)
+
+
+def test_v4_cross_encoder_reranker() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="rerank")
+    assert mapper.verifier in {"rerank", "minilm", "tfidf"}
+    ver, _ = mapper.map_document(doc, top_k=5, threshold=0.35, min_cosine=0.30)
+    for t in ver:
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+
+
+def test_v4_yarax_and_pysigma_compiler_gates(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    vi, _ = BenignIoCFilter().filter_iocs(extract_iocs(doc))
+    vt, _ = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf").map_document(doc)
+
+    yar_text, y_info = export_yara_rule(doc.doc_id, vi, vt, output_path=tmp_path / "t.yar", return_compile_info=True)
+    assert y_info["yara_x_compiled"] is True, f"YARA-X errors: {y_info['errors']}"
+    assert "rule CTI_Verify_" in yar_text
+
+    _yml, s_info = export_sigma_rule(
+        doc.doc_id, vi, vt,
+        output_path=tmp_path / "t.yml",
+        siem_output_dir=tmp_path / "siem",
+        return_compile_info=True,
+    )
+    assert s_info["sigma_compiled"] is True, f"pySigma errors: {s_info['errors']}"
+    assert s_info["splunk_spl"]
+    assert s_info["elastic_lucene"]
+    assert (tmp_path / "siem" / f"{doc.doc_id}.spl").exists()
+    assert (tmp_path / "siem" / f"{doc.doc_id}.lucene").exists()
+
+
+def test_v4_case_pack_zip_export(tmp_path: Path) -> None:
+    import io, zipfile
+    runner = CliRunner()
+    res = runner.invoke(cli_app, ["analyze", str(MINI_ADVISORY), "--output-dir", str(tmp_path), "--kb-path", str(MINI_ATTACK_KB)])
+    assert res.exit_code == 0, res.stdout
+    zpath = tmp_path / "case_packs" / "sample_advisory_mini_case_pack.zip"
+    assert zpath.exists()
+    with zipfile.ZipFile(io.BytesIO(zpath.read_bytes())) as zf:
+        names = set(zf.namelist())
+    for expected in (
+        "sample_advisory_mini_stix21.json",
+        "sample_advisory_mini_navigator.json",
+        "sample_advisory_mini_sigma.yml",
+        "sample_advisory_mini.yar",
+        "sample_advisory_mini_misp.json",
+        "sample_advisory_mini_report.html",
+        "sample_advisory_mini_graph.html",
+        "sample_advisory_mini_audit.csv",
+        "siem_queries/sample_advisory_mini.spl",
+        "siem_queries/sample_advisory_mini.lucene",
+    ):
+        assert expected in names, f"Missing {expected} in case pack zip"
+
+
+def test_v4_fastapi_health_and_analyze() -> None:
+    client = TestClient(api_app)
+    h = client.get("/api/v1/health")
+    assert h.status_code == 200
+    hj = h.json()
+    assert hj["version"] == "4.0.0"
+    assert hj["yara_x_available"] is True
+    assert hj["pysigma_available"] is True
+
+    r = client.post(
+        "/api/v1/analyze",
+        json={
+            "text": "Threat actors deployed ransomware (T1486) via 45.142.212[.]100 and checked cisa.gov.",
+            "doc_id": "api_smoke",
+            "verifier": "tfidf",
+            "blind_mode": False,
+        },
+    )
+    assert r.status_code == 200, r.text
+    rj = r.json()
+    assert rj["kpis"]["stix_schema_errors"] == 0
+    assert rj["evidence_grounding_rate_pct"] == 100.0
+    assert rj["yara_x_compiled"] is True
+    assert rj["sigma_compiled"] is True
+
+    rf = client.post(
+        "/api/v1/analyze/file",
+        files={"file": ("sample.txt", b"Actors abused T1486 via 45.142.212.100.", "text/plain")},
+        data={"verifier": "tfidf", "return_case_pack": "true"},
+    )
+    assert rf.status_code == 200
+    assert rf.headers["content-type"] == "application/zip"
+
+
+def test_v4_doctor_and_stress_test_tp_preservation(tmp_path: Path) -> None:
+    runner = CliRunner()
+    d = runner.invoke(cli_app, ["doctor"])
+    assert d.exit_code == 0, d.stdout
+
+    st = run_stress_test(
+        input_dir=REPO_ROOT / "05_Data_or_Sample_Input" / "advisories",
+        output_dir=tmp_path,
+        sample_count=3,
+        noise_per_advisory=10,
+    )
+    assert st["aggregate"]["CTI_Verify"]["avg_fp_injection_rate_pct"] == 0.0
+    assert st["aggregate"]["CTI_Verify"]["avg_tp_preservation_pct"] == 100.0
+    assert st["aggregate"]["CTI_Verify"]["avg_schema_rejection_rate_pct"] == 100.0
+    assert st["aggregate"]["CTI_Verify"]["avg_final_stix_error_rate_pct"] == 0.0

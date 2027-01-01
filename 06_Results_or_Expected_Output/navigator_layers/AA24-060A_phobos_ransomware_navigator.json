@@ -1,12 +1,12 @@
 {
-  "name": "CTI-Verify \u2014 AA24-060A_phobos_ransomware",
+  "name": "CTI-Verify v4.0 \u2014 AA24-060A_phobos_ransomware",
   "versions": {
     "attack": "16",
     "navigator": "4.5",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-060A_phobos_ransomware by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=47, Flagged for review=202.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-060A_phobos_ransomware by CTI-Verify v4.0. Verified=48, Review=195.",
   "filters": {
     "platforms": [
       "Windows",
@@ -532,6 +532,15 @@
       "showSubtechniques": true
     },
     {
+      "techniqueID": "T1530",
+      "tactic": "collection",
+      "score": 39,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.66, cos=0.27, conf=0.39 >= 0.35).\nEvidence [20061:20243]: Exfiltration to Cloud Storage | T1567.002 | Phobos threat actors use Mega.io to exfiltrate data to a cloud storage service rather than over their primary command and control channel.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
       "techniqueID": "T1596",
       "tactic": "reconnaissance",
       "score": 38,
@@ -584,7 +593,7 @@
     },
     {
       "name": "tool",
-      "value": "CTI-Verify v3.0"
+      "value": "CTI-Verify v4.0"
     }
   ],
   "showTacticRowBackground": true,

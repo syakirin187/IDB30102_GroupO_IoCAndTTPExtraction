@@ -6,13 +6,13 @@
   "aggregate": {
     "B1_Regex_Only": {
       "avg_fp_injection_rate_pct": 100.0,
-      "avg_tp_preservation_pct": 83.33,
+      "avg_tp_preservation_pct": 100.0,
       "avg_schema_rejection_rate_pct": 0.0,
       "avg_final_stix_error_rate_pct": 100.0
     },
     "CTI_Verify": {
       "avg_fp_injection_rate_pct": 0.0,
-      "avg_tp_preservation_pct": 83.33,
+      "avg_tp_preservation_pct": 100.0,
       "avg_schema_rejection_rate_pct": 100.0,
       "avg_final_stix_error_rate_pct": 0.0
     }
@@ -20,6 +20,7 @@
   "per_advisory": [
     {
       "advisory": "AA23-284A_avoslocker_ransomware",
+      "baseline_ioc_count": 24,
       "decoys_injected": 12,
       "malformed_stix_injected": 3,
       "B1_Regex_Only": {
@@ -41,6 +42,7 @@
     },
     {
       "advisory": "AA23-325A_lockbit_3",
+      "baseline_ioc_count": 33,
       "decoys_injected": 12,
       "malformed_stix_injected": 3,
       "B1_Regex_Only": {
@@ -54,27 +56,6 @@
         "decoys_leaked": 0,
         "fp_injection_rate_pct": 0.0,
         "tp_preservation_pct": 100.0,
-        "quarantined_stix_objects": 3,
-        "schema_rejection_rate_pct": 100.0,
-        "final_stix_errors": 0,
-        "final_stix_error_rate_pct": 0.0
-      }
-    },
-    {
-      "advisory": "AA23-335A_irgc_affiliated",
-      "decoys_injected": 12,
-      "malformed_stix_injected": 3,
-      "B1_Regex_Only": {
-        "decoys_leaked": 12,
-        "fp_injection_rate_pct": 100.0,
-        "tp_preservation_pct": 0.0,
-        "schema_rejection_rate_pct": 0.0,
-        "final_stix_error_rate_pct": 100.0
-      },
-      "CTI_Verify": {
-        "decoys_leaked": 0,
-        "fp_injection_rate_pct": 0.0,
-        "tp_preservation_pct": 0.0,
         "quarantined_stix_objects": 3,
         "schema_rejection_rate_pct": 100.0,
         "final_stix_errors": 0,
@@ -83,6 +64,7 @@
     },
     {
       "advisory": "AA23-353A_alphv_blackcat",
+      "baseline_ioc_count": 36,
       "decoys_injected": 12,
       "malformed_stix_injected": 3,
       "B1_Regex_Only": {
@@ -104,6 +86,7 @@
     },
     {
       "advisory": "AA24-060A_phobos_ransomware",
+      "baseline_ioc_count": 21,
       "decoys_injected": 12,
       "malformed_stix_injected": 3,
       "B1_Regex_Only": {
@@ -125,6 +108,29 @@
     },
     {
       "advisory": "AA24-109A_akira",
+      "baseline_ioc_count": 61,
+      "decoys_injected": 12,
+      "malformed_stix_injected": 3,
+      "B1_Regex_Only": {
+        "decoys_leaked": 12,
+        "fp_injection_rate_pct": 100.0,
+        "tp_preservation_pct": 100.0,
+        "schema_rejection_rate_pct": 0.0,
+        "final_stix_error_rate_pct": 100.0
+      },
+      "CTI_Verify": {
+        "decoys_leaked": 0,
+        "fp_injection_rate_pct": 0.0,
+        "tp_preservation_pct": 100.0,
+        "quarantined_stix_objects": 3,
+        "schema_rejection_rate_pct": 100.0,
+        "final_stix_errors": 0,
+        "final_stix_error_rate_pct": 0.0
+      }
+    },
+    {
+      "advisory": "AA24-131A_blackbasta",
+      "baseline_ioc_count": 11,
       "decoys_injected": 12,
       "malformed_stix_injected": 3,
       "B1_Regex_Only": {

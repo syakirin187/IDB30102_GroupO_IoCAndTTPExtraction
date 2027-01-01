@@ -5,26 +5,31 @@
   "kb_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\enterprise-attack.json",
   "lolrmm_path": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\05_Data_or_Sample_Input\\kb\\rmm_tools.json",
   "verifier": "tfidf",
-  "ttp_threshold": 0.35,
+  "blind_mode": false,
+  "ttp_threshold": null,
   "min_cosine": null,
   "soft_flag_shared_infra": true,
   "enable_lolrmm_recovery": true,
-  "runtime_seconds": 3.7087,
+  "yara_x_compiled": true,
+  "yara_x_errors": [],
+  "sigma_compiled": true,
+  "sigma_errors": [],
+  "runtime_seconds": 0.3409,
   "evidence_grounding_rate_pct": 100.0,
   "grounding_errors": [],
   "counts": {
-    "raw_iocs": 27,
-    "verified_iocs": 25,
+    "raw_iocs": 26,
+    "verified_iocs": 24,
     "lolrmm_recovered_iocs": 0,
     "excluded_benign_iocs": 2,
     "verified_ttps": 11,
-    "flagged_ttps": 136,
-    "stix_objects": 63,
+    "flagged_ttps": 145,
+    "stix_objects": 61,
     "stix_schema_errors": 0,
     "stix_quarantined_objects": 0,
     "navigator_techniques": 12,
-    "graph_nodes": 44,
-    "graph_edges": 73
+    "graph_nodes": 43,
+    "graph_edges": 71
   },
   "excluded_iocs": [
     {
@@ -84,6 +89,21 @@
       "sentence_idx": 128,
       "source_sentence": "Configure the Windows Registry to require User Account Control (UAC) approval for any PsExec operations requiring administrator privileges to reduce the risk of lateral movement by PsExec.",
       "justification": "Below cosine floor (cos=0.22 < 0.25; combined=0.35, BM25=0.66) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1505",
+      "name": "Server Software Component",
+      "tactic": "Persistence",
+      "confidence": 0.3397,
+      "bm25_score": 0.2106,
+      "semantic_score": 0.395,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 8127,
+      "end_char": 8254,
+      "sentence_idx": 87,
+      "source_sentence": "Server Software Component | T1505.003 | AvosLocker affiliates have uploaded and used custom webshells to enable network access.",
+      "justification": "Below threshold (combined=0.34 < 0.35; BM25=0.21, cos=0.40) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1059",
@@ -341,6 +361,21 @@
       "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.59, cos=0.13) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1078.002",
+      "name": "Domain Accounts",
+      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+      "confidence": 0.2682,
+      "bm25_score": 0.5585,
+      "semantic_score": 0.1438,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 13836,
+      "end_char": 14025,
+      "sentence_idx": 136,
+      "source_sentence": "- Require all accounts with password logins (e.g., service account, admin accounts, and domain admin accounts) to comply with NIST's standards for developing and managing password policies.",
+      "justification": "Below threshold (combined=0.27 < 0.35; BM25=0.56, cos=0.14) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1098.005",
       "name": "Device Registration",
       "tactic": "Persistence, Privilege Escalation",
@@ -386,21 +421,6 @@
       "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.53, cos=0.15) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1090",
-      "name": "Proxy",
-      "tactic": "Command And Control",
-      "confidence": 0.2567,
-      "bm25_score": 0.6544,
-      "semantic_score": 0.0863,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 6303,
-      "end_char": 6653,
-      "sentence_idx": 72,
-      "source_sentence": "The NetMonitor executable is configured to use an IP address as its command server, and the program communicates with the server over port 443. During the attack, traffic between NetMonitor and the command server is encrypted, where NetMonitor functions like a reverse proxy and allows actors to connect to the tool from outside the victim\u2019s network.",
-      "justification": "Below threshold (combined=0.26 < 0.35; BM25=0.65, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1036.010",
       "name": "Masquerade Account Name",
       "tactic": "Stealth",
@@ -431,21 +451,6 @@
       "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.44, cos=0.17) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1110.003",
-      "name": "Password Spraying",
-      "tactic": "Credential Access",
-      "confidence": 0.2484,
-      "bm25_score": 0.6375,
-      "semantic_score": 0.0816,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 13836,
-      "end_char": 14025,
-      "sentence_idx": 136,
-      "source_sentence": "- Require all accounts with password logins (e.g., service account, admin accounts, and domain admin accounts) to comply with NIST's standards for developing and managing password policies.",
-      "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.64, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1588.002",
       "name": "Tool",
       "tactic": "Resource Development",
@@ -459,6 +464,21 @@
       "sentence_idx": 156,
       "source_sentence": "Endpoint detection and response (EDR) tools are particularly useful for detecting lateral connections, as they have insight into common and uncommon network connections for each host [ CPG 3.A ].",
       "justification": "Below threshold (combined=0.25 < 0.35; BM25=0.46, cos=0.16) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1568.003",
+      "name": "DNS Calculation",
+      "tactic": "Command And Control",
+      "confidence": 0.2429,
+      "bm25_score": 0.4163,
+      "semantic_score": 0.1686,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 6303,
+      "end_char": 6653,
+      "sentence_idx": 72,
+      "source_sentence": "The NetMonitor executable is configured to use an IP address as its command server, and the program communicates with the server over port 443. During the attack, traffic between NetMonitor and the command server is encrypted, where NetMonitor functions like a reverse proxy and allows actors to connect to the tool from outside the victim\u2019s network.",
+      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.42, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1110.001",
@@ -504,36 +524,6 @@
       "sentence_idx": 84,
       "source_sentence": "Windows Management Instrumentation | T1047 | AvosLocker affiliates use legitimate Windows tools, such as PsExec and Nltest in their execution.",
       "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.43, cos=0.16) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1557.003",
-      "name": "DHCP Spoofing",
-      "tactic": "Credential Access, Collection",
-      "confidence": 0.2371,
-      "bm25_score": 0.5751,
-      "semantic_score": 0.0922,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 6303,
-      "end_char": 6653,
-      "sentence_idx": 72,
-      "source_sentence": "The NetMonitor executable is configured to use an IP address as its command server, and the program communicates with the server over port 443. During the attack, traffic between NetMonitor and the command server is encrypted, where NetMonitor functions like a reverse proxy and allows actors to connect to the tool from outside the victim\u2019s network.",
-      "justification": "Below threshold (combined=0.24 < 0.35; BM25=0.58, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1203",
-      "name": "Exploitation for Client Execution",
-      "tactic": "Execution",
-      "confidence": 0.2335,
-      "bm25_score": 0.6165,
-      "semantic_score": 0.0694,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 8725,
-      "end_char": 9080,
-      "sentence_idx": 96,
-      "source_sentence": "The FBI and CISA recommend that software manufactures incorporate secure-by-design and -default principles and tactics into their software development practices to limit the impact of ransomware techniques (such as threat actors leveraging backdoor vulnerabilities into remote software systems), thus, strengthening the secure posture for their customers.",
-      "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.62, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1486",
@@ -656,21 +646,6 @@
       "justification": "Below threshold (combined=0.23 < 0.35; BM25=0.51, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1685.004",
-      "name": "Disable or Modify Linux Audit System Log",
-      "tactic": "Defense Impairment",
-      "confidence": 0.2229,
-      "bm25_score": 0.5144,
-      "semantic_score": 0.098,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 12058,
-      "end_char": 12177,
-      "sentence_idx": 124,
-      "source_sentence": "- The two logs that record PowerShell activity are the PowerShell Windows Event Log and the PowerShell Operational Log.",
-      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.51, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1685.002",
       "name": "Disable or Modify Cloud Log",
       "tactic": "Defense Impairment",
@@ -716,19 +691,49 @@
       "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.46, cos=0.11) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1059.004",
-      "name": "Unix Shell",
-      "tactic": "Execution",
-      "confidence": 0.219,
-      "bm25_score": 0.492,
-      "semantic_score": 0.102,
+      "attack_id": "T1029",
+      "name": "Scheduled Transfer",
+      "tactic": "Exfiltration",
+      "confidence": 0.2189,
+      "bm25_score": 0.1395,
+      "semantic_score": 0.2529,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 7752,
-      "end_char": 7944,
-      "sentence_idx": 83,
-      "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | AvosLocker affiliates use custom .bat scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
-      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.49, cos=0.10) \u2014 flagged for analyst review."
+      "start_char": 3454,
+      "end_char": 3499,
+      "sentence_idx": 29,
+      "source_sentence": "- FileZilla and Rclone for data exfiltration.",
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.14, cos=0.25) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1590.005",
+      "name": "IP Addresses",
+      "tactic": "Reconnaissance",
+      "confidence": 0.2189,
+      "bm25_score": 0.3059,
+      "semantic_score": 0.1817,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 18017,
+      "end_char": 18307,
+      "sentence_idx": 177,
+      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with AvosLocker affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.31, cos=0.18) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1687",
+      "name": "Exploitation for Defense Impairment",
+      "tactic": "Defense Impairment",
+      "confidence": 0.2153,
+      "bm25_score": 0.3932,
+      "semantic_score": 0.139,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 15902,
+      "end_char": 16097,
+      "sentence_idx": 156,
+      "source_sentence": "Endpoint detection and response (EDR) tools are particularly useful for detecting lateral connections, as they have insight into common and uncommon network connections for each host [ CPG 3.A ].",
+      "justification": "Below threshold (combined=0.22 < 0.35; BM25=0.39, cos=0.14) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1219.002",
@@ -821,19 +826,19 @@
       "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.27, cos=0.19) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1070.005",
-      "name": "Network Share Connection Removal",
-      "tactic": "Stealth",
-      "confidence": 0.2102,
-      "bm25_score": 0.4893,
-      "semantic_score": 0.0906,
+      "attack_id": "T1668",
+      "name": "Exclusive Control",
+      "tactic": "Persistence",
+      "confidence": 0.2077,
+      "bm25_score": 0.3994,
+      "semantic_score": 0.1256,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 15902,
-      "end_char": 16097,
-      "sentence_idx": 156,
-      "source_sentence": "Endpoint detection and response (EDR) tools are particularly useful for detecting lateral connections, as they have insight into common and uncommon network connections for each host [ CPG 3.A ].",
-      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.49, cos=0.09) \u2014 flagged for analyst review."
+      "start_char": 8725,
+      "end_char": 9080,
+      "sentence_idx": 96,
+      "source_sentence": "The FBI and CISA recommend that software manufactures incorporate secure-by-design and -default principles and tactics into their software development practices to limit the impact of ransomware techniques (such as threat actors leveraging backdoor vulnerabilities into remote software systems), thus, strengthening the secure posture for their customers.",
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.40, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.006",
@@ -849,6 +854,21 @@
       "sentence_idx": 114,
       "source_sentence": "- Apply phishing-resistant multifactor authentication (MFA) .",
       "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.32, cos=0.16) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1021.006",
+      "name": "Windows Remote Management",
+      "tactic": "Lateral Movement",
+      "confidence": 0.2057,
+      "bm25_score": 0.225,
+      "semantic_score": 0.1975,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 7945,
+      "end_char": 8087,
+      "sentence_idx": 84,
+      "source_sentence": "Windows Management Instrumentation | T1047 | AvosLocker affiliates use legitimate Windows tools, such as PsExec and Nltest in their execution.",
+      "justification": "Below threshold (combined=0.21 < 0.35; BM25=0.23, cos=0.20) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1597.001",
@@ -1016,6 +1036,21 @@
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.18, cos=0.21) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1001",
+      "name": "Data Obfuscation",
+      "tactic": "Command And Control",
+      "confidence": 0.1965,
+      "bm25_score": 0.1144,
+      "semantic_score": 0.2317,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 3331,
+      "end_char": 3392,
+      "sentence_idx": 27,
+      "source_sentence": "- Cobalt Strike and Sliver[ 3 ] for command and control (C2).",
+      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.11, cos=0.23) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1590.006",
       "name": "Network Security Appliances",
       "tactic": "Reconnaissance",
@@ -1044,21 +1079,6 @@
       "sentence_idx": 128,
       "source_sentence": "Configure the Windows Registry to require User Account Control (UAC) approval for any PsExec operations requiring administrator privileges to reduce the risk of lateral movement by PsExec.",
       "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.40, cos=0.11) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1210",
-      "name": "Exploitation of Remote Services",
-      "tactic": "Lateral Movement",
-      "confidence": 0.1959,
-      "bm25_score": 0.4821,
-      "semantic_score": 0.0732,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 8725,
-      "end_char": 9080,
-      "sentence_idx": 96,
-      "source_sentence": "The FBI and CISA recommend that software manufactures incorporate secure-by-design and -default principles and tactics into their software development practices to limit the impact of ransomware techniques (such as threat actors leveraging backdoor vulnerabilities into remote software systems), thus, strengthening the secure posture for their customers.",
-      "justification": "Below threshold (combined=0.20 < 0.35; BM25=0.48, cos=0.07) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1216.002",
@@ -1136,21 +1156,6 @@
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.43, cos=0.09) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1668",
-      "name": "Exclusive Control",
-      "tactic": "Persistence",
-      "confidence": 0.1932,
-      "bm25_score": 0.3496,
-      "semantic_score": 0.1261,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 9189,
-      "end_char": 9400,
-      "sentence_idx": 98,
-      "source_sentence": "FBI and CISA recommend organizations implement the mitigations below to improve your cybersecurity posture on the basis of the threat actor activity and to reduce the risk of compromise by AvosLocker ransomware.",
-      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.35, cos=0.13) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1535",
       "name": "Unused/Unsupported Cloud Regions",
       "tactic": "Stealth",
@@ -1164,6 +1169,21 @@
       "sentence_idx": 158,
       "source_sentence": "- Disable unused ports [ CPG 2.V ] .",
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.23, cos=0.18) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1078.003",
+      "name": "Local Accounts",
+      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
+      "confidence": 0.1924,
+      "bm25_score": 0.2897,
+      "semantic_score": 0.1507,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 7564,
+      "end_char": 7751,
+      "sentence_idx": 82,
+      "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | AvosLocker affiliates use custom PowerShell scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.29, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1556.007",
@@ -1211,21 +1231,6 @@
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.28, cos=0.15) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1074.001",
-      "name": "Local Data Staging",
-      "tactic": "Collection",
-      "confidence": 0.19,
-      "bm25_score": 0.4672,
-      "semantic_score": 0.0712,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 13581,
-      "end_char": 13835,
-      "sentence_idx": 135,
-      "source_sentence": "Recommend organizations follow the 3-2-1 backup strategy in which organizations have three copies of data (one copy of production data and two backup copies) on two different media such as disk and tape, with one copy kept off-site for disaster recovery.",
-      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.47, cos=0.07) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1053.005",
       "name": "Scheduled Task",
       "tactic": "Execution, Persistence, Privilege Escalation",
@@ -1254,6 +1259,21 @@
       "sentence_idx": 27,
       "source_sentence": "- Cobalt Strike and Sliver[ 3 ] for command and control (C2).",
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.12, cos=0.22) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1132",
+      "name": "Data Encoding",
+      "tactic": "Command And Control",
+      "confidence": 0.1862,
+      "bm25_score": 0.114,
+      "semantic_score": 0.2172,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 3331,
+      "end_char": 3392,
+      "sentence_idx": 27,
+      "source_sentence": "- Cobalt Strike and Sliver[ 3 ] for command and control (C2).",
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.11, cos=0.22) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1053",
@@ -1286,6 +1306,21 @@
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.39, cos=0.10) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1552.003",
+      "name": "Shell History",
+      "tactic": "Credential Access",
+      "confidence": 0.186,
+      "bm25_score": 0.3475,
+      "semantic_score": 0.1169,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 11412,
+      "end_char": 11527,
+      "sentence_idx": 119,
+      "source_sentence": "- Update Windows PowerShell or PowerShell Core to the latest version and uninstall all earlier PowerShell versions.",
+      "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.35, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1534",
       "name": "Internal Spearphishing",
       "tactic": "Lateral Movement",
@@ -1299,6 +1334,21 @@
       "sentence_idx": 153,
       "source_sentence": "Network segmentation can help prevent the spread of ransomware by controlling traffic flows between\u2014and access to\u2014various subnetworks, restricting further lateral movement [ CPG 2.F ].",
       "justification": "Below threshold (combined=0.19 < 0.35; BM25=0.34, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1665",
+      "name": "Hide Infrastructure",
+      "tactic": "Command And Control",
+      "confidence": 0.1835,
+      "bm25_score": 0.3441,
+      "semantic_score": 0.1146,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 6303,
+      "end_char": 6653,
+      "sentence_idx": 72,
+      "source_sentence": "The NetMonitor executable is configured to use an IP address as its command server, and the program communicates with the server over port 443. During the attack, traffic between NetMonitor and the command server is encrypted, where NetMonitor functions like a reverse proxy and allows actors to connect to the tool from outside the victim\u2019s network.",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.34, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1040",
@@ -1361,6 +1411,21 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.26, cos=0.15) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1132.001",
+      "name": "Standard Encoding",
+      "tactic": "Command And Control",
+      "confidence": 0.1814,
+      "bm25_score": 0.1128,
+      "semantic_score": 0.2107,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 3331,
+      "end_char": 3392,
+      "sentence_idx": 27,
+      "source_sentence": "- Cobalt Strike and Sliver[ 3 ] for command and control (C2).",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.11, cos=0.21) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1552.006",
       "name": "Group Policy Preferences",
       "tactic": "Credential Access",
@@ -1389,21 +1454,6 @@
       "sentence_idx": 25,
       "source_sentence": "- Scripts to execute legitimate native Windows tools [ T1047 ], such as PsExec and Nltest.",
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.23, cos=0.16) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.011",
-      "name": "Lua",
-      "tactic": "Execution",
-      "confidence": 0.1787,
-      "bm25_score": 0.4032,
-      "semantic_score": 0.0825,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 7752,
-      "end_char": 7944,
-      "sentence_idx": 83,
-      "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | AvosLocker affiliates use custom .bat scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1542.003",
@@ -1436,19 +1486,49 @@
       "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.38, cos=0.09) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1078.003",
-      "name": "Local Accounts",
-      "tactic": "Stealth, Persistence, Privilege Escalation, Initial Access",
-      "confidence": 0.176,
-      "bm25_score": 0.2897,
-      "semantic_score": 0.1272,
+      "attack_id": "T1202",
+      "name": "Indirect Command Execution",
+      "tactic": "Stealth",
+      "confidence": 0.1773,
+      "bm25_score": 0.3295,
+      "semantic_score": 0.1121,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 3581,
-      "end_char": 3737,
-      "sentence_idx": 32,
-      "source_sentence": "- Use custom PowerShell [ T1059.001 ] and batch ( .bat ) scripts [ T1059.003 ] for lateral movement, privilege escalation, and disabling antivirus software.",
-      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
+      "start_char": 7752,
+      "end_char": 7944,
+      "sentence_idx": 83,
+      "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | AvosLocker affiliates use custom .bat scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.33, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1049",
+      "name": "System Network Connections Discovery",
+      "tactic": "Discovery",
+      "confidence": 0.1767,
+      "bm25_score": 0.3245,
+      "semantic_score": 0.1133,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 15902,
+      "end_char": 16097,
+      "sentence_idx": 156,
+      "source_sentence": "Endpoint detection and response (EDR) tools are particularly useful for detecting lateral connections, as they have insight into common and uncommon network connections for each host [ CPG 3.A ].",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.32, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1210",
+      "name": "Exploitation of Remote Services",
+      "tactic": "Lateral Movement",
+      "confidence": 0.1759,
+      "bm25_score": 0.3295,
+      "semantic_score": 0.1101,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 15167,
+      "end_char": 15285,
+      "sentence_idx": 150,
+      "source_sentence": "Organizations should patch vulnerable software and hardware systems within 24 to 48 hours of vulnerability disclosure.",
+      "justification": "Below threshold (combined=0.18 < 0.35; BM25=0.33, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1027.001",
@@ -1511,19 +1591,19 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.20, cos=0.16) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1036.003",
-      "name": "Rename Legitimate Utilities",
-      "tactic": "Stealth",
-      "confidence": 0.1743,
-      "bm25_score": 0.2877,
-      "semantic_score": 0.1257,
+      "attack_id": "T1561.001",
+      "name": "Disk Content Wipe",
+      "tactic": "Impact",
+      "confidence": 0.1746,
+      "bm25_score": 0.3867,
+      "semantic_score": 0.0837,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 7945,
-      "end_char": 8087,
-      "sentence_idx": 84,
-      "source_sentence": "Windows Management Instrumentation | T1047 | AvosLocker affiliates use legitimate Windows tools, such as PsExec and Nltest in their execution.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.29, cos=0.13) \u2014 flagged for analyst review."
+      "start_char": 13068,
+      "end_char": 13286,
+      "sentence_idx": 132,
+      "source_sentence": "- Implement a recovery plan to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, or the cloud).",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1602",
@@ -1541,36 +1621,6 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.27, cos=0.13) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1027.013",
-      "name": "Encrypted/Encoded File",
-      "tactic": "Stealth",
-      "confidence": 0.1741,
-      "bm25_score": 0.3997,
-      "semantic_score": 0.0775,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 18017,
-      "end_char": 18307,
-      "sentence_idx": 177,
-      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with AvosLocker affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.40, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1059.008",
-      "name": "Network Device CLI",
-      "tactic": "Execution",
-      "confidence": 0.1735,
-      "bm25_score": 0.3488,
-      "semantic_score": 0.0984,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 7564,
-      "end_char": 7751,
-      "sentence_idx": 82,
-      "source_sentence": "Command and Scripting Interpreter: PowerShell | T1059.001 | AvosLocker affiliates use custom PowerShell scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.35, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1114",
       "name": "Email Collection",
       "tactic": "Collection",
@@ -1586,19 +1636,34 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.33, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1602.002",
-      "name": "Network Device Configuration Dump",
-      "tactic": "Collection",
-      "confidence": 0.1706,
-      "bm25_score": 0.3898,
-      "semantic_score": 0.0767,
+      "attack_id": "T1132.002",
+      "name": "Non-Standard Encoding",
+      "tactic": "Command And Control",
+      "confidence": 0.1705,
+      "bm25_score": 0.1132,
+      "semantic_score": 0.1951,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 13068,
-      "end_char": 13286,
-      "sentence_idx": 132,
-      "source_sentence": "- Implement a recovery plan to maintain and retain multiple copies of sensitive or proprietary data and servers in a physically separate, segmented, and secure location (e.g., hard drive, storage device, or the cloud).",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.39, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 3331,
+      "end_char": 3392,
+      "sentence_idx": 27,
+      "source_sentence": "- Cobalt Strike and Sliver[ 3 ] for command and control (C2).",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.11, cos=0.20) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1005",
+      "name": "Data from Local System",
+      "tactic": "Collection",
+      "confidence": 0.1705,
+      "bm25_score": 0.2932,
+      "semantic_score": 0.1178,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 7752,
+      "end_char": 7944,
+      "sentence_idx": 83,
+      "source_sentence": "Command and Scripting Interpreter: Windows Command Shell | T1059.003 | AvosLocker affiliates use custom .bat scripts to enable privilege escalation, lateral movement, and to disable antivirus.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.29, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1137.005",
@@ -1631,19 +1696,19 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.31, cos=0.11) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1134.005",
-      "name": "SID-History Injection",
-      "tactic": "Stealth, Privilege Escalation",
+      "attack_id": "T1571",
+      "name": "Non-Standard Port",
+      "tactic": "Command And Control",
       "confidence": 0.17,
-      "bm25_score": 0.4256,
-      "semantic_score": 0.0605,
+      "bm25_score": 0.3233,
+      "semantic_score": 0.1043,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 12486,
-      "end_char": 12674,
-      "sentence_idx": 128,
-      "source_sentence": "Configure the Windows Registry to require User Account Control (UAC) approval for any PsExec operations requiring administrator privileges to reduce the risk of lateral movement by PsExec.",
-      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.43, cos=0.06) \u2014 flagged for analyst review."
+      "start_char": 6303,
+      "end_char": 6653,
+      "sentence_idx": 72,
+      "source_sentence": "The NetMonitor executable is configured to use an IP address as its command server, and the program communicates with the server over port 443. During the attack, traffic between NetMonitor and the command server is encrypted, where NetMonitor functions like a reverse proxy and allows actors to connect to the tool from outside the victim\u2019s network.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.32, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1588.004",
@@ -1659,6 +1724,21 @@
       "sentence_idx": 69,
       "source_sentence": "Based on an investigation by an advanced digital forensics group, FBI created the following YARA rule to detect the signature for a file identified as enabling malware.",
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.38, cos=0.08) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1685.004",
+      "name": "Disable or Modify Linux Audit System Log",
+      "tactic": "Defense Impairment",
+      "confidence": 0.1686,
+      "bm25_score": 0.2638,
+      "semantic_score": 0.1278,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 10837,
+      "end_char": 10879,
+      "sentence_idx": 111,
+      "source_sentence": "- Audit the network for systems using RDP.",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.26, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1681",
@@ -1706,19 +1786,34 @@
       "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.28, cos=0.12) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1049",
-      "name": "System Network Connections Discovery",
-      "tactic": "Discovery",
-      "confidence": 0.1649,
-      "bm25_score": 0.3556,
-      "semantic_score": 0.0832,
+      "attack_id": "T1213.005",
+      "name": "Messaging Applications",
+      "tactic": "Collection",
+      "confidence": 0.1658,
+      "bm25_score": 0.3,
+      "semantic_score": 0.1083,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14752,
-      "end_char": 14955,
-      "sentence_idx": 147,
-      "source_sentence": "- Require phishing-resistant multifactor authentication for all services to the extent possible, particularly for webmail, virtual private networks, and accounts that access critical systems [ CPG 2.H ].",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 11528,
+      "end_char": 11720,
+      "sentence_idx": 120,
+      "source_sentence": "Logs from Windows PowerShell prior to version 5.0 are either non-existent or do not record enough detail to aid in enterprise monitoring and incident response activities [ CPG 1.E, 2.S, 2.T ].",
+      "justification": "Below threshold (combined=0.17 < 0.35; BM25=0.30, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1059.008",
+      "name": "Network Device CLI",
+      "tactic": "Execution",
+      "confidence": 0.1649,
+      "bm25_score": 0.2054,
+      "semantic_score": 0.1476,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 11059,
+      "end_char": 11136,
+      "sentence_idx": 116,
+      "source_sentence": "- Disable command-line and scripting activities and permissions [ CPG 2.N ] .",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.21, cos=0.15) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1030",
@@ -1736,49 +1831,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.24, cos=0.13) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1072",
-      "name": "Software Deployment Tools",
-      "tactic": "Execution, Lateral Movement",
-      "confidence": 0.1634,
-      "bm25_score": 0.3857,
-      "semantic_score": 0.0681,
+      "attack_id": "T1036.003",
+      "name": "Rename Legitimate Utilities",
+      "tactic": "Stealth",
+      "confidence": 0.1617,
+      "bm25_score": 0.3021,
+      "semantic_score": 0.1016,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 1431,
-      "end_char": 1568,
-      "sentence_idx": 12,
-      "source_sentence": "AvosLocker affiliates compromise organizations\u2019 networks by using legitimate software and open-source remote system administration tools.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.39, cos=0.07) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1585.003",
-      "name": "Cloud Accounts",
-      "tactic": "Resource Development",
-      "confidence": 0.1633,
-      "bm25_score": 0.3599,
-      "semantic_score": 0.0791,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14752,
-      "end_char": 14955,
-      "sentence_idx": 147,
-      "source_sentence": "- Require phishing-resistant multifactor authentication for all services to the extent possible, particularly for webmail, virtual private networks, and accounts that access critical systems [ CPG 2.H ].",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.08) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1555.006",
-      "name": "Cloud Secrets Management Stores",
-      "tactic": "Credential Access",
-      "confidence": 0.1624,
-      "bm25_score": 0.3697,
-      "semantic_score": 0.0735,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 8300,
-      "end_char": 8455,
-      "sentence_idx": 90,
-      "source_sentence": "Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
+      "start_char": 6103,
+      "end_char": 6231,
+      "sentence_idx": 70,
+      "source_sentence": "NetMonitor.exe is a malware masquerading as a legitimate process and has the appearance of a legitimate network monitoring tool.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.30, cos=0.10) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686",
@@ -1796,19 +1861,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1003.005",
-      "name": "Cached Domain Credentials",
-      "tactic": "Credential Access",
-      "confidence": 0.1611,
-      "bm25_score": 0.3613,
-      "semantic_score": 0.0753,
+      "attack_id": "T1136",
+      "name": "Create Account",
+      "tactic": "Persistence",
+      "confidence": 0.1612,
+      "bm25_score": 0.1172,
+      "semantic_score": 0.18,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 8300,
-      "end_char": 8455,
-      "sentence_idx": 90,
-      "source_sentence": "Credentials from Password Stores | T1555 | AvosLocker affiliates use open-source applications Lazagne and Mimikatz to steal credentials from system stores.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.36, cos=0.08) \u2014 flagged for analyst review."
+      "start_char": 124,
+      "end_char": 152,
+      "sentence_idx": 2,
+      "source_sentence": "Securing remote access tools",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.12, cos=0.18) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1601",
@@ -1826,21 +1891,6 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.32, cos=0.09) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1111",
-      "name": "Multi-Factor Authentication Interception",
-      "tactic": "Credential Access",
-      "confidence": 0.1607,
-      "bm25_score": 0.2593,
-      "semantic_score": 0.1185,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 10971,
-      "end_char": 11032,
-      "sentence_idx": 114,
-      "source_sentence": "- Apply phishing-resistant multifactor authentication (MFA) .",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.26, cos=0.12) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1553",
       "name": "Subvert Trust Controls",
       "tactic": "Defense Impairment",
@@ -1854,6 +1904,21 @@
       "sentence_idx": 161,
       "source_sentence": "VALIDATE SECURITY CONTROLS",
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.15, cos=0.16) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1595.001",
+      "name": "Scanning IP Blocks",
+      "tactic": "Reconnaissance",
+      "confidence": 0.1605,
+      "bm25_score": 0.2373,
+      "semantic_score": 0.1276,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 18017,
+      "end_char": 18307,
+      "sentence_idx": 177,
+      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with AvosLocker affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.24, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1686.003",
@@ -1901,6 +1966,21 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.37, cos=0.07) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1563",
+      "name": "Remote Service Session Hijacking",
+      "tactic": "Lateral Movement",
+      "confidence": 0.1582,
+      "bm25_score": 0.2089,
+      "semantic_score": 0.1364,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 7318,
+      "end_char": 7526,
+      "sentence_idx": 79,
+      "source_sentence": "External Remote Services | T1133 | AvosLocker affiliates use remote system administration tools\u2014Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent\u2014to access backdoor access vectors.",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.21, cos=0.14) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1055.002",
       "name": "Portable Executable Injection",
       "tactic": "Stealth, Privilege Escalation",
@@ -1916,19 +1996,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.35, cos=0.07) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1037.002",
-      "name": "Login Hook",
-      "tactic": "Persistence, Privilege Escalation",
-      "confidence": 0.1582,
-      "bm25_score": 0.2859,
-      "semantic_score": 0.1034,
+      "attack_id": "T1212",
+      "name": "Exploitation for Credential Access",
+      "tactic": "Credential Access",
+      "confidence": 0.1578,
+      "bm25_score": 0.2474,
+      "semantic_score": 0.1195,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 14179,
-      "end_char": 14235,
-      "sentence_idx": 139,
-      "source_sentence": "- Add password user \u201csalts\u201d to shared login credentials.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
+      "start_char": 15286,
+      "end_char": 15377,
+      "sentence_idx": 151,
+      "source_sentence": "Prioritize patching known exploited vulnerabilities in internet-facing systems [ CPG 1.E ].",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.25, cos=0.12) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1205.002",
@@ -1946,34 +2026,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1609",
-      "name": "Container Administration Command",
-      "tactic": "Execution",
-      "confidence": 0.1569,
-      "bm25_score": 0.3109,
-      "semantic_score": 0.0909,
+      "attack_id": "T1589.001",
+      "name": "Credentials",
+      "tactic": "Reconnaissance",
+      "confidence": 0.1564,
+      "bm25_score": 0.2294,
+      "semantic_score": 0.1252,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 7318,
-      "end_char": 7526,
-      "sentence_idx": 79,
-      "source_sentence": "External Remote Services | T1133 | AvosLocker affiliates use remote system administration tools\u2014Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent\u2014to access backdoor access vectors.",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.31, cos=0.09) \u2014 flagged for analyst review."
-    },
-    {
-      "attack_id": "T1499.001",
-      "name": "OS Exhaustion Flood",
-      "tactic": "Impact",
-      "confidence": 0.1565,
-      "bm25_score": 0.4062,
-      "semantic_score": 0.0495,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 15902,
-      "end_char": 16097,
-      "sentence_idx": 156,
-      "source_sentence": "Endpoint detection and response (EDR) tools are particularly useful for detecting lateral connections, as they have insight into common and uncommon network connections for each host [ CPG 3.A ].",
-      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.41, cos=0.05) \u2014 flagged for analyst review."
+      "start_char": 10971,
+      "end_char": 11032,
+      "sentence_idx": 114,
+      "source_sentence": "- Apply phishing-resistant multifactor authentication (MFA) .",
+      "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.23, cos=0.13) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1499.004",
@@ -1991,19 +2056,19 @@
       "justification": "Below threshold (combined=0.16 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1027.005",
-      "name": "Indicator Removal from Tools",
-      "tactic": "Stealth",
-      "confidence": 0.1543,
-      "bm25_score": 0.3396,
-      "semantic_score": 0.0749,
+      "attack_id": "T1104",
+      "name": "Multi-Stage Channels",
+      "tactic": "Command And Control",
+      "confidence": 0.1548,
+      "bm25_score": 0.1231,
+      "semantic_score": 0.1684,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 5934,
-      "end_char": 6102,
-      "sentence_idx": 69,
-      "source_sentence": "Based on an investigation by an advanced digital forensics group, FBI created the following YARA rule to detect the signature for a file identified as enabling malware.",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.34, cos=0.07) \u2014 flagged for analyst review."
+      "start_char": 124,
+      "end_char": 152,
+      "sentence_idx": 2,
+      "source_sentence": "Securing remote access tools",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.12, cos=0.17) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1531",
@@ -2021,19 +2086,49 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.29, cos=0.10) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1213.005",
-      "name": "Messaging Applications",
+      "attack_id": "T1074.001",
+      "name": "Local Data Staging",
       "tactic": "Collection",
-      "confidence": 0.1531,
-      "bm25_score": 0.3765,
-      "semantic_score": 0.0574,
+      "confidence": 0.1534,
+      "bm25_score": 0.2425,
+      "semantic_score": 0.1152,
       "verdict": "needs_analyst_review",
       "match_method": "hybrid_bm25_tfidf",
-      "start_char": 12675,
-      "end_char": 12933,
-      "sentence_idx": 129,
-      "source_sentence": "In addition, FBI and CISA recommend network defenders apply the following mitigations to limit potential adversarial use of common system and network discovery techniques and to reduce the impact and risk of compromise by ransomware or data extortion actors:",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.38, cos=0.06) \u2014 flagged for analyst review."
+      "start_char": 17609,
+      "end_char": 17732,
+      "sentence_idx": 173,
+      "source_sentence": "- Stopransomware.gov is a whole-of-government approach that gives one central location for ransomware resources and alerts.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.24, cos=0.12) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1496.003",
+      "name": "SMS Pumping",
+      "tactic": "Impact",
+      "confidence": 0.1531,
+      "bm25_score": 0.278,
+      "semantic_score": 0.0996,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 11776,
+      "end_char": 11919,
+      "sentence_idx": 122,
+      "source_sentence": "- PowerShell logs contain valuable data, including historical OS and registry interaction and possible TTPs of a threat actor\u2019s PowerShell use.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1609",
+      "name": "Container Administration Command",
+      "tactic": "Execution",
+      "confidence": 0.1526,
+      "bm25_score": 0.2512,
+      "semantic_score": 0.1103,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 3007,
+      "end_char": 3159,
+      "sentence_idx": 24,
+      "source_sentence": "- Remote system administration tools\u2014Splashtop Streamer, Tactical RMM, PuTTy, AnyDesk, PDQ Deploy, and Atera Agent\u2014as backdoor access vectors [ T1133 ].",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
     },
     {
       "attack_id": "T1567.004",
@@ -2051,6 +2146,21 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.08) \u2014 flagged for analyst review."
     },
     {
+      "attack_id": "T1584.003",
+      "name": "Virtual Private Server",
+      "tactic": "Resource Development",
+      "confidence": 0.1525,
+      "bm25_score": 0.276,
+      "semantic_score": 0.0996,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 14752,
+      "end_char": 14955,
+      "sentence_idx": 147,
+      "source_sentence": "- Require phishing-resistant multifactor authentication for all services to the extent possible, particularly for webmail, virtual private networks, and accounts that access critical systems [ CPG 2.H ].",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
+    },
+    {
       "attack_id": "T1211",
       "name": "Exploitation for Stealth",
       "tactic": "Stealth",
@@ -2066,21 +2176,6 @@
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
     },
     {
-      "attack_id": "T1496.003",
-      "name": "SMS Pumping",
-      "tactic": "Impact",
-      "confidence": 0.1515,
-      "bm25_score": 0.278,
-      "semantic_score": 0.0973,
-      "verdict": "needs_analyst_review",
-      "match_method": "hybrid_bm25_tfidf",
-      "start_char": 9189,
-      "end_char": 9400,
-      "sentence_idx": 98,
-      "source_sentence": "FBI and CISA recommend organizations implement the mitigations below to improve your cybersecurity posture on the basis of the threat actor activity and to reduce the risk of compromise by AvosLocker ransomware.",
-      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.28, cos=0.10) \u2014 flagged for analyst review."
-    },
-    {
       "attack_id": "T1074",
       "name": "Data Staged",
       "tactic": "Collection",
@@ -2094,14 +2189,59 @@
       "sentence_idx": 173,
       "source_sentence": "- Stopransomware.gov is a whole-of-government approach that gives one central location for ransomware resources and alerts.",
       "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "tactic": "Stealth",
+      "confidence": 0.1514,
+      "bm25_score": 0.2495,
+      "semantic_score": 0.1094,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 18017,
+      "end_char": 18307,
+      "sentence_idx": 177,
+      "source_sentence": "The FBI is seeking any information that can be shared, to include boundary logs showing communication to and from foreign IP addresses, a sample ransom note, communications with AvosLocker affiliates, Bitcoin wallet information, decryptor files, and/or a benign sample of an encrypted file.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.25, cos=0.11) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1608.003",
+      "name": "Install Digital Certificate",
+      "tactic": "Resource Development",
+      "confidence": 0.1511,
+      "bm25_score": 0.3229,
+      "semantic_score": 0.0774,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 5934,
+      "end_char": 6102,
+      "sentence_idx": 69,
+      "source_sentence": "Based on an investigation by an advanced digital forensics group, FBI created the following YARA rule to detect the signature for a file identified as enabling malware.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.32, cos=0.08) \u2014 flagged for analyst review."
+    },
+    {
+      "attack_id": "T1025",
+      "name": "Data from Removable Media",
+      "tactic": "Collection",
+      "confidence": 0.1506,
+      "bm25_score": 0.3303,
+      "semantic_score": 0.0736,
+      "verdict": "needs_analyst_review",
+      "match_method": "hybrid_bm25_tfidf",
+      "start_char": 13581,
+      "end_char": 13835,
+      "sentence_idx": 135,
+      "source_sentence": "Recommend organizations follow the 3-2-1 backup strategy in which organizations have three copies of data (one copy of production data and two backup copies) on two different media such as disk and tape, with one copy kept off-site for disaster recovery.",
+      "justification": "Below threshold (combined=0.15 < 0.35; BM25=0.33, cos=0.07) \u2014 flagged for analyst review."
     }
   ],
   "stix_validation": {
     "bundle_id": "bundle--b1611d53-5f55-5308-919c-87e69ca0621f",
-    "object_count": 63,
+    "object_count": 61,
     "initial_error_count": 0,
     "schema_error_count": 0,
-    "schema_warning_count": 111,
+    "schema_warning_count": 108,
     "quarantined_count": 0,
     "schema_errors": [],
     "quarantined_objects": []
@@ -2112,7 +2252,9 @@
     "navigator_layer": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\navigator_layers\\AA23-284A_avoslocker_ransomware_navigator.json",
     "threat_graph": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\threat_graphs\\AA23-284A_avoslocker_ransomware_graph.html",
     "sigma_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\sigma_rules\\AA23-284A_avoslocker_ransomware_sigma.yml",
+    "siem_queries": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\siem_queries\\AA23-284A_avoslocker_ransomware_queries.json",
     "yara_rule": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\yara_rules\\AA23-284A_avoslocker_ransomware.yar",
-    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA23-284A_avoslocker_ransomware_misp.json"
+    "misp_event": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\misp_events\\AA23-284A_avoslocker_ransomware_misp.json",
+    "case_pack_zip": "C:\\Users\\Lysander\\Downloads\\Stage1_GroupO_ExplainableHybridCTI-v3\\06_Results_or_Expected_Output\\case_packs\\AA23-284A_avoslocker_ransomware_case_pack.zip"
   }
 }

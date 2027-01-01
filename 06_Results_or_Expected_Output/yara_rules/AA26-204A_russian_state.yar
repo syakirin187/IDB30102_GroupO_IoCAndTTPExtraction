@@ -1,10 +1,10 @@
 rule CTI_Verify_AA26_204A_russian_state
 {
     meta:
-        description = "Verified indicators extracted from AA26-204A_russian_state by CTI-Verify v3.0"
-        author = "CTI-Verify v3.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA26_204A_russian_state by CTI-Verify v4.0"
+        author = "CTI-Verify v4.0 (IDB30102 Group O)"
         date = "2027-01-01"
-        source_advisory = "AA26-204A_russian_state"
+        source_advisory = "AA26_204A_russian_state"
         mitre_attack = "T1027, T1027.010, T1027.013, T1027.017, T1048, T1048.001, T1048.002, T1048.003, T1074.002, T1078, T1087, T1098, T1111, T1114, T1114.002, T1119, T1185, T1199, T1203, T1539, T1550, T1550.004, T1556.006, T1557, T1560"
         status = "preliminary_proof_of_concept"
     strings:

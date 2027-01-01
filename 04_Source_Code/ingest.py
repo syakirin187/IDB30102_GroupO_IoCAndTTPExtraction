@@ -295,6 +295,71 @@ def load_advisory(source: str | Path, doc_id: Optional[str] = None) -> AdvisoryD
     return load_raw_text(raw, doc_id=resolved_id, source_path=str(file_path))
 
 
+# --- Blind-Mode Redaction (kills ATT&CK ID leakage critique) ---
+_ATTACK_TABLE_HEADER_RE = re.compile(
+    r"^\s*(?:#+\s*)?(?:MITRE\s+)?ATT&CK\s+(?:Tactics\s+and\s+Techniques|Techniques(?:\s+and\s+Tactics)?|Framework|Mapping)\s*$",
+    flags=re.IGNORECASE,
+)
+_MAJOR_SECTION_STOP_RE = re.compile(
+    r"^\s*(?:#+\s*)?(?:"
+    r"Indicators\s+of\s+Compromise|IoCs|Technical\s+Details|Mitigations|"
+    r"Incident\s+Response|Validate\s+Security\s+Controls|Detection|"
+    r"References|Acknowledgments|Acknowledgements|Reporting|Contact|"
+    r"Table\s+of\s+Contents|Disclaimer|Resources|Recommended\s+Mitigations|"
+    r"Network\s+Signatures|YARA\s+Rules|Appendix"
+    r")\b",
+    flags=re.IGNORECASE,
+)
+_INLINE_ATTACK_ID_BRACKET_RE = re.compile(
+    r"\s*[\[\(]\s*(?:T1\d{3}(?:\.\d{3})?|T08\d{2}(?:\.\d{3})?|TA\d{4})(?:\s*[,;/]\s*(?:T1\d{3}(?:\.\d{3})?|T08\d{2}(?:\.\d{3})?|TA\d{4}))*\s*[\]\)]",
+    flags=re.IGNORECASE,
+)
+_INLINE_ATTACK_ID_RE = re.compile(
+    r"\b(?:T1\d{3}(?:\.\d{3})?|T08\d{2}(?:\.\d{3})?|TA\d{4})\b",
+    flags=re.IGNORECASE,
+)
+
+
+def redact_attack_markers(text: str) -> str:
+    """Deterministically strip ATT&CK summary tables and inline T-IDs/TA-IDs."""
+    lines = text.splitlines()
+    kept_lines: List[str] = []
+    in_attack_table = False
+
+    for line in lines:
+        stripped = line.strip()
+        if not in_attack_table and _ATTACK_TABLE_HEADER_RE.match(stripped):
+            in_attack_table = True
+            continue
+        if in_attack_table:
+            # Exit ATT&CK summary table at next major advisory section header
+            if _MAJOR_SECTION_STOP_RE.match(stripped) and not re.search(r"\bT1\d{3}\b", stripped):
+                in_attack_table = False
+            else:
+                continue
+        # Strip table-like pipe rows that explicitly enumerate tactic | technique | ID
+        if " | " in line and _INLINE_ATTACK_ID_RE.search(line):
+            continue
+        cleaned = _INLINE_ATTACK_ID_BRACKET_RE.sub("", line)
+        cleaned = _INLINE_ATTACK_ID_RE.sub("", cleaned)
+        # Clean stray empty brackets / double spaces left behind
+        cleaned = re.sub(r"\[\s*\]|\(\s*\)", "", cleaned)
+        cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
+        kept_lines.append(cleaned)
+
+    return "\n".join(kept_lines) + "\n"
+
+
+def load_advisory_blind(doc: AdvisoryDocument) -> AdvisoryDocument:
+    """Return a redacted copy of `doc` with zero ATT&CK IDs/tables & re-indexed offsets."""
+    redacted = redact_attack_markers(doc.raw_text)
+    return load_raw_text(
+        redacted,
+        doc_id=f"{doc.doc_id}",
+        source_path=f"{doc.source_path}#blind",
+    )
+
+
 def _defang_token_pattern(value: str, ioc_type: str) -> re.Pattern[str]:
     """Build a targeted regex matching either fanged or defanged forms of `value`."""
     dot_pat = r"(?:\.|\[\.\]|\\\.|\(\.\)|\{\.\}|\[dot\])"

@@ -1,12 +1,12 @@
 {
-  "name": "CTI-Verify \u2014 AA25-071A_medusa",
+  "name": "CTI-Verify v4.0 \u2014 AA25-071A_medusa",
   "versions": {
     "attack": "16",
     "navigator": "4.5",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-071A_medusa by CTI-Verify v3.0 (IDB30102 Group O, Mode C Offline CPU). Verified=57, Flagged for review=236.",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-071A_medusa by CTI-Verify v4.0. Verified=58, Review=220.",
   "filters": {
     "platforms": [
       "Windows",
@@ -541,6 +541,15 @@
       "showSubtechniques": false
     },
     {
+      "techniqueID": "T1095",
+      "tactic": "command-and-control",
+      "score": 44,
+      "color": "#99f6e4",
+      "comment": "Stage 2A/2B TFIDF match (BM25=0.75, cos=0.31, conf=0.44 >= 0.35).\nEvidence [28389:28533]: Application Layer Protocol: Web Protocols | T1071.001 | Medusa actors communicate using application layer protocols associated with web traffic.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
       "techniqueID": "T1567",
       "tactic": "exfiltration",
       "score": 44,
@@ -647,7 +656,7 @@
     },
     {
       "name": "tool",
-      "value": "CTI-Verify v3.0"
+      "value": "CTI-Verify v4.0"
     }
   ],
   "showTacticRowBackground": true,

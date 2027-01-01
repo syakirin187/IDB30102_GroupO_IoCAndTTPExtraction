@@ -1,7 +1,7 @@
 {
   "Event": {
     "uuid": "fbed6cc6-2033-54b4-b0cf-793d58e9bfc7",
-    "info": "CTI-Verify v3.0 \u2014 AA23-325A_lockbit_3 (Filtered 9 benign IoCs)",
+    "info": "CTI-Verify v4.0 \u2014 AA23-325A_lockbit_3 (Filtered 9 benign IoCs)",
     "date": "2027-01-01",
     "threat_level_id": "2",
     "analysis": "2",
@@ -15,15 +15,6 @@
         "value": "CVE-2023-4966",
         "to_ids": false,
         "comment": "verdict=retained; conf=1.00; span=[1050:1063]",
-        "disable_correlation": false
-      },
-      {
-        "uuid": "2893005b-513e-515c-b0f3-7dfcfaa5b759",
-        "category": "Network activity",
-        "type": "domain",
-        "value": "system.io",
-        "to_ids": true,
-        "comment": "verdict=retained; conf=1.00; span=[5898:5907]",
         "disable_correlation": false
       },
       {
@@ -320,7 +311,7 @@
         "name": "tlp:clear"
       },
       {
-        "name": "source:cti-verify-v3"
+        "name": "source:cti-verify-v4"
       },
       {
         "name": "misp-galaxy:mitre-attack-pattern=\"Multi-Factor Authentication - T1556.006\""
