@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import io
 import json
+import logging
 import re
 import uuid
 import zipfile
@@ -25,10 +26,11 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import yaml
 import yara_x
-from pyvis.network import Network
 from sigma.backends.elasticsearch import LuceneBackend
 from sigma.backends.splunk import SplunkBackend
 from sigma.rule import SigmaRule
+
+logger = logging.getLogger(__name__)
 
 _EXPORT_NS = uuid.UUID("a31f2e90-5c4d-4b28-8e62-7d9c0f3a1122")
 
@@ -95,12 +97,12 @@ def export_attack_navigator_layer(
                 )
 
     layer: Dict[str, Any] = {
-        "name": f"CTI-Verify v4.0 — {doc_id}",
+        "name": f"CTI-Verify v4.5 — {doc_id}",
         "versions": {"attack": "16", "navigator": "4.5", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": (
             f"Verified MITRE ATT&CK Enterprise techniques extracted from {doc_id} "
-            f"by CTI-Verify v4.0. Verified={len(verified_ttps)}, Review={len(flagged_ttps or [])}."
+            f"by CTI-Verify v4.5. Verified={len(verified_ttps)}, Review={len(flagged_ttps or [])}."
         ),
         "filters": {"platforms": ["Windows", "Linux", "macOS", "Network", "Cloud"]},
         "sorting": 3,
@@ -123,7 +125,7 @@ def export_attack_navigator_layer(
         "metadata": [
             {"name": "source_doc", "value": doc_id},
             {"name": "status", "value": "preliminary_proof_of_concept"},
-            {"name": "tool", "value": "CTI-Verify v4.0"},
+            {"name": "tool", "value": "CTI-Verify v4.5"},
         ],
         "showTacticRowBackground": True,
         "tacticRowBackground": "#0f2942",
@@ -225,10 +227,10 @@ def export_sigma_rule(
         "id": _det_uuid(f"sigma:{doc_id}"),
         "status": "experimental",
         "description": (
-            f"Auto-generated Sigma rule from CTI-Verify v4.0 covering {len(verified_iocs)} "
+            f"Auto-generated Sigma rule from CTI-Verify v4.5 covering {len(verified_iocs)} "
             f"verified IoCs and {len(verified_ttps)} ATT&CK techniques from {doc_id}."
         ),
-        "author": "CTI-Verify v4.0 (IDB30102 Group O)",
+        "author": "CTI-Verify v4.5 (IDB30102 Group O)",
         "date": datetime.now(timezone.utc).strftime("%Y/%m/%d"),
         "tags": tags[:40],
         "logsource": {"category": "network_connection", "product": "windows"},
@@ -290,8 +292,8 @@ def export_yara_rule(
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     meta_block = [
-        f'        description = "Verified indicators extracted from {safe_id} by CTI-Verify v4.0"',
-        '        author = "CTI-Verify v4.0 (IDB30102 Group O)"',
+        f'        description = "Verified indicators extracted from {safe_id} by CTI-Verify v4.5"',
+        '        author = "CTI-Verify v4.5 (IDB30102 Group O)"',
         f'        date = "{today}"',
         f'        source_advisory = "{safe_id}"',
         f'        mitre_attack = "{attack_meta}"',
@@ -383,7 +385,7 @@ def export_misp_event(
     event_obj: Dict[str, Any] = {
         "Event": {
             "uuid": _det_uuid(f"misp-event:{doc_id}"),
-            "info": f"CTI-Verify v4.0 — {doc_id} (Filtered {len(excluded_iocs or [])} benign IoCs)",
+            "info": f"CTI-Verify v4.5 — {doc_id} (Filtered {len(excluded_iocs or [])} benign IoCs)",
             "date": today,
             "threat_level_id": "2",
             "analysis": "2",
@@ -447,8 +449,8 @@ def _load_vendored_vis_js() -> str:
         candidate = Path(pyvis.__file__).resolve().parent / "templates" / "lib" / "vis-9.1.2" / "vis-network.min.js"
         if candidate.exists():
             return candidate.read_text(encoding="utf-8")
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Fallback pyvis vis-network lookup failed: %s", exc)
     return ""
 
 
@@ -469,12 +471,38 @@ def _node_style_map() -> Dict[str, Dict[str, str]]:
     }
 
 
-def graph_to_vis_json(graph: nx.DiGraph) -> Dict[str, Any]:
+def graph_to_vis_json(graph: nx.DiGraph, max_ioc_nodes: Optional[int] = None) -> Dict[str, Any]:
     """Convert a NetworkX DiGraph into structured JSON ready for vis-network & the SOC drawer."""
     styles = _node_style_map()
+    ioc_types = {"ioc", "ioc_rmm", "ioc_cdn", "ioc_ddns", "ioc_shared"}
+    all_ioc_ids = [str(nid) for nid, attrs in graph.nodes(data=True) if str(attrs.get("node_type", "ioc")) in ioc_types]
+    total_iocs = len(all_ioc_ids)
+    allowed_iocs: Optional[set[str]] = None
+    display_cap: Dict[str, Any] = {"capped": False, "shown_iocs": total_iocs, "total_iocs": total_iocs}
+
+    if max_ioc_nodes is not None and total_iocs > max_ioc_nodes:
+        # Prioritize dual-use/flagged/non-hash IoCs over bulk SHA-256 hashes for crisp 60fps graphs
+        def _ioc_priority(nid: str) -> tuple[int, int, str]:
+            attrs = graph.nodes[nid]
+            nt = str(attrs.get("node_type", "ioc"))
+            meta = attrs.get("meta") or {}
+            val = str(meta.get("value") or meta.get("title") or nid)
+            is_flagged = 0 if nt != "ioc" else 1
+            is_non_hash = 0 if len(val) < 32 else 1
+            return (is_flagged, is_non_hash, nid)
+
+        kept = sorted(all_ioc_ids, key=_ioc_priority)[:max_ioc_nodes]
+        allowed_iocs = set(kept)
+        display_cap = {"capped": True, "shown_iocs": len(kept), "total_iocs": total_iocs}
+
     nodes_out: List[Dict[str, Any]] = []
+    included_ids: set[str] = set()
     for nid, attrs in graph.nodes(data=True):
+        snid = str(nid)
         ntype = str(attrs.get("node_type", "ioc"))
+        if allowed_iocs is not None and ntype in ioc_types and snid not in allowed_iocs:
+            continue
+        included_ids.add(snid)
         st = styles.get(ntype, styles["ioc"])
         color_hex = str(attrs.get("color", st["color"]))
         shape = str(attrs.get("shape", st["shape"]))
@@ -503,6 +531,7 @@ def graph_to_vis_json(graph: nx.DiGraph) -> Dict[str, Any]:
                 "highlight": {"background": "#FFFFFF", "border": color_hex},
                 "hover": {"background": st["border"], "border": "#FFFFFF"},
             }
+        is_long_hash = ntype in {"ioc", "shared_ioc"} and len(str(meta.get("value") or meta.get("title") or "")) >= 32
         nodes_out.append(
             {
                 "id": str(nid),
@@ -515,12 +544,15 @@ def graph_to_vis_json(graph: nx.DiGraph) -> Dict[str, Any]:
                 "borderWidth": 2 if shape in {"box", "hexagon"} else 1.5,
                 "font": font_cfg,
                 "title": str(attrs.get("title", attrs.get("label", nid))),
+                "hide_label_at_default": is_long_hash,
                 "meta": meta,
             }
         )
 
     edges_out: List[Dict[str, Any]] = []
     for idx, (src, dst, attrs) in enumerate(graph.edges(data=True)):
+        if str(src) not in included_ids or str(dst) not in included_ids:
+            continue
         label = str(attrs.get("title", ""))
         edge_color = str(attrs.get("color", "#334155"))
         edges_out.append(
@@ -550,7 +582,7 @@ def graph_to_vis_json(graph: nx.DiGraph) -> Dict[str, Any]:
         {"type": nt, "label": styles.get(nt, {}).get("label", nt), "color": styles.get(nt, {}).get("color", "#38BDF8"), "count": cnt}
         for nt, cnt in counts.items()
     ]
-    return {"nodes": nodes_out, "edges": edges_out, "types": types_present}
+    return {"nodes": nodes_out, "edges": edges_out, "types": types_present, "display_cap": display_cap}
 
 
 def build_stix_graph(
@@ -694,10 +726,16 @@ def export_pyvis_graph(
     """Render a full-bleed 100vw × 100vh dark obsidian interactive threat graph (zero CDNs, zero PyVis chrome)."""
     del height, dark_mode  # Always render the cohesive full-bleed dark SOC obsidian graph
     vis_js = _load_vendored_vis_js().replace("</script", "<\\/script")
-    vis_data = graph_to_vis_json(graph)
+    vis_data = graph_to_vis_json(graph, max_ioc_nodes=120)
     payload_json = json.dumps(vis_data, ensure_ascii=False).replace("</", "<\\/")
     node_count = len(vis_data["nodes"])
     edge_count = len(vis_data["edges"])
+    cap_info = vis_data.get("display_cap") or {}
+    cap_pill = (
+        f'<span class="cap-pill glass">Showing {cap_info.get("shown_iocs", 0)} of {cap_info.get("total_iocs", 0)} IoCs (60fps cap)</span>'
+        if cap_info.get("capped")
+        else ""
+    )
     safe_title = _esc(title)
     safe_sub = _esc(subtitle or f"{node_count} nodes · {edge_count} edges · Offline")
 
@@ -716,8 +754,8 @@ def export_pyvis_graph(
       --border: #1E293B;
       --border-hi: #334155;
       --text: #F1F5F9;
-      --muted: #94A3B8;
-      --dim: #64748B;
+      --muted: #A5B4C8;
+      --dim: #94A3B8;
       --teal: #14B8A6;
       --teal-soft: rgba(20, 184, 166, 0.14);
       --emerald: #10B981;
@@ -869,6 +907,7 @@ def export_pyvis_graph(
     }}
     body.drawer-open .hud-controls {{ right: 358px; }}
     .ctrl-btn {{
+      position: relative;
       width: 32px;
       height: 32px;
       display: inline-flex;
@@ -880,6 +919,30 @@ def export_pyvis_graph(
       border-radius: 7px;
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }}
+    .ctrl-btn[data-tip]::after {{
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 40;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: opacity 110ms ease;
+    }}
+    .ctrl-btn[data-tip]:hover::after,
+    .ctrl-btn[data-tip]:focus-visible::after {{
+      opacity: 1;
     }}
     .ctrl-btn:hover {{ background: var(--surface-elev); color: var(--text); border-color: var(--border-hi); }}
     .ctrl-btn.active {{ background: var(--teal-soft); color: #5EEAD4; border-color: rgba(20, 184, 166, 0.45); }}
@@ -978,7 +1041,8 @@ def export_pyvis_graph(
       padding: 8px 10px;
     }}
     .kv-k {{ font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }}
-    .kv-v {{ font-size: 0.8rem; font-weight: 600; color: var(--text); margin-top: 2px; font-family: var(--mono); word-break: break-word; }}
+    .kv-v {{ font-size: 0.8rem; font-weight: 600; color: var(--text); margin-top: 2px; font-family: var(--mono); word-break: normal; overflow-wrap: break-word; }}
+    .cap-pill {{ display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; color: #FCD34D; }}
     .sect-lbl {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }}
     .quote-box {{
       background: rgba(7, 13, 25, 0.8);
@@ -1023,6 +1087,9 @@ def export_pyvis_graph(
       white-space: pre-wrap !important;
       max-width: 320px !important;
     }}
+    @media (max-width: 1360px) {{
+      .hud-legend {{ display: none; }}
+    }}
     @media (max-width: 820px) {{
       .hud-top {{ right: 16px; }}
       .hud-legend {{ display: none; }}
@@ -1042,6 +1109,7 @@ def export_pyvis_graph(
         <span class="brand-title">{safe_title}</span>
         <span class="brand-sub">{safe_sub}</span>
       </div>
+      {cap_pill}
       <div class="search-wrap glass">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="graph-search" type="text" placeholder="Search IoC, TTP, CVE, tactic..." autocomplete="off" />
@@ -1053,20 +1121,20 @@ def export_pyvis_graph(
   <div id="hud-legend" class="hud-legend glass"></div>
 
   <div class="hud-controls glass" role="toolbar" aria-label="Graph controls">
-    <button id="btn-zoom-in" class="ctrl-btn" title="Zoom in (+)">
+    <button id="btn-zoom-in" class="ctrl-btn" data-tip="Zoom in (+)" aria-label="Zoom in (+)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
     </button>
-    <button id="btn-zoom-out" class="ctrl-btn" title="Zoom out (−)">
+    <button id="btn-zoom-out" class="ctrl-btn" data-tip="Zoom out (−)" aria-label="Zoom out (−)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
     </button>
-    <button id="btn-fit" class="ctrl-btn" title="Fit to screen (F)">
+    <button id="btn-fit" class="ctrl-btn" data-tip="Fit to screen (F)" aria-label="Fit to screen (F)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
     </button>
     <div class="ctrl-sep"></div>
-    <button id="btn-physics" class="ctrl-btn active" title="Toggle physics simulation">
+    <button id="btn-physics" class="ctrl-btn active" aria-pressed="true" data-tip="Pause physics" aria-label="Pause physics">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
     </button>
-    <button id="btn-reset" class="ctrl-btn" title="Reset filters & view">
+    <button id="btn-reset" class="ctrl-btn" data-tip="Reset filters &amp; view" aria-label="Reset filters &amp; view">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
     </button>
   </div>
@@ -1088,11 +1156,10 @@ def export_pyvis_graph(
   <script>
     (function () {{
       const DATA = {payload_json};
-      const nodesDS = new vis.DataSet(DATA.nodes);
-      const edgesDS = new vis.DataSet(DATA.edges);
       const container = document.getElementById("graph-canvas");
       const nodeById = new Map(DATA.nodes.map((n) => [n.id, n]));
 
+      const isCorr = DATA.nodes.some((n) => n.node_type === "advisory");
       const options = {{
         autoResize: true,
         nodes: {{
@@ -1106,16 +1173,18 @@ def export_pyvis_graph(
         }},
         physics: {{
           enabled: true,
-          solver: "forceAtlas2Based",
-          forceAtlas2Based: {{
-            gravitationalConstant: -75,
-            centralGravity: 0.012,
-            springLength: 145,
-            springConstant: 0.055,
-            damping: 0.55,
-            avoidOverlap: 0.55,
+          solver: "barnesHut",
+          barnesHut: {{
+            gravitationalConstant: isCorr ? -6000 : -6200,
+            centralGravity: isCorr ? 0.22 : 0.25,
+            springLength: isCorr ? 165 : 155,
+            springConstant: isCorr ? 0.032 : 0.035,
+            damping: 0.50,
+            avoidOverlap: 0.60,
           }},
-          stabilization: {{ enabled: true, iterations: 180, updateInterval: 25 }},
+          maxVelocity: 20,
+          minVelocity: 1.4,
+          stabilization: {{ enabled: true, iterations: 100, updateInterval: 20, fit: false }},
         }},
         interaction: {{
           hover: true,
@@ -1126,30 +1195,254 @@ def export_pyvis_graph(
         }},
       }};
 
-      const network = new vis.Network(container, {{ nodes: nodesDS, edges: edgesDS }}, options);
-      let physicsEnabled = true;
+      const prefersReduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      function seedNodePositions(nodes, edges = [], forceReset = false) {{
+        const inner = [];
+        const middle = [];
+        const outer = [];
+        const isolated = [];
+        const connectedIds = new Set();
+        if (Array.isArray(edges) && edges.length > 0) {{
+          edges.forEach((e) => {{
+            if (e && e.from != null) connectedIds.add(e.from);
+            if (e && e.to != null) connectedIds.add(e.to);
+          }});
+        }}
+        nodes.forEach((n) => {{
+          if (!forceReset && Number.isFinite(n.x) && Number.isFinite(n.y)) return;
+          if (connectedIds.size > 0 && !connectedIds.has(n.id) && n.node_type !== "report") {{
+            isolated.push(n);
+          }} else if (n.node_type === "report") {{
+            n.x = 0;
+            n.y = 0;
+          }} else if (n.node_type === "tactic" || n.node_type === "advisory") {{
+            inner.push(n);
+          }} else if (n.node_type === "ttp" || n.node_type === "shared_ttp" || n.node_type === "shared_cve") {{
+            middle.push(n);
+          }} else {{
+            outer.push(n);
+          }}
+        }});
+        isolated.forEach((n, i) => {{
+          n.x = 460 + i * 180;
+          n.y = -210 + i * 75;
+        }});
+        const innerRadius = inner.length > 12 ? 230 : 210;
+        inner.forEach((n, i) => {{
+          const ang = (2 * Math.PI * i) / Math.max(1, inner.length) - Math.PI / 2;
+          const jitter = ((i % 3) - 1) * 10;
+          n.x = Math.round(Math.cos(ang) * (innerRadius + jitter));
+          n.y = Math.round(Math.sin(ang) * (innerRadius + jitter));
+        }});
+        if (middle.length > 30) {{
+          const half = Math.ceil(middle.length / 2);
+          middle.forEach((n, i) => {{
+            const isSecond = i >= half;
+            const idx = isSecond ? i - half : i;
+            const len = isSecond ? middle.length - half : half;
+            const radius = isSecond ? 430 : 340;
+            const ang = (2 * Math.PI * idx) / Math.max(1, len) + (isSecond ? Math.PI / Math.max(1, len) : 0);
+            const jitter = ((i % 3) - 1) * 12;
+            n.x = Math.round(Math.cos(ang) * (radius + jitter));
+            n.y = Math.round(Math.sin(ang) * (radius + jitter));
+          }});
+        }} else {{
+          middle.forEach((n, i) => {{
+            const ang = (2 * Math.PI * i) / Math.max(1, middle.length) - Math.PI / 4;
+            const jitter = ((i % 3) - 1) * 12;
+            n.x = Math.round(Math.cos(ang) * (360 + jitter));
+            n.y = Math.round(Math.sin(ang) * (360 + jitter));
+          }});
+        }}
+        if (outer.length > 45) {{
+          const ringCount = outer.length > 90 ? 3 : 2;
+          const perRing = Math.ceil(outer.length / ringCount);
+          const radii = [500, 610, 720];
+          outer.forEach((n, i) => {{
+            const rIdx = Math.min(ringCount - 1, Math.floor(i / perRing));
+            const start = rIdx * perRing;
+            const len = Math.min(perRing, outer.length - start);
+            const pos = i - start;
+            const ang = (2 * Math.PI * pos) / Math.max(1, len) + (rIdx * Math.PI) / Math.max(1, len * 2);
+            const jitter = ((i % 3) - 1) * 16;
+            n.x = Math.round(Math.cos(ang) * (radii[rIdx] + jitter));
+            n.y = Math.round(Math.sin(ang) * (radii[rIdx] + jitter));
+          }});
+        }} else {{
+          outer.forEach((n, i) => {{
+            const ang = (2 * Math.PI * i) / Math.max(1, outer.length);
+            const jitter = ((i % 3) - 1) * 16;
+            n.x = Math.round(Math.cos(ang) * (510 + jitter));
+            n.y = Math.round(Math.sin(ang) * (510 + jitter));
+          }});
+        }}
+        return nodes;
+      }}
+      let nodesDSLive = null;
+      let edgesDSLive = null;
+      let network = null;
+      let physicsEnabled = !prefersReduced;
       let activeType = "all";
       let searchTerm = "";
+      let hashLabelsVisible = false;
+      let userMovedCamera = false;
+      let recenterTimer = null;
 
-      network.once("stabilizationIterationsDone", function () {{
-        network.fit({{ animation: false }});
-        network.moveTo({{ scale: network.getScale() * 0.84, animation: {{ duration: 320, easingFunction: "easeInOutQuad" }} }});
-        // Gently freeze physics after initial layout so nodes stay crisp and clickable
-        physicsEnabled = false;
-        network.setOptions({{ physics: false }});
+      function clearRecenterTimer() {{
+        if (recenterTimer) {{
+          clearTimeout(recenterTimer);
+          recenterTimer = null;
+        }}
+      }}
+
+      function getVisiblePads() {{
+        const hudEl = document.querySelector(".hud-top");
+        const topPad = hudEl ? Math.min(248, (hudEl.offsetTop || 14) + hudEl.offsetHeight + 56) : 144;
+        const bottomPad = 64;
+        return {{ topPad, bottomPad, yOff: Math.round((topPad - bottomPad) / 2) }};
+      }}
+
+      function fitVisible(duration = 320) {{
+        if (!network || !nodesDSLive) return;
+        const visibleIds = nodesDSLive.get({{ filter: (n) => !n.hidden }}).map((n) => n.id);
+        const ids = visibleIds.length ? visibleIds : nodesDSLive.getIds();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        let hasBounds = false;
+        ids.forEach((id) => {{
+          let bb = null;
+          try {{
+            bb = network.getBoundingBox(id);
+          }} catch (_err) {{
+            bb = null;
+          }}
+          if (bb && Number.isFinite(bb.left) && Number.isFinite(bb.right) && Number.isFinite(bb.top) && Number.isFinite(bb.bottom)) {{
+            hasBounds = true;
+            if (bb.left < minX) minX = bb.left;
+            if (bb.right > maxX) maxX = bb.right;
+            if (bb.top < minY) minY = bb.top;
+            if (bb.bottom > maxY) maxY = bb.bottom;
+          }} else {{
+            const p = network.getPositions([id])[id];
+            if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) {{
+              hasBounds = true;
+              if (p.x < minX) minX = p.x;
+              if (p.x > maxX) maxX = p.x;
+              if (p.y < minY) minY = p.y;
+              if (p.y > maxY) maxY = p.y;
+            }}
+          }}
+        }});
+        if (hasBounds) {{
+          const {{ topPad, bottomPad, yOff }} = getVisiblePads();
+          const drawerOpen = document.body.classList.contains("drawer-open");
+          const visW = Math.max(240, container.clientWidth - (drawerOpen ? 344 : 0) - 56);
+          const visH = Math.max(200, container.clientHeight - topPad - bottomPad);
+          const spanX = Math.max(140, (maxX - minX) * 1.08);
+          const spanY = Math.max(140, (maxY - minY) * 1.12);
+          const scale = Math.max(0.15, Math.min(1.15, Math.min(visW / spanX, visH / spanY)));
+          network.moveTo({{
+            position: {{ x: (minX + maxX) / 2, y: (minY + maxY) / 2 }},
+            scale,
+            offset: {{ x: drawerOpen ? -172 : 0, y: yOff }},
+            animation: duration > 0 ? {{ duration, easingFunction: "easeInOutQuad" }} : false,
+          }});
+          syncHashLabels(scale);
+        }} else {{
+          network.fit({{ animation: duration > 0 ? {{ duration, easingFunction: "easeInOutQuad" }} : false }});
+        }}
+      }}
+
+      container.addEventListener("wheel", () => {{
+        userMovedCamera = true;
+        clearRecenterTimer();
+      }}, {{ passive: true }});
+
+      window.__ctiGraph = {{
+        isPaused: () => !physicsEnabled,
+        getPositions: () => (network ? network.getPositions() : {{}}),
+        nodeCount: DATA.nodes.length,
+        displayCap: DATA.display_cap || null,
+      }};
+
+      function syncHashLabels(scale) {{
+        if (!nodesDSLive) return;
+        const shouldShow = scale >= 0.95;
+        if (shouldShow === hashLabelsVisible) return;
+        hashLabelsVisible = shouldShow;
+        const upd = DATA.nodes.filter((n) => n.hide_label_at_default).map((n) => ({{ id: n.id, label: shouldShow ? n.label : "" }}));
+        if (upd.length) nodesDSLive.update(upd);
+      }}
+
+      function mountNetwork() {{
+        clearRecenterTimer();
+        if (network) {{
+          network.destroy();
+          network = null;
+        }}
+        userMovedCamera = false;
+        hashLabelsVisible = false;
+        const displayNodes = seedNodePositions(
+          DATA.nodes.map((n) => (n.hide_label_at_default ? {{ ...n, label: "" }} : {{ ...n }})),
+          DATA.edges || [],
+          true
+        );
+        nodesDSLive = new vis.DataSet(displayNodes);
+        edgesDSLive = new vis.DataSet(DATA.edges);
+        network = new vis.Network(container, {{ nodes: nodesDSLive, edges: edgesDSLive }}, options);
+        physicsEnabled = !prefersReduced;
         updatePhysicsBtn();
-      }});
+
+        network.on("dragStart", () => {{
+          userMovedCamera = true;
+          clearRecenterTimer();
+        }});
+        network.on("zoom", (params) => syncHashLabels(params.scale));
+        network.on("click", (params) => {{
+          userMovedCamera = true;
+          clearRecenterTimer();
+          if (params.nodes && params.nodes.length > 0) {{
+            openInspector(params.nodes[0]);
+          }} else {{
+            closeInspector();
+          }}
+        }});
+        network.once("stabilizationIterationsDone", function () {{
+          fitVisible(0);
+          clearRecenterTimer();
+          recenterTimer = setTimeout(() => {{
+            recenterTimer = null;
+            if (!userMovedCamera) fitVisible(320);
+          }}, 420);
+          network.once("stabilized", function () {{
+            if (!userMovedCamera) {{
+              clearRecenterTimer();
+              fitVisible(320);
+            }}
+          }});
+          if (prefersReduced) {{
+            physicsEnabled = false;
+            network.setOptions({{ physics: false }});
+          }}
+          updatePhysicsBtn();
+        }});
+      }}
 
       function updatePhysicsBtn() {{
         const btn = document.getElementById("btn-physics");
+        const label = physicsEnabled ? "Pause physics" : "Resume physics";
         btn.classList.toggle("active", physicsEnabled);
-        btn.title = physicsEnabled ? "Freeze physics" : "Resume physics";
+        btn.setAttribute("aria-pressed", physicsEnabled ? "true" : "false");
+        btn.dataset.tip = label;
+        btn.setAttribute("aria-label", label);
+        btn.removeAttribute("title");
         btn.innerHTML = physicsEnabled
           ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
           : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
       }}
+      mountNetwork();
 
       function applyFilters() {{
+        if (!nodesDSLive || !edgesDSLive) return;
         const q = searchTerm.trim().toLowerCase();
         const updates = [];
         const visibleIds = new Set();
@@ -1161,12 +1454,12 @@ def export_pyvis_graph(
           if (!hidden) visibleIds.add(n.id);
           updates.push({{ id: n.id, hidden, opacity: searchOk ? 1.0 : 0.14 }});
         }}
-        nodesDS.update(updates);
+        nodesDSLive.update(updates);
         const edgeUpdates = DATA.edges.map((e) => ({{
           id: e.id,
           hidden: !visibleIds.has(e.from) || !visibleIds.has(e.to),
         }}));
-        edgesDS.update(edgeUpdates);
+        edgesDSLive.update(edgeUpdates);
       }}
 
       // Render dynamic filter pills & legend
@@ -1182,6 +1475,7 @@ def export_pyvis_graph(
           activeType = type;
           pillsEl.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.type === activeType));
           applyFilters();
+          fitVisible(300);
         }});
         return btn;
       }}
@@ -1216,7 +1510,8 @@ def export_pyvis_graph(
         if (m.start_char != null && m.end_char != null) kvPairs.push(["Char Span", `[${{m.start_char}}:${{m.end_char}}]`]);
         Object.entries(m).forEach(([k, v]) => {{
           if (skip.has(k) || k === "start_char" || k === "end_char" || v === "" || v == null) return;
-          kvPairs.push([k.replace(/_/g, " "), Array.isArray(v) ? v.join(", ") : String(v)]);
+          const formatted = k === "verdict" ? String(v).replace(/_/g, " ").replace(/\\b\\w/g, (c) => c.toUpperCase()) : (Array.isArray(v) ? v.join(", ") : String(v));
+          kvPairs.push([k.replace(/_/g, " "), formatted]);
         }});
 
         let html = "";
@@ -1229,7 +1524,9 @@ def export_pyvis_graph(
         if (m.source_sentence) {{
           html += `<div><div class="sect-lbl">Exact Grounded Source Quote</div><div class="quote-box">${{esc(m.source_sentence)}}</div></div>`;
         }}
+        const observedIds = new Set();
         if (Array.isArray(m.advisories) && m.advisories.length) {{
+          m.advisories.forEach((a) => observedIds.add("adv::" + a));
           html += `<div><div class="sect-lbl">Observed In (${{m.advisories.length}})</div><div class="nbr-list">` +
             m.advisories.map((a) => {{
               const targetId = "adv::" + a;
@@ -1239,7 +1536,11 @@ def export_pyvis_graph(
             }}).join("") + `</div></div>`;
         }}
 
-        const connectedEdges = DATA.edges.filter((e) => e.from === nodeId || e.to === nodeId);
+        const connectedEdges = DATA.edges.filter((e) => {{
+          if (e.from !== nodeId && e.to !== nodeId) return false;
+          const otherId = e.from === nodeId ? e.to : e.from;
+          return !observedIds.has(otherId);
+        }});
         if (connectedEdges.length) {{
           html += `<div><div class="sect-lbl">Connected Entities (${{connectedEdges.length}})</div><div class="nbr-list">` +
             connectedEdges.slice(0, 24).map((e) => {{
@@ -1265,16 +1566,8 @@ def export_pyvis_graph(
 
       function closeInspector() {{
         document.body.classList.remove("drawer-open");
-        network.unselectAll();
+        if (network) network.unselectAll();
       }}
-
-      network.on("click", (params) => {{
-        if (params.nodes && params.nodes.length > 0) {{
-          openInspector(params.nodes[0]);
-        }} else {{
-          closeInspector();
-        }}
-      }});
 
       document.getElementById("insp-close").addEventListener("click", closeInspector);
       document.getElementById("graph-search").addEventListener("input", (e) => {{
@@ -1282,10 +1575,12 @@ def export_pyvis_graph(
         applyFilters();
       }});
       document.getElementById("graph-search").addEventListener("keydown", (e) => {{
-        if (e.key === "Enter" && searchTerm.trim()) {{
+        if (e.key === "Enter" && searchTerm.trim() && network) {{
           const q = searchTerm.trim().toLowerCase();
           const hit = DATA.nodes.find((n) => (n.label + " " + JSON.stringify(n.meta || {{}})).toLowerCase().includes(q));
           if (hit) {{
+            userMovedCamera = true;
+            clearRecenterTimer();
             network.selectNodes([hit.id]);
             network.focus(hit.id, {{ scale: 1.2, animation: {{ duration: 360 }} }});
             openInspector(hit.id);
@@ -1293,15 +1588,25 @@ def export_pyvis_graph(
         }}
       }});
       document.getElementById("btn-zoom-in").addEventListener("click", () => {{
+        if (!network) return;
+        userMovedCamera = true;
+        clearRecenterTimer();
         network.moveTo({{ scale: network.getScale() * 1.28, animation: {{ duration: 180 }} }});
       }});
       document.getElementById("btn-zoom-out").addEventListener("click", () => {{
+        if (!network) return;
+        userMovedCamera = true;
+        clearRecenterTimer();
         network.moveTo({{ scale: network.getScale() / 1.28, animation: {{ duration: 180 }} }});
       }});
       document.getElementById("btn-fit").addEventListener("click", () => {{
-        network.fit({{ animation: {{ duration: 320, easingFunction: "easeInOutQuad" }} }});
+        if (!network) return;
+        userMovedCamera = true;
+        clearRecenterTimer();
+        fitVisible(320);
       }});
       document.getElementById("btn-physics").addEventListener("click", () => {{
+        if (!network) return;
         physicsEnabled = !physicsEnabled;
         network.setOptions({{ physics: physicsEnabled }});
         updatePhysicsBtn();
@@ -1311,17 +1616,18 @@ def export_pyvis_graph(
         searchTerm = "";
         document.getElementById("graph-search").value = "";
         pillsEl.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b.dataset.type === "all"));
-        applyFilters();
         closeInspector();
-        network.fit({{ animation: {{ duration: 320 }} }});
+        mountNetwork();
       }});
       document.addEventListener("keydown", (e) => {{
         if (e.key === "Escape") closeInspector();
         if ((e.key === "f" || e.key === "F") && document.activeElement.tagName !== "INPUT") {{
-          network.fit({{ animation: {{ duration: 300 }} }});
+          userMovedCamera = true;
+          clearRecenterTimer();
+          fitVisible(300);
         }}
       }});
-      window.addEventListener("resize", () => network.redraw());
+      window.addEventListener("resize", () => network && network.redraw());
     }})();
   </script>
 </body>
@@ -1566,8 +1872,8 @@ def export_executive_scorecard(
                     yara_ok += 1
                 if ad.get("sigma_compiled"):
                     sigma_ok += 1
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Skipping unreadable audit file %s: %s", ap, exc)
 
     agg = eval_summary.get("aggregate", {})
     blind = eval_summary.get("blind_benchmark", {}).get("aggregate", {})
@@ -1735,7 +2041,7 @@ def export_executive_scorecard(
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>CTI-Verify v4.3 — Executive SOC Scorecard</title>
+<title>CTI-Verify v4.5 — Executive SOC Scorecard</title>
 <style>
   :root {{
     --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
@@ -1785,8 +2091,8 @@ def export_executive_scorecard(
 <body>
 <header>
   <div>
-    <h1>CTI-Verify <span>v4.3</span> — Executive SOC Scorecard</h1>
-    <div class="sub">Zero-Peeking Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
+    <h1>CTI-Verify <span>v4.5</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Citation-Assisted &amp; Pure Prose Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
   </div>
   <div class="badge">Preliminary PoC (RO3) &bull; Generated {_esc(gen_ts)}</div>
 </header>
@@ -1840,8 +2146,9 @@ def export_executive_scorecard(
   {holdout_html}
 </div>
 
-<div class="card">
-  <h2>Cross-Campaign Correlation</h2>
+<div class="grid2">
+  <div class="card">
+    <h2>Cross-Campaign Correlation</h2>
     {corr_html}
   </div>
   <div class="card">
@@ -1866,7 +2173,7 @@ def export_executive_scorecard(
   </table>
 </div>
 
-<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.3 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.5 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
 </body>
 </html>
 """

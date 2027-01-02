@@ -1,8 +1,8 @@
 rule CTI_Verify_AA24_109A_akira
 {
     meta:
-        description = "Verified indicators extracted from AA24_109A_akira by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_109A_akira by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_109A_akira"
         mitre_attack = "T1003, T1003.001, T1003.002, T1003.003, T1003.004, T1003.006, T1016, T1018, T1020, T1021, T1021.001, T1021.004, T1027, T1027.015, T1036, T1036.010, T1046, T1048, T1048.003, T1057, T1059.001, T1059.003, T1059.005, T1068, T1069"

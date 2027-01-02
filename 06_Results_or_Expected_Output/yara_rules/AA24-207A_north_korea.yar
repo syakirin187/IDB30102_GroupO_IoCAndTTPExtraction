@@ -1,8 +1,8 @@
 rule CTI_Verify_AA24_207A_north_korea
 {
     meta:
-        description = "Verified indicators extracted from AA24_207A_north_korea by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_207A_north_korea by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_207A_north_korea"
         mitre_attack = "T1003, T1003.003, T1003.006, T1021, T1021.001, T1021.002, T1027, T1039, T1040, T1048, T1059, T1071, T1071.004, T1083, T1087, T1090, T1090.002, T1190, T1560, T1567, T1572, T1587.001, T1587.004, T1591, T1592"

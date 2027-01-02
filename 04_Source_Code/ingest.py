@@ -14,6 +14,7 @@ supporting defanged indicator lookup.
 from __future__ import annotations
 
 import io
+import logging
 import re
 import shutil
 import subprocess
@@ -25,6 +26,8 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup, Tag
 from pypdf import PdfReader
+
+logger = logging.getLogger(__name__)
 
 _BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -137,8 +140,8 @@ def _fetch_url_bytes(url: str, timeout: int = 45) -> Tuple[bytes, str]:
             return resp.content, resp.headers.get("Content-Type", "")
         if resp.status_code != 403:
             resp.raise_for_status()
-    except requests.RequestException:
-        pass
+    except requests.RequestException as exc:
+        logger.debug("requests fetch failed for %s (%s); falling back to curl.", url, exc)
 
     curl_bin = shutil.which("curl.exe") or shutil.which("curl")
     if not curl_bin:

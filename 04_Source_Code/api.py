@@ -1,4 +1,4 @@
-"""CTI-Verify v4.4 FastAPI REST Microservice & Bespoke Dark SOC Web Console.
+"""CTI-Verify v4.5 FastAPI REST Microservice & Bespoke Dark SOC Web Console.
 
 Serves:
 - GET  /                              — Bespoke Dark Obsidian SOC Web Console (100% offline)
@@ -10,18 +10,24 @@ Serves:
 - GET  /api/v1/advisories/{doc_id}/case-pack — Downloadable `.zip` Incident Case Pack
 - GET  /api/v1/benchmarks             — Dev, Holdout, Stress Test, Correlation & FP Taxonomy JSON
 - POST /api/v1/analyze                — JSON payload (`text` or `url`) -> full verified JSON response
+- POST /api/v1/analyze/case-pack      — JSON payload (`text` or `url`) -> `.zip` Case Pack
 - POST /api/v1/analyze/file           — Multipart PDF/TXT/HTML upload -> JSON or `.zip` Case Pack
 """
 
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
+import logging
 import os
+import re
 import sys
 import threading
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Response, UploadFile
 from fastapi.responses import FileResponse
@@ -37,16 +43,11 @@ _RESULTS_DIR = _REPO_ROOT / "06_Results_or_Expected_Output"
 if str(_THIS_DIR) not in sys.path:
     sys.path.insert(0, str(_THIS_DIR))
 
-from attack_mapper import AttackMapper
-from cli import run_pipeline_on_doc
-from explainer import build_highlighted_html
-from exporters import build_stix_graph, graph_to_vis_json
-from ingest import load_advisory, load_advisory_blind, load_pdf_bytes, load_raw_text
-from misp_filter import BenignIoCFilter
+from openrouter_client import ALLOWED_FREE_MODELS, load_openrouter_api_key
 
 api_app = FastAPI(
-    title="CTI-Verify v4.4 API",
-    version="4.4.0",
+    title="CTI-Verify v4.5 API",
+    version="4.5.0",
     description=(
         "Offline CPU-only Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping "
         "(ATTACK-BERT + SecureBERT 2.0), Optional Mode D Nemotron Verifier, STIX 2.1, YARA-X & pySigma API "
@@ -58,16 +59,38 @@ if _WEB_DIR.exists():
     api_app.mount("/static", StaticFiles(directory=str(_WEB_DIR)), name="static")
 
 _ALLOWED_VERIFIERS = {"tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"}
+_ALLOWED_UPLOAD_EXTS = {".pdf", ".txt", ".md", ".html", ".htm"}
 _CACHE: Dict[str, Any] = {"filter": None, "mappers": {}, "advisory_payloads": {}}
 _ENV_LOCK = threading.Lock()
+_ENGINE_LOCK = threading.Lock()
+_WARMUP_STARTED = False
 
 
-def _get_engines(verifier: str) -> tuple[BenignIoCFilter, AttackMapper]:
-    if _CACHE["filter"] is None:
-        _CACHE["filter"] = BenignIoCFilter()
-    if verifier not in _CACHE["mappers"]:
-        _CACHE["mappers"][verifier] = AttackMapper(verifier=verifier)
-    return _CACHE["filter"], _CACHE["mappers"][verifier]
+def _get_engines(verifier: str) -> tuple[Any, Any]:
+    with _ENGINE_LOCK:
+        if _CACHE["filter"] is None:
+            from misp_filter import BenignIoCFilter
+            _CACHE["filter"] = BenignIoCFilter()
+        if verifier not in _CACHE["mappers"]:
+            from attack_mapper import AttackMapper
+            _CACHE["mappers"][verifier] = AttackMapper(verifier=verifier)
+        return _CACHE["filter"], _CACHE["mappers"][verifier]
+
+
+def _ensure_background_warmup() -> None:
+    global _WARMUP_STARTED
+    with _ENGINE_LOCK:
+        if _WARMUP_STARTED:
+            return
+        _WARMUP_STARTED = True
+
+    def _warm() -> None:
+        try:
+            _get_engines("tfidf")
+        except Exception as exc:
+            logger.debug("Background warmup skipped: %s", exc)
+
+    threading.Thread(target=_warm, name="cti-verify-warmup", daemon=True).start()
 
 
 def _read_json_if_exists(path: Path) -> Optional[Any]:
@@ -105,8 +128,8 @@ def _list_advisory_catalog() -> List[Dict[str, Any]]:
                     for entry in raw_m.get("advisories", []) if isinstance(raw_m.get("advisories"), list) else []:
                         if isinstance(entry, dict) and entry.get("id"):
                             manifest_meta[str(entry["id"])] = entry
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("Failed parsing manifest %s: %s", manifest_path, exc)
 
         for path in sorted(gdir.iterdir()):
             if not path.is_file() or path.suffix.lower() not in {".txt", ".md", ".html", ".htm", ".pdf"}:
@@ -166,6 +189,8 @@ def _run_with_optional_key(
     openrouter_api_key: Optional[str] = None,
 ) -> tuple[Dict[str, Any], str]:
     """Execute pipeline without writing any API key to disk or logs."""
+    from cli import run_pipeline_on_doc
+
     flt, mapper = _get_engines(verifier)
     if verifier == "hybrid_llm" and openrouter_api_key and openrouter_api_key.strip():
         with _ENV_LOCK:
@@ -205,7 +230,11 @@ def _run_with_optional_key(
     return res, getattr(mapper, "last_regime", "anchor_complement")
 
 
-def _format_api_response(res: Dict[str, Any], regime_selected: str = "anchor_complement") -> Dict[str, Any]:
+def _format_api_response(
+    res: Dict[str, Any],
+    regime_selected: str = "anchor_complement",
+    original_char_count: Optional[int] = None,
+) -> Dict[str, Any]:
     audit = res["audit"]
     doc = res["doc"]
     verified_iocs = res["verified_iocs"]
@@ -214,6 +243,11 @@ def _format_api_response(res: Dict[str, Any], regime_selected: str = "anchor_com
     flagged_ttps = res["flagged_ttps"]
     ttp_dicts = [t.to_dict() for t in verified_ttps]
     flagged_dicts = [t.to_dict() for t in flagged_ttps]
+    orig_chars = original_char_count if original_char_count is not None else len(doc.raw_text)
+    redacted_chars = max(0, orig_chars - len(doc.raw_text))
+
+    from explainer import build_highlighted_html
+    from exporters import build_stix_graph, graph_to_vis_json
 
     highlighted_html = build_highlighted_html(
         doc.raw_text,
@@ -222,7 +256,9 @@ def _format_api_response(res: Dict[str, Any], regime_selected: str = "anchor_com
         verified_ttps=ttp_dicts,
     )
     graph = build_stix_graph(audit["doc_id"], verified_iocs, ttp_dicts)
-    graph_data = graph_to_vis_json(graph)
+    graph_data = graph_to_vis_json(graph, max_ioc_nodes=120)
+    raw_grounding = audit.get("evidence_grounding_rate_pct", 100.0)
+    safe_grounding = float(raw_grounding) if isinstance(raw_grounding, (int, float)) and raw_grounding == raw_grounding else 100.0
 
     lolrmm_recovered = [i for i in verified_iocs if i.get("verdict") == "retained_flagged_dual_use_rmm"]
     b1_diff = {
@@ -238,11 +274,13 @@ def _format_api_response(res: Dict[str, Any], regime_selected: str = "anchor_com
         "doc_id": audit["doc_id"],
         "source_path": doc.source_path,
         "char_count": len(doc.raw_text),
+        "original_char_count": orig_chars,
+        "redacted_char_count": redacted_chars,
         "verifier": audit["verifier"],
         "blind_mode": audit.get("blind_mode", False),
         "regime_selected": regime_selected,
         "kpis": audit["counts"],
-        "evidence_grounding_rate_pct": audit["evidence_grounding_rate_pct"],
+        "evidence_grounding_rate_pct": safe_grounding,
         "runtime_seconds": audit["runtime_seconds"],
         "yara_x_compiled": audit.get("yara_x_compiled", False),
         "yara_x_errors": audit.get("yara_x_errors", []),
@@ -277,28 +315,29 @@ def serve_web_console() -> Response:
 
 @api_app.get("/api/v1/health")
 def health_check() -> Dict[str, Any]:
-    flt, mapper = _get_engines("tfidf")
-    try:
-        import yara_x  # noqa: F401
-        yarax_ok = True
-    except Exception:
-        yarax_ok = False
-    try:
-        from sigma.backends.elasticsearch import LuceneBackend  # noqa: F401
-        from sigma.backends.splunk import SplunkBackend  # noqa: F401
-        pysigma_ok = True
-    except Exception:
-        pysigma_ok = False
+    _ensure_background_warmup()
+    flt = _CACHE["filter"]
+    mapper = _CACHE["mappers"].get("tfidf")
+    engines_ready = bool(flt is not None and mapper is not None)
+    yarax_ok = importlib.util.find_spec("yara_x") is not None
+    pysigma_ok = (
+        importlib.util.find_spec("sigma.backends.splunk") is not None
+        and importlib.util.find_spec("sigma.backends.elasticsearch") is not None
+    )
 
     return {
         "status": "ok",
-        "version": "4.4.0",
+        "version": "4.5.0",
+        "engines_ready": engines_ready,
         "mode": "Mode C (Offline CPU Default)",
-        "attack_techniques_loaded": len(mapper.techniques),
-        "attack_procedures_loaded": mapper.procedure_count,
-        "lolrmm_domains_loaded": len(flt.lolrmm_domains),
-        "misp_warninglists_loaded": len(flt._fast.warninglists),
+        "attack_techniques_loaded": len(mapper.techniques) if mapper is not None else 0,
+        "attack_procedures_loaded": mapper.procedure_count if mapper is not None else 0,
+        "lolrmm_domains_loaded": len(flt.lolrmm_domains) if flt is not None else 0,
+        "misp_warninglists_loaded": len(flt._fast.warninglists) if flt is not None else 0,
         "available_verifiers": ["tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"],
+        "openrouter_key_configured": bool(load_openrouter_api_key()),
+        "allowed_free_models": list(ALLOWED_FREE_MODELS),
+        "paid_models_blocked": True,
         "yara_x_available": yarax_ok,
         "pysigma_available": pysigma_ok,
     }
@@ -330,8 +369,11 @@ def get_advisory_analysis(
     if verifier != "hybrid_llm" and cache_key in _CACHE["advisory_payloads"]:
         return _CACHE["advisory_payloads"][cache_key]
 
+    from ingest import load_advisory, load_advisory_blind
+
     path, meta = _resolve_advisory_path(doc_id)
     doc = load_advisory(path, doc_id=doc_id)
+    orig_chars = len(doc.raw_text)
     if blind_mode:
         doc = load_advisory_blind(doc)
 
@@ -344,7 +386,7 @@ def get_advisory_analysis(
         soft_flag_shared_infra=soft_flag_shared_infra,
         enable_lolrmm=enable_lolrmm,
     )
-    payload = _format_api_response(res, regime_selected=regime)
+    payload = _format_api_response(res, regime_selected=regime, original_char_count=orig_chars)
     payload["catalog_meta"] = meta
     if verifier != "hybrid_llm":
         _CACHE["advisory_payloads"][cache_key] = payload
@@ -369,6 +411,8 @@ def download_advisory_case_pack(
             media_type="application/zip",
             headers={"Content-Disposition": f'attachment; filename="{doc_id}_case_pack.zip"'},
         )
+
+    from ingest import load_advisory, load_advisory_blind
 
     doc = load_advisory(path, doc_id=doc_id)
     if blind_mode:
@@ -400,37 +444,100 @@ def get_benchmarks() -> Dict[str, Any]:
         except Exception:
             fp_sample = []
 
+    from stress_test import DECOY_POOL, MALFORMED_STIX_DECOYS
+
     return {
         "evaluation": _read_json_if_exists(_RESULTS_DIR / "evaluation_summary.json"),
         "holdout": _read_json_if_exists(_RESULTS_DIR / "holdout_evaluation.json"),
         "stress_test": _read_json_if_exists(_RESULTS_DIR / "stress_test_summary.json"),
+        "stress_test_decoys": {
+            "ioc_decoys": [
+                {"ioc_type": t, "value": v, "sentence": s}
+                for t, v, s in DECOY_POOL[:12]
+            ],
+            "malformed_stix": MALFORMED_STIX_DECOYS,
+        },
         "correlation": _read_json_if_exists(_RESULTS_DIR / "campaign_correlation" / "correlation_summary.json"),
+        "correlation_meta": {"verifier_source": "attack_bert", "graph_top_ttp_cap": 25},
         "fp_taxonomy_sample": fp_sample,
     }
 
 
 @api_app.post("/api/v1/analyze")
 def analyze_payload(req: AnalyzeRequest) -> Dict[str, Any]:
-    if not req.text and not req.url:
-        raise HTTPException(status_code=400, detail="Provide either 'text' or 'url'.")
+    if not req.url and (req.text is None or not req.text.strip()):
+        raise HTTPException(
+            status_code=400,
+            detail="Advisory text cannot be empty. Paste threat intelligence prose or provide a URL to analyze.",
+        )
     if req.verifier not in _ALLOWED_VERIFIERS:
         raise HTTPException(status_code=400, detail=f"verifier must be one of: {sorted(_ALLOWED_VERIFIERS)}")
 
-    doc = load_advisory(req.url, doc_id=req.doc_id) if req.url else load_raw_text(req.text or "", doc_id=req.doc_id)
-    if req.blind_mode:
-        doc = load_advisory_blind(doc)
+    try:
+        from ingest import load_advisory, load_advisory_blind, load_raw_text
 
-    res, regime = _run_with_optional_key(
-        doc=doc,
-        verifier=req.verifier,
-        blind_mode=req.blind_mode,
-        ttp_threshold=req.ttp_threshold,
-        cosine_floor=req.cosine_floor,
-        soft_flag_shared_infra=req.soft_flag_shared_infra,
-        enable_lolrmm=req.enable_lolrmm,
-        openrouter_api_key=req.openrouter_api_key,
+        doc = load_advisory(req.url, doc_id=req.doc_id) if req.url else load_raw_text(req.text or "", doc_id=req.doc_id)
+        orig_chars = len(doc.raw_text)
+        if req.blind_mode:
+            doc = load_advisory_blind(doc)
+
+        res, regime = _run_with_optional_key(
+            doc=doc,
+            verifier=req.verifier,
+            blind_mode=req.blind_mode,
+            ttp_threshold=req.ttp_threshold,
+            cosine_floor=req.cosine_floor,
+            soft_flag_shared_infra=req.soft_flag_shared_infra,
+            enable_lolrmm=req.enable_lolrmm,
+            openrouter_api_key=req.openrouter_api_key,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        msg = str(exc).strip() or "Pipeline execution failed."
+        if req.verifier == "hybrid_llm" and ("key" in msg.lower() or "401" in msg or "openrouter" in msg.lower() or "credential" in msg.lower()):
+            msg = f"External LLM verification unavailable: {msg} Configure a valid session key in Execution & Policy or switch to a Local CPU engine."
+        raise HTTPException(status_code=400, detail=msg)
+    return _format_api_response(res, regime_selected=regime, original_char_count=orig_chars)
+
+
+@api_app.post("/api/v1/analyze/case-pack")
+def analyze_payload_case_pack(req: AnalyzeRequest) -> Response:
+    if not req.url and (req.text is None or not req.text.strip()):
+        raise HTTPException(
+            status_code=400,
+            detail="Advisory text cannot be empty. Paste threat intelligence prose or provide a URL to export.",
+        )
+    if req.verifier not in _ALLOWED_VERIFIERS:
+        raise HTTPException(status_code=400, detail=f"verifier must be one of: {sorted(_ALLOWED_VERIFIERS)}")
+
+    safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", req.doc_id or "custom_advisory").strip("._") or "custom_advisory"
+    try:
+        from ingest import load_advisory, load_advisory_blind, load_raw_text
+
+        doc = load_advisory(req.url, doc_id=safe_id) if req.url else load_raw_text(req.text or "", doc_id=safe_id)
+        if req.blind_mode:
+            doc = load_advisory_blind(doc)
+
+        res, _regime = _run_with_optional_key(
+            doc=doc,
+            verifier=req.verifier,
+            blind_mode=req.blind_mode,
+            ttp_threshold=req.ttp_threshold,
+            cosine_floor=req.cosine_floor,
+            soft_flag_shared_infra=req.soft_flag_shared_infra,
+            enable_lolrmm=req.enable_lolrmm,
+            openrouter_api_key=req.openrouter_api_key,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Case pack generation failed: {exc}")
+    return Response(
+        content=res["case_pack_zip"],
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{safe_id}_case_pack.zip"'},
     )
-    return _format_api_response(res, regime_selected=regime)
 
 
 @api_app.post("/api/v1/analyze/file")
@@ -447,30 +554,46 @@ async def analyze_file(
 ) -> Any:
     if verifier not in _ALLOWED_VERIFIERS:
         raise HTTPException(status_code=400, detail=f"verifier must be one of: {sorted(_ALLOWED_VERIFIERS)}")
-    raw = await file.read()
     filename = file.filename or "upload.txt"
-    stem = Path(filename).stem
-    if filename.lower().endswith(".pdf"):
-        doc = load_pdf_bytes(raw, doc_id=stem, source_path=filename)
-    else:
-        doc = load_raw_text(raw.decode("utf-8", errors="replace"), doc_id=stem, source_path=filename)
-    if blind_mode:
-        doc = load_advisory_blind(doc)
+    ext = Path(filename).suffix.lower()
+    if ext not in _ALLOWED_UPLOAD_EXTS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unsupported file format '{ext or 'unknown'}'. Upload a .pdf, .txt, .md, or .html threat report.",
+        )
+    raw = await file.read()
+    stem = re.sub(r"[^A-Za-z0-9_.-]", "_", Path(filename).stem).strip("._") or "upload"
+    try:
+        from ingest import load_advisory_blind, load_pdf_bytes, load_raw_text
 
-    res, regime = _run_with_optional_key(
-        doc=doc,
-        verifier=verifier,
-        blind_mode=blind_mode,
-        ttp_threshold=ttp_threshold,
-        cosine_floor=cosine_floor,
-        soft_flag_shared_infra=soft_flag_shared_infra,
-        enable_lolrmm=enable_lolrmm,
-        openrouter_api_key=openrouter_api_key,
-    )
+        if ext == ".pdf":
+            doc = load_pdf_bytes(raw, doc_id=stem, source_path=filename)
+        else:
+            doc = load_raw_text(raw.decode("utf-8", errors="replace"), doc_id=stem, source_path=filename)
+        if not doc.raw_text.strip():
+            raise HTTPException(status_code=400, detail="Uploaded file contains no readable text.")
+        orig_chars = len(doc.raw_text)
+        if blind_mode:
+            doc = load_advisory_blind(doc)
+
+        res, regime = _run_with_optional_key(
+            doc=doc,
+            verifier=verifier,
+            blind_mode=blind_mode,
+            ttp_threshold=ttp_threshold,
+            cosine_floor=cosine_floor,
+            soft_flag_shared_infra=soft_flag_shared_infra,
+            enable_lolrmm=enable_lolrmm,
+            openrouter_api_key=openrouter_api_key,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Could not analyze uploaded file: {exc}")
     if return_case_pack:
         return Response(
             content=res["case_pack_zip"],
             media_type="application/zip",
             headers={"Content-Disposition": f'attachment; filename="{stem}_case_pack.zip"'},
         )
-    return _format_api_response(res, regime_selected=regime)
+    return _format_api_response(res, regime_selected=regime, original_char_count=orig_chars)

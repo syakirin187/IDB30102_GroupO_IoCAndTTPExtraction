@@ -1,8 +1,8 @@
 rule CTI_Verify_AA23_353A_alphv_blackcat
 {
     meta:
-        description = "Verified indicators extracted from AA23_353A_alphv_blackcat by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA23_353A_alphv_blackcat by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA23_353A_alphv_blackcat"
         mitre_attack = "T1016, T1110.002, T1555, T1557, T1558, T1586, T1590.005, T1598"

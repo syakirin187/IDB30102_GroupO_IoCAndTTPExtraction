@@ -1,8 +1,8 @@
 rule CTI_Verify_AA24_131A_blackbasta
 {
     meta:
-        description = "Verified indicators extracted from AA24_131A_blackbasta by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_131A_blackbasta by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_131A_blackbasta"
         mitre_attack = "T1021.001, T1036, T1048.001, T1059.001, T1068, T1078, T1190, T1204, T1219.002, T1486, T1490, T1566, T1566.004, T1598.004"

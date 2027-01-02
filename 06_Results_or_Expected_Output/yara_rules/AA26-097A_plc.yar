@@ -1,8 +1,8 @@
 rule CTI_Verify_AA26_097A_plc
 {
     meta:
-        description = "Verified indicators extracted from AA26_097A_plc by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA26_097A_plc by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_097A_plc"
         mitre_attack = "T1041, T1219, T1565"

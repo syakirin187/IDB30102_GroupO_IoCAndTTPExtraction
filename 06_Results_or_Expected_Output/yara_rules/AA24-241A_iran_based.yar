@@ -1,8 +1,8 @@
 rule CTI_Verify_AA24_241A_iran_based
 {
     meta:
-        description = "Verified indicators extracted from AA24_241A_iran_based by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA24_241A_iran_based by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA24_241A_iran_based"
         mitre_attack = "T1012, T1053, T1056, T1059.001, T1078.002, T1078.003, T1098, T1133, T1136.001, T1190, T1219, T1482, T1505, T1505.003, T1572, T1596, T1657, T1685"

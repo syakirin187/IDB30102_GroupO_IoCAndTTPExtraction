@@ -1,8 +1,8 @@
 rule CTI_Verify_AA25_071A_medusa
 {
     meta:
-        description = "Verified indicators extracted from AA25_071A_medusa by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA25_071A_medusa by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA25_071A_medusa"
         mitre_attack = "T1003.001, T1006, T1016, T1021.001, T1027, T1027.013, T1033, T1046, T1047, T1049, T1059.001, T1059.003, T1069.001, T1069.002, T1070, T1070.003, T1070.004, T1071.001, T1072, T1082, T1083, T1105, T1135, T1136.002, T1190"

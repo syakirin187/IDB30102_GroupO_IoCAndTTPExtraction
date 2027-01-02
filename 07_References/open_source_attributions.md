@@ -37,6 +37,7 @@ In accordance with IDB30102 academic integrity and open-source licensing require
 | `pysigma-backend-elasticsearch` | SigmaHQ (`SigmaHQ/pySigma-backend-elasticsearch`) | LGPL-2.1 | Compiling Sigma rules into executable Elasticsearch Lucene queries |
 | `fastapi` | Sebastián Ramírez (`fastapi/fastapi`) | MIT | REST microservice exposing `/api/v1/health`, `/analyze`, `/analyze/file` |
 | `uvicorn` | Kludex / Encode (`encode/uvicorn`) | BSD-3-Clause | ASGI server powering `cti-verify serve` |
+| `pywebview` | Roman Sirokov (`r0x0r/pywebview`) | BSD-3-Clause | Optional native OS desktop window wrapper for `cti-verify app` (`desktop` extra) |
 | `python-multipart` | Kludex (`Kludex/python-multipart`) | Apache-2.0 | Multipart PDF/TXT/HTML uploads in FastAPI microservice |
 | `httpx` | Encode (`encode/httpx`) | BSD-3-Clause | Async/sync HTTP client required by FastAPI `TestClient` |
 | `pytest` | pytest-dev | MIT | Automated unit & integration test verification |
