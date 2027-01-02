@@ -1,8 +1,8 @@
 rule CTI_Verify_AA26_281A_chinese_government
 {
     meta:
-        description = "Verified indicators extracted from AA26_281A_chinese_government by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA26_281A_chinese_government by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_281A_chinese_government"
         mitre_attack = "T1003.003, T1003.006, T1020, T1036.003, T1059.001, T1059.004, T1059.006, T1059.007, T1074.001, T1110.001, T1110.003, T1114, T1114.002, T1133, T1189, T1560.001, T1560.002, T1560.003, T1595.002"

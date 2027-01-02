@@ -1,8 +1,8 @@
 rule CTI_Verify_AA25_203A_interlock
 {
     meta:
-        description = "Verified indicators extracted from AA25_203A_interlock by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA25_203A_interlock by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA25_203A_interlock"
         mitre_attack = "T1007, T1016, T1021.001, T1027, T1033, T1036.005, T1037.001, T1048, T1056, T1056.001, T1056.004, T1059.001, T1070.004, T1078, T1078.002, T1082, T1105, T1189, T1204.004, T1218.011, T1219, T1219.002, T1486, T1530, T1547.001"

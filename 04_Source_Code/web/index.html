@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTI-Verify v4.4 — SOC Analyst Console</title>
+  <title>CTI-Verify v4.5 — SOC Analyst Console</title>
+  <script>(function(){try{var t=localStorage.getItem("cti_verify_theme");if(t==="obsidian"||t==="paper"||t==="noir")document.documentElement.setAttribute("data-theme",t);else document.documentElement.setAttribute("data-theme","obsidian");}catch(e){document.documentElement.setAttribute("data-theme","obsidian");}})();</script>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <!-- TOP COMMAND BAR -->
+  <!-- NON-OVERLAPPING 3-TRACK TOP COMMAND BAR -->
   <header class="topbar">
     <div class="tb-left">
-      <button id="btn-toggle-rail" class="icon-btn" type="button" title="Toggle control rail">
+      <button id="btn-toggle-rail" class="icon-btn" type="button" title="Toggle control rail ([)">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
       </button>
       <div class="brand">
@@ -20,9 +21,9 @@
         </svg>
         <span class="brand-name">CTI-Verify</span>
       </div>
-      <div id="global-status-pill" class="status-pill ok">
+      <div id="global-status-pill" class="status-pill ok" title="Current execution privacy & compiler status">
         <span class="status-dot"></span>
-        <span id="global-status-text">v4.4 · Offline CPU · 0 Compiler Errors</span>
+        <span id="global-status-text">Local Air-Gapped · 0 Errors</span>
       </div>
     </div>
 
@@ -36,13 +37,29 @@
     </nav>
 
     <div class="tb-right">
-      <select id="top-advisory-select" class="top-select" aria-label="Quick advisory switcher"></select>
-      <button id="btn-top-analyze" class="btn-primary" type="button">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        <span>Analyze</span>
+      <!-- Animated strictly via opacity + transform (never display:none reflow) -->
+      <div id="top-collapsed-controls" class="top-collapsed-controls" aria-hidden="true">
+        <select id="top-advisory-select" class="top-select" aria-label="Quick advisory switcher"></select>
+        <span id="active-doc-pill" class="active-doc-pill hidden">Custom Paste</span>
+        <button id="btn-top-analyze" class="btn-primary" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Analyze</span>
+        </button>
+      </div>
+      <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Color theme">
+        <button class="theme-btn active" data-theme-choice="obsidian" type="button" aria-pressed="true" title="Obsidian Dark SOC">Obsidian</button>
+        <button class="theme-btn" data-theme-choice="paper" type="button" aria-pressed="false" title="Forensic Paper (Light)">Paper</button>
+        <button class="theme-btn" data-theme-choice="noir" type="button" aria-pressed="false" title="Noir OLED Monochrome">Noir</button>
+      </div>
+      <button id="btn-open-settings" class="btn-ghost" type="button" title="Execution & Data Policy">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 5.5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Execution &amp; Policy</span>
       </button>
     </div>
   </header>
+
+  <!-- Sleek 2px Top Scan Progress Bar -->
+  <div id="top-progress-bar" class="top-progress-bar hidden"><div class="top-progress-fill"></div></div>
 
   <!-- WORKSPACE SHELL -->
   <div id="shell" class="shell">
@@ -64,35 +81,52 @@
 
         <div id="input-paste" class="input-pane">
           <label class="field-label" for="paste-doc-id">Document ID</label>
-          <input id="paste-doc-id" class="control-input" type="text" value="custom_threat_note" />
-          <label class="field-label" for="paste-text" style="margin-top:8px;">Raw Threat Prose</label>
+          <input id="paste-doc-id" class="control-input" type="text" value="custom_threat_note" autocomplete="off" />
+          <label class="field-label" for="paste-text" style="margin-top:6px;">Raw Threat Prose</label>
           <textarea id="paste-text" class="control-textarea" placeholder="Paste threat advisory text, defanged IoCs, CVEs, or TTP descriptions..."></textarea>
+          <div id="paste-error" class="inline-error hidden" role="alert"></div>
         </div>
 
         <div id="input-upload" class="input-pane">
-          <label class="dropzone" for="upload-file">
+          <label id="dropzone" class="dropzone" for="upload-file">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#14B8A6" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             <span id="upload-label">Drop PDF, HTML, MD, or TXT</span>
-            <small>100% local in-memory ingestion</small>
+            <small>100% local in-memory parsing (single file)</small>
             <input id="upload-file" type="file" accept=".pdf,.txt,.md,.html,.htm" hidden />
           </label>
+          <div id="upload-file-pill" class="file-pill hidden">
+            <span id="upload-file-name"></span>
+            <button id="btn-clear-upload" class="file-pill-clear" type="button" title="Remove file">×</button>
+          </div>
+          <div id="upload-error" class="inline-error hidden" role="alert"></div>
         </div>
       </div>
 
       <div class="rail-section">
-        <div class="rail-label">Verification Engine</div>
+        <div class="rail-label-row">
+          <span class="rail-label">Verification Engine</span>
+          <button id="btn-engine-info" class="link-btn" type="button" title="Compare all 5 verification engines">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>How it works</span>
+          </button>
+        </div>
         <select id="verifier-select" class="control-input">
           <option value="tfidf">TF-IDF · Fast Offline (&lt;1s)</option>
           <option value="minilm">MiniLM · Semantic Bi-Encoder</option>
           <option value="attack_bert">ATTACK-BERT · Cyber Domain + Proc-Graph</option>
           <option value="rerank">SecureBERT 2.0 · Two-Stage Reranker</option>
-          <option value="hybrid_llm">Mode D · Hybrid + Nemotron ($0 Free)</option>
+          <option value="hybrid_llm">Mode D · External Hybrid Verifier</option>
         </select>
+        <div id="engine-caption" class="engine-caption">Lexical BM25 + TF-IDF cosine over 706 ATT&amp;CK techniques. 100% offline CPU.</div>
 
-        <div id="api-key-wrap" class="api-key-wrap hidden">
-          <label class="field-label" for="openrouter-key">OpenRouter API Key (in-memory only)</label>
-          <input id="openrouter-key" class="control-input mono" type="password" placeholder="Optional — uses .env if blank" autocomplete="off" />
-          <div class="meta-hint">Locked strictly to $0/M NVIDIA :free allowlist. Never logged or written.</div>
+        <!-- Inline Cloud Egress Notice (visible ONLY for Mode D) -->
+        <div id="mode-d-egress" class="egress-card hidden">
+          <div class="egress-head">
+            <span>☁ External Verifier Selected</span>
+            <span id="egress-key-badge" class="egress-badge">Checking…</span>
+          </div>
+          <p class="egress-text">Sends threat-narrative sentences + top-25 ATT&amp;CK candidates to the approved external endpoint. IoCs, STIX 2.1, YARA-X &amp; pySigma stay 100% local.</p>
+          <button id="btn-configure-key-inline" class="btn-egress" type="button">Manage Execution &amp; Policy</button>
         </div>
       </div>
 
@@ -107,77 +141,77 @@
         </label>
 
         <div class="regime-box">
-          <span class="regime-k">Auto-Detected Regime</span>
-          <span id="regime-pill" class="regime-pill">anchor_complement</span>
+          <span class="regime-k">
+            Auto Regime
+            <button type="button" class="tip-trigger" data-tip-key="regime" aria-label="Explain auto-detected regime">?</button>
+          </span>
+          <span id="regime-pill" class="regime-pill">Citation-Assisted</span>
         </div>
 
         <label class="switch-row compact">
-          <span class="switch-title">Soft-Flag Shared Infra</span>
+          <span class="switch-title-row">
+            <span class="switch-title">Soft-Flag Shared Infra</span>
+            <button type="button" class="tip-trigger" data-tip-key="shared_infra" aria-label="Explain soft-flag shared infra">?</button>
+          </span>
           <input id="shared-infra-toggle" type="checkbox" class="toggle-cb" checked />
         </label>
         <label class="switch-row compact">
-          <span class="switch-title">LOLRMM Dual-Use Recovery</span>
+          <span class="switch-title-row">
+            <span class="switch-title">LOLRMM Dual-Use Recovery</span>
+            <button type="button" class="tip-trigger" data-tip-key="lolrmm" aria-label="Explain LOLRMM dual-use recovery">?</button>
+          </span>
           <input id="lolrmm-toggle" type="checkbox" class="toggle-cb" checked />
         </label>
       </div>
 
       <div class="rail-section rail-actions">
+        <div id="dirty-hint" class="dirty-hint hidden">● Settings changed — run to update results</div>
         <button id="btn-run-analysis" class="btn-primary full" type="button">Run Analysis</button>
         <button id="btn-download-pack" class="btn-secondary full" type="button">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           <span>Download Case Pack (.zip)</span>
         </button>
       </div>
-
-      <div class="rail-section rail-gates">
-        <div class="rail-label">Compiler Gates</div>
-        <div class="gate-grid">
-          <div class="gate-chip" id="gate-stix"><span>STIX 2.1</span><strong>—</strong></div>
-          <div class="gate-chip" id="gate-yarax"><span>YARA-X</span><strong>—</strong></div>
-          <div class="gate-chip" id="gate-sigma"><span>pySigma</span><strong>—</strong></div>
-          <div class="gate-chip" id="gate-ground"><span>Grounding</span><strong>—</strong></div>
-        </div>
-      </div>
     </aside>
 
     <!-- MAIN CONTENT STAGE -->
     <main class="stage">
-      <!-- Loading Overlay -->
-      <div id="loading-bar" class="loading-bar hidden">
-        <div class="spinner"></div>
-        <span id="loading-msg">Running offline CTI verification pipeline...</span>
+      <!-- Disconnect Resilience Banner -->
+      <div id="disconnect-banner" class="disconnect-banner hidden" role="alert">
+        <span id="disconnect-text">Backend unreachable — confirm cti-verify web is running on localhost, then retry.</span>
+        <button id="btn-retry-connection" class="btn-secondary sm" type="button">Retry</button>
       </div>
 
-      <!-- Toast Notification -->
-      <div id="toast" class="toast hidden"></div>
+      <!-- Bottom-Center Toast Notification -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
       <!-- VIEW 1: EVIDENCE & DIFF AUDIT -->
       <section id="view-evidence" class="view active">
         <div class="kpi-strip">
           <div class="kpi-card">
             <div class="kpi-label">Verified IoCs</div>
-            <div id="kpi-iocs" class="kpi-value sky">—</div>
-            <div id="kpi-iocs-sub" class="kpi-sub">Passed MISP &amp; LOLRMM gates</div>
+            <div id="kpi-iocs" class="kpi-value sky"><span class="skeleton-num"></span></div>
+            <div id="kpi-iocs-sub" class="kpi-sub">Loading verification summary…</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Suppressed FPs</div>
-            <div id="kpi-fps" class="kpi-value amber">—</div>
-            <div id="kpi-fps-sub" class="kpi-sub">Quarantined benign artifacts</div>
+            <div id="kpi-fps" class="kpi-value amber"><span class="skeleton-num"></span></div>
+            <div id="kpi-fps-sub" class="kpi-sub">Loading filter audit…</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Verified TTPs</div>
-            <div id="kpi-ttps" class="kpi-value emerald">—</div>
-            <div id="kpi-ttps-sub" class="kpi-sub">Needs review: —</div>
+            <div id="kpi-ttps" class="kpi-value emerald"><span class="skeleton-num"></span></div>
+            <div id="kpi-ttps-sub" class="kpi-sub">Loading ATT&amp;CK mapping…</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Compiler Gates</div>
-            <div id="kpi-gates" class="kpi-value emerald">—</div>
-            <div id="kpi-gates-sub" class="kpi-sub">STIX 2.1 · YARA-X · pySigma</div>
+            <div id="kpi-gates" class="kpi-value emerald"><span class="skeleton-num"></span></div>
+            <div id="kpi-gates-sub" class="kpi-sub">STIX 0 · YARA · Sigma</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Evidence Grounding</div>
-            <div id="kpi-ground" class="kpi-value teal">—</div>
-            <div id="kpi-ground-sub" class="kpi-sub">Runtime: —</div>
+            <div id="kpi-ground" class="kpi-value teal"><span class="skeleton-num"></span></div>
+            <div id="kpi-ground-sub" class="kpi-sub">Exact [start:end] offsets</div>
           </div>
         </div>
 
@@ -185,9 +219,12 @@
           <!-- Left: Highlighted Prose -->
           <div class="panel">
             <div class="panel-head">
-              <div>
-                <h2 id="evidence-doc-title">Advisory Prose</h2>
-                <span id="evidence-doc-sub" class="panel-sub">Click any item on the right to scroll &amp; pulse its source span</span>
+              <div class="head-title-group">
+                <div class="title-with-back">
+                  <button id="back-origin-evidence" class="back-pill hidden" type="button"></button>
+                  <h2 id="evidence-doc-title">Loading advisory…</h2>
+                </div>
+                <span id="evidence-doc-sub" class="panel-sub">Click any highlighted span or audit row for bi-directional attribution</span>
               </div>
               <div class="layer-pills">
                 <button class="layer-pill active" data-layer="ioc" type="button"><span class="dot sky"></span>IoCs</button>
@@ -195,10 +232,23 @@
                 <button class="layer-pill active" data-layer="benign" type="button"><span class="dot amber"></span>Benign</button>
               </div>
             </div>
-            <div id="prose-container" class="prose-box"></div>
+            <!-- Live Blind-Mode Redaction Reveal Banner -->
+            <div id="blind-banner" class="blind-banner hidden">
+              <span class="blind-dot"></span>
+              <span id="blind-banner-text">BLIND MODE ACTIVE · Redacted MITRE IDs &amp; tables · Switched automatically to Pure Prose Mode</span>
+            </div>
+            <div id="prose-container" class="prose-box">
+              <div class="skeleton-stack">
+                <div class="skeleton-line w90"></div>
+                <div class="skeleton-line w75"></div>
+                <div class="skeleton-line w95"></div>
+                <div class="skeleton-line w60"></div>
+                <div class="skeleton-line w85"></div>
+              </div>
+            </div>
           </div>
 
-          <!-- Right: Tabbed Audit Tables -->
+          <!-- Right: 5-Tab Audit Panel -->
           <div class="panel">
             <div class="panel-head wrap">
               <div class="sub-tabs" role="tablist">
@@ -206,10 +256,18 @@
                 <button class="sub-tab" data-rtab="fps" type="button">Suppressed FPs <span id="cnt-fps" class="cnt amber">0</span></button>
                 <button class="sub-tab" data-rtab="diff" type="button">B1 vs Diff <span id="cnt-diff" class="cnt rose">0</span></button>
                 <button class="sub-tab" data-rtab="ttps" type="button">Grounded TTPs <span id="cnt-ttps" class="cnt emerald">0</span></button>
+                <button class="sub-tab" data-rtab="review" type="button">Needs Review <span id="cnt-review" class="cnt violet">0</span></button>
               </div>
-              <input id="audit-search" class="search-sm" type="text" placeholder="Filter rows..." />
+              <input id="audit-search" class="search-sm" type="text" placeholder="Filter rows (/)..." />
             </div>
-            <div id="audit-table-body" class="table-scroll"></div>
+            <div id="audit-table-body" class="table-scroll">
+              <div class="skeleton-stack" style="padding:16px;">
+                <div class="skeleton-line w95"></div>
+                <div class="skeleton-line w85"></div>
+                <div class="skeleton-line w90"></div>
+                <div class="skeleton-line w75"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -218,14 +276,17 @@
       <section id="view-graph" class="view view-canvas">
         <div class="grid-bg"></div>
         <div id="threat-graph-canvas" class="graph-surface"></div>
+        <canvas id="threat-graph-overlay" class="graph-telemetry-overlay" aria-hidden="true"></canvas>
 
         <div class="graph-hud-top">
           <div class="hud-row">
+            <button id="back-origin-graph" class="back-pill glass hidden" type="button"></button>
             <div class="hud-chip glass">
               <span class="pulse-dot"></span>
               <span id="tg-title" class="hud-title">Threat Graph</span>
               <span id="tg-counts" class="hud-sub">0 nodes · 0 edges</span>
             </div>
+            <span id="tg-cap-badge" class="prov-chip glass amber hidden"></span>
             <div class="search-glass glass">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input id="tg-search" type="text" placeholder="Search IoC, TTP, tactic..." autocomplete="off" />
@@ -241,7 +302,7 @@
           <button id="tg-zoom-out" class="ctrl-btn" type="button" title="Zoom out"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
           <button id="tg-fit" class="ctrl-btn" type="button" title="Fit"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
           <span class="ctrl-sep"></span>
-          <button id="tg-physics" class="ctrl-btn" type="button" title="Toggle physics"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button id="tg-physics" class="ctrl-btn active" type="button" aria-pressed="true" title="Pause physics"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button id="tg-reset" class="ctrl-btn" type="button" title="Reset"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
 
@@ -251,7 +312,7 @@
               <div id="tg-insp-badge" class="insp-badge">ENTITY</div>
               <div id="tg-insp-title" class="insp-title">Select a node</div>
             </div>
-            <button id="tg-insp-close" class="icon-btn" type="button" title="Close"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <button id="tg-insp-close" class="icon-btn" type="button" title="Close (Esc)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
           <div id="tg-insp-body" class="drawer-body"></div>
         </aside>
@@ -264,7 +325,7 @@
             <div class="panel-head">
               <div>
                 <h2>MITRE ATT&amp;CK Tactic &amp; Technique Coverage</h2>
-                <span class="panel-sub">Confidence bars color-coded by verification path (explicit anchor vs. semantic hybrid)</span>
+                <span class="panel-sub">Click any technique bar to pivot directly to its grounded evidence span</span>
               </div>
               <span id="rules-ttp-summary" class="count-tag">0 TTPs</span>
             </div>
@@ -295,7 +356,7 @@
       <!-- VIEW 4: BENCHMARKS & UNSEEN HOLDOUT -->
       <section id="view-benchmarks" class="view">
         <div id="benchmarks-container" class="bench-stack">
-          <div class="panel"><div class="panel-sub">Loading verified benchmark datasets...</div></div>
+          <div class="panel"><div class="panel-sub" style="padding:16px;">Loading verified benchmark datasets...</div></div>
         </div>
       </section>
 
@@ -303,6 +364,7 @@
       <section id="view-correlation" class="view view-canvas">
         <div class="grid-bg"></div>
         <div id="corr-graph-canvas" class="graph-surface"></div>
+        <canvas id="corr-graph-overlay" class="graph-telemetry-overlay" aria-hidden="true"></canvas>
 
         <div class="graph-hud-top">
           <div class="hud-row">
@@ -311,6 +373,9 @@
               <span class="hud-title">Cross-Campaign Correlation</span>
               <span id="cc-counts" class="hud-sub">Loading...</span>
             </div>
+            <span id="cc-prov-badge" class="prov-chip glass">17 Saved Bundles · ATTACK-BERT</span>
+            <span id="cc-cap-badge" class="prov-chip glass amber">Top 25 of 109 Shared TTPs</span>
+            <div id="cc-focus-chip" class="focus-chip glass hidden" aria-live="polite"></div>
             <div class="search-glass glass">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input id="cc-search" type="text" placeholder="Search advisory, CVE, TTP..." autocomplete="off" />
@@ -326,7 +391,7 @@
           <button id="cc-zoom-out" class="ctrl-btn" type="button" title="Zoom out"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
           <button id="cc-fit" class="ctrl-btn" type="button" title="Fit"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg></button>
           <span class="ctrl-sep"></span>
-          <button id="cc-physics" class="ctrl-btn" type="button" title="Toggle physics"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+          <button id="cc-physics" class="ctrl-btn active" type="button" aria-pressed="true" title="Pause physics"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button id="cc-reset" class="ctrl-btn" type="button" title="Reset"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
 
@@ -336,7 +401,7 @@
               <div id="cc-insp-badge" class="insp-badge">ENTITY</div>
               <div id="cc-insp-title" class="insp-title">Select a node</div>
             </div>
-            <button id="cc-insp-close" class="icon-btn" type="button" title="Close"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            <button id="cc-insp-close" class="icon-btn" type="button" title="Close (Esc)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
           <div id="cc-insp-body" class="drawer-body"></div>
         </aside>
@@ -345,10 +410,105 @@
       <!-- VIEW 6: ADVERSARIAL STRESS TEST -->
       <section id="view-stress" class="view">
         <div id="stress-container" class="bench-stack">
-          <div class="panel"><div class="panel-sub">Loading adversarial stress test metrics...</div></div>
+          <div class="panel"><div class="panel-sub" style="padding:16px;">Loading adversarial stress test metrics...</div></div>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- VIEWPORT-CLAMPED POPOVER TOOLTIP -->
+  <div id="popover-tip" class="popover-tip hidden" role="tooltip"></div>
+
+  <!-- UNIVERSAL EXECUTION & DATA POLICY MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card modal-policy glass">
+      <div class="modal-head">
+        <div>
+          <h2 id="settings-modal-title">Execution &amp; Data Policy</h2>
+          <p class="modal-sub">Choose how threat prose is verified. IoC filtering, STIX 2.1, YARA-X, and pySigma always run locally.</p>
+        </div>
+        <button id="btn-close-settings" class="icon-btn" type="button" title="Close (Esc)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="policy-cards">
+          <button id="policy-card-local" class="policy-card active" type="button">
+            <div class="policy-card-head">
+              <strong>Local Air-Gapped Execution</strong>
+              <span class="badge emerald">Default</span>
+            </div>
+            <p>Zero outbound network traffic, no credentials required, 100% deterministic extraction paired with local CPU models.</p>
+          </button>
+          <button id="policy-card-external" class="policy-card" type="button">
+            <div class="policy-card-head">
+              <strong>External LLM Verifier</strong>
+              <span class="badge amber">Opt-In Hybrid</span>
+            </div>
+            <p>Sends only narrative sentences &amp; top-25 ATT&amp;CK candidates to an approved external model endpoint for double-checking.</p>
+          </button>
+        </div>
+
+        <!-- Dynamically revealed only when External LLM Verifier is selected/expanded -->
+        <div id="policy-external-panel" class="policy-external hidden">
+          <div class="vault-status-row">
+            <span class="vault-k">Connection Credential Status</span>
+            <span id="vault-status-badge" class="badge sky">Checking…</span>
+          </div>
+
+          <div class="vault-field">
+            <label class="field-label" for="vault-key-input">Session API Credential (optional if server environment is configured)</label>
+            <div class="pw-wrap">
+              <input id="vault-key-input" class="control-input mono" type="password" placeholder="Enter session credential (memory only)" autocomplete="off" data-lpignore="true" />
+              <button id="btn-toggle-pw" class="icon-btn sm" type="button" title="Show/hide credential">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="vault-actions">
+              <button id="btn-apply-session-key" class="btn-primary" type="button">Apply Session Key</button>
+              <button id="btn-clear-session-key" class="btn-secondary" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="privacy-guarantee">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10B981" stroke-width="2"><path d="M12 2 4 5.5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><strong>Memory only — never persisted to disk, localStorage, or Git.</strong><br/>Credential lives solely in browser memory and is restored immediately after each request completes.</div>
+          </div>
+        </div>
+
+        <details class="policy-details">
+          <summary>
+            <span>Outbound Endpoint Policy</span>
+            <span class="badge rose">Paid Models: BLOCKED</span>
+          </summary>
+          <p class="policy-note">Restricted by default to verified zero-cost open endpoints to prevent unapproved model routing or unexpected API billing.</p>
+          <ul id="vault-model-list" class="allowlist-items"></ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGINE ARCHITECTURE MODAL -->
+  <div id="engine-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="engine-modal-title">
+    <div class="modal-card modal-wide glass">
+      <div class="modal-head">
+        <div>
+          <h2 id="engine-modal-title">CTI-Verify Engine Architecture</h2>
+          <p class="modal-sub">Deterministic Stage 1 IoC filtering + Stage 3 char-offset grounding + Stage 4 compiler gates run on every engine.</p>
+        </div>
+        <button id="btn-close-engine" class="icon-btn" type="button" title="Close (Esc)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="pipeline-strip">
+          <div class="pipe-step"><span>Stage 1</span><strong>IoC + MISP + LOLRMM</strong></div>
+          <span class="pipe-arr">→</span>
+          <div class="pipe-step accent"><span>Stage 2</span><strong>Selected Verifier</strong></div>
+          <span class="pipe-arr">→</span>
+          <div class="pipe-step"><span>Stage 3</span><strong>[start:end] Grounding</strong></div>
+          <span class="pipe-arr">→</span>
+          <div class="pipe-step"><span>Stage 4</span><strong>STIX · YARA-X · pySigma</strong></div>
+        </div>
+        <div id="engine-arch-table" class="table-scroll"></div>
+      </div>
+    </div>
   </div>
 
   <script src="/static/vendor/vis-network.min.js"></script>

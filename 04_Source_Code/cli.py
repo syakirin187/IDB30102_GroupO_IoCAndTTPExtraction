@@ -1,4 +1,4 @@
-"""CTI-Verify v4.1 installable CLI (`typer` + `rich`) — Mode C Offline CPU Default.
+"""CTI-Verify v4.5 installable CLI (`typer` + `rich`) — Mode C Offline CPU Default.
 
 Subcommands:
   cti-verify analyze <file_or_url>      Analyze PDF/TXT/MD/HTML/URL -> STIX, Nav, Sigma, Splunk/Elastic, YARA-X, MISP, ZIP
@@ -19,9 +19,11 @@ import csv
 import importlib.metadata
 import io
 import json
+import os
 import platform
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -56,12 +58,42 @@ from misp_filter import BenignIoCFilter
 from stix_builder import build_stix_bundle
 from stress_test import run_stress_test
 
-console = Console()
+_WINDOWLESS_LOG_FH: Any = None
+
+
+def _ensure_stdio_for_windowless() -> Optional[Path]:
+    """Ensure sys.stdout/sys.stderr are writable streams under windowless pythonw.exe."""
+    global _WINDOWLESS_LOG_FH, console
+    if sys.stdout is not None and sys.stderr is not None:
+        return None
+    log_path: Optional[Path] = None
+    if _WINDOWLESS_LOG_FH is None or getattr(_WINDOWLESS_LOG_FH, "closed", False):
+        candidate = Path(tempfile.gettempdir()) / "cti_verify_desktop.log"
+        try:
+            _WINDOWLESS_LOG_FH = candidate.open("a", encoding="utf-8", errors="replace", buffering=1)
+            log_path = candidate
+        except OSError:
+            _WINDOWLESS_LOG_FH = open(os.devnull, "w", encoding="utf-8")
+            log_path = None
+    else:
+        name = getattr(_WINDOWLESS_LOG_FH, "name", "")
+        if name and name != os.devnull:
+            log_path = Path(name)
+    if sys.stdout is None:
+        sys.stdout = _WINDOWLESS_LOG_FH
+    if sys.stderr is None:
+        sys.stderr = _WINDOWLESS_LOG_FH
+    console = Console(file=sys.stdout, force_terminal=False)
+    return log_path
+
+
+_ensure_stdio_for_windowless()
+console = Console(file=sys.stdout, force_terminal=False) if _WINDOWLESS_LOG_FH is not None else Console()
 
 app = typer.Typer(
     name="cti-verify",
     help=(
-        "CTI-Verify v4.1 — Explainable Hybrid Framework for Section-Aware IoC & MITRE ATT&CK "
+        "CTI-Verify v4.5 — Explainable Hybrid Framework for Section-Aware IoC & MITRE ATT&CK "
         "Extraction (ATTACK-BERT + SecureBERT 2.0), Verification, Compilation & REST API (Mode C Offline CPU)."
     ),
     add_completion=False,
@@ -305,7 +337,7 @@ def process_advisory(
 
 
 def _render_batch_table(results: List[Dict[str, Any]]) -> None:
-    table = Table(title="CTI-Verify v4.3 Pipeline Summary (Mode C Default / Optional Mode D)", show_lines=False)
+    table = Table(title="CTI-Verify v4.5 Pipeline Summary (Mode C Default / Optional Mode D)", show_lines=False)
     table.add_column("Advisory", style="bold cyan")
     table.add_column("IoCs", justify="right")
     table.add_column("Filt.", justify="right", style="yellow")
@@ -543,7 +575,7 @@ def cmd_stress_test(
     for col in ("System", "FP Injection", "TP Preservation", "STIX Rejection", "Final STIX Err"):
         table.add_column(col, justify="left" if col == "System" else "right")
     table.add_row("B1 Regex-Only", f"{b1['avg_fp_injection_rate_pct']:.1f}%", f"{b1['avg_tp_preservation_pct']:.1f}%", f"{b1['avg_schema_rejection_rate_pct']:.1f}%", f"{b1['avg_final_stix_error_rate_pct']:.1f}%")
-    table.add_row("[bold cyan]CTI-Verify v4.2[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
+    table.add_row("[bold cyan]CTI-Verify v4.5[/bold cyan]", f"[green]{hyb['avg_fp_injection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_tp_preservation_pct']:.1f}%[/green]", f"[green]{hyb['avg_schema_rejection_rate_pct']:.1f}%[/green]", f"[green]{hyb['avg_final_stix_error_rate_pct']:.1f}%[/green]")
     console.print(table)
 
 
@@ -554,7 +586,7 @@ def cmd_serve(
 ) -> None:
     """Launch the FastAPI REST microservice with live Swagger UI at /docs."""
     import uvicorn
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.4 API[/bold]\nConsole: http://{host}:{port}/\nSwagger: http://{host}:{port}/docs", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.5 API[/bold]\nConsole: http://{host}:{port}/\nSwagger: http://{host}:{port}/docs", border_style="cyan"))
     uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
 
 
@@ -572,7 +604,7 @@ def cmd_web(
     url = f"http://{host}:{port}/"
     console.print(
         Panel.fit(
-            f"[bold cyan]CTI-Verify v4.4 — Dark Obsidian SOC Web Console[/bold cyan]\n"
+            f"[bold cyan]CTI-Verify v4.5 — Dark Obsidian SOC Web Console[/bold cyan]\n"
             f"Console: [bold]{url}[/bold]\nSwagger: {url}docs\nMode: Offline CPU · Zero CDNs",
             border_style="cyan",
         )
@@ -580,6 +612,161 @@ def cmd_web(
     if not no_open:
         threading.Timer(1.2, lambda: webbrowser.open(url)).start()
     uvicorn.run("cti_verify.api:api_app", host=host, port=port, reload=False)
+
+
+def _find_available_port(host: str = "127.0.0.1", preferred_port: int = 8000) -> int:
+    """Return preferred_port if free on host, otherwise an OS-assigned ephemeral free port."""
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            s.bind((host, preferred_port))
+            return int(s.getsockname()[1])
+        except OSError:
+            pass
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((host, 0))
+        return int(s.getsockname()[1])
+
+
+def _wait_for_server_health(
+    base_url: str,
+    timeout: float = 15.0,
+    thread_errors: Optional[List[BaseException]] = None,
+) -> bool:
+    """Poll /api/v1/health bypassing system proxies until HTTP 200 OK, failure, or timeout."""
+    import urllib.request
+
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    deadline = time.monotonic() + timeout
+    health_url = f"{base_url.rstrip('/')}/api/v1/health"
+    while time.monotonic() < deadline:
+        if thread_errors:
+            return False
+        try:
+            with opener.open(health_url, timeout=0.5) as resp:
+                if resp.status == 200:
+                    return True
+        except Exception:
+            time.sleep(0.15)
+    return False
+
+
+def _launch_frameless_browser_fallback(url: str, width: int = 1440, height: int = 900) -> bool:
+    """Try Edge/Chrome in frameless --app mode, falling back to the system default browser."""
+    import shutil
+    import webbrowser
+
+    candidates = [
+        shutil.which("msedge"),
+        shutil.which("chrome"),
+        shutil.which("google-chrome"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    ]
+    for exe in candidates:
+        if exe and Path(exe).exists():
+            try:
+                subprocess.Popen([exe, f"--app={url}", f"--window-size={width},{height}"])
+                return True
+            except OSError:
+                continue
+    return bool(webbrowser.open(url))
+
+
+@app.command("app")
+def cmd_app(
+    host: str = typer.Option("127.0.0.1", "--host"),
+    port: int = typer.Option(8000, "--port"),
+    width: int = typer.Option(1440, "--width"),
+    height: int = typer.Option(900, "--height"),
+) -> None:
+    """Launch CTI-Verify as a native desktop window (pywebview, Edge/Chrome --app fallback)."""
+    import threading
+    import traceback
+    import uvicorn
+
+    _ensure_stdio_for_windowless()
+    try:
+        actual_port = _find_available_port(host=host, preferred_port=port)
+        url = f"http://{host}:{actual_port}/"
+        t0 = time.perf_counter()
+        console.print(
+            Panel.fit(
+                f"[bold cyan]CTI-Verify v4.5 — Native Desktop Console[/bold cyan]\n"
+                f"URL: [bold]{url}[/bold]\n"
+                f"Window: {width}×{height} (auto-shutdown on close)",
+                border_style="cyan",
+            )
+        )
+
+        try:
+            from api import api_app as fastapi_app
+        except ImportError:
+            from cti_verify.api import api_app as fastapi_app
+
+        config = uvicorn.Config(fastapi_app, host=host, port=actual_port, log_level="warning", log_config=None)
+        server = uvicorn.Server(config)
+        # Disable signal installation inside background worker thread.
+        server.install_signal_handlers = lambda: None  # type: ignore[method-assign]
+
+        thread_errors: List[BaseException] = []
+
+        def _serve() -> None:
+            try:
+                server.run()
+            except BaseException as exc:
+                thread_errors.append(exc)
+
+        thread = threading.Thread(target=_serve, name="cti-verify-uvicorn", daemon=True)
+        thread.start()
+
+        try:
+            ready = _wait_for_server_health(url, timeout=15.0, thread_errors=thread_errors)
+            elapsed = time.perf_counter() - t0
+            if thread_errors:
+                console.print(f"[red]Server startup failed ({elapsed:.2f}s):[/red] {thread_errors[0]}")
+                sys.stderr.flush()
+                raise typer.Exit(code=1)
+            if ready:
+                console.print(f"[green]Ready in {elapsed:.2f}s[/green]")
+            else:
+                console.print(f"[yellow]Warning:[/yellow] /api/v1/health did not respond within 15s ({elapsed:.2f}s); opening window anyway.")
+            try:
+                import webview  # type: ignore[import-untyped]
+
+                webview.create_window(
+                    "CTI-Verify — SOC Analyst Console",
+                    url,
+                    width=width,
+                    height=height,
+                    min_size=(1180, 700),
+                    background_color="#070D19",
+                )
+                webview.start()
+            except ImportError:
+                console.print(
+                    "[yellow]pywebview not installed.[/yellow] Launching frameless browser fallback "
+                    "(install optional desktop extra via [bold]pip install pywebview[/bold])."
+                )
+                _launch_frameless_browser_fallback(url, width=width, height=height)
+                console.print("Press [bold]Ctrl+C[/bold] to stop the local CTI-Verify server.")
+                try:
+                    while thread.is_alive():
+                        time.sleep(0.5)
+                except KeyboardInterrupt:
+                    pass
+        finally:
+            server.should_exit = True
+            thread.join(timeout=5.0)
+    except typer.Exit:
+        raise
+    except BaseException:
+        traceback.print_exc(file=sys.stderr)
+        sys.stderr.flush()
+        raise
 
 
 @app.command("doctor")
@@ -604,6 +791,12 @@ def cmd_doctor() -> None:
         except importlib.metadata.PackageNotFoundError:
             checks.append((f"pkg:{pkg}", "[red]MISSING[/red]", "not installed"))
             missing += 1
+
+    try:
+        pv_ver = importlib.metadata.version("pywebview")
+        checks.append(("pkg:pywebview (optional desktop)", "[green]OK[/green]", pv_ver))
+    except importlib.metadata.PackageNotFoundError:
+        checks.append(("pkg:pywebview (optional desktop)", "[dim]OPTIONAL[/dim]", "Edge/Chrome --app fallback"))
 
     # Local KB caches
     for label, path in [
@@ -663,7 +856,7 @@ def cmd_doctor() -> None:
     except Exception as exc:
         checks.append(("Gate:stix2-validator", "[red]FAIL[/red]", str(exc))); missing += 1
 
-    table = Table(title="CTI-Verify v4.3 Environment Doctor")
+    table = Table(title="CTI-Verify v4.5 Environment Doctor")
     table.add_column("Component", style="bold")
     table.add_column("Status")
     table.add_column("Details", style="dim")
@@ -689,12 +882,13 @@ def cmd_fetch(force: bool = typer.Option(False, "--force"), skip_kb: bool = type
 @app.command("ui")
 def cmd_ui(port: int = typer.Option(8501, "--port")) -> None:
     app_script = _THIS_DIR / "app.py"
-    console.print(Panel.fit(f"[bold]CTI-Verify v4.2 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
+    console.print(Panel.fit(f"[bold]CTI-Verify v4.5 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
     proc = subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_script), "--server.port", str(port)], check=False)
     raise typer.Exit(code=proc.returncode)
 
 
 def entrypoint() -> None:
+    _ensure_stdio_for_windowless()
     app()
 
 

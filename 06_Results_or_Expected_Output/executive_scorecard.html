@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>CTI-Verify v4.3 — Executive SOC Scorecard</title>
+<title>CTI-Verify v4.5 — Executive SOC Scorecard</title>
 <style>
   :root {
     --bg: #0B1220; --surface: #111C2E; --border: #1E293B; --text: #E2E8F0;
@@ -53,10 +53,10 @@
 <body>
 <header>
   <div>
-    <h1>CTI-Verify <span>v4.3</span> — Executive SOC Scorecard</h1>
-    <div class="sub">Zero-Peeking Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
+    <h1>CTI-Verify <span>v4.5</span> — Executive SOC Scorecard</h1>
+    <div class="sub">Citation-Assisted &amp; Pure Prose Auto-Regime &bull; Full-Context B2 (120k) &bull; Unseen CISA + Non-CISA Holdout Audit</div>
   </div>
-  <div class="badge">Preliminary PoC (RO3) &bull; Generated 2027-01-01 15:49 UTC</div>
+  <div class="badge">Preliminary PoC (RO3) &bull; Generated 2027-01-01 18:23 UTC</div>
 </header>
 
 <section class="kpi-grid">
@@ -76,9 +76,9 @@
       <tbody><tr><td><strong>B1 Regex-Only</strong></td><td class='num'>48.7%</td><td class='num'>92.0%</td><td class='num accent'>56.1%</td><td class='num hi'>63.3%</td><td class='num'>0.0%</td><td class='num'>0.13s</td></tr>
 <tr><td><strong>B2 Zero-Shot Nemotron (16k cap)</strong></td><td class='num'>90.8%</td><td class='num'>61.1%</td><td class='num accent'>69.6%</td><td class='num hi'>73.5%</td><td class='num'>0.0%</td><td class='num'>20.13s</td></tr>
 <tr><td><strong>B2 Zero-Shot Nemotron (Full 120k)</strong></td><td class='num'>94.6%</td><td class='num'>54.4%</td><td class='num accent'>51.5%</td><td class='num hi'>52.5%</td><td class='num'>0.0%</td><td class='num'>45.79s</td></tr>
-<tr><td><strong>Mode C-Fast (BM25 + TF-IDF)</strong></td><td class='num'>78.5%</td><td class='num'>90.7%</td><td class='num accent'>80.2%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>0.85s</td></tr>
-<tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>86.4%</td><td class='num'>90.2%</td><td class='num accent'>84.9%</td><td class='num hi'>86.6%</td><td class='num'>100.0%</td><td class='num'>0.83s</td></tr>
-<tr><td><strong>Mode C-Domain (ATTACK-BERT + Proc-Graph)</strong></td><td class='num'>72.6%</td><td class='num'>89.9%</td><td class='num accent'>76.2%</td><td class='num hi'>81.3%</td><td class='num'>100.0%</td><td class='num'>5.04s</td></tr>
+<tr><td><strong>Mode C-Fast (BM25 + TF-IDF)</strong></td><td class='num'>78.5%</td><td class='num'>90.7%</td><td class='num accent'>80.2%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>0.82s</td></tr>
+<tr><td><strong>Mode C-Semantic (MiniLM)</strong></td><td class='num'>86.4%</td><td class='num'>90.2%</td><td class='num accent'>84.9%</td><td class='num hi'>86.6%</td><td class='num'>100.0%</td><td class='num'>0.81s</td></tr>
+<tr><td><strong>Mode C-Domain (ATTACK-BERT + Proc-Graph)</strong></td><td class='num'>72.6%</td><td class='num'>89.9%</td><td class='num accent'>76.2%</td><td class='num hi'>81.3%</td><td class='num'>100.0%</td><td class='num'>4.96s</td></tr>
 <tr><td><strong>Mode D Hybrid + Nemotron (Anti-Hallucination)</strong></td><td class='num'>85.3%</td><td class='num'>90.2%</td><td class='num accent'>80.6%</td><td class='num hi'>83.3%</td><td class='num'>100.0%</td><td class='num'>14.78s</td></tr></tbody>
     </table>
   </div>
@@ -86,13 +86,13 @@
     <h2>Blind-Prose Benchmark (Zero ATT&CK IDs / Tables)</h2>
     <table>
       <thead><tr><th>System</th><th class="num">TTP P</th><th class="num">TTP R</th><th class="num">Strict F1</th><th class="num">Parent F1</th><th class="num">Ground.</th><th class="num">Time</th></tr></thead>
-      <tbody><tr><td><strong>B1 Blind Regex (IDs stripped)</strong></td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num accent'>17.4%</td><td class='num hi'>25.2%</td><td class='num'>0.0%</td><td class='num'>0.13s</td></tr>
+      <tbody><tr><td><strong>B1 Blind Regex (IDs stripped)</strong></td><td class='num'>22.4%</td><td class='num'>16.6%</td><td class='num accent'>17.4%</td><td class='num hi'>25.2%</td><td class='num'>0.0%</td><td class='num'>0.12s</td></tr>
 <tr><td><strong>B2 Blind Nemotron (16k cap)</strong></td><td class='num'>13.4%</td><td class='num'>5.7%</td><td class='num accent'>6.5%</td><td class='num hi'>10.4%</td><td class='num'>0.0%</td><td class='num'>28.64s</td></tr>
 <tr><td><strong>B2 Blind Nemotron (Full 120k)</strong></td><td class='num'>10.7%</td><td class='num'>3.1%</td><td class='num accent'>2.7%</td><td class='num hi'>3.3%</td><td class='num'>0.0%</td><td class='num'>54.60s</td></tr>
-<tr><td><strong>TF-IDF Blind</strong></td><td class='num'>40.6%</td><td class='num'>10.1%</td><td class='num accent'>10.8%</td><td class='num hi'>14.7%</td><td class='num'>100.0%</td><td class='num'>0.15s</td></tr>
-<tr><td><strong>MiniLM Blind</strong></td><td class='num'>25.7%</td><td class='num'>24.9%</td><td class='num accent'>18.9%</td><td class='num hi'>27.1%</td><td class='num'>100.0%</td><td class='num'>0.69s</td></tr>
-<tr><td><strong>ATTACK-BERT + Margin Gate Blind</strong></td><td class='num'>29.0%</td><td class='num'>27.7%</td><td class='num accent'>21.3%</td><td class='num hi'>32.0%</td><td class='num'>100.0%</td><td class='num'>4.18s</td></tr>
-<tr><td><strong>ATTACK-BERT + SecureBERT 2.0 Rerank</strong></td><td class='num'>23.3%</td><td class='num'>32.4%</td><td class='num accent'>20.7%</td><td class='num hi'>32.6%</td><td class='num'>100.0%</td><td class='num'>5.66s</td></tr>
+<tr><td><strong>TF-IDF Blind</strong></td><td class='num'>40.6%</td><td class='num'>10.1%</td><td class='num accent'>10.8%</td><td class='num hi'>14.7%</td><td class='num'>100.0%</td><td class='num'>0.14s</td></tr>
+<tr><td><strong>MiniLM Blind</strong></td><td class='num'>25.7%</td><td class='num'>24.9%</td><td class='num accent'>18.9%</td><td class='num hi'>27.1%</td><td class='num'>100.0%</td><td class='num'>0.67s</td></tr>
+<tr><td><strong>ATTACK-BERT + Margin Gate Blind</strong></td><td class='num'>29.0%</td><td class='num'>27.7%</td><td class='num accent'>21.3%</td><td class='num hi'>32.0%</td><td class='num'>100.0%</td><td class='num'>4.16s</td></tr>
+<tr><td><strong>ATTACK-BERT + SecureBERT 2.0 Rerank</strong></td><td class='num'>23.3%</td><td class='num'>32.4%</td><td class='num accent'>20.7%</td><td class='num hi'>32.6%</td><td class='num'>100.0%</td><td class='num'>5.59s</td></tr>
 <tr><td><strong>Mode D Hybrid + Nemotron Blind</strong></td><td class='num'>24.2%</td><td class='num'>9.8%</td><td class='num accent'>10.8%</td><td class='num hi'>20.1%</td><td class='num'>100.0%</td><td class='num'>12.75s</td></tr></tbody>
     </table>
   </div>
@@ -123,8 +123,9 @@
 <tr><td><strong>UK_NCSC_ASPNET_EXPLOIT</strong></td><td>UK NCSC</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'><span class='pill ok'>PASS</span></td><td class='num'>100.0%</td></tr></tbody></table></div></div>
 </div>
 
-<div class="card">
-  <h2>Cross-Campaign Correlation</h2>
+<div class="grid2">
+  <div class="card">
+    <h2>Cross-Campaign Correlation</h2>
     <div class='mini-grid'><div><span class='lbl'>Advisories</span><span class='val'>17</span></div><div><span class='lbl'>Shared CVEs</span><span class='val'>8</span></div><div><span class='lbl'>Shared TTPs</span><span class='val'>109</span></div><div><span class='lbl'>Shared IoCs</span><span class='val'>0</span></div></div>
   </div>
   <div class="card">
@@ -187,6 +188,6 @@
   </table>
 </div>
 
-<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.3 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
+<footer>UniKL MIIT &bull; IDB30102 Group O &bull; CTI-Verify v4.5 (Frozen Engine Out-of-Sample Audit) &bull; Self-contained report (zero external CDN requests)</footer>
 </body>
 </html>

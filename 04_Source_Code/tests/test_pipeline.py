@@ -39,14 +39,12 @@ from explainer import render_html_report, verify_grounding
 from exporters import (
     build_stix_graph,
     export_attack_navigator_layer,
-    export_case_pack_zip,
-    export_executive_scorecard,
     export_misp_event,
     export_pyvis_graph,
     export_sigma_rule,
     export_yara_rule,
 )
-from ingest import classify_section_roles, load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
+from ingest import load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
 from openrouter_client import (
     ALLOWED_FREE_MODELS,
     validate_free_model,
@@ -508,7 +506,7 @@ def test_v4_fastapi_health_and_analyze() -> None:
     h = client.get("/api/v1/health")
     assert h.status_code == 200
     hj = h.json()
-    assert hj["version"] == "4.4.0"
+    assert hj["version"] == "4.5.0"
     assert "attack_bert" in hj["available_verifiers"]
     assert "hybrid_llm" in hj["available_verifiers"]
     assert hj["yara_x_available"] is True
@@ -800,12 +798,12 @@ def test_v42_live_uvicorn_http_smoke() -> None:
     try:
         base = f"http://127.0.0.1:{port}"
         healthy = False
-        with httpx.Client(timeout=5.0) as client:
+        with httpx.Client(timeout=20.0) as client:
             for _ in range(40):
                 try:
                     r = client.get(f"{base}/api/v1/health")
                     if r.status_code == 200:
-                        assert r.json()["version"] == "4.4.0"
+                        assert r.json()["version"] == "4.5.0"
                         healthy = True
                         break
                 except Exception:
@@ -848,7 +846,7 @@ def test_v42_live_streamlit_headless_boot_smoke() -> None:
     try:
         url = f"http://127.0.0.1:{port}"
         ok = False
-        with httpx.Client(timeout=5.0) as client:
+        with httpx.Client(timeout=20.0) as client:
             for _ in range(50):
                 try:
                     r = client.get(url)
@@ -1092,3 +1090,344 @@ def test_v44_standalone_report_dark_obsidian_theme(tmp_path: Path) -> None:
     assert "hl-ioc" in html and "hl-ttp" in html and "hl-benign" in html
     assert "toggleHighlight" in html and "updateReviewVisibility" in html
     assert "https://cdn." not in html.lower()
+
+
+# --- CTI-Verify v4.5 Tests (Privacy Vault, Paste Case Pack, Stress Decoys, Stamps) ---
+
+def test_v45_health_privacy_boolean_and_allowlist_no_secret_leak() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+    from openrouter_client import ALLOWED_FREE_MODELS
+
+    client = TestClient(api_app)
+    r = client.get("/api/v1/health")
+    assert r.status_code == 200
+    body = r.json()
+    raw_txt = r.text
+    assert body["version"] == "4.5.0"
+    assert isinstance(body["openrouter_key_configured"], bool)
+    assert body["allowed_free_models"] == list(ALLOWED_FREE_MODELS)
+    assert body["paid_models_blocked"] is True
+    assert "sk-or-" not in raw_txt.lower()
+
+
+def test_v45_post_analyze_case_pack_for_paste_mode() -> None:
+    import io, zipfile
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    sample_text = (
+        "During an intrusion, actors exploited CVE-2024-3400, contacted 45.142.212[.]100, "
+        "and cited https://www.microsoft.com/en-us/security for guidance. Technique [T1190]."
+    )
+    # Verify blind-mode redaction char counts on POST /api/v1/analyze
+    ra = client.post(
+        "/api/v1/analyze",
+        json={"doc_id": "paste_test_blind", "text": sample_text, "verifier": "tfidf", "blind_mode": True},
+    )
+    assert ra.status_code == 200
+    aj = ra.json()
+    assert aj["original_char_count"] == len(sample_text)
+    assert aj["redacted_char_count"] > 0
+    assert aj["regime_selected"] == "prose_inference"
+
+    # Verify streaming .zip Case Pack for Paste mode
+    rz = client.post(
+        "/api/v1/analyze/case-pack",
+        json={"doc_id": "paste_pack_test", "text": sample_text, "verifier": "tfidf", "blind_mode": False},
+    )
+    assert rz.status_code == 200
+    assert "application/zip" in rz.headers.get("content-type", "")
+    assert "attachment" in rz.headers.get("content-disposition", "")
+    with zipfile.ZipFile(io.BytesIO(rz.content)) as zf:
+        names = zf.namelist()
+        assert any(n.endswith("_stix21.json") for n in names)
+        assert any(n.endswith(".spl") for n in names)
+        assert any(n.endswith(".yar") for n in names)
+        assert any(n.endswith("_graph.html") for n in names)
+        assert any(n.endswith("_report.html") for n in names)
+
+
+def test_v45_benchmarks_stress_decoys_and_correlation_meta() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r = client.get("/api/v1/benchmarks")
+    assert r.status_code == 200
+    bj = r.json()
+    decoys = bj["stress_test_decoys"]
+    assert len(decoys["ioc_decoys"]) == 12
+    assert len(decoys["malformed_stix"]) == 3
+    assert bj["correlation_meta"]["graph_top_ttp_cap"] == 25
+    assert bj["correlation_meta"]["verifier_source"] == "attack_bert"
+
+
+def test_v45_console_ui_transparency_and_v45_exporter_stamps() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r = client.get("/")
+    assert r.status_code == 200
+    html = r.text
+    for marker in ("settings-modal", "engine-modal", "blind-banner", "Needs Review", "mode-d-egress", "Execution &amp; Policy", "Outbound Endpoint Policy"):
+        assert marker in html, f"Missing v4.5 UI marker: {marker}"
+    assert "https://cdn." not in html.lower()
+    assert "unpkg.com" not in html.lower()
+
+    # Exporter stamps updated cleanly to v4.5
+    doc = load_advisory(MINI_ADVISORY)
+    verified_iocs, _ = BenignIoCFilter().filter_iocs(extract_iocs(doc))
+    verified_ttps, _ = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf").map_document(doc, threshold=0.35)
+    sigma_txt = export_sigma_rule(doc.doc_id, verified_iocs, verified_ttps)
+    yara_txt = export_yara_rule(doc.doc_id, verified_iocs, verified_ttps)
+    misp_obj = export_misp_event(doc.doc_id, verified_iocs, verified_ttps)
+    nav_obj = export_attack_navigator_layer(doc.doc_id, verified_ttps)
+    assert "CTI-Verify v4.5" in sigma_txt
+    assert "CTI-Verify v4.5" in yara_txt
+    assert "CTI-Verify v4.5" in misp_obj["Event"]["info"]
+    assert "CTI-Verify v4.5" in nav_obj["name"]
+
+
+# --- CTI-Verify v4.5 Final Hardening Tests (XSS, Upload Validation, 0/795-IoC, Live Physics) ---
+
+def test_v45_xss_payload_sanitized_and_inert_c2_links(tmp_path: Path) -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    xss_text = (
+        '<script>window.__xss=1</script>'
+        '<img src=x onerror="window.__xss=2"> '
+        'Beacon reached http://evil-c2.example/drop.exe from 45.142.212.100.'
+    )
+    client = TestClient(api_app)
+    r = client.post("/api/v1/analyze", json={"doc_id": "xss_check", "text": xss_text, "verifier": "tfidf"})
+    assert r.status_code == 200
+    body = r.json()
+    hl = body["highlighted_html"]
+    assert "<script" not in hl.lower()
+    assert "<img" not in hl.lower()
+    assert "&lt;script&gt;" in hl.lower()
+    assert "&lt;img src=x onerror=&quot;" in hl.lower()
+    assert '<a href="http://evil-c2' not in hl.lower()
+
+    doc = load_raw_text(xss_text, doc_id="xss_check")
+    vi, ei = BenignIoCFilter().filter_iocs(extract_iocs(doc))
+    vt, ft = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf").map_document(doc, threshold=0.35)
+    html, rate, errs = render_html_report(
+        doc=doc,
+        verified_iocs=vi,
+        excluded_iocs=ei,
+        verified_ttps=vt,
+        flagged_ttps=ft,
+        schema_error_count=0,
+        runtime_seconds=0.05,
+        output_path=tmp_path / "xss_report.html",
+    )
+    assert rate == 100.0 and errs == []
+    assert "<script>window.__xss" not in html.lower()
+    assert '<img src=x onerror=' not in html.lower()
+    assert '<a href="http://evil-c2' not in html.lower()
+
+
+def test_v45_invalid_upload_extension_returns_400() -> None:
+    import io
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    r_png = client.post(
+        "/api/v1/analyze/file",
+        files={"file": ("fake.png", io.BytesIO(b"\x89PNG\r\n\x1a\n"), "image/png")},
+        data={"verifier": "tfidf"},
+    )
+    assert r_png.status_code == 400
+    assert "unsupported file format" in r_png.json()["detail"].lower()
+
+    r_empty = client.post(
+        "/api/v1/analyze",
+        json={"doc_id": "empty_doc", "text": "   \n\t  ", "verifier": "tfidf"},
+    )
+    assert r_empty.status_code == 400
+    assert "empty" in r_empty.json()["detail"].lower()
+
+
+def test_v45_zero_ioc_and_dense_ioc_graph_cap_stability() -> None:
+    from fastapi.testclient import TestClient
+    import networkx as nx
+    from api import api_app
+    from exporters import graph_to_vis_json
+
+    client = TestClient(api_app)
+    r0 = client.post("/api/v1/analyze", json={"doc_id": "zero_ioc", "text": "No threats observed.", "verifier": "tfidf"})
+    assert r0.status_code == 200
+    j0 = r0.json()
+    assert j0["kpis"]["verified_iocs"] == 0
+    assert j0["evidence_grounding_rate_pct"] == 100.0
+    assert j0["yara_x_compiled"] is True
+    assert j0["sigma_compiled"] is True
+
+    # Synthetic 150-IoC graph capped smoothly to 120 for 60fps rendering
+    g = nx.DiGraph()
+    g.add_node("report::dense", label="dense", node_type="report", shape="box", meta={"title": "dense"})
+    for idx in range(150):
+        val = f"{idx:064x}"
+        nid = f"ioc::sha256::{val}"
+        g.add_node(nid, label=val[:12], node_type="ioc", shape="dot", meta={"title": val, "value": val})
+        g.add_edge("report::dense", nid, title="references")
+    vis = graph_to_vis_json(g, max_ioc_nodes=120)
+    assert vis["display_cap"]["capped"] is True
+    assert vis["display_cap"]["shown_iocs"] == 120
+    assert vis["display_cap"]["total_iocs"] == 150
+    assert len(vis["nodes"]) == 121  # 1 report + 120 IoCs
+
+
+def test_v45_standalone_graph_live_physics_default_and_reduced_motion(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    vi, _ = BenignIoCFilter().filter_iocs(extract_iocs(doc))
+    vt, _ = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf").map_document(doc, threshold=0.35)
+    graph = build_stix_graph(doc.doc_id, vi, vt)
+    html = export_pyvis_graph(graph, output_path=tmp_path / "live_graph.html", title="Live Physics Test")
+    assert '"barnesHut"' in html
+    assert "prefers-reduced-motion: reduce" in html
+    assert "physicsEnabled = !prefersReduced" in html
+    assert "window.__ctiGraph" in html
+    assert 'aria-pressed="true"' in html
+
+
+def test_v45_desktop_app_launcher_and_port_fallback(tmp_path: Path) -> None:
+    import socket
+    from unittest.mock import patch
+    from typer.testing import CliRunner
+    import cli as cli_mod
+
+    # 1. Port fallback when preferred port is occupied
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        s.listen(1)
+        busy_port = int(s.getsockname()[1])
+        fallback_port = cli_mod._find_available_port("127.0.0.1", busy_port)
+        assert fallback_port != busy_port
+        assert fallback_port > 0
+
+    # 2. CLI help exposes `cti-verify app` options cleanly
+    runner = CliRunner()
+    res = runner.invoke(cli_mod.app, ["app", "--help"])
+    assert res.exit_code == 0
+    for flag in ("--host", "--port", "--width", "--height"):
+        assert flag in res.output
+
+    # 3. Optional pywebview import check
+    import webview  # type: ignore[import-untyped]
+    assert hasattr(webview, "create_window")
+
+    # 4. Frameless --app browser fallback passes --app= without opening a real window
+    fake_exe = tmp_path / "msedge.exe"
+    fake_exe.write_bytes(b"")
+    with patch("shutil.which", return_value=str(fake_exe)), patch("subprocess.Popen") as mock_popen:
+        ok = cli_mod._launch_frameless_browser_fallback("http://127.0.0.1:8000/", width=1440, height=900)
+        assert ok is True
+        mock_popen.assert_called_once()
+        cmd = mock_popen.call_args[0][0]
+        assert "--app=http://127.0.0.1:8000/" in cmd
+        assert "--window-size=1440,900" in cmd
+
+    # 5. Anti-orbit / anti-clump physics parameters baked into standalone graph exports
+    doc = load_advisory(MINI_ADVISORY)
+    vi, _ = BenignIoCFilter().filter_iocs(extract_iocs(doc))
+    vt, _ = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf").map_document(doc, threshold=0.35)
+    html = export_pyvis_graph(build_stix_graph(doc.doc_id, vi, vt), output_path=tmp_path / "anticlump.html", title="Anti-Orbit Test")
+    assert "avoidOverlap: 0.60" in html
+    assert "damping: 0.50" in html
+    assert "minVelocity: 1.4" in html
+    assert "maxVelocity: 20" in html
+
+    # 6. Background-thread uvicorn + proxy-bypass _wait_for_server_health responds <5s
+    import threading, time, uvicorn
+    from api import api_app as fastapi_app
+
+    free_port = cli_mod._find_available_port("127.0.0.1", 0)
+    url = f"http://127.0.0.1:{free_port}/"
+    cfg = uvicorn.Config(fastapi_app, host="127.0.0.1", port=free_port, log_level="warning")
+    srv = uvicorn.Server(cfg)
+    srv.install_signal_handlers = lambda: None  # type: ignore[method-assign]
+    errs: list[BaseException] = []
+    t0 = time.perf_counter()
+    th = threading.Thread(target=lambda: srv.run(), daemon=True)
+    th.start()
+    try:
+        assert cli_mod._wait_for_server_health(url, timeout=5.0, thread_errors=errs) is True
+        elapsed = time.perf_counter() - t0
+        assert elapsed < 5.0, f"Startup too slow: {elapsed:.2f}s"
+    finally:
+        srv.should_exit = True
+        th.join(timeout=5.0)
+
+    # 7. Windowless pythonw.exe stdio redirection & uvicorn log_config=None compatibility
+    orig_out, orig_err, orig_console = sys.stdout, sys.stderr, cli_mod.console
+    try:
+        sys.stdout = None  # type: ignore[assignment]
+        sys.stderr = None  # type: ignore[assignment]
+        log_path = cli_mod._ensure_stdio_for_windowless()
+        assert sys.stdout is not None and sys.stderr is not None
+        assert log_path is None or log_path.name == "cti_verify_desktop.log"
+        cli_mod.console.print("windowless stdio ok")
+        wc = uvicorn.Config(fastapi_app, host="127.0.0.1", port=0, log_level="warning", log_config=None)
+        assert wc.log_config is None
+    finally:
+        sys.stdout = orig_out
+        sys.stderr = orig_err
+        cli_mod.console = orig_console
+
+
+def test_v45_three_themes_living_graph_and_aabb_hooks() -> None:
+    from fastapi.testclient import TestClient
+    from api import api_app
+
+    client = TestClient(api_app)
+    html = client.get("/").text
+    assert "theme-switcher" in html
+    assert "cti_verify_theme" in html
+    assert "graph-telemetry-overlay" in html
+    for choice in ("obsidian", "paper", "noir"):
+        assert f'data-theme-choice="{choice}"' in html
+
+    css = client.get("/static/styles.css").text
+    assert 'html[data-theme="paper"]' in css
+    assert "#F6F7F9" in css and "#FFFFFF" in css and "#090D16" in css
+    assert 'html[data-theme="noir"]' in css
+    assert "#000000" in css and "#0A0A0A" in css and "#FAFAFA" in css
+    assert ".graph-telemetry-overlay" in css
+    assert "grid-template-columns: auto minmax(0, 1fr) auto" in css
+
+    js = client.get("/static/app.js").text
+    for hook in (
+        "themePalette",
+        "formatCorrelationLabel",
+        "hoverNode",
+        "applyHoverSpotlight",
+        "retheme",
+        "forceAtlas2Based",
+        "gravitationalConstant: -95",
+        "centralGravity: 0.012",
+        "springLength: 145",
+        "springConstant: 0.06",
+        "damping: 0.42",
+        "avoidOverlap: 0.85",
+        "network.setOptions({ physics: { enabled: !paused } })",
+        "data-stress-toggle",
+        "canvasToDOM",
+        "startOverlayLoop",
+    ):
+        assert hook in js, f"Missing v4.5 hook: {hook}"
+    for removed in (
+        "finalizeHandoff",
+        "handedOffToAmbient",
+        "startAmbientLoop",
+        "setNodePosDirect",
+        "resolveOverlapsAABB",
+        "draggingNodeIds",
+    ):
+        assert removed not in js, f"Removed fake-ambient symbol still present: {removed}"

@@ -1,8 +1,8 @@
 rule CTI_Verify_AA26_293A_safepay
 {
     meta:
-        description = "Verified indicators extracted from AA26_293A_safepay by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA26_293A_safepay by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA26_293A_safepay"
         mitre_attack = "T1003, T1003.001, T1003.004, T1011, T1018, T1021, T1021.001, T1021.002, T1021.006, T1027, T1027.002, T1048, T1059, T1059.001, T1059.003, T1070.004, T1098, T1110, T1133, T1134.001, T1135, T1136, T1190, T1218, T1219.002"

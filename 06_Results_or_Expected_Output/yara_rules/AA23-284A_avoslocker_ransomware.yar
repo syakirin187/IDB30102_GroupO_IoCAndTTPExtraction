@@ -1,8 +1,8 @@
 rule CTI_Verify_AA23_284A_avoslocker_ransomware
 {
     meta:
-        description = "Verified indicators extracted from AA23_284A_avoslocker_ransomware by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA23_284A_avoslocker_ransomware by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA23_284A_avoslocker_ransomware"
         mitre_attack = "T1003.005, T1047, T1059.001, T1059.003, T1133, T1505.003, T1552.001, T1555, T1555.004, T1572, T1587.001"

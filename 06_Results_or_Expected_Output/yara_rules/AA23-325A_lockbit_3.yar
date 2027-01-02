@@ -1,8 +1,8 @@
 rule CTI_Verify_AA23_325A_lockbit_3
 {
     meta:
-        description = "Verified indicators extracted from AA23_325A_lockbit_3 by CTI-Verify v4.0"
-        author = "CTI-Verify v4.0 (IDB30102 Group O)"
+        description = "Verified indicators extracted from AA23_325A_lockbit_3 by CTI-Verify v4.5"
+        author = "CTI-Verify v4.5 (IDB30102 Group O)"
         date = "2027-01-01"
         source_advisory = "AA23_325A_lockbit_3"
         mitre_attack = "T1003.002, T1082, T1539, T1550, T1550.004, T1556, T1556.006, T1563"
