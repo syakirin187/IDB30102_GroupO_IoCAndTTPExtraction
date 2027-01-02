@@ -1,0 +1,22 @@
+services:
+  cti-verify-api:
+    build: .
+    container_name: cti-verify-api
+    command: cti-verify serve --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./05_Data_or_Sample_Input/kb:/app/05_Data_or_Sample_Input/kb
+      - ./06_Results_or_Expected_Output:/app/06_Results_or_Expected_Output
+
+  cti-verify-ui:
+    build: .
+    container_name: cti-verify-ui
+    command: streamlit run 04_Source_Code/app.py --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./05_Data_or_Sample_Input/kb:/app/05_Data_or_Sample_Input/kb
+      - ./06_Results_or_Expected_Output:/app/06_Results_or_Expected_Output
+    depends_on:
+      - cti-verify-api

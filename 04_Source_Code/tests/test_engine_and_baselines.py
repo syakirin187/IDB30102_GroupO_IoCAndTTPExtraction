@@ -1,0 +1,575 @@
+"""Frozen engine, ingest, MISP/LOLRMM, ATT&CK mapping, grounding & baseline evaluation tests."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+SRC_DIR = Path(__file__).resolve().parent.parent
+REPO_ROOT = SRC_DIR.parent
+_DATA_FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+FIXTURES_DIR = _DATA_FIXTURES_DIR if _DATA_FIXTURES_DIR.exists() else Path(__file__).resolve().parent / "fixtures"
+MINI_ADVISORY = FIXTURES_DIR / "sample_advisory_mini.txt"
+MINI_GT = FIXTURES_DIR / "sample_advisory_mini_gt.json"
+MINI_ATTACK_KB = FIXTURES_DIR / "sample_attack_mini.json"
+
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from attack_mapper import AttackMapper, load_attack_procedure_graph, resolve_operating_point, verify_hybrid_llm_selections
+from baselines import run_llm_baseline, run_regex_baseline
+from evaluate import (
+    audit_ioc_fp_taxonomy,
+    collapse_to_parent,
+    compute_ttp_metrics,
+    evaluate_corpus,
+    evaluate_holdout,
+    export_fp_taxonomy_audit_sample,
+    load_cisa_ground_truth,
+)
+from explainer import render_html_report, verify_grounding
+from ingest import load_advisory, load_advisory_blind, load_raw_text, redact_attack_markers
+from ioc_extractor import extract_iocs
+from misp_filter import BenignIoCFilter
+from openrouter_client import ALLOWED_FREE_MODELS, validate_free_model, validate_request_payload
+
+
+def test_i1_ingest_and_exact_offsets() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    assert len(doc.sentences) >= 5
+    for span in doc.sentences:
+        assert 0 <= span.start_char < span.end_char <= len(doc.raw_text)
+        assert doc.raw_text[span.start_char : span.end_char] == span.text
+
+
+def test_i1_ioc_extraction_and_misp_filtering() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    raw_iocs = extract_iocs(doc)
+    raw_values = {i.value for i in raw_iocs}
+
+    assert "45.142.212.100" in raw_values
+    assert "88.119.167.239" in raw_values
+    assert "update-node.evil-domain.org" in raw_values
+    assert "https://malicious-c2.org/stage2.bin" in raw_values
+    assert "CVE-2024-3400" in raw_values
+    for ioc in raw_iocs:
+        assert 0 <= ioc.start_char < ioc.end_char <= len(doc.raw_text)
+
+    flt = BenignIoCFilter()
+    verified, excluded = flt.filter_iocs(raw_iocs)
+    ver_vals = {i["value"] for i in verified}
+    exc_vals = {i["value"] for i in excluded}
+
+    assert "45.142.212.100" in ver_vals
+    assert "88.119.167.239" in ver_vals
+    assert "update-node.evil-domain.org" in ver_vals
+    assert "CVE-2024-3400" in ver_vals
+
+    for benign in ("192.168.1.10", "10.0.0.5", "8.8.8.8", "1.1.1.1", "cisa.gov", "mitre.org"):
+        assert benign in exc_vals, f"Expected {benign} to be filtered as benign"
+    for item in excluded:
+        assert item["warninglist_name"]
+        assert item["reason"]
+
+
+def test_i2_attack_mapper_offline_kb() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    assert len(mapper.techniques) == 30
+
+    verified_ttps, flagged_ttps = mapper.map_document(doc, top_k=5, threshold=0.35)
+    ver_ids = {t.attack_id for t in verified_ttps}
+
+    for tid in ("T1566.001", "T1078", "T1059.001", "T1569.002", "T1486"):
+        assert tid in ver_ids, f"Expected {tid} in verified TTPs, got {ver_ids}"
+
+    for t in verified_ttps + flagged_ttps:
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+        assert t.justification
+
+
+def test_i3_explainer_grounding_and_html(tmp_path: Path) -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    raw_iocs = extract_iocs(doc)
+    verified_iocs, excluded_iocs = BenignIoCFilter().filter_iocs(raw_iocs)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    verified_ttps, flagged_ttps = mapper.map_document(doc)
+
+    rate, errs = verify_grounding(doc.raw_text, verified_iocs, verified_ttps)
+    assert rate == 100.0
+    assert errs == []
+
+    html_out = tmp_path / "mini_report.html"
+    rendered, out_rate, out_errs = render_html_report(
+        doc=doc,
+        verified_iocs=verified_iocs,
+        excluded_iocs=excluded_iocs,
+        verified_ttps=verified_ttps,
+        flagged_ttps=flagged_ttps,
+        schema_error_count=0,
+        runtime_seconds=0.42,
+        output_path=html_out,
+    )
+    assert out_rate == 100.0
+    assert out_errs == []
+    assert html_out.exists()
+    assert "hl-ioc" in rendered
+    assert "hl-benign" in rendered
+    assert "hl-ttp" in rendered
+    assert "toggleHighlight" in rendered
+    assert "updateReviewVisibility" in rendered
+
+
+def test_i4_evaluation_harness_and_baselines(tmp_path: Path) -> None:
+    gt = load_cisa_ground_truth(MINI_GT)
+    assert ("ipv4", "45.142.212.100") in gt["iocs"]
+    assert ("cve", "CVE-2024-3400") in gt["iocs"]
+    assert "T1490" in gt["enterprise_ttps"]
+
+    summary = evaluate_corpus(
+        input_dir=FIXTURES_DIR,
+        output_dir=tmp_path,
+        kb_path=MINI_ATTACK_KB,
+        verifier="tfidf",
+        ttp_threshold=0.35,
+    )
+    assert summary["status"] == "preliminary_proof_of_concept"
+    b1 = summary["aggregate"]["B1_Regex_Only"]
+    hyb = summary["aggregate"]["Proposed_Hybrid"]
+    assert hyb["ioc_precision"] > b1["ioc_precision"]
+    assert hyb["ioc_fp"] < b1["ioc_fp"]
+    assert hyb["total_schema_errors"] == 0
+    assert hyb["avg_evidence_grounding_rate_pct"] == 100.0
+    assert (tmp_path / "benchmark_comparison.png").exists()
+    assert (tmp_path / "ablation_and_pr_curve.png").exists()
+
+    doc = load_advisory(MINI_ADVISORY)
+    b2_skip = run_llm_baseline(doc, allow_live=False)
+    assert b2_skip["status"] in {"skipped", "completed_cached", "completed_ollama"}
+    b2_mock = run_llm_baseline(
+        doc,
+        mock_response={"iocs": [{"ioc_type": "ipv4", "value": "45.142.212.100"}], "ttps": ["T1486"]},
+    )
+    assert b2_mock["status"] == "completed_mock"
+
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    b1_raw = run_regex_baseline(doc, mapper.techniques)
+    assert b1_raw["schema_error_count"] > 0
+
+
+def test_u1_attack_mapper_cosine_floor_rationale() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    _verified, flagged = mapper.map_document(doc, top_k=5, threshold=0.20, review_floor=0.15, min_cosine=0.95)
+    cos_floor_hits = [t for t in flagged if "Below cosine floor (cos=" in t.justification]
+    assert len(cos_floor_hits) >= 1
+    assert "combined=" in cos_floor_hits[0].justification
+    assert "BM25=" in cos_floor_hits[0].justification
+
+
+def test_u2_pdf_and_raw_text_ingestion(tmp_path: Path) -> None:
+    raw_doc = load_raw_text("Threat actors abused PowerShell (T1059.001) to connect to 45.142.212[.]100.", doc_id="raw_note")
+    assert any(i.value == "45.142.212.100" for i in extract_iocs(raw_doc))
+
+    pdf_path = tmp_path / "mini_report.pdf"
+    fig = plt.figure(figsize=(8.5, 11))
+    fig.text(
+        0.1,
+        0.8,
+        "CTI PDF Fixture\nActors leveraged T1486 ransomware and contacted 45.142.212.100.\n"
+        "Reference portal: cisa.gov and internal host 192.168.1.10.",
+        fontsize=11,
+    )
+    fig.savefig(pdf_path, format="pdf")
+    plt.close(fig)
+
+    pdf_doc = load_advisory(pdf_path)
+    assert len(pdf_doc.raw_text.strip()) > 20
+    assert any(i.value == "45.142.212.100" for i in extract_iocs(pdf_doc))
+
+
+def test_v3_lolrmm_dual_use_recovery_vs_benign_blog() -> None:
+    text = (
+        "level.exe | Trojanized level.io malicious payload deployed for ransomware persistence.\n"
+        "Routine vendor documentation is hosted at https://www.microsoft.com/en-us/security and google.com.\n"
+        "Research blog citation: https://blogs.microsoft.com/on-the-issues/2025/05/21/security-blog/.\n"
+    )
+    doc = load_raw_text(text, doc_id="lolrmm_test")
+    flt = BenignIoCFilter(lolrmm_path=FIXTURES_DIR / "lolrmm_fallback.json")
+    ver, exc = flt.filter_iocs(extract_iocs(doc), enable_lolrmm_recovery=True)
+    ver_map = {i["value"]: i for i in ver}
+    exc_vals = {i["value"] for i in exc}
+
+    # level.io MUST be recovered as dual-use RMM with confidence 0.80
+    assert "level.io" in ver_map, f"Expected level.io recovered, got ver={list(ver_map)} exc={exc_vals}"
+    assert ver_map["level.io"]["verdict"] == "retained_flagged_dual_use_rmm"
+    assert ver_map["level.io"]["confidence"] == 0.80
+    assert "LOLRMM" in ver_map["level.io"]["warninglist_name"]
+
+    # Benign vendor docs & blogs MUST remain excluded
+    assert "google.com" in exc_vals
+    assert any("microsoft.com" in v for v in exc_vals)
+
+
+def test_v3_minilm_verifier_or_clean_fallback() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="minilm")
+    assert mapper.verifier in {"minilm", "tfidf"}
+    verified, _flagged = mapper.map_document(doc, top_k=5, threshold=0.35)
+    assert any(t.attack_id == "T1486" for t in verified)
+    for t in verified:
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+
+
+def test_v4_tfidf_speed_regression() -> None:
+    import time
+    safepay = REPO_ROOT / "05_Data_or_Sample_Input" / "advisories" / "AA26-293A_safepay.txt"
+    if not safepay.exists():
+        safepay = MINI_ADVISORY
+    flt = BenignIoCFilter()
+    mapper = AttackMapper(verifier="tfidf")
+    doc = load_advisory(safepay)
+    t0 = time.perf_counter()
+    raw = extract_iocs(doc)
+    ver, _ = flt.filter_iocs(raw)
+    vt, _ = mapper.map_document(doc)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 2.0, f"TF-IDF + MISP pipeline regressed to {elapsed:.2f}s (target <2.0s)"
+    assert len(ver) >= 1 and len(vt) >= 1
+
+
+def test_v4_blind_redaction_and_prose_ttp_extraction() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    blind_doc = load_advisory_blind(doc)
+    # Zero inline ATT&CK IDs remain
+    assert not re.search(r"\bT1\d{3}(?:\.\d{3})?\b", blind_doc.raw_text)
+    assert not re.search(r"\bTA\d{4}\b", blind_doc.raw_text)
+
+    # Redaction also strips summary table sections
+    sample_tbl = "Summary\nRansomware encrypted files.\nMITRE ATT&CK Tactics and Techniques\nTactic | Technique | ID\nImpact | Data Encrypted | T1486\nIndicators of Compromise\n45.142.212.100\n"
+    red = redact_attack_markers(sample_tbl)
+    assert "T1486" not in red
+    assert "45.142.212.100" in red
+
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    ver, _ = mapper.map_document(blind_doc, top_k=5, threshold=0.30, min_cosine=0.20)
+    assert len(ver) >= 1
+    for t in ver:
+        assert t.match_method != "explicit_id"
+        assert 0 <= t.start_char < t.end_char <= len(blind_doc.raw_text)
+
+
+def test_v4_cross_encoder_reranker() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="rerank")
+    assert mapper.verifier in {"rerank", "minilm", "tfidf"}
+    ver, _ = mapper.map_document(doc, top_k=5, threshold=0.35, min_cosine=0.30)
+    for t in ver:
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+
+
+def test_v41_section_role_classifier() -> None:
+    text = (
+        "Summary\n"
+        "Threat actors abused PowerShell to encrypt network shares.\n"
+        "Mitigations\n"
+        "Organizations should enforce MFA and patch VPN appliances.\n"
+        "References\n"
+        "See vendor bulletin at https://www.microsoft.com/en-us/security.\n"
+        "Technical Details\n"
+        "The operator deleted volume shadow copies using vssadmin.\n"
+    )
+    doc = load_raw_text(text, doc_id="sec_role_test")
+    by_substr = {s.text: s.section_role for s in doc.sentences}
+    assert any(role == "threat_narrative" and "PowerShell" in txt for txt, role in by_substr.items())
+    assert any(role == "defensive_boilerplate" and "enforce MFA" in txt for txt, role in by_substr.items())
+    assert any(role == "defensive_boilerplate" and "microsoft.com" in txt for txt, role in by_substr.items())
+    assert any(role == "threat_narrative" and "shadow copies" in txt for txt, role in by_substr.items())
+
+    # Headerless raw pasted prose MUST stay `threat_narrative`
+    raw_doc = load_raw_text("Threat actors dumped LSASS memory via Mimikatz.", doc_id="headerless")
+    assert all(s.section_role == "threat_narrative" for s in raw_doc.sentences)
+
+    # IoC scanning remains full-document (benign footnote URL still seen & filtered by Stage 1B)
+    raw_iocs = extract_iocs(doc)
+    assert any("microsoft.com" in i.value for i in raw_iocs)
+    _ver, exc = BenignIoCFilter().filter_iocs(raw_iocs)
+    assert any("microsoft.com" in i["value"] for i in exc)
+
+
+def test_v41_procedure_graph_and_tool_priors(tmp_path: Path) -> None:
+    synth = {
+        "type": "bundle",
+        "id": "bundle--11111111-1111-4111-8111-111111111111",
+        "objects": [
+            {
+                "type": "attack-pattern",
+                "id": "attack-pattern--aaaa",
+                "name": "OS Credential Dumping",
+                "external_references": [{"source_name": "mitre-attack", "external_id": "T1003"}],
+            },
+            {
+                "type": "tool",
+                "id": "tool--bbbb",
+                "name": "Mimikatz",
+                "x_mitre_aliases": ["Mimikatz"],
+            },
+            {
+                "type": "tool",
+                "id": "tool--cccc",
+                "name": "Net",
+                "x_mitre_aliases": ["Net", "ping"],
+            },
+            {
+                "type": "relationship",
+                "id": "relationship--dddd",
+                "relationship_type": "uses",
+                "source_ref": "tool--bbbb",
+                "target_ref": "attack-pattern--aaaa",
+                "description": "Mimikatz dumps plaintext passwords and Kerberos tickets from LSASS memory (Citation: Vendor).",
+            },
+            {
+                "type": "relationship",
+                "id": "relationship--eeee",
+                "relationship_type": "uses",
+                "source_ref": "tool--cccc",
+                "target_ref": "attack-pattern--aaaa",
+                "description": "Generic tool relationship referencing short ambiguous name.",
+            },
+        ],
+    }
+    p = tmp_path / "synth_attack.json"
+    p.write_text(json.dumps(synth), encoding="utf-8")
+    procs, tool_priors = load_attack_procedure_graph(p, {"T1003"})
+    assert "T1003" in procs
+    assert any("LSASS memory" in s and "(Citation:" not in s for s in procs["T1003"])
+    assert "mimikatz" in tool_priors and "T1003" in tool_priors["mimikatz"]
+    # Generic stopwords / short names MUST be excluded
+    assert "net" not in tool_priors
+    assert "ping" not in tool_priors
+
+
+def test_v41_attack_bert_cached_verifier() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="attack_bert")
+    assert mapper.verifier in {"attack_bert", "minilm", "tfidf"}
+    ver, _flg = mapper.map_document(doc, top_k=5, threshold=0.45, min_cosine=0.40)
+    for t in ver:
+        assert t.match_method != "explicit_id"
+        assert 0 <= t.start_char < t.end_char <= len(doc.raw_text)
+
+
+def test_v41_hierarchical_parent_ttp_metrics() -> None:
+    assert collapse_to_parent("T1059.001") == "T1059"
+    assert collapse_to_parent("T1486") == "T1486"
+    m = compute_ttp_metrics({"T1059.001", "T1486"}, {"T1059.003", "T1486"})
+    assert m["tp"] == 1 and m["f1"] == 0.5  # Strict sub-technique mismatch
+    assert m["parent_tp"] == 2 and m["parent_f1"] == 1.0  # Parent-technique match!
+
+
+def test_v41_ioc_fp_taxonomy_audit() -> None:
+    fps = [
+        ("ADV_1", "cve", "CVE-2024-1111"),
+        ("ADV_1", "cve", "CVE-2024-2222"),
+        ("ADV_1", "sha256", "a" * 64),
+        ("ADV_2", "domain", "noisy-blog.example"),
+    ]
+    tax = audit_ioc_fp_taxonomy(fps, total_ioc_tp=96)
+    assert tax["total_strict_fps"] == 4
+    assert tax["unlisted_narrative_cves_count"] == 2
+    assert tax["unlisted_narrative_hashes_count"] == 1
+    assert tax["true_residual_noise_fps_count"] == 1
+    assert tax["strict_stix_precision"] == 0.96
+    assert tax["effective_noise_only_precision_strict_tp"] == round(96 / 97, 4)
+    assert tax["effective_noise_only_precision_incl_narrative"] == round(99 / 100, 4)
+
+
+def test_v42_openrouter_free_model_allowlist_guard() -> None:
+    import pytest
+
+    # All 3 allowlisted NVIDIA $0/M endpoints MUST pass
+    for allowed in ALLOWED_FREE_MODELS:
+        assert validate_free_model(allowed) == allowed
+        validate_request_payload({"model": allowed, "messages": []})
+
+    # Paid models, random router, missing :free, and :online MUST raise ValueError BEFORE any network call
+    for forbidden in (
+        "openai/gpt-4o",
+        "anthropic/claude-3.5-sonnet",
+        "openrouter/free",
+        "nvidia/nemotron-3.5-lightning",
+        "nvidia/nemotron-3.5-lightning:free:online",
+        "meta-llama/llama-3-8b-instruct:free",
+        "",
+    ):
+        with pytest.raises(ValueError):
+            validate_free_model(forbidden)
+
+    # Paid add-ons / plugins / web search MUST raise ValueError
+    for bad_key in ("plugins", "web_search_options", "tools"):
+        with pytest.raises(ValueError):
+            validate_request_payload({"model": ALLOWED_FREE_MODELS[0], bad_key: [{"id": "web"}]})
+
+
+def test_v42_blind_precision_margin_and_aggregation() -> None:
+    doc = load_advisory_blind(load_advisory(MINI_ADVISORY))
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="attack_bert")
+    _exp, imp = mapper.score_document_candidates(doc, top_k=3)
+    # Aggregation guarantees at most 1 candidate per unique attack_id in attack_bert mode
+    if mapper.verifier == "attack_bert":
+        tids = [c.attack_id for c in imp]
+        assert len(tids) == len(set(tids))
+    for c in imp:
+        assert 0 <= c.start_char < c.end_char <= len(doc.raw_text)
+
+
+def test_v42_b2_and_mode_d_offline_anti_hallucination() -> None:
+    doc = load_advisory(MINI_ADVISORY)
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    kb_ids = set(mapper.by_id.keys())
+
+    # Test B2 offline adapter parsing + STIX error detection + hallucination counting
+    def _fake_b2(_prompt: str) -> str:
+        return json.dumps({
+            "iocs": [{"ioc_type": "ipv4", "value": "45.142.212[.]100"}],
+            "ttps": ["T1486", "T9999"],  # T9999 is hallucinated
+            "stix_bundle": {"type": "bundle", "id": "bundle--bad-id", "objects": [{"type": "indicator", "pattern": "BAD"}]},
+        })
+
+    b2 = run_llm_baseline(doc, adapter_fn=_fake_b2, kb_ids=kb_ids)
+    assert b2["status"] == "completed_adapter"
+    assert b2["hallucinated_ttp_count"] == 1
+    assert b2["schema_error_count"] > 0
+    assert b2["evidence_grounding_rate_pct"] == 0.0
+
+    # Test Mode D Hard Anti-Hallucination Guard: reject fake T9999, off-shortlist T1059.001, out-of-bounds sentence_idx
+    sent_by_idx = {s.sent_idx: s for s in doc.sentences}
+    valid_sent_idx = doc.sentences[0].sent_idx
+    from attack_mapper import MappedTTP
+    shortlist = {
+        "T1486": MappedTTP(
+            attack_id="T1486", name="Data Encrypted for Impact", tactic="Impact",
+            confidence=0.80, bm25_score=0.5, semantic_score=0.80, verdict="pending",
+            match_method="mode_d_shortlist_attack_bert",
+            start_char=doc.sentences[0].start_char, end_char=doc.sentences[0].end_char,
+            sentence_idx=valid_sent_idx, source_sentence=doc.sentences[0].text, justification="",
+        )
+    }
+    parsed_md = {
+        "verified_ttps": [
+            {"attack_id": "T1486", "sentence_idx": valid_sent_idx, "reason": "Confirmed encryption."},
+            {"attack_id": "T9999", "sentence_idx": valid_sent_idx, "reason": "Hallucinated ID."},
+            {"attack_id": "T1059.001", "sentence_idx": valid_sent_idx, "reason": "Not in shortlist."},
+            {"attack_id": "T1486", "sentence_idx": 999999, "reason": "Out-of-bounds index."},
+        ]
+    }
+    accepted, rejected = verify_hybrid_llm_selections(parsed_md, shortlist, sent_by_idx, mapper.by_id)
+    assert [t.attack_id for t in accepted] == ["T1486"]
+    assert rejected == 3
+    rate, errs = verify_grounding(doc.raw_text, [], accepted)
+    assert rate == 100.0 and errs == []
+
+
+def test_v43_automatic_anchor_regime_no_peeking() -> None:
+    # Verify resolve_operating_point uses anchor_count ONLY
+    assert resolve_operating_point("attack_bert", 3) == (0.82, 0.82, "anchor_complement")
+    assert resolve_operating_point("attack_bert", 0) == (0.72, 0.68, "prose_inference")
+    assert resolve_operating_point("minilm", 2) == (0.65, 0.65, "anchor_complement")
+    assert resolve_operating_point("minilm", 0) == (0.50, 0.48, "prose_inference")
+    assert resolve_operating_point("tfidf", 1) == (0.35, 0.25, "anchor_complement")
+    assert resolve_operating_point("tfidf", 0) == (0.32, 0.22, "prose_inference")
+
+    mapper = AttackMapper(kb_path=MINI_ATTACK_KB, verifier="tfidf")
+    # Same text under two completely different source_paths (NO #blind vs #blind) -> identical output & regime
+    txt_no_anchor = "Threat actors deployed ransomware to encrypt network files and deleted volume shadow copies."
+    d1 = load_raw_text(txt_no_anchor, doc_id="a", source_path="prod/vendor_blog.txt")
+    d2 = load_raw_text(txt_no_anchor, doc_id="a", source_path="eval/advisory.txt#blind")
+    v1, _ = mapper.map_document(d1)
+    r1 = mapper.last_regime
+    v2, _ = mapper.map_document(d2)
+    r2 = mapper.last_regime
+    assert r1 == "prose_inference" and r2 == "prose_inference"
+    assert [t.attack_id for t in v1] == [t.attack_id for t in v2]
+
+    d_anchor = load_raw_text("Threat actors executed ransomware (T1486) on servers.", doc_id="b", source_path="prod/adv.txt")
+    mapper.map_document(d_anchor)
+    assert mapper.last_regime == "anchor_complement"
+
+
+def test_v43_b2_full_context_offline() -> None:
+    # Create a >20k-char document with a marker placed PAST the 16k truncation cutoff
+    filler = "Normal network monitoring observed routine traffic across workstations. " * 300  # >21k chars
+    full_text = filler + "\nMalicious host contacted 45.142.212.100 and deployed T1486 ransomware."
+    assert len(full_text) > 19000
+    doc = load_raw_text(full_text, doc_id="long_doc")
+    seen_prompt = {}
+
+    def _adapter(prompt: str) -> str:
+        seen_prompt["text"] = prompt
+        return json.dumps({
+            "iocs": [{"ioc_type": "ipv4", "value": "45.142.212.100"}],
+            "ttps": ["T1486"],
+            "stix_bundle": {"type": "bundle", "id": "bundle--bad", "objects": [{"type": "indicator", "pattern": "BAD"}]},
+        })
+
+    res = run_llm_baseline(doc, adapter_fn=_adapter, max_chars=120000, max_tokens=4096)
+    assert res["name"] == "B2_ZeroShot_Nemotron_FullContext"
+    assert "45.142.212.100" in seen_prompt["text"]  # Proves ZERO 16k truncation!
+    assert res["chars_sent"] == len(full_text)
+    assert res["schema_error_count"] > 0
+
+
+def test_v43_holdout_evaluation_runner(tmp_path: Path) -> None:
+    nc_dir = tmp_path / "non_cisa"
+    nc_dir.mkdir()
+    (nc_dir / "UK_NCSC_TEST.txt").write_text(
+        "Overview\nState-sponsored actors exploited CVE-2024-3400 and contacted 45.142.212.100.\n"
+        "Mitigations\nApply vendor patches and review logs at https://www.microsoft.com/en-us/security.\n",
+        encoding="utf-8",
+    )
+    (nc_dir / "manifest.json").write_text(
+        json.dumps([{"id": "UK_NCSC_TEST", "agency": "UK NCSC", "txt": "UK_NCSC_TEST.txt"}]),
+        encoding="utf-8",
+    )
+    hs = evaluate_holdout(
+        holdout_cisa_dir=FIXTURES_DIR,
+        holdout_non_cisa_dir=nc_dir,
+        output_dir=tmp_path / "out",
+        kb_path=MINI_ATTACK_KB,
+        run_llm=False,
+    )
+    assert (tmp_path / "out" / "holdout_evaluation.json").exists()
+    assert hs["frozen_engine"] is True
+    assert hs["cisa_holdout_count"] >= 1
+    assert hs["compiler_gates_cisa_holdout"]["stix_ok"] == hs["cisa_holdout_count"]
+    assert hs["compiler_gates_cisa_holdout"]["yara_x_ok"] == hs["cisa_holdout_count"]
+    assert hs["compiler_gates_cisa_holdout"]["sigma_ok"] == hs["cisa_holdout_count"]
+    assert len(hs["non_cisa_holdout"]) == 1
+    assert hs["non_cisa_holdout"][0]["all_gates_ok"] is True
+    assert hs["non_cisa_holdout"][0]["grounding_pct"] == 100.0
+
+
+def test_v43_fp_taxonomy_audit_sample_csv(tmp_path: Path) -> None:
+    import csv
+    recs = []
+    for i in range(15):
+        recs.append({"doc_id": f"D{i}", "ioc_type": "cve", "value": f"CVE-2024-{1000+i}", "source_sentence": f"Ref CVE-2024-{1000+i}."})
+        recs.append({"doc_id": f"D{i}", "ioc_type": "sha256", "value": f"{i:064x}", "source_sentence": f"Hash {i}."})
+        recs.append({"doc_id": f"D{i}", "ioc_type": "domain", "value": f"noise-{i}.example", "source_sentence": f"Visited noise-{i}.example."})
+    out_csv = export_fp_taxonomy_audit_sample(recs, tmp_path / "fp_sample.csv", per_category=10, seed=42)
+    assert out_csv.exists()
+    with out_csv.open("r", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert list(rows[0].keys()) == ["doc_id", "value", "ioc_type", "category", "source_sentence"]
+    assert len(rows) == 30
+    assert sum(1 for r in rows if r["category"] == "unlisted_narrative_cve") == 10
+    assert sum(1 for r in rows if r["category"] == "unlisted_narrative_hash") == 10
+    assert sum(1 for r in rows if r["category"] == "true_residual_noise_fp") == 10
+
