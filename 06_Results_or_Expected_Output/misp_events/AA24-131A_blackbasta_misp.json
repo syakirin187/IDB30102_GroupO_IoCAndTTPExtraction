@@ -1,0 +1,162 @@
+{
+  "Event": {
+    "uuid": "a9bcf3b7-651c-5355-b2b4-f8ef0319f19c",
+    "info": "CTI-Verify v4.5 \u2014 AA24-131A_blackbasta (Filtered 2 benign IoCs)",
+    "date": "2027-01-01",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "0",
+    "published": false,
+    "Attribute": [
+      {
+        "uuid": "dd2402e5-32a8-57a8-9619-8b1a55134f1c",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2024-1709",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[4451:4464]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "5f197291-e249-551b-8b81-4a1a3b936191",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2020-1472",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6112:6125]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "7dc95afd-4f04-5159-aa4d-4ed9bf22a19a",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2021-42278",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6148:6162]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "8e29b27a-c7ac-5eb7-9456-e41e3935a5f9",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2021-42287",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6178:6192]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c7bf86e8-98da-517a-be5f-221849c3df5e",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2021-34527",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6228:6242]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "2dd59cc1-ac43-5668-95da-fa790fcacf5a",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "170.130.165.73",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[16828:16844]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "5b4439c2-9f2a-50de-ba60-48aeca5a8cfd",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "45.11.181.44",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[16902:16916]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "70fdd3fe-75f2-50f2-9e20-04367d289bee",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "66.42.118.54",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[16974:16988]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "be9b0408-e3f0-5603-b670-52696cac6174",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "79.132.130.211",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[17030:17046]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "88518f83-1aeb-5f64-abba-a356566b827d",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "moereng.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[17124:17137]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "038cbecd-0fa3-5af6-8cfc-e854bc36405c",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "exckicks.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[17156:17170]",
+        "disable_correlation": false
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "source:cti-verify-v4"
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exploit Public-Facing Application - T1190\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Valid Accounts - T1078\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Voice - T1566.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"User Execution - T1204\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Masquerading - T1036\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exploitation for Privilege Escalation - T1068\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"PowerShell - T1059.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data Encrypted for Impact - T1486\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Inhibit System Recovery - T1490\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Desktop Protocol - T1021.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Desktop Software - T1219.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Voice - T1598.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Symmetric Encrypted Non-C2 Protocol - T1048.001\""
+      }
+    ]
+  }
+}

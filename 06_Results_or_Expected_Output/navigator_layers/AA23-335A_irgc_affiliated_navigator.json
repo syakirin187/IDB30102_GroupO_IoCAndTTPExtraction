@@ -1,0 +1,153 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA23-335A_irgc_affiliated",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-335A_irgc_affiliated by CTI-Verify v4.5. Verified=6, Review=8.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1110) cited in source text.\nEvidence [7463:7640]: The actors compromised multiple Unitronics Vision Series devices by authenticating to internet-connected devices with communications set to the default TCP port 20256 [ T1110 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [7641:7723]: These devices either had a default password in place or no password [ T1078.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [7641:7723]: These devices either had a default password in place or no password [ T1078.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [7641:7723]: These devices either had a default password in place or no password [ T1078.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.001",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.001) cited in source text.\nEvidence [7641:7723]: These devices either had a default password in place or no password [ T1078.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1565.001",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1565.001) cited in source text.\nEvidence [7937:8041]: - The actors erased the original ladder logic file on the device and downloaded their own [ T1565.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1531",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1531) cited in source text.\nEvidence [8288:8491]: - The actors renamed the compromised devices, which delayed the device operators from accessing the devices remotely as the device name was a required field for facilitating remote connections [ T1531 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1499",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1499) cited in source text.\nEvidence [8965:9114]: - The actors disabled the upload and download functions of the PLC device to prevent the device operators from taking down the splash page [ T1499 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1491.001",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1491.001) cited in source text.\nEvidence [9529:9763]: - The actors uploaded a splash page with the aforementioned defacement message to the HMI screen, which prevented operators from reading anything the display screen would normally show, such as input and output readings ...",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA23-335A_irgc_affiliated"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

@@ -1,0 +1,603 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA24-060A_phobos_ransomware",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-060A_phobos_ransomware by CTI-Verify v4.5. Verified=50, Review=40.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1595.001",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1595.001) cited in source text.\nEvidence [2905:3254]: Phobos actors typically gain initial access to vulnerable networks by leveraging phishing campaigns [ T1598 ] to drop hidden payloads or using internet protocol (IP) scanning tools, such as Angry IP Scanner, to search fo...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1598",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1598) cited in source text.\nEvidence [2905:3254]: Phobos actors typically gain initial access to vulnerable networks by leveraging phishing campaigns [ T1598 ] to drop hidden payloads or using internet protocol (IP) scanning tools, such as Angry IP Scanner, to search fo...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1110",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1110) cited in source text.\nEvidence [3255:3368]: Once they discover an exposed RDP service, the actors use open source brute force tools to gain access [ T1110 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1133",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1133) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1133",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1133) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1593",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1593) cited in source text.\nEvidence [3369:3608]: If Phobos actors gain successful RDP authentication [ T1133 ][ T1078 ] in the targeted environment, they perform open source research to create a victim profile and connect the targeted IP addresses to their associated c...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1219",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1219) cited in source text.\nEvidence [3609:3762]: Threat actors leveraging Phobos have notably deployed remote access tools to establish a remote connection within the compromised network [ T1219 ].[ 7 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1204.002) cited in source text.\nEvidence [3763:3975]: Alternatively, threat actors send spoofed email attachments [ T1566.001 ] that are embedded with hidden payloads [ T1204.002 ] such as SmokeLoader, a backdoor trojan that is often used in conjunction with Phobos.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1566.001) cited in source text.\nEvidence [3763:3975]: Alternatively, threat actors send spoofed email attachments [ T1566.001 ] that are embedded with hidden payloads [ T1204.002 ] such as SmokeLoader, a backdoor trojan that is often used in conjunction with Phobos.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.003) cited in source text.\nEvidence [4457:4648]: The Windows command shell enables threat actors to control various aspects of a system, with multiple permission levels required for different subsets of commands [ T1059.003 ][ T1105 ].[ 8 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1105) cited in source text.\nEvidence [4457:4648]: The Windows command shell enables threat actors to control various aspects of a system, with multiple permission levels required for different subsets of commands [ T1059.003 ][ T1105 ].[ 8 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1055.002",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1055.002) cited in source text.\nEvidence [4827:5074]: For the first phase, Smokeloader manipulates either VirtualAlloc or VirtualProtect API functions\u2014which opens an entry point, enabling code to be injected into running processes and allowing the malware to evade network d...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1055.002",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1055.002) cited in source text.\nEvidence [4827:5074]: For the first phase, Smokeloader manipulates either VirtualAlloc or VirtualProtect API functions\u2014which opens an entry point, enabling code to be injected into running processes and allowing the malware to evade network d...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1001.003",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1001.003) cited in source text.\nEvidence [5075:5234]: In the second phase, a stealth process is used to obfuscate command and control (C2) activity by producing requests to legitimate websites [ T1001.003 ].[ 10 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.002",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1027.002) cited in source text.\nEvidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1055.004",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1055.004) cited in source text.\nEvidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1055.004",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1055.004) cited in source text.\nEvidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1140) cited in source text.\nEvidence [5235:5444]: Within this phase, the shellcode also sends a call from the entry point to a memory container [ T1055.004 ] and prepares a portable executable for deployment in the final stage [ T1027.002 ][ T1105 ][ T1140 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1490",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1490) cited in source text.\nEvidence [6290:6503]: Phobos has also been observed using Windows Startup folders and Run Registry Keys such as C:/Users\\Admin\\AppData\\Local\\directory [ T1490 ][ T1547.001 ] to maintain persistence within compromised environments.[ 5 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1547.001) cited in source text.\nEvidence [6290:6503]: Phobos has also been observed using Windows Startup folders and Run Registry Keys such as C:/Users\\Admin\\AppData\\Local\\directory [ T1490 ][ T1547.001 ] to maintain persistence within compromised environments.[ 5 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1547.001) cited in source text.\nEvidence [6290:6503]: Phobos has also been observed using Windows Startup folders and Run Registry Keys such as C:/Users\\Admin\\AppData\\Local\\directory [ T1490 ][ T1547.001 ] to maintain persistence within compromised environments.[ 5 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1106",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1106) cited in source text.\nEvidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDeb...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1134.001",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1134.001) cited in source text.\nEvidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDeb...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1134.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1134.001) cited in source text.\nEvidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDeb...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1134.002",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1134.002) cited in source text.\nEvidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDeb...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1134.002",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1134.002) cited in source text.\nEvidence [6504:6758]: Additionally, Phobos actors have been observed using built-in Windows API functions [ T1106 ] to steal tokens [ T1134.001 ], bypass access controls, and create new processes to escalate privileges by leveraging the SeDeb...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.005",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003.005) cited in source text.\nEvidence [6759:6904]: Phobos actors attempt to authenticate using cached password hashes on victim machines until they reach domain administrator access [ T1003.005 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1087.002",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1087.002) cited in source text.\nEvidence [6937:7082]: Phobos actors additionally use open source tools [ T1588.002 ] such as Bloodhound and Sharphound to enumerate the active directory [ T1087.002 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1588.002",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1588.002) cited in source text.\nEvidence [6937:7082]: Phobos actors additionally use open source tools [ T1588.002 ] such as Bloodhound and Sharphound to enumerate the active directory [ T1087.002 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003.001) cited in source text.\nEvidence [7083:7225]: Mimikatz and NirSoft, as well as Remote Desktop Passview to export browser client credentials [ T1003.001 ][ T1555.003 ], have also been used.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1555.003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555.003) cited in source text.\nEvidence [7083:7225]: Mimikatz and NirSoft, as well as Remote Desktop Passview to export browser client credentials [ T1003.001 ][ T1555.003 ], have also been used.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1057",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1057) cited in source text.\nEvidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1082) cited in source text.\nEvidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1083) cited in source text.\nEvidence [7226:7377]: Furthermore, Phobos ransomware is able to enumerate connected storage devices [ T1082 ], running processes [ T1057 ], and encrypt user files [ T1083 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1071.002",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1071.002) cited in source text.\nEvidence [7391:7591]: Phobos actors have been observed using WinSCP and Mega.io for file exfiltration.[ 11 ] They use WinSCP to connect directly from a victim network to an FTP server [ T1071.002 ] they control [ TA0010 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1048) cited in source text.\nEvidence [7592:7717]: Phobos actors install Mega.io [ T1048 ] and use it to export victim files directly to a cloud storage provider [ T1567.002 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1567.002) cited in source text.\nEvidence [7592:7717]: Phobos actors install Mega.io [ T1048 ] and use it to export victim files directly to a cloud storage provider [ T1567.002 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1560) cited in source text.\nEvidence [7718:7809]: Data is typically archived as either a .rar or .zip file [ T1560 ] to be later exfiltrated.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555.005",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555.005) cited in source text.\nEvidence [7810:7991]: They target legal documentation, financial records, technical documents (including network architecture), and databases for commonly used password management software [ T1555.005 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1047) cited in source text.\nEvidence [8224:8320]: This prevents victims from recovering files after encryption has taken place [ T1047 ][ T1490 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1486) cited in source text.\nEvidence [8321:8424]: Phobos.exe contains functionality to encrypt all connected logical drives on the target host [ T1486 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1657",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1657) cited in source text.\nEvidence [8713:8828]: Most extortion [ T1657 ] occurs via email; however, some affiliate groups have used voice calls to contact victims.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1585",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1585) cited in source text.\nEvidence [8925:9035]: Phobos actors use various instant messaging applications such as ICQ, Jabber, and QQ to communicate [ T1585 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1218.005",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1218.005) cited in source text.\nEvidence [9737:9790]: mshta C:\\%USERPROFILE%\\Desktop\\info.hta [ T1218.005 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.009",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1027.009) cited in source text.\nEvidence [17072:17183]: Embedded Payloads | T1027.009 | Phobos actors embedded the ransomware as a hidden payload by using Smokeloader.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1555",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555) cited in source text.\nEvidence [18220:18353]: Credentials from Password Stores | T1555 | Phobos actors may search for common password storage locations to obtain user credentials.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1686",
+      "tactic": "defense-impairment",
+      "score": 95,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.80, cos=0.87, conf=0.95 >= 0.82).\nEvidence [17548:17732]: Disable or Modify System Firewall | T1562.004 | Phobos ransomware has been observed bypassing organizational network defense protocols through modifying system firewall configurations.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555.004",
+      "tactic": "credential-access",
+      "score": 90,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.54, cos=0.85, conf=0.90 >= 0.82).\nEvidence [18354:18517]: Credentials from Password Stores: Credentials from Web Browsers | T1555.003 | Phobos actors use Nirsoft or Passview to export client credentials from web browsers.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1560.001",
+      "tactic": "collection",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.77, cos=0.88, conf=0.89 >= 0.82).\nEvidence [19189:19310]: Archive Collected Data | T1560 | Phobos threat actors archive data as either a .rar or .zip file to be later exfiltrated.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1537",
+      "tactic": "exfiltration",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.65, cos=0.89, conf=0.88 >= 0.82).\nEvidence [20061:20243]: Exfiltration to Cloud Storage | T1567.002 | Phobos threat actors use Mega.io to exfiltrate data to a cloud storage service rather than over their primary command and control channel.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 88,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.43, cos=0.88, conf=0.88 >= 0.82).\nEvidence [8066:8223]: They use vssadmin.exe and Windows Management Instrumentation command-line utility (WMIC) to discover and delete volume shadow copies in Windows environments.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1001",
+      "tactic": "command-and-control",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.24, cos=0.91, conf=0.84 >= 0.82).\nEvidence [19338:19455]: Data Obfuscation: Protocol Impersonation | T1001.003 | Phobos actors used a stealth process to obfuscate C2 activity.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003.004",
+      "tactic": "credential-access",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.32, cos=0.87, conf=0.83 >= 0.82).\nEvidence [17760:17860]: OS Credential Dumping: LSASS Memory | T1003.001 | Phobos actors used Mimikatz to export credentials.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.001",
+      "tactic": "credential-access",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.83, cos=0.82, conf=0.82 >= 0.82).\nEvidence [18061:18219]: Brute Force | T1110 | Phobos actors may use brute force techniques to gain access to accounts when passwords are unknown or when password hashes are obtained.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1587.001",
+      "tactic": "resource-development",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.04, cos=0.86, conf=0.82 >= 0.82).\nEvidence [2569:2693]: Phobos ransomware operates in conjunction with various open source tools such as Smokeloader, Cobalt Strike, and Bloodhound.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA24-060A_phobos_ransomware"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

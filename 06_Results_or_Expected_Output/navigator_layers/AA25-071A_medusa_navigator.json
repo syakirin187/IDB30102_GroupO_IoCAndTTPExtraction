@@ -1,0 +1,486 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA25-071A_medusa",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-071A_medusa by CTI-Verify v4.5. Verified=44, Review=60.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1566) cited in source text.\nEvidence [5970:6053]: - Phishing campaigns as a primary method for stealing victim credentials [ T1566 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1190) cited in source text.\nEvidence [6054:6177]: - Exploitation of unpatched software vulnerabilities [ T1190 ] through Common Vulnerabilities and Exposures (CVEs) such as:",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1046) cited in source text.\nEvidence [8489:8718]: Medusa actors primarily use PowerShell [ T1059.001 ] and the Windows Command Prompt ( cmd.exe ) [ T1059.003 ] for network [ T1046 ] and filesystem enumeration [ T1083 ] and to utilize Ingress Tool Transfer capabilities [...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.001) cited in source text.\nEvidence [8489:8718]: Medusa actors primarily use PowerShell [ T1059.001 ] and the Windows Command Prompt ( cmd.exe ) [ T1059.003 ] for network [ T1046 ] and filesystem enumeration [ T1083 ] and to utilize Ingress Tool Transfer capabilities [...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.003) cited in source text.\nEvidence [8489:8718]: Medusa actors primarily use PowerShell [ T1059.001 ] and the Windows Command Prompt ( cmd.exe ) [ T1059.003 ] for network [ T1046 ] and filesystem enumeration [ T1083 ] and to utilize Ingress Tool Transfer capabilities [...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1083) cited in source text.\nEvidence [8489:8718]: Medusa actors primarily use PowerShell [ T1059.001 ] and the Windows Command Prompt ( cmd.exe ) [ T1059.003 ] for network [ T1046 ] and filesystem enumeration [ T1083 ] and to utilize Ingress Tool Transfer capabilities [...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1105) cited in source text.\nEvidence [8489:8718]: Medusa actors primarily use PowerShell [ T1059.001 ] and the Windows Command Prompt ( cmd.exe ) [ T1059.003 ] for network [ T1046 ] and filesystem enumeration [ T1083 ] and to utilize Ingress Tool Transfer capabilities [...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1047) cited in source text.\nEvidence [8719:8820]: Medusa actors use Windows Management Instrumentation (WMI) [ T1047 ] for querying system information.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1070.003",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1070.003) cited in source text.\nEvidence [9492:9612]: Additionally, Medusa actors attempt to cover their tracks by deleting the PowerShell command line history [ T1070.003 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027.013",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1027.013) cited in source text.\nEvidence [9613:9768]: In this example, Medusa actors use a well-known stealth technique that executes a base64 encrypted command [ T1027.013 ] using specific execution settings.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1027) cited in source text.\nEvidence [9834:9962]: In another example, the DownloadFile string is obfuscated by slicing it into pieces and referencing it via a variable [ T1027 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1071.001) cited in source text.\nEvidence [11065:11216]: In the bind shell, the script awaits a connection on local port 443 [ T1071.001 ] and initiates a connection to a remote port 443 in the reverse shell.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1685",
+      "tactic": "defense-impairment",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1685) cited in source text.\nEvidence [11217:11368]: In some instances, Medusa actors attempted to use vulnerable or signed drivers to kill or delete endpoint detection and response (EDR) tools [ T1685 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1564.012",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1564.012) cited in source text.\nEvidence [11501:11515]: [ T1564.012 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1219",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1219) cited in source text.\nEvidence [13561:13685]: (Updated Aug. 18, 2026) Medusa actors use a variety of legitimate remote monitoring and management (RMM) software [ T1219 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1021.001) cited in source text.\nEvidence [13956:14196]: Medusa actors use these tools\u2014in combination with Remote Desktop Protocol (RDP) [ T1021.001 ] and PsExec [ T1569.002 ]\u2014to move laterally [ TA0008 ] through the network and identify files for exfiltration [ TA0010 ] and e...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1486) cited in source text.\nEvidence [13956:14196]: Medusa actors use these tools\u2014in combination with Remote Desktop Protocol (RDP) [ T1021.001 ] and PsExec [ T1569.002 ]\u2014to move laterally [ TA0008 ] through the network and identify files for exfiltration [ TA0010 ] and e...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1569.002",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1569.002) cited in source text.\nEvidence [13956:14196]: Medusa actors use these tools\u2014in combination with Remote Desktop Protocol (RDP) [ T1021.001 ] and PsExec [ T1569.002 ]\u2014to move laterally [ TA0008 ] through the network and identify files for exfiltration [ TA0010 ] and e...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1003.001) cited in source text.\nEvidence [15154:15340]: (Updated Aug. 18, 2026) Medusa actors use Mimikatz , the Windows Task Manager, and comsvcs.dll for LSASS dumping [ T1003.001 ] to harvest credentials [ TA0006 ] and aid lateral movement.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1006",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1006) cited in source text.\nEvidence [16157:16306]: The actors then copy ntds.dit , system, and security registry hives out of the shadow copy and delete the shadow copy to prevent discovery [ T1006 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1558",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1558) cited in source text.\nEvidence [16307:16431]: The actors can use the stolen files to create forged Kerberos tickets [ T1558 ], effectively compromising the entire domain.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1484.001",
+      "tactic": "defense-impairment",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1484.001) cited in source text.\nEvidence [16655:16805]: (Updated Aug. 18, 2026) Medusa actors make changes to Active Directory Default Domain Policy settings to override Group Policy settings [ T1484.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1484.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1484.001) cited in source text.\nEvidence [16655:16805]: (Updated Aug. 18, 2026) Medusa actors make changes to Active Directory Default Domain Policy settings to override Group Policy settings [ T1484.001 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1567.002) cited in source text.\nEvidence [17054:17244]: (Updated, Aug. 18, 2026) Medusa actors install and use Bandizip to create archives of exfiltration files and Rclone to facilitate exfiltration of data to the Medusa C2 servers [ T1567.002 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1072",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1072) cited in source text.\nEvidence [17559:17793]: The actors use Sysinternals PsExec, PDQ Inventory/Deploy, or BigFix [ T1072 ] to deploy the encryptor, gaze.exe , on files across the network\u2014with the actors disabling Windows Defender and other antivirus services on spe...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1072",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1072) cited in source text.\nEvidence [17559:17793]: The actors use Sysinternals PsExec, PDQ Inventory/Deploy, or BigFix [ T1072 ] to deploy the encryptor, gaze.exe , on files across the network\u2014with the actors disabling Windows Defender and other antivirus services on spe...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1675",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1675) cited in source text.\nEvidence [18480:18585]: Medusa actors also make use of an ESXi host profile [ T1675 ] to change root passwords on Linux machines.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1489",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1489) cited in source text.\nEvidence [18633:18867]: The process gaze.exe terminates all services [ T1489 ] related to backups, security, databases, communication, file sharing, and websites, and then deletes shadow copies and encrypts files with AES-256 before dropping th...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1070",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1070) cited in source text.\nEvidence [18868:18999]: Next, the actors remotely turn off [ T1529 ] virtual machines, encrypt them, and delete their previously installed tools [ T1070 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1529",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1529) cited in source text.\nEvidence [18868:18999]: Next, the actors remotely turn off [ T1529 ] virtual machines, encrypt them, and delete their previously installed tools [ T1070 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1657",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1657) cited in source text.\nEvidence [19010:19145]: Medusa RaaS uses a double-extortion model, where victims must pay [ T1657 ] to decrypt files and prevent further release of their data.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1135",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1135) cited in source text.\nEvidence [25827:25948]: Network Share Discovery | T1135 | Medusa actors query shared drives on the local system to gather sources of information.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1016) cited in source text.\nEvidence [25949:26074]: System Network Configuration Discovery | T1016 | Medusa actors use OS administrative utilities to gather network information.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1082) cited in source text.\nEvidence [26075:26193]: System Information Discovery | T1082 | Medusa actors use the command systeminfo to gather detailed system information.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1033) cited in source text.\nEvidence [26194:26330]: System Owner/User Discovery | T1033 | Medusa actors use the command query user to gather information about the currently logged in user.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1049",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1049) cited in source text.\nEvidence [26331:26462]: System Network Connections Discovery | T1049 | Medusa actors use the command netstat -a to gather a listing of network connections.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1069.002",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1069.002) cited in source text.\nEvidence [26463:26593]: Permission Groups Discovery: Domain Groups | T1069.002 | Medusa actors attempt to find domain-level group and permission settings.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1136.002",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1136.002) cited in source text.\nEvidence [28771:28876]: Create Account | T1136.002 | Medusa actors created a domain account to maintain access to victim systems.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1490",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1490) cited in source text.\nEvidence [29272:29446]: Inhibit System Recovery | T1490 | The process gaze.exe terminates all services and then deletes shadow copies and encrypts files with AES-256 before dropping the ransom note.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1218.014",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1218.014) cited in source text.\nEvidence [41327:41385]: mmc.exe compmgmt.msc /computer:{hostname/ip} [ T1218.014 ]",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1563.002",
+      "tactic": "lateral-movement",
+      "score": 90,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.89, conf=0.90 >= 0.82).\nEvidence [27462:27633]: Remote Services: Remote Desktop Protocol | T1021.001 | Medusa actors use RDP, a common feature of OSs, to log into an interactive session with a system and move laterally.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1555.004",
+      "tactic": "credential-access",
+      "score": 90,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.40, cos=0.83, conf=0.90 >= 0.82).\nEvidence [15498:15746]: (Updated Aug. 18, 2026) Additionally, they use Mimikatz\u2019s tool mimilib.dll to steal credentials directly from the LSA authentication mechanism, which allows them to record plaintext passwords to a log file saved in C:\\Wi...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1069.001",
+      "tactic": "discovery",
+      "score": 89,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.96, cos=0.87, conf=0.89 >= 0.82).\nEvidence [26463:26593]: Permission Groups Discovery: Domain Groups | T1069.002 | Medusa actors attempt to find domain-level group and permission settings.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "stealth",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.23, cos=0.85, conf=0.84 >= 0.82).\nEvidence [29272:29446]: Inhibit System Recovery | T1490 | The process gaze.exe terminates all services and then deletes shadow copies and encrypts files with AES-256 before dropping the ransom note.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1679",
+      "tactic": "stealth",
+      "score": 84,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.19, cos=0.85, conf=0.84 >= 0.82).\nEvidence [18586:18632]: Encrypted files have a .medusa file extension.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1558.005",
+      "tactic": "credential-access",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.82, cos=0.84, conf=0.83 >= 0.82).\nEvidence [26762:26943]: Steal or Forge Kerberos Tickets | T1558 | (Updated Aug. 18, 2026) Medusa actors steal credentials by copying Windows database files and using them to create forged Kerberos tickets.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA25-071A_medusa"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

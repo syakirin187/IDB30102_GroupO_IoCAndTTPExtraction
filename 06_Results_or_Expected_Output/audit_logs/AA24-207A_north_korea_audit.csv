@@ -1,0 +1,65 @@
+category,type,value,rule_or_gate,score_or_conf,reason
+excluded_benign_ioc,url,https://rewardsforjustice.net/,google-chrome-crux-1million,1.0,Cached Chrome Top Million Websites - top 1 million
+excluded_benign_ioc,domain,cisa.gov,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (cisa.gov); not an adversarial IoC.
+excluded_benign_ioc,url,https://www.fbi.gov/contact-us/fieldoffices,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (www.fbi.gov); not an adversarial IoC.
+excluded_benign_ioc,domain,www.nis.go.kr,google-chrome-crux-1million,1.0,Cached Chrome Top Million Websites - top 1 million
+excluded_benign_ioc,url,https://asec.ahnlab.com/en/56405/,List of known security providers/vendors blog domain,1.0,Event contains one or more entries of known security providers/vendors blog domain with an IDS flag set
+excluded_benign_ioc,url,https://asec.ahnlab.com/en/59073/,List of known security providers/vendors blog domain,1.0,Event contains one or more entries of known security providers/vendors blog domain with an IDS flag set
+excluded_benign_ioc,url,https://asec.ahnlab.com/en/66088/,List of known security providers/vendors blog domain,1.0,Event contains one or more entries of known security providers/vendors blog domain with an IDS flag set
+excluded_benign_ioc,url,https://blog.talosintelligence.com/lazarus-three-rats/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blog.talosintelligence.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://blog.talosintelligence.com/lazarus-magicrat/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blog.talosintelligence.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://blog.talosintelligence.com/lazarus-collectionrat/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blog.talosintelligence.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://blog.talosintelligence.com/lazarus-quiterat/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blog.talosintelligence.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://medium.com/,Top 1000 website from Alexa,1.0,Event contains one or more entries from the top 1000 of the most used website (Alexa).
+excluded_benign_ioc,url,https://github.com/ditekshen/detection/blob/master/yara/indicator_packed.yar,Top 1000 website from Alexa,1.0,Event contains one or more entries from the top 1000 of the most used website (Alexa).
+excluded_benign_ioc,domain,github.com,Top 1000 website from Alexa,1.0,Event contains one or more entries from the top 1000 of the most used website (Alexa).
+excluded_benign_ioc,url,https://blogs.jpcert.or.jp/en/2021/03/Lazarus_malware3.html,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blogs.jpcert.or.jp); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://blogs.jpcert.or.jp/en/2022/07/yamabot.html,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blogs.jpcert.or.jp); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.mandiant.com/resources/blog/north-korea-cyber-structure-alignment-2023,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (www.mandiant.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.mandiant.com/resources/blog/mapping-dprk-groups-to-government,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (www.mandiant.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.microsoft.com/en-us/security/blog/2023/10/18/multiple-north-korean-threat-actors-exploiting-the-teamcity-cve-2023-42793-vulnerability/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (www.microsoft.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.microsoft.com/en-us/security/blog/2022/07/14/north-korean-threat-actor-targets-small-and-midsize-businesses-with-h0lygh0st-ransomware/,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (www.microsoft.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.ncsc.gov.uk/news/apache-log4j-vulnerability,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (www.ncsc.gov.uk); not an adversarial IoC.
+excluded_benign_ioc,url,https://www.ncsc.gov.uk/information/log4j-vulnerability-what-everyone-needs-to-know,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (www.ncsc.gov.uk); not an adversarial IoC.
+excluded_benign_ioc,url,https://symantec-enterprise-blogs.security.com/blogs/threat-intelligence/clasiopa-materials-research,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (symantec-enterprise-blogs.security.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://blogs.vmware.com/security/2021/12/tigerrat-advanced-adversaries-on-the-prowl.html,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (blogs.vmware.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://labs.withsecure.com/publications/no-pineapple-dprk-targeting-of-medical-research-and-technology-sector,"Top 1,000,000 most-used sites from Tranco",1.0,"Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
+flagged_ttp_review,T1049,System Network Connections Discovery,ttp_confidence_gate,0.833,"Below cosine floor (cos=0.72 < 0.82; combined=0.83, BM25=0.82) — flagged for analyst review."
+flagged_ttp_review,T1053.005,Scheduled Task,ttp_confidence_gate,0.8081,"Below threshold (combined=0.81 < 0.82; BM25=0.40, cos=0.88) — flagged for analyst review."
+flagged_ttp_review,T1680,Local Storage Discovery,ttp_confidence_gate,0.8073,"Below threshold (combined=0.81 < 0.82; BM25=0.39, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1555,Credentials from Password Stores,ttp_confidence_gate,0.7888,"Below threshold (combined=0.79 < 0.82; BM25=0.34, cos=0.87) — flagged for analyst review."
+flagged_ttp_review,T1552.002,Credentials in Registry,ttp_confidence_gate,0.7886,"Below threshold (combined=0.79 < 0.82; BM25=0.41, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1555.004,Windows Credential Manager,ttp_confidence_gate,0.7813,"Below threshold (combined=0.78 < 0.82; BM25=0.19, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1020,Automated Exfiltration,ttp_confidence_gate,0.7739,"Below threshold (combined=0.77 < 0.82; BM25=0.26, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1559.001,Component Object Model,ttp_confidence_gate,0.7582,"Below threshold (combined=0.76 < 0.82; BM25=0.30, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1204.002,Malicious File,ttp_confidence_gate,0.7532,"Below threshold (combined=0.75 < 0.82; BM25=0.60, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1001.003,Protocol or Service Impersonation,ttp_confidence_gate,0.7499,"Below threshold (combined=0.75 < 0.82; BM25=0.40, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1135,Network Share Discovery,ttp_confidence_gate,0.7478,"Below threshold (combined=0.75 < 0.82; BM25=0.60, cos=0.77) — flagged for analyst review."
+flagged_ttp_review,T1056,Input Capture,ttp_confidence_gate,0.7472,"Below threshold (combined=0.75 < 0.82; BM25=0.08, cos=0.87) — flagged for analyst review."
+flagged_ttp_review,T1486,Data Encrypted for Impact,ttp_confidence_gate,0.747,"Below threshold (combined=0.75 < 0.82; BM25=0.20, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1068,Exploitation for Privilege Escalation,ttp_confidence_gate,0.7448,"Below threshold (combined=0.74 < 0.82; BM25=0.08, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1537,Transfer Data to Cloud Account,ttp_confidence_gate,0.7408,"Below threshold (combined=0.74 < 0.82; BM25=0.43, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1588.001,Malware,ttp_confidence_gate,0.7389,"Below threshold (combined=0.74 < 0.82; BM25=0.32, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1505.003,Web Shell,ttp_confidence_gate,0.7384,"Below threshold (combined=0.74 < 0.82; BM25=0.54, cos=0.74) — flagged for analyst review."
+flagged_ttp_review,T1622,Debugger Evasion,ttp_confidence_gate,0.7236,"Below threshold (combined=0.72 < 0.82; BM25=0.00, cos=0.85) — flagged for analyst review."
+flagged_ttp_review,T1548.002,Bypass User Account Control,ttp_confidence_gate,0.7153,"Below threshold (combined=0.72 < 0.82; BM25=0.04, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1686.003,Windows Host Firewall,ttp_confidence_gate,0.7139,"Below threshold (combined=0.71 < 0.82; BM25=0.09, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1588.006,Vulnerabilities,ttp_confidence_gate,0.7135,"Below threshold (combined=0.71 < 0.82; BM25=0.29, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1005,Data from Local System,ttp_confidence_gate,0.7126,"Below threshold (combined=0.71 < 0.82; BM25=0.15, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1071.001,Web Protocols,ttp_confidence_gate,0.712,"Below threshold (combined=0.71 < 0.82; BM25=0.24, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1003.001,LSASS Memory,ttp_confidence_gate,0.7099,"Below threshold (combined=0.71 < 0.82; BM25=0.10, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1119,Automated Collection,ttp_confidence_gate,0.7076,"Below threshold (combined=0.71 < 0.82; BM25=0.10, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1205.001,Port Knocking,ttp_confidence_gate,0.7058,"Below threshold (combined=0.71 < 0.82; BM25=0.13, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1654,Log Enumeration,ttp_confidence_gate,0.6985,"Below threshold (combined=0.70 < 0.82; BM25=0.02, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1087.001,Local Account,ttp_confidence_gate,0.6916,"Below threshold (combined=0.69 < 0.82; BM25=0.23, cos=0.77) — flagged for analyst review."
+flagged_ttp_review,T1556.004,Network Device Authentication,ttp_confidence_gate,0.6707,"Below threshold (combined=0.67 < 0.82; BM25=0.00, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1546.013,PowerShell Profile,ttp_confidence_gate,0.6661,"Below threshold (combined=0.67 < 0.82; BM25=0.17, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1556.003,Pluggable Authentication Modules,ttp_confidence_gate,0.6654,"Below threshold (combined=0.67 < 0.82; BM25=0.00, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1210,Exploitation of Remote Services,ttp_confidence_gate,0.6568,"Below threshold (combined=0.66 < 0.82; BM25=0.12, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1219.003,Remote Access Hardware,ttp_confidence_gate,0.6364,"Below threshold (combined=0.64 < 0.82; BM25=0.16, cos=0.72) — flagged for analyst review."
+flagged_ttp_review,T1016,System Network Configuration Discovery,ttp_confidence_gate,0.6216,"Below threshold (combined=0.62 < 0.82; BM25=0.05, cos=0.72) — flagged for analyst review."
+flagged_ttp_review,T1098,Account Manipulation,ttp_confidence_gate,0.5806,"Below threshold (combined=0.58 < 0.82; BM25=0.18, cos=0.60) — flagged for analyst review."
+flagged_ttp_review,T1134.005,SID-History Injection,ttp_confidence_gate,0.578,"Below threshold (combined=0.58 < 0.82; BM25=0.10, cos=0.62) — flagged for analyst review."
+flagged_ttp_review,T1059.003,Windows Command Shell,ttp_confidence_gate,0.5661,"Below threshold (combined=0.57 < 0.82; BM25=0.12, cos=0.61) — flagged for analyst review."
+flagged_ttp_review,T1690,Prevent Command History Logging,ttp_confidence_gate,0.5552,"Below threshold (combined=0.56 < 0.82; BM25=0.00, cos=0.62) — flagged for analyst review."
+flagged_ttp_review,T1001.001,Junk Data,ttp_confidence_gate,0.4705,"Below threshold (combined=0.47 < 0.82; BM25=0.00, cos=0.52) — flagged for analyst review."

@@ -1,0 +1,40 @@
+category,type,value,rule_or_gate,score_or_conf,reason
+excluded_benign_ioc,domain,files.catbox.moe,OSINT.DigitalSide.IT Warning List,1.0,OSINT DigitalSide Threat-Intel Repository - MISP Warninglist - List of domains should be marked as false positive in the related MISP event with IDS attribute not flagged
+excluded_benign_ioc,domain,ngrok.io,Second level TLDs as known by Mozilla Foundation,1.0,Event contains one or more second level TLDs as attribute with an IDS flag set.
+excluded_benign_ioc,domain,shodan.io,"Top 1,000,000 most-used sites from Tranco",1.0,"Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
+excluded_benign_ioc,domain,crowdstrike.com,Top 10 000 websites from Cisco Umbrella,1.0,Event contains one or more entries from the top 10 000 of the most used websites (Cisco Umbrella).
+retained_flagged_shared_infra,ipv4,138.68.90.19,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,167.99.202.130,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,78.141.238.182,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,51.16.51.81,List of known Amazon AWS IP address ranges,0.85,Retained (shared/VPN/cloud infrastructure context): Amazon AWS IP address ranges (https://ip-ranges.amazonaws.com/ip-ranges.json)
+retained_flagged_shared_infra,ipv4,51.20.138.134,List of known Amazon AWS IP address ranges,0.85,Retained (shared/VPN/cloud infrastructure context): Amazon AWS IP address ranges (https://ip-ranges.amazonaws.com/ip-ranges.json)
+retained_flagged_shared_infra,ipv4,134.209.30.220,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,13.53.124.246,List of known Amazon AWS IP address ranges,0.85,Retained (shared/VPN/cloud infrastructure context): Amazon AWS IP address ranges (https://ip-ranges.amazonaws.com/ip-ranges.json)
+retained_flagged_shared_infra,ipv4,18.134.0.66,List of known Amazon AWS IP address ranges,0.85,Retained (shared/VPN/cloud infrastructure context): Amazon AWS IP address ranges (https://ip-ranges.amazonaws.com/ip-ranges.json)
+retained_flagged_shared_infra,ipv4,45.76.65.42,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+flagged_ttp_review,T1056.003,Web Portal Capture,ttp_confidence_gate,0.8173,"Below threshold (combined=0.82 < 0.82; BM25=0.58, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1090.001,Internal Proxy,ttp_confidence_gate,0.7979,"Below threshold (combined=0.80 < 0.82; BM25=0.24, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1556.001,Domain Controller Authentication,ttp_confidence_gate,0.7903,"Below threshold (combined=0.79 < 0.82; BM25=0.56, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1587.001,Malware,ttp_confidence_gate,0.7892,"Below threshold (combined=0.79 < 0.82; BM25=0.06, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1543.003,Windows Service,ttp_confidence_gate,0.7881,"Below threshold (combined=0.79 < 0.82; BM25=0.41, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1078,Valid Accounts,ttp_confidence_gate,0.7636,"Below threshold (combined=0.76 < 0.82; BM25=0.42, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1559.001,Component Object Model,ttp_confidence_gate,0.7605,"Below threshold (combined=0.76 < 0.82; BM25=0.96, cos=0.72) — flagged for analyst review."
+flagged_ttp_review,T1563.002,RDP Hijacking,ttp_confidence_gate,0.7524,"Below threshold (combined=0.75 < 0.82; BM25=0.43, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1486,Data Encrypted for Impact,ttp_confidence_gate,0.7428,"Below threshold (combined=0.74 < 0.82; BM25=0.33, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1586.003,Cloud Accounts,ttp_confidence_gate,0.7382,"Below threshold (combined=0.74 < 0.82; BM25=0.39, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1021.001,Remote Desktop Protocol,ttp_confidence_gate,0.7361,"Below threshold (combined=0.74 < 0.82; BM25=0.34, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1053.005,Scheduled Task,ttp_confidence_gate,0.7328,"Below threshold (combined=0.73 < 0.82; BM25=0.66, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1590.005,IP Addresses,ttp_confidence_gate,0.7112,"Below threshold (combined=0.71 < 0.82; BM25=0.07, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1597.001,Threat Intel Vendors,ttp_confidence_gate,0.7075,"Below threshold (combined=0.71 < 0.82; BM25=0.19, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1585,Establish Accounts,ttp_confidence_gate,0.704,"Below threshold (combined=0.70 < 0.82; BM25=0.21, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1068,Exploitation for Privilege Escalation,ttp_confidence_gate,0.6963,"Below threshold (combined=0.70 < 0.82; BM25=0.14, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1681,Search Threat Vendor Data,ttp_confidence_gate,0.6903,"Below threshold (combined=0.69 < 0.82; BM25=0.12, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1556.008,Network Provider DLL,ttp_confidence_gate,0.6854,"Below threshold (combined=0.69 < 0.82; BM25=0.07, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1218.011,Rundll32,ttp_confidence_gate,0.6752,"Below threshold (combined=0.68 < 0.82; BM25=0.07, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1597.002,Purchase Technical Data,ttp_confidence_gate,0.6721,"Below threshold (combined=0.67 < 0.82; BM25=0.04, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1003.003,NTDS,ttp_confidence_gate,0.6694,"Below threshold (combined=0.67 < 0.82; BM25=0.22, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1021.006,Windows Remote Management,ttp_confidence_gate,0.6684,"Below threshold (combined=0.67 < 0.82; BM25=0.15, cos=0.76) — flagged for analyst review."
+flagged_ttp_review,T1136.002,Domain Account,ttp_confidence_gate,0.6619,"Below threshold (combined=0.66 < 0.82; BM25=0.18, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1583.001,Domains,ttp_confidence_gate,0.6517,"Below threshold (combined=0.65 < 0.82; BM25=0.31, cos=0.68) — flagged for analyst review."
+flagged_ttp_review,T1491.001,Internal Defacement,ttp_confidence_gate,0.5923,"Below threshold (combined=0.59 < 0.82; BM25=0.00, cos=0.65) — flagged for analyst review."
+flagged_ttp_review,T1124,System Time Discovery,ttp_confidence_gate,0.5883,"Below threshold (combined=0.59 < 0.82; BM25=0.00, cos=0.66) — flagged for analyst review."

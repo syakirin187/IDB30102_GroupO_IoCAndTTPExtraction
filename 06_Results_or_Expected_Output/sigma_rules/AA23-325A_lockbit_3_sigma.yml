@@ -1,0 +1,65 @@
+title: CTI-Verify Verified Indicators — AA23-325A_lockbit_3
+id: 531d976f-0893-57f8-8d00-de12e3255159
+status: experimental
+description: Auto-generated Sigma rule from CTI-Verify v4.5 covering 33 verified IoCs
+  and 8 ATT&CK techniques from AA23-325A_lockbit_3.
+author: CTI-Verify v4.5 (IDB30102 Group O)
+date: 2027/01/01
+tags:
+- attack.t1556.006
+- attack.t1563
+- attack.t1539
+- attack.t1082
+- attack.t1550.004
+- attack.t1003.002
+- attack.t1550
+- attack.t1556
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_dst_ip:
+    DestinationIp:
+    - 101.97.36.61
+    - 104.21.1.180
+    - 141.98.9.137
+    - 168.100.9.137
+    - 172.67.129.176
+    - 185.17.40.178
+    - 185.20.209.127
+    - 185.229.191.41
+    - 185.230.212.83
+    - 192.229.221.95
+    - 193.201.9.224
+    - 206.188.197.22
+    - 45.129.137.233
+    - 54.84.248.205
+    - 62.233.50.25
+    - 70.37.82.20
+    - 81.19.135.219
+    - 81.19.135.220
+    - 81.19.135.226
+  selection_dns_query:
+    QueryName|contains:
+    - adobe-us-updatefiles.digital
+  selection_url:
+    c-uri|contains:
+    - http://81.19.135.219/F8PtZ87fE8dJWqe.hta
+    - https://adobe-us-updatefiles.digital/index.php
+  selection_hashes:
+    Hashes|contains:
+    - SHA256=17a27b1759f10d1f6f1f51a11c0efea550e2075c2c394259af4d3f855bbcc994
+    - SHA256=498ba0afa5d3b390f852af66bd6e763945bf9b6bff2087015ed8612a18372155
+    - SHA256=906602ea3c887af67bcb4531bbbb459d7c24a2efcb866bcb1e3b028a51f12ae6
+    - SHA256=98e79f95cf8de8ace88bf223421db5dce303b112152d66ffdf27ebdfcdf967e9
+    - SHA256=9b6b722ba4a691a2fe21747cd5b8a2d18811a173413d4934949047e04e40b30a
+    - SHA256=cc21c77e1ee7e916c9c48194fad083b2d4b2023df703e544ffb2d6a0bfc90a63
+    - SHA256=e557e1440e394537cca71ed3d61372106c3c70eb6ef9f07521768f23a0974068
+    - SHA256=ed5d694d561c97b4d70efe934936286fe562addf7d6836f795b336d9791a5c44
+    - MD5=6e8ca501c45a9b85fff2378cffaa24b2
+    - MD5=eb842a9509dece779d138d2e6b0f6949
+  condition: selection_dst_ip or selection_dns_query or selection_url or selection_hashes
+falsepositives:
+- Shared VPN/cloud/CDN infrastructure annotated by CIRCL MISP Warninglists
+- Dual-use RMM tools recovered via LOLRMM context check
+level: high

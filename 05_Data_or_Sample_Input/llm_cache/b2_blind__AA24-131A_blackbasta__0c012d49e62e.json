@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"170.130.165.73\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"45.11.181.44\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"66.42.118.54\"\n    },\n    {\n      \"ioc_type\": \"ipv4\",\n      \"value\": \"79.132.130.211\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"moereng.com\"\n    },\n    {\n      \"ioc_type\": \"domain\",\n      \"value\": \"exckicks.com\"\n    }\n  ],\n  \"ttps\": [\n    \"T1566\",\n    \"T1566.001\",\n    \"T1059\",\n    \"T1059.001\",\n    \"T1486\",\n    \"T1068\",\n    \"T1078\",\n    \"T1548\",\n    \"T1059.005\",\n    \"T1203\",\n    \"T1499\",\n    \"T1078.004\",\n    \"T1059.006\",\n    \"T1021.004\",\n    \"T1021.005\",\n    \"T1036.005\",\n    \"T1490\",\n    \"T1078.001\",\n    \"T1059.003\",\n    \"T1059.007\",\n    \"T1059.008\"\n  ],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n    \"objects\": [\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--d4e5f6g7-h8i9-j0kl-mnop-qrstuvwxyz01\",\n        \"pattern\": \"[ipv4:value = '170.130.165.73' OR ipv4:value = '45.11.181.44' OR ipv4:value = '66.42.118.54' OR ipv4:value = '79.132.130.211' OR domain:value = 'moereng.com' OR domain:value = 'exckicks.com']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2024-05-10T00:00:00Z\",\n        \"object_marking_refs\": [\"marking-definition--sdo1f35a-e5f5-4f01-8b55-3c4c798393c1\"],\n        \"labels\": [\"malicious-activity\"]\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--c3e4d5f6-g7h8-i9j0-k1lm-nopqrstuvwxyza\",\n        \"name\": \"Black Basta Ransomware\",\n        \"description\": \"Black Basta ransomware affiliates use common initial access techniques\u2014such as phishing and exploiting known vulnerabilities\u2014and then employ a double-extortion model, both encrypting systems and exfiltrating data.\",\n        \"kill_chain_phases\": [\n          {\n            \"phase_name\": \"initial-access\",\n            \"phase_order\": 1\n          },\n          {\n            \"phase_name\": \"execution\",\n            \"phase_order\": 2\n          },\n          {\n            \"phase_name\": \"privilege-escalation\",\n            \"phase_order\": 3\n          },\n          {\n            \"phase_name\": \"lateral-movement\",\n            \"phase_order\": 4\n          },\n          {\n            \"phase_name\": \"exfiltration\",\n            \"phase_order\": 5\n          },\n          {\n            \"phase_name\": \"encryption\",\n            \"phase_order\": 6\n          }\n        ],\n        \"external_references\": [\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"S0534\"\n          }\n        ],\n        \"labels\": [\"malicious-activity\"]\n      }\n    ]\n  }\n}",
+  "latency_seconds": 18.5092,
+  "usage": {
+    "prompt_tokens": 3776,
+    "completion_tokens": 1027,
+    "total_tokens": 4803,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:37:54Z"
+}

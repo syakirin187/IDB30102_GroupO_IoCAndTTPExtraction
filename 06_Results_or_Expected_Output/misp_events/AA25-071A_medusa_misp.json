@@ -1,0 +1,459 @@
+{
+  "Event": {
+    "uuid": "dcdfb715-ba7c-598a-b044-80574fb68e17",
+    "info": "CTI-Verify v4.5 \u2014 AA25-071A_medusa (Filtered 8 benign IoCs)",
+    "date": "2027-01-01",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "0",
+    "published": false,
+    "Attribute": [
+      {
+        "uuid": "b3c2d30d-6a28-5352-a29a-c295be4e216e",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2024-1709",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6208:6221]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1cb7a3fa-278d-53ee-bd11-5acf97ec7ca6",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2023-48788",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6336:6350]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "bda18f47-324f-5c9b-b9b7-935f9ccbf5d2",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2025-10035",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6437:6451]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "2ac21225-e9a5-5a7f-afea-43f9303cb5a3",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2026-1731",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[6553:6566]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "b28c74f6-deac-5b1c-819b-65e7ea47f8bc",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "83.138.53.139",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[12251:12264]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "5205ecee-1b0e-5384-98f5-1564ad96c04f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "143.244.47.89",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21347:21362]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "55353b43-ad2b-5c87-b190-26d1e1afff78",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "167.88.166.173",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21424:21440]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "63ffc82d-bed2-58ee-9ca1-86ca8c127459",
+        "category": "Network activity",
+        "type": "url",
+        "value": "https://3324.requestcatcher.com/hihi",
+        "to_ids": true,
+        "comment": "verdict=retained_flagged_ddns; conf=0.85; span=[21472:21510]; note=DDNS_recall_protection",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "80b9d159-481f-5cba-a0e4-92c96dd42bb7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "143.110.243.154",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21566:21583]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "bdd3085c-9520-5c1f-aa0f-5c71bd0b1c1e",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "erp.ranasons.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[21588:21606]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "ff171f2b-9a0d-5c0a-889d-8c2bdb973344",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.238.231.16",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21651:21667]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "71801731-70b5-53b0-a207-27089d1cb9a2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.234.89.195",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21734:21749]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "0e1343e4-ad91-55ea-9217-f04e05df646d",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "146.70.172.247",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21817:21833]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "32de6a7b-a4d1-5ff1-9aa4-245f56224e9f",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "155.2.215.71",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21901:21915]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "4dfdadba-731f-503e-a1c5-27f45972cdff",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.234.106.242",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[21969:21985]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "71920289-2309-512b-8522-263bff2239c9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "23.234.93.112",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22053:22068]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "e5657bff-af57-56aa-91af-bf8f5ee66a17",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "37.19.21.180",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[22136:22150]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "e426d68f-6f84-5b99-ba89-ad1c6a37abe2",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "155.2.215.69",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22218:22232]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "11892cf6-178c-5b83-b8ba-c15a1bc67e93",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.238.231.98",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22286:22302]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1c01532d-3de6-5d6f-9b08-ea9934f6bdce",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "37.221.66.239",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[22369:22384]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "f75196ad-ef59-544a-a72b-216a32226af9",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.135.86.185",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22435:22451]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "d03d0dfa-cccc-5fc6-869a-ee1643795e95",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.238.231.4",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22570:22585]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c256e28e-7cb5-50ba-8963-ba5b2f5e4bde",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.238.231.77",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22652:22668]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c9a80d4d-edbb-52cd-bc39-ae6998c4a198",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.238.231.85",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[22735:22751]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c1332a2f-32ab-585a-a6ff-50640d713aae",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "85.155.186.121",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[22818:22834]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "071667f9-a41e-510e-a14b-f8da4a901ff7",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "94.156.67.145",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[22990:23005]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "d9674c67-3537-52bb-93f1-2953942312c2",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "2c7f328feeb94608aaaf99ec70cb0323",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23162:23194]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "86145e8c-94f1-52b6-b969-4582eea4cc12",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "d796259c44be852327623fd2e40c47f2",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23240:23272]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "a959beaf-91f1-56bc-b523-766451a3ff94",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "4d0b6e3c9c33550a005e41663a1977cb",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23301:23333]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "0b450467-f82c-5614-bb3e-f4b455938285",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "eb05429d25fc57b476428cdb0a134b2f",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23373:23405]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "0374d2cd-b388-55a8-893d-3748b2bb9d7e",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "44370f5c977e415981febf7dbb87a85c",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23696:23728]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "130d4642-92cc-5791-96a6-e2492f8d7c2a",
+        "category": "Payload delivery",
+        "type": "md5",
+        "value": "8f11d9067da087cb4185fa804caac2df",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23791:23823]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "c2e32ebb-9907-506d-a214-25f45dd909b1",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "2df705c9be0465f1c73a9f5d35147723deb16b5e",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[23867:23907]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "751cfc6e-8a7c-528a-8590-6bb0f2bb1fac",
+        "category": "Network activity",
+        "type": "url",
+        "value": "http://45.61.150.94:8000/storm.exe",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[45248:45284]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "source:cti-verify-v4"
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exploit Public-Facing Application - T1190\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Network Service Discovery - T1046\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"PowerShell - T1059.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Command Shell - T1059.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File and Directory Discovery - T1083\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Ingress Tool Transfer - T1105\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Management Instrumentation - T1047\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Clear Command History - T1070.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Encrypted/Encoded File - T1027.013\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Obfuscated Files or Information - T1027\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Web Protocols - T1071.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Disable or Modify Tools - T1685\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File/Path Exclusions - T1564.012\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Access Tools - T1219\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Desktop Protocol - T1021.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data Encrypted for Impact - T1486\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Service Execution - T1569.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"LSASS Memory - T1003.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Direct Volume Access - T1006\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Steal or Forge Kerberos Tickets - T1558\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Group Policy Modification - T1484.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration to Cloud Storage - T1567.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Software Deployment Tools - T1072\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"ESXi Administration Command - T1675\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Service Stop - T1489\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Indicator Removal - T1070\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Shutdown/Reboot - T1529\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Financial Theft - T1657\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Network Share Discovery - T1135\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Network Configuration Discovery - T1016\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Information Discovery - T1082\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Owner/User Discovery - T1033\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"System Network Connections Discovery - T1049\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Domain Groups - T1069.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Domain Account - T1136.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Inhibit System Recovery - T1490\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"MMC - T1218.014\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"RDP Hijacking - T1563.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Windows Credential Manager - T1555.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Local Groups - T1069.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"File Deletion - T1070.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Selective Exclusion - T1679\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Ccache Files - T1558.005\""
+      }
+    ]
+  }
+}

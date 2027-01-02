@@ -1,0 +1,59 @@
+category,type,value,rule_or_gate,score_or_conf,reason
+excluded_benign_ioc,domain,stopransomware.gov,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.
+excluded_benign_ioc,url,https://www.trendmicro.com/en_us/research/25/g/gunra-ransomware-linux-variant.html,google-chrome-crux-1million,1.0,Cached Chrome Top Million Websites - top 1 million
+excluded_benign_ioc,url,https://www.cyfirma.com/research/gunra-ransomware-a-brief-analysis/,"Top 1,000,000 most-used sites from Tranco",1.0,"Event contains one or more entries from the top 1,000,000 most-used sites (https://tranco-list.eu/)."
+excluded_benign_ioc,url,https://www.cloudsek.com/blog/inside-gunra-raas-from-affiliate-recruitment-on-the-dark-web-to-full-technical-dissection-of-their-locker,advisory_reference_filter,1.0,Security vendor blog/news/documentation citation URL (www.cloudsek.com); not an adversarial payload IoC.
+excluded_benign_ioc,url,https://www.virustotal.com/gui/file/91f8fc7a3290611e28a35a403fd815554d9d856006cc2ee91ccdb64057ae53b0/details,google-chrome-crux-1million,1.0,Cached Chrome Top Million Websites - top 1 million
+retained_flagged_shared_infra,ipv4,23.239.119.2,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,23.239.119.3,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,23.239.119.4,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,23.239.119.5,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,23.239.119.6,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,86.54.28.216,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,67.43.53.10,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+retained_flagged_shared_infra,ipv4,91.201.66.146,Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters,0.85,Retained (shared/VPN/cloud infrastructure context): Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters
+flagged_ttp_review,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,ttp_confidence_gate,0.8204,"Below cosine floor (cos=0.80 < 0.82; combined=0.82, BM25=0.25) — flagged for analyst review."
+flagged_ttp_review,T1003.004,LSA Secrets,ttp_confidence_gate,0.8158,"Below threshold (combined=0.82 < 0.82; BM25=0.39, cos=0.85) — flagged for analyst review."
+flagged_ttp_review,T1003.008,/etc/passwd and /etc/shadow,ttp_confidence_gate,0.8105,"Below threshold (combined=0.81 < 0.82; BM25=0.40, cos=0.88) — flagged for analyst review."
+flagged_ttp_review,T1219.001,IDE Tunneling,ttp_confidence_gate,0.8085,"Below threshold (combined=0.81 < 0.82; BM25=0.69, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1219.002,Remote Desktop Software,ttp_confidence_gate,0.8074,"Below threshold (combined=0.81 < 0.82; BM25=0.78, cos=0.74) — flagged for analyst review."
+flagged_ttp_review,T1685.006,Clear Linux or Mac System Logs,ttp_confidence_gate,0.8042,"Below threshold (combined=0.80 < 0.82; BM25=0.29, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1021.004,SSH,ttp_confidence_gate,0.8034,"Below threshold (combined=0.80 < 0.82; BM25=0.43, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,ttp_confidence_gate,0.7967,"Below threshold (combined=0.80 < 0.82; BM25=0.25, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1074,Data Staged,ttp_confidence_gate,0.7951,"Below threshold (combined=0.80 < 0.82; BM25=0.65, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1016,System Network Configuration Discovery,ttp_confidence_gate,0.7926,"Below threshold (combined=0.79 < 0.82; BM25=0.26, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1567.004,Exfiltration Over Webhook,ttp_confidence_gate,0.7888,"Below threshold (combined=0.79 < 0.82; BM25=0.27, cos=0.88) — flagged for analyst review."
+flagged_ttp_review,T1587.001,Malware,ttp_confidence_gate,0.7835,"Below threshold (combined=0.78 < 0.82; BM25=0.04, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1003.001,LSASS Memory,ttp_confidence_gate,0.7823,"Below threshold (combined=0.78 < 0.82; BM25=0.43, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1563.002,RDP Hijacking,ttp_confidence_gate,0.7707,"Below threshold (combined=0.77 < 0.82; BM25=0.73, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1546.014,Emond,ttp_confidence_gate,0.7698,"Below threshold (combined=0.77 < 0.82; BM25=0.18, cos=0.87) — flagged for analyst review."
+flagged_ttp_review,T1555.004,Windows Credential Manager,ttp_confidence_gate,0.7608,"Below threshold (combined=0.76 < 0.82; BM25=0.27, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1529,System Shutdown/Reboot,ttp_confidence_gate,0.7601,"Below threshold (combined=0.76 < 0.82; BM25=0.03, cos=0.85) — flagged for analyst review."
+flagged_ttp_review,T1119,Automated Collection,ttp_confidence_gate,0.7564,"Below threshold (combined=0.76 < 0.82; BM25=0.34, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1071.002,File Transfer Protocols,ttp_confidence_gate,0.7505,"Below threshold (combined=0.75 < 0.82; BM25=0.24, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1590,Gather Victim Network Information,ttp_confidence_gate,0.7489,"Below threshold (combined=0.75 < 0.82; BM25=0.26, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1555.002,Securityd Memory,ttp_confidence_gate,0.7422,"Below threshold (combined=0.74 < 0.82; BM25=0.31, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1027.013,Encrypted/Encoded File,ttp_confidence_gate,0.7308,"Below threshold (combined=0.73 < 0.82; BM25=0.02, cos=0.86) — flagged for analyst review."
+flagged_ttp_review,T1597.002,Purchase Technical Data,ttp_confidence_gate,0.7279,"Below threshold (combined=0.73 < 0.82; BM25=0.25, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1546,Event Triggered Execution,ttp_confidence_gate,0.7261,"Below threshold (combined=0.73 < 0.82; BM25=0.13, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1213,Data from Information Repositories,ttp_confidence_gate,0.7254,"Below threshold (combined=0.73 < 0.82; BM25=0.28, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1685.004,Disable or Modify Linux Audit System Log,ttp_confidence_gate,0.7246,"Below threshold (combined=0.72 < 0.82; BM25=0.34, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1070.004,File Deletion,ttp_confidence_gate,0.7243,"Below threshold (combined=0.72 < 0.82; BM25=0.17, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1491.001,Internal Defacement,ttp_confidence_gate,0.7205,"Below threshold (combined=0.72 < 0.82; BM25=0.12, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1680,Local Storage Discovery,ttp_confidence_gate,0.7186,"Below threshold (combined=0.72 < 0.82; BM25=0.20, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1078,Valid Accounts,ttp_confidence_gate,0.7173,"Below threshold (combined=0.72 < 0.82; BM25=0.59, cos=0.70) — flagged for analyst review."
+flagged_ttp_review,T1048.001,Exfiltration Over Symmetric Encrypted Non-C2 Protocol,ttp_confidence_gate,0.7155,"Below threshold (combined=0.72 < 0.82; BM25=0.34, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1537,Transfer Data to Cloud Account,ttp_confidence_gate,0.7137,"Below threshold (combined=0.71 < 0.82; BM25=0.30, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1560.002,Archive via Library,ttp_confidence_gate,0.7107,"Below threshold (combined=0.71 < 0.82; BM25=0.14, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1564.012,File/Path Exclusions,ttp_confidence_gate,0.7027,"Below threshold (combined=0.70 < 0.82; BM25=0.14, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1589.002,Email Addresses,ttp_confidence_gate,0.7015,"Below threshold (combined=0.70 < 0.82; BM25=0.20, cos=0.79) — flagged for analyst review."
+flagged_ttp_review,T1587.004,Exploits,ttp_confidence_gate,0.689,"Below threshold (combined=0.69 < 0.82; BM25=0.26, cos=0.73) — flagged for analyst review."
+flagged_ttp_review,T1110.003,Password Spraying,ttp_confidence_gate,0.6882,"Below threshold (combined=0.69 < 0.82; BM25=0.25, cos=0.77) — flagged for analyst review."
+flagged_ttp_review,T1136,Create Account,ttp_confidence_gate,0.6846,"Below threshold (combined=0.68 < 0.82; BM25=0.13, cos=0.78) — flagged for analyst review."
+flagged_ttp_review,T1135,Network Share Discovery,ttp_confidence_gate,0.6791,"Below threshold (combined=0.68 < 0.82; BM25=0.02, cos=0.80) — flagged for analyst review."
+flagged_ttp_review,T1021.006,Windows Remote Management,ttp_confidence_gate,0.6695,"Below threshold (combined=0.67 < 0.82; BM25=0.21, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1092,Communication Through Removable Media,ttp_confidence_gate,0.6672,"Below threshold (combined=0.67 < 0.82; BM25=0.33, cos=0.73) — flagged for analyst review."
+flagged_ttp_review,T1566,Phishing,ttp_confidence_gate,0.6644,"Below threshold (combined=0.66 < 0.82; BM25=0.11, cos=0.76) — flagged for analyst review."
+flagged_ttp_review,T1599,Network Boundary Bridging,ttp_confidence_gate,0.6541,"Below threshold (combined=0.65 < 0.82; BM25=0.18, cos=0.70) — flagged for analyst review."
+flagged_ttp_review,T1596,Search Open Technical Databases,ttp_confidence_gate,0.629,"Below threshold (combined=0.63 < 0.82; BM25=0.00, cos=0.74) — flagged for analyst review."
+flagged_ttp_review,T1027.016,Junk Code Insertion,ttp_confidence_gate,0.5264,"Below threshold (combined=0.53 < 0.82; BM25=0.11, cos=0.56) — flagged for analyst review."

@@ -1,0 +1,30 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "returned_model": "nvidia/nemotron-3.5-lightning:free",
+  "content": "{\n  \"iocs\": [],\n  \"ttps\": [\"T1078\", \"T1021\", \"T1059\", \"T1075\", \"T1566\", \"T1087\", \"T1486\", \"T1040\", \"T1036\"],\n  \"stix_bundle\": {\n    \"type\": \"bundle\",\n    \"id\": \"bundle--f2a1c2e0-5e3a-4b1a-9b3c-8d9e0f1a2b3c\",\n    \"objects\": [\n      {\n        \"type\": \"indicator\",\n        \"id\": \"indicator--d4e5f6g7-8h9i-0jkl-mnop-qrstuvwxyz01\",\n        \"created\": \"2023-12-01T00:00:00Z\",\n        \"modified\": \"2024-12-18T00:00:00Z\",\n        \"name\": \"IRGC-Affiliated APT CyberAv3ngers Unitronics PLC Compromise\",\n        \"description\": \"Indicators of compromise associated with IRGC-affiliated APT group CyberAv3ngers targeting Unitronics Vision Series PLCs and HMIs in critical infrastructure sectors.\",\n        \"labels\": [\"malicious-activity\"],\n        \"pattern\": \"[file:hashes.md5='*'][file:hashes.sha256='*'][ipv4-addr:value='*'][domain-name:value='*'][url:value='*']\",\n        \"pattern_type\": \"stix\",\n        \"valid_from\": \"2023-11-22T00:00:00Z\",\n        \"valid_until\": \"2025-12-18T00:00:00Z\",\n        \"confidence\": 85,\n        \"labels\": [\"malicious-activity\"],\n        \"object_marking_refs\": [\"marking-definition--b0c215d4-106b-4334-b38d-6e3e7a2e7f0d\"]\n      },\n      {\n        \"type\": \"attack-pattern\",\n        \"id\": \"attack-pattern--f2a1c2e0-5e3a-4b1a-9b3c-8d9e0f1a2b3c\",\n        \"created\": \"2023-11-22T00:00:00Z\",\n        \"modified\": \"2024-12-18T00:00:00Z\",\n        \"name\": \"CyberAv3ngers Unitronics PLC Compromise\",\n        \"description\": \"Tactics and techniques used by IRGC-affiliated APT group CyberAv3ngers to compromise Unitronics Vision Series PLCs and HMIs, including default password authentication, ladder logic replacement, device renaming, and port manipulation.\",\n        \"kill_chain_phases\": [\n          {\n            \"phase_name\": \"reconnaissance\",\n            \"phase_order\": 1\n          },\n          {\n            \"phase_name\": \"weaponization\",\n            \"phase_order\": 2\n          },\n          {\n            \"phase_name\": \"delivery\",\n            \"phase_order\": 3\n          },\n          {\n            \"phase_name\": \"exploitation\",\n            \"phase_order\": 4\n          },\n          {\n            \"phase_name\": \"installation\",\n            \"phase_order\": 5\n          },\n          {\n            \"phase_name\": \"command-and-control\",\n            \"phase_order\": 6\n          },\n          {\n            \"phase_name\": \"actions-on-objectives\",\n            \"phase_order\": 7\n          }\n        ],\n        \"external_references\": [\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1566.001\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1078\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1059\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1021\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1075\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1566\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1087\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1486\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1040\"\n          },\n          {\n            \"source_name\": \"mitre-attack\",\n            \"external_id\": \"T1036\"\n          }\n        ],\n        \"object_marking_refs\": [\"marking-definition--b0c215d4-106b-4334-b38d-6e3e7a2e7f0d\"]\n      }\n    ]\n  }\n}",
+  "latency_seconds": 12.3332,
+  "usage": {
+    "prompt_tokens": 3517,
+    "completion_tokens": 1175,
+    "total_tokens": 4692,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "cached_at": "2027-01-01T13:29:57Z"
+}

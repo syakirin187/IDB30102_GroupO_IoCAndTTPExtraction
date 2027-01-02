@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTI-Verify Report — AA23-335A_irgc_affiliated</title>
+  <style>
+    :root {
+      --bg: #070D19;
+      --surface: #0F172A;
+      --surface-2: #111C30;
+      --border: #1E293B;
+      --border-hi: #334155;
+      --ink: #E2E8F0;
+      --heading: #F8FAFC;
+      --muted: #A5B4C8;
+      --dim: #94A3B8;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --sky: #38BDF8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      color-scheme: dark;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(7, 13, 25, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--heading);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+    .brand span { color: var(--teal); }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .topnav a:hover { background: var(--surface); color: var(--heading); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero > div:first-child {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .hero .subtitle {
+      overflow-wrap: anywhere;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+    }
+    .hero h1 code {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      color: var(--teal);
+      background: transparent;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+    .meta-badge.teal { background: var(--teal-soft); border-color: rgba(20, 184, 166, 0.35); color: #5EEAD4; }
+    .summary-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 240px;
+      flex-shrink: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .summary-badge div { display: flex; justify-content: space-between; gap: 16px; }
+    .summary-badge strong { color: #6EE7B7; font-family: var(--mono); }
+    main { max-width: 1320px; margin: 22px auto; padding: 0 24px 60px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .kpi .label { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 5px; color: var(--heading); font-family: var(--mono); }
+    .kpi .value.ok { color: #34D399; }
+    .kpi .value.err { color: #FB7185; }
+    .kpi .sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      scroll-margin-top: 72px;
+    }
+    section.card h2 {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .count-tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #5EEAD4;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .toggle-btn:hover { color: var(--heading); }
+    .toggle-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #5EEAD4; }
+    .swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .swatch.ioc { background: var(--sky); }
+    .swatch.ttp { background: var(--emerald); }
+    .swatch.benign { background: var(--amber); }
+    .source-box {
+      white-space: pre-wrap;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      background: #060B15;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      max-height: 520px;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: #CBD5E1;
+    }
+    mark.hl-ioc { background: rgba(56, 189, 248, 0.22); color: #7DD3FC; padding: 1px 4px; border-radius: 4px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.35); }
+    mark.hl-ttp { background: rgba(16, 185, 129, 0.20); color: #6EE7B7; padding: 1px 4px; border-radius: 4px; border: 1px solid rgba(16, 185, 129, 0.32); }
+    mark.hl-benign { background: rgba(245, 158, 11, 0.16); color: #FCD34D; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; border: 1px solid rgba(245, 158, 11, 0.28); }
+    .hide-ioc mark.hl-ioc { background: transparent; color: inherit; font-weight: inherit; padding: 0; border: none; }
+    .hide-ttp mark.hl-ttp { background: transparent; color: inherit; padding: 0; border: none; }
+    .hide-benign mark.hl-benign { background: transparent; color: inherit; text-decoration: none; padding: 0; border: none; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #0B1324; font-weight: 700; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(20, 184, 166, 0.05); }
+    tr.hidden-row { display: none; }
+    code { font-family: var(--mono); font-size: 0.78rem; color: #E2E8F0; background: rgba(2, 6, 23, 0.6); padding: 2px 5px; border-radius: 4px; word-break: break-all; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pill.ioc { background: var(--sky-soft); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .pill.ttp { background: var(--emerald-soft); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill.benign { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .pill.review { background: var(--violet-soft); color: #DDD6FE; border: 1px solid rgba(167, 139, 250, 0.3); }
+    .snippet { color: #94A3B8; font-size: 0.79rem; max-width: 440px; }
+    .snippet strong { color: #CBD5E1; }
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      min-width: 260px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--teal); }
+    .btn {
+      padding: 6px 14px;
+      border: 1px solid var(--teal);
+      background: var(--teal-soft);
+      color: #5EEAD4;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(20, 184, 166, 0.24); }
+    details summary { cursor: pointer; font-weight: 600; color: #5EEAD4; padding: 4px 0; font-size: 0.85rem; }
+    .empty { color: var(--dim); font-size: 0.84rem; margin: 0; }
+    td.nowrap, th.nowrap { white-space: nowrap; }
+    @media (max-width: 860px) {
+      .hero { flex-wrap: wrap; }
+    }
+    footer { text-align: center; color: var(--dim); font-size: 0.76rem; margin-top: 28px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070D19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      CTI-Verify <span>v4.5</span>
+    </div>
+    <div class="topnav">
+      <a href="#evidence">Evidence</a>
+      <a href="#iocs">Verified IoCs</a>
+      <a href="#ttps">ATT&amp;CK TTPs</a>
+      <a href="#filtered">Suppressed FPs</a>
+      <a href="#review">Needs Review</a>
+    </div>
+    <div class="status-pill">0 STIX Err · 100.0% Grounded</div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Advisory Report: <code>AA23-335A_irgc_affiliated</code></h1>
+      <p class="subtitle">Source: 05_Data_or_Sample_Input\advisories\AA23-335A_irgc_affiliated.txt &bull; Verifier: attack_bert &bull; Generated: 2027-01-01 20:15:16 UTC</p>
+      <div class="badge-row">
+        <span class="meta-badge teal">Offline CPU · Mode C Default</span>
+        <span class="meta-badge">Preliminary Proof-of-Concept · IDB30102 Group O</span>
+      </div>
+    </div>
+    <div class="summary-badge">
+      <div><span>STIX 2.1 Gate</span><strong>0 errors</strong></div>
+      <div><span>Span Grounding</span><strong>100.0%</strong></div>
+      <div><span>Runtime</span><strong>2.72s</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified IoCs Retained</div>
+        <div class="value">0</div>
+        <div class="sub">Passed MISP &amp; LOLRMM gates</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Benign IoCs Suppressed</div>
+        <div class="value">1</div>
+        <div class="sub">Quarantined with rule rationale</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Verified ATT&amp;CK TTPs</div>
+        <div class="value">6</div>
+        <div class="sub">8 flagged for review</div>
+      </div>
+      <div class="kpi">
+        <div class="label">STIX 2.1 Validation</div>
+        <div class="value ok">0 errs</div>
+        <div class="sub">OASIS STIX 2.1 compliant</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Evidence Grounding</div>
+        <div class="value ok">100.0%</div>
+        <div class="sub">Exact [start, end] offsets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Processing Runtime</div>
+        <div class="value">2.72s</div>
+        <div class="sub">Offline CPU-only pipeline</div>
+      </div>
+    </div>
+
+    <section id="evidence" class="card">
+      <h2>1. Highlighted Source Advisory (Evidence-Span Attribution) <span class="count-tag">attack_bert</span></h2>
+      <div class="toolbar">
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn active" data-toggle="ioc" onclick="toggleHighlight('ioc', this)">
+            <i class="swatch ioc"></i> Verified IoCs (0)
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="ttp" onclick="toggleHighlight('ttp', this)">
+            <i class="swatch ttp"></i> Verified TTPs (6)
+          </button>
+          <button type="button" class="toggle-btn active" data-toggle="benign" onclick="toggleHighlight('benign', this)">
+            <i class="swatch benign"></i> Benign Filtered (1)
+          </button>
+        </div>
+        <span style="font-size:0.78rem;color:var(--dim);">Click pills to toggle highlight layers</span>
+      </div>
+      <div id="source-box" class="source-box">IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including US Water and Wastewater Systems Facilities
+Actions to take today to mitigate malicious activity:
+Address operational technology connected insecurely to the internet.
+Implement multifactor authentication.
+Use strong, unique passwords.
+Check PLCs for default or no passwords.
+Summary
+Note: This updated joint Cybersecurity Advisory reflects new investigative and analytic insights for network defenders on malicious cyber activities conducted by advanced persistent threat (APT) cyber actors affiliated with the Iranian Government’s Islamic Revolutionary Guard Corps (IRGC). This advisory includes recent and historically observed tactics, techniques, and procedures (TTPs) to help organizations protect their critical infrastructure systems against such activities.
+Originally published Dec. 1, 2023, updates to this advisory include:
+- Dec. 18, 2024
+- New information on the extent of the activity, including newly observed TTPs employed by IRGC-affiliated APT cyber actors targeting U.S. and global critical infrastructure.
+- Mapping of these newly observed TTPs to additional MITRE ATT&amp;CK® Tactics and Techniques.
+- New recommended mitigations that organizations should take to protect their infrastructure, based on the new TTPs.
+The Federal Bureau of Investigation (FBI), the Cybersecurity and Infrastructure Security Agency (CISA), the National Security Agency (NSA), the Environmental Protection Agency (EPA), the Israel National Cyber Directorate (INCD), the Canadian Centre for Cyber Security (CCCS), and the United Kingdom’s National Cyber Security Centre (NCSC)—hereafter referred to as “the authoring agencies”—are releasing this updated joint advisory to warn network defenders of continued malicious cyber activity by IRGC-affiliated APT cyber actors. This joint advisory provides TTPs obtained from extensive FBI investigation on this activity.
+Background Information
+The Iranian Government charged the IRGC, an armed force, with defending Iran’s revolutionary regime from perceived internal and external threats. The IRGC is designated as a foreign terrorist organization by the United States and Canada. In November 2023, IRGC-affiliated cyber actors using the persona “CyberAv3ngers” began actively targeting and compromising Israeli-made Unitronics Vision Series programmable logic controllers (PLCs) and human machine interfaces (HMIs). The IRGC-affiliated cyber actors left a defacement image stating, “You have been hacked, down with Israel. Every equipment ‘made in Israel’ is CyberAv3ngers legal target.” The victims spanned multiple U.S. states and foreign countries. These PLCs are commonly used in the Water and Wastewater Systems (WWS) Sector and used in other industries including, but not limited to, energy, food and beverage manufacturing, transportation systems, and healthcare. The PLCs may be rebranded and appear as originating from different manufacturers and companies.
+Complementing a previously published CISA Alert , the authoring agencies are releasing this updated joint advisory to share TTPs associated with IRGC cyber operations. The authoring agencies urge all organizations, especially those within critical infrastructure sectors, to apply the recommendations listed in the Mitigations section of this advisory to reduce the risk of compromise from these IRGC-affiliated cyber actors.
+Overview of Updated Information
+This advisory provides observed TTPs the authoring agencies assess are likely associated with this IRGC-affiliated APT. The late 2023 campaign conducted by CyberAv3ngers compromised additional Unitronics version types, including older PLC models, than were previously outlined. The IRGC-affiliated APT cyber actors also developed custom ladder logic files to download for each of these device types. Previously unreported TTPs also outline how the actors supplanted existing ladder logic files with their own, renamed devices likely to forestall owner access, reset software versions to older versions, disabled upload and download functions, and changed the default port numbers. With this type of access, deeper device and network level accesses are available and could render additional, more profound cyber-physical effects on processes and equipment. Additionally, the NCSC observed the targeting of PLC devices, including in the United Kingdom, likely as part of a wider cyber campaign against Israel and Israeli-made technology. This targeting of PLCs poses an ongoing risk to UK organizations that utilize these components in their operational technology (OT) systems. For more information on Iranian state-sponsored malicious cyber activity, see CISA’s Iran Cyber Threat Overview and Advisories webpage and the FBI’s Iran Threat webpage.
+Download the PDF version of this report:
+For a downloadable copy of the indicators of compromise (IOCs), see:
+Note: These IOCs are from the original joint advisory published Dec. 1, 2023, and are not current.
+Technical Details
+Note: This advisory uses the MITRE ATT&amp;CK ® Matrix for Enterprise framework, version 16. See Table 1 through Table 4 for threat actor activity mapped to MITRE ATT&amp;CK tactics and techniques. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s Best Practices for MITRE ATT&amp;CK Mapping and CISA’s Decider Tool .
+Overview and History of Threat Actor Activity
+CyberAv3ngers is an Iranian IRGC-affiliated cyber persona (also known as CyberAveng3rs or Cyber Avengers) that has claimed responsibility for numerous attacks against critical infrastructure organizations primarily in the water and energy sectors in the United States, Israel, and other countries.[ 1 ][ 2 ][ 3 ][ 4 ][ 5 ][ 6 ][ 7 ][ 8 ][ 9 ][ 10 ] Since 2020, CyberAv3ngers has claimed responsibility for cyberattacks in Israel, although several of these claimed compromises of critical infrastructure organizations in Israel are false.[ 3 ] In October 2023, CyberAv3ngers claimed credit on their Telegram Channel for cyberattacks against Israel-based PLCs. The PLCs were internet-facing, used Unitronics’ default passwords or no password, and connected to default ports—vulnerabilities that were likely exploited by the actors. CyberAv3ngers also reportedly has connections to another IRGC-linked group known as Soldiers of Solomon. The observed activity includes the following:
+- Between Sept. 13, 2023, and Oct. 30, 2023, the CyberAv3ngers Telegram channel displayed both legitimate and false claims of multiple cyberattacks against Israel. CyberAv3ngers targeted Israeli PLCs in the water, energy, shipping, and distribution sectors.
+- Beginning on Nov. 22, 2023, IRGC cyber actors accessed multiple U.S.-based WWS facilities that operate HMI-capable Unitronics Vision Series PLCs likely by compromising internet accessible devices with default or no passwords. The targeted PLCs displayed the defacement message, “You have been hacked, down with Israel. Every equipment ‘made in Israel’ is Cyberav3ngers legal target.”
+(Update Dec. 18, 2024)
+Threat Actor Activity Against U.S.-Based Unitronics Devices
+Between November 2023 and January 2024, CyberAv3ngers targeted U.S.-based Unitronics PLC devices used in multiple critical infrastructure industries, including the WWS Sector, likely in four separate waves of cyberattacks. The actors compromised at least 75 devices, including at least 34 in the WWS Sector in the United States.
+<mark class="hl-ttp" title="T1110 Brute Force (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1110) cited in source text.">The actors compromised multiple Unitronics Vision Series devices by authenticating to internet-connected devices with communications set to the default TCP port 20256 [ T1110 ].</mark> <mark class="hl-ttp" title="T1078.001 Default Accounts (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1078.001) cited in source text.">These devices either had a default password in place or no password [ T1078.001 ].</mark> The actors made multiple changes to the devices to disrupt their functions and prevent remote operators from connecting to the devices to remediate the problem. Actions taken by the actors included the following:
+<mark class="hl-ttp" title="T1565.001 Stored Data Manipulation (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1565.001) cited in source text.">- The actors erased the original ladder logic file on the device and downloaded their own [ T1565.001 ].</mark> Their ladder logic file contained no inputs or outputs. Since the programmed ladder logic is responsible for directing the functioning of the device, the replacement ladder logic file prevented the compromised devices from operating as intended.
+<mark class="hl-ttp" title="T1531 Account Access Removal (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1531) cited in source text.">- The actors renamed the compromised devices, which delayed the device operators from accessing the devices remotely as the device name was a required field for facilitating remote connections [ T1531 ].</mark>
+- The actors set the software version of their ladder logic file to an older version [ T1565.001 ]. Resetting the software version prevented the device operators from communicating with the PLC using their engineering workstation. This could only be resolved if the engineering workstation’s software version changed to match the software version of the new ladder logic file or if the PLC device was factory reset so the ladder logic would be the latest software version.
+<mark class="hl-ttp" title="T1499 Endpoint Denial of Service (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1499) cited in source text.">- The actors disabled the upload and download functions of the PLC device to prevent the device operators from taking down the splash page [ T1499 ].</mark> Additionally, the actors enabled password protection for the upload settings, preventing device operators from changing the programming remotely [ T1531 ].
+- The actors changed the default port number for communicating remotely with the PLC device (from 20256 to 20257 ) [ T1499 ].
+- The actors did not burn their ladder logic file to the device, preventing the retrieval of the ladder logic file from the device.
+<mark class="hl-ttp" title="T1491.001 Internal Defacement (conf=0.98) — Explicit ATT&amp;CK ID anchor (T1491.001) cited in source text.">- The actors uploaded a splash page with the aforementioned defacement message to the HMI screen, which prevented operators from reading anything the display screen would normally show, such as input and output readings [ T1491.001 ].</mark> In at least one instance the actors displayed a text file with the same message on an older device that could not display a graphic image.
+Multiple versions of the Unitronics devices were compromised, including older models. The actors developed custom ladder logic files to download for each device type.
+With this type of access, and depending on the device’s configuration, deeper device and network level accesses are available and could render additional, more profound cyber-physical effects on processes and equipment. Organizations should consider and evaluate their systems for these possibilities.
+(Update End)
+Indicators of Compromise
+Update Dec. 18, 2024:
+The indicators provided in this advisory’s initial publication have been removed as they are outdated. For historic reference, see AA23-335A IRGC-Affiliated Cyber Actors Exploit PLCs in Multiple Sectors, Including U.S. Water and Wastewater Systems Facilities (Original Version) .
+(Update End)
+MITRE ATT&amp;CK Tactics and Techniques
+See Table 1 through Table 4 for all referenced threat actor tactics and techniques in this advisory. For assistance with mapping malicious cyber activity to the MITRE ATT&amp;CK framework, see CISA and MITRE ATT&amp;CK’s Best Practices for MITRE ATT&amp;CK Mapping and CISA’s Decider Tool .
+Technique Title | ID | Use
+Brute Force | T1110 | The actors used brute force to gain access to Valid Accounts.
+Technique Title | ID | Use
+Valid Accounts: Default Accounts | T1078.001 | The actors compromised multiple devices via default credentials.
+Technique Title | ID | Use
+Stored Data Manipulation | T1565.001 | The actors erased the original ladder logic file on compromised devices. The actors set the software version of their ladder logic file to an older version, which prevented device operators from communicating with the PLC using their engineering workstation. This could only be resolved when the engineering workstation’s software version changed to match the software version of the new ladder logic file or if the PLC device was factory reset so the ladder logic would be the latest software version.
+Account Access Removal | T1531 | The actors renamed the compromised devices so that device operators could no longer access them. The actors enabled password protections for the upload functions to prevent device operators from changing the programming remotely.
+Endpoint Denial of Service | T1499 | The actors disabled the upload and download functions of the PLC device to prevent the device operators from taking down the splash page.
+Defacement: Internal Defacement | T1491.001 | The actors uploaded a splash page to the HMI screen to display a message regarding the hacking.
+Technique Title | ID | Use
+Endpoint Denial of Service | T1499 | The actors changed the default port number for communicating remotely with the PLC device.
+Mitigations
+The authoring agencies recommend critical infrastructure organizations, including WWS Sector facilities, implement the following mitigation and detection strategies to improve organizational cybersecurity posture to defend against IRGC-affiliated activity. These mitigations align with the Cross-Sector Cybersecurity Performance Goals (CPGs) developed by CISA and the National Institute of Standards and Technology (NIST). The CPGs provide a minimum set of practices and protections that CISA and NIST recommend all organizations implement. CISA and NIST based the CPGs on existing cybersecurity frameworks and guidance to protect against the most common and impactful threats, tactics, techniques, and procedures. Visit CISA’s Cross-Sector Cybersecurity Performance Goals for more information on the CPGs, including additional recommended baseline protections.
+Note: The mitigations below are based on threat actor activity against Unitronics PLCs, but threat actors have targeted multiple internet-exposed PLCs in 2024. 1 These mitigations should be applied to any internet-facing PLCs.
+Network Defenders
+(Updated Dec. 18, 2024)
+The cyber threat actors accessed the affected devices—Unitronics Vision Series PLCs—by authenticating to internet-connected devices using default or no passwords. To safeguard against this threat, the authoring agencies urge organizations to consider the following:
+Immediate steps to prevent the attack:
+- (Updated Dec. 18, 2024) Upgrade engineering workstations to 9.9.00 VisiLogic software and upgrade the firmware of all Vision series PLC/HMI devices to the newest firmware for that model, [ CPG 2.A ], ensuring a strong password is used.
+- For more information, see Unitronics’ blog Unitronics Cybersecurity for Vision and Samba PLC Series and Release notes for VisiLogic 9.9.00 .
+- Replace all default passwords on PLCs and HMIs with a strong password. [ CPG 2.A ] In particular, ensure the Unitronics PLC default password is not in use. Apply new security-related ladder logic elements to the project files on these devices, to include TCP/IP passwords, upload project files passwords, INFO mode passwords, and SD card passwords.
+- Disconnect the PLC from the public-facing internet [ CPG 2.X ]. Either disable the capability for remotely programming PLCs or require a strong password for remotely programming the PLC. Also change the default port, default PLC device name, and place behind a firewall that can detect attempted remote brute-forcing for the device password.
+(Update End)
+Follow-up steps to strengthen security posture:
+- Implement multifactor authentication [ CPG 2.H ] for access to the OT network whenever applicable.
+- If remote access is required, implement a network proxy, gateway, firewall and/or virtual private network (VPN) in front of the PLC to control network access .
+- A VPN or gateway device can enable multifactor authentication for remote access even if the PLC does not support multifactor authentication. Implement security rules on these higher-level network security mechanisms that prevent the type of repeated and sustained login attempts that would be seen during a brute force attack. When possible, implement a device control list for workstations sending messages or connecting to OT components.
+- Keep Unitronics and other PLC devices updated with the latest software patches by the manufacturer .
+- Confirm third-party vendors apply the above recommended countermeasures to mitigate exposure of these devices and all installed equipment.
+(Updated Dec. 18, 2024)
+- Implement network segmentation [ CPG 2.F ] through the use of network proxies, gateways, and firewalls and/or through the use of the Purdue Model to establish multiple levels and zones.
+- Adopt mature asset management processes and understand which assets are being exposed, why they are being exposed, and their support and patch status.
+- Periodically inventory internet accessible devices [ CPG 1.A ] to identify any unexpected devices connected to the network.
+- Configure external and internal firewalls to block traffic using common ports associated with network protocols that are unnecessary for the particular network segment.
+- Authenticate all access to field controllers before authorizing access to, or modification of, a device’s state, logic, or programs .
+- Centralized authentication techniques can help manage the large number of field controller accounts needed across the industrial control system (ICS).
+- Disable any unused authentication methods, logic, or features, such as default authentication keys.
+- Use a role-based mechanism to limit operating mode changes to required authenticated users only.
+- Physical mechanisms (e.g., keys) can also be used to prevent unauthorized operating mode changes.
+- Implement device management systems that can authenticate all network messages to prevent unauthorized system changes.
+- Ensure all field controllers require users to authenticate for all management sessions.
+- Use host-based allowlists to prevent devices from accepting connections from unauthorized systems and ensure they can only connect with known workstations.
+- Implement network intrusion detection and prevention systems whenever possible to identify malicious activity.
+- Use this to monitor for logon activity for unexpected or unusual access to devices from the internet.[ 11 ]
+- Retain cold-standby or replacement hardware of similar models to ensure continued operations of critical functions if the primary system is compromised or unavailable [ CPG 2.R ]. [12]
+- Create and test strong backups of the logic and configurations of PLCs to enable fast recovery.
+- Utilize watchdog timers, when possible, to enable quick detection of unresponsive systems.
+- Monitor asset management systems for device configuration changes, which can be used to understand expected parameter settings.
+- Monitor the content of network traffic for the following :
+- Unusual logins to internet-connected devices or unexpected protocols to/from the internet.
+- Functions of ICS management protocols that change an asset’s operating mode or modify programs.
+- Unexpected protocols connected to ports that are mismatched with the protocols that would normally connect to these ports.[ 11 ] Block all non-used high ephemeral ports and monitor for attempted connections using standard protocols on non-standard ports [ CPG 2.V ].
+(Update End)
+In addition, the authoring agencies recommend network defenders apply the following mitigations to limit potential adversarial use of common system and network discovery techniques, as well as reduce the impact and risk of compromise by cyber threat actors:
+- Reduce risk exposure. CISA offers a range of services at no cost, including scanning and testing, to help organizations reduce exposure to threats via mitigating attack vectors. CISA Cyber Hygiene services can help provide additional review of organizations’ internet accessible assets. Email vulnerability@cisa.dhs.gov with the subject line “Requesting Cyber Hygiene Services” to get started.
+- (Updated Dec. 18, 2024) U.K. organizations can sign up for the free NCSC Early Warning service to receive email alerts tailored to the cyber threat for your organization’s IP address. (End Update)
+Device Manufacturers
+Although critical infrastructure organizations using Unitronics (including rebranded Unitronics) PLC devices can take steps to mitigate the risks, it is ultimately the responsibility of the device manufacturer to build products that are secure by design and default. The authoring agencies urge device manufacturers to take ownership of their customers’ security outcomes by following the principles in the joint guide Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software , primarily:
+- Do not ship products with default passwords; instead, either ship products with random initial passwords or require users to change the password upon first use.
+- (Updated Dec. 18, 2024) Change the manufacturers’ default settings to prevent exposing administrative interfaces to the internet. (End Update)
+- Do not charge additional fees for basic security features needed to operate the product securely.
+- Support multifactor authentication, including via phishing-resistant methods.
+By using secure by design tactics, software manufacturers can make product lines secure “out of the box” without requiring customers to spend additional resources making configuration changes, purchasing tiered security software and logs, monitoring, and making routine updates.
+For more information on common misconfigurations and guidance on reducing their prevalence, see joint advisory NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations . For more information on secure by design, see CISA’s Secure by Design webpage and joint guide.
+Validate Security Controls
+In addition to applying mitigations, the authoring agencies recommend exercising, testing, and validating your organization&#x27;s security program against the threat behaviors mapped to the MITRE ATT&amp;CK for Enterprise framework in this advisory. The authoring agencies recommend testing any existing security controls inventory to assess how they perform against the ATT&amp;CK techniques described in this advisory.
+To get started:
+- Select an ATT&amp;CK technique described in this advisory (see Table 1 through Table 4 ).
+- Align your security technologies against the technique.
+- Test your technologies against the technique.
+- Analyze your detection and prevention technologies’ performance.
+- Repeat the process for all security technologies to obtain a set of comprehensive performance data.
+- Tune your security program, including people, processes, and technologies, based on the data generated by this process.
+The authoring agencies recommend continually testing your security program, at scale, in a production environment to ensure optimal performance against the MITRE ATT&amp;CK techniques identified in this advisory.
+Resources
+- EPA: Cybersecurity for the Water Sector
+- CISA: Water and Wastewater Systems Sector
+- CISA Alert: Exploitation of Unitronics PLCs used in Water and Wastewater Systems
+- CISA: Iran Cyber Threat Overview and Advisories
+- FBI: The Iran Threat
+- CISA, MITRE: Best Practices for MITRE ATT&amp;CK Mapping
+- CISA: Decider Tool
+- CISA: Cross-Sector Cybersecurity Performance Goals
+- CISA: Cyber Hygiene Services
+- CISA: Shifting the Balance of Cybersecurity Risk - Principles and Approaches for Secure by Design Software
+- CISA: Secure by Design Alert - How Software Manufacturers Can Shield Web Management Interfaces from Malicious Cyber Activity
+- CISA, NSA: NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations
+- CISA: Secure by Design and Default
+- CCCS: Cyber Security Readiness Goals: Securing Our Most Critical Systems
+References
+- Dark Reading: Pro-Iranian Attackers Claim to Target Israeli Railroad Network
+- Industrial Cyber: Digital Battlegrounds - Evolving Hybrid Kinetic Warfare
+- Bleeping Computer: Israel’s Largest Oil Refinery Website Offline After DDoS Attack
+- Dark Reading: Website of Israeli Oil Refinery Taken Offline by Pro-Iranian Attackers
+- X: @CyberAveng3rs
+- MITRE: CyberAv3ngers
+- VeroNews: Hackers in Iran Attack Computer at Vero Utilities, December 15, 2023
+- CBS News: Municipal Water Authority of Aliquippa hacked by Iranian-backed cyber group
+- Dragos: The Rising Tide of Water Utility Cyber Threats: How Dragos Shield Water Systems
+- Claroty: From Exploits to Forensics: Unraveling the Unitronics Attack
+- Gardiner, J., Cova, M., and Nagaraja, S.: Command &amp; Control Understanding, Denying and Detecting
+- M. Rentschler and H. Heine. The Parallel Redundancy Protocol for Industrial IP Networks
+Incident Reporting Contact Information
+U.S. organizations are encouraged to report suspicious or criminal activity related to information in this advisory to:
+- CISA via CISA’s 24/7 Operations Center ( Contact@mail.cisa.dhs.gov or 884-729-2472) or your local FBI field office . When available, please include the following information regarding the incident: date, time, and location of the incident; type of activity; number of people affected; type of equipment used for the activity; the name of the submitting company or organization; and a designated point of contact.
+- For NSA cybersecurity guidance inquiries, contact CybersecurityReports@nsa.gov .
+- State, local, tribal, and territorial governments should report incidents to the MS-ISAC ( SOC@cisecurity.org or 866-787-4722).
+Canadian organizations are encouraged to report incidents by emailing CCCS at contact@cyber.gc.ca .
+U.K. organizations are encouraged to report incidents to <mark class="hl-benign" title="Excluded benign (advisory_reference_filter): Official cybersecurity advisory/reference domain (report.ncsc.gov.uk); not an adversarial IoC.">https://report.ncsc.gov.uk/</mark> (monitored 24 hours).
+Disclaimer
+The information in this report is being provided “as is” for informational purposes only. The authoring agencies do not endorse any commercial entity, product, company, or service, including any entities, products, or services linked within this document. Any reference to specific commercial entities, products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply endorsement, recommendation, or favoring by CISA and co-sealers.
+Version History
+December 2024: Updates noted throughout. Dec. 14, 2023: Added CVE, patch information, and IOC descriptions. Dec. 1, 2023: Initial version.
+1 Recent Cyber Attacks on US Infrastructure Underscore Vulnerability of Critical US Systems, November 2023–April 2024 .
+This product is provided subject to this Notification and this Privacy &amp; Use policy.
+Tags
+Please share your thoughts
+We recently updated our anonymous product survey ; we welcome your feedback.
+Related Advisories
+#StopRansomware: SafePay Ransomware
+Chinese Government-linked Cyber Threat Actors Combine Automated and Hands-on Hacking Tools to Steal Sensitive Data
+China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies
+A Tale of Two SOCs: Insights From Two Red Team Assessments
+</div>
+    </section>
+
+    <section id="iocs" class="card">
+      <h2>2. Verified IoCs <span class="count-tag">0</span></h2>
+      
+      <p class="empty">No verified IoCs retained.</p>
+      
+    </section>
+
+    <section id="ttps" class="card">
+      <h2>3. Verified MITRE ATT&amp;CK Techniques <span class="count-tag">6</span></h2>
+      
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Technique ID</th>
+              <th>Name</th>
+              <th>Tactic(s)</th>
+              <th>Confidence</th>
+              <th>Char Span</th>
+              <th>Justification &amp; Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="pill ttp">T1110</span></td>
+              <td>Brute Force</td>
+              <td>Credential Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7463, 7640]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1110) cited in source text.</strong><br/>The actors compromised multiple Unitronics Vision Series devices by authenticating to internet-connected devices with communications set to the default TCP port 20256 [ T1110 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1078.001</span></td>
+              <td>Default Accounts</td>
+              <td>Stealth, Persistence, Privilege Escalation, Initial Access</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7641, 7723]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1078.001) cited in source text.</strong><br/>These devices either had a default password in place or no password [ T1078.001 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1565.001</span></td>
+              <td>Stored Data Manipulation</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[7937, 8041]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1565.001) cited in source text.</strong><br/>- The actors erased the original ladder logic file on the device and downloaded their own [ T1565.001 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1531</span></td>
+              <td>Account Access Removal</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8288, 8491]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1531) cited in source text.</strong><br/>- The actors renamed the compromised devices, which delayed the device operators from accessing the devices remotely as the device name was a required field for facilitating remote connections [ T1531...</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1499</span></td>
+              <td>Endpoint Denial of Service</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[8965, 9114]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1499) cited in source text.</strong><br/>- The actors disabled the upload and download functions of the PLC device to prevent the device operators from taking down the splash page [ T1499 ].</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill ttp">T1491.001</span></td>
+              <td>Internal Defacement</td>
+              <td>Impact</td>
+              <td><code>0.980</code></td>
+              <td class="nowrap"><code>[9529, 9763]</code></td>
+              <td class="snippet"><strong>Explicit ATT&amp;CK ID anchor (T1491.001) cited in source text.</strong><br/>- The actors uploaded a splash page with the aforementioned defacement message to the HMI screen, which prevented operators from reading anything the display screen would normally show, such as input ...</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="filtered" class="card">
+      <h2>4. Suppressed Benign IoCs (MISP Audit) <span class="count-tag">1</span></h2>
+      
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Value</th>
+              <th>Warninglist / Filter</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><span class="pill benign">Benign url</span></td>
+              <td><code>https://report.ncsc.gov.uk/</code></td>
+              <td>advisory_reference_filter</td>
+              <td class="snippet">Official cybersecurity advisory/reference domain (report.ncsc.gov.uk); not an adversarial IoC.</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </section>
+
+    <section id="review" class="card">
+      <h2>5. Needs Analyst Review — Flagged TTP Candidates <span class="count-tag">8</span></h2>
+      
+      <details id="review-details" open>
+        <summary>Toggle Flagged TTP Candidates (showing top 25 of 8 by default)</summary>
+        <div class="toolbar" style="margin-top:10px;">
+          <input id="review-search" class="search-input" type="text" placeholder="Filter by T-ID, name, tactic, or reason..." oninput="filterReviewRows()" />
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="review-count" style="font-size:0.8rem;color:var(--muted);"></span>
+            
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="review-table">
+            <thead>
+              <tr>
+                <th>Technique ID</th>
+                <th>Name</th>
+                <th>Tactic(s)</th>
+                <th>Score</th>
+                <th>Review Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr class="review-row " data-search="t1556.004 network device authentication defense impairment, persistence, credential access below threshold (combined=0.79 &lt; 0.82; bm25=0.26, cos=0.81) — flagged for analyst review.">
+                <td><span class="pill review">T1556.004</span></td>
+                <td>Network Device Authentication</td>
+                <td>Defense Impairment, Persistence, Credential Access</td>
+                <td><code>0.788</code></td>
+                <td class="snippet">Below threshold (combined=0.79 &lt; 0.82; BM25=0.26, cos=0.81) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1681 search threat vendor data reconnaissance below threshold (combined=0.77 &lt; 0.82; bm25=0.20, cos=0.83) — flagged for analyst review.">
+                <td><span class="pill review">T1681</span></td>
+                <td>Search Threat Vendor Data</td>
+                <td>Reconnaissance</td>
+                <td><code>0.768</code></td>
+                <td class="snippet">Below threshold (combined=0.77 &lt; 0.82; BM25=0.20, cos=0.83) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1550 use alternate authentication material lateral movement below threshold (combined=0.71 &lt; 0.82; bm25=0.00, cos=0.84) — flagged for analyst review.">
+                <td><span class="pill review">T1550</span></td>
+                <td>Use Alternate Authentication Material</td>
+                <td>Lateral Movement</td>
+                <td><code>0.711</code></td>
+                <td class="snippet">Below threshold (combined=0.71 &lt; 0.82; BM25=0.00, cos=0.84) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1571 non-standard port command and control below threshold (combined=0.70 &lt; 0.82; bm25=0.19, cos=0.76) — flagged for analyst review.">
+                <td><span class="pill review">T1571</span></td>
+                <td>Non-Standard Port</td>
+                <td>Command And Control</td>
+                <td><code>0.705</code></td>
+                <td class="snippet">Below threshold (combined=0.70 &lt; 0.82; BM25=0.19, cos=0.76) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1098.005 device registration persistence, privilege escalation below threshold (combined=0.66 &lt; 0.82; bm25=0.19, cos=0.74) — flagged for analyst review.">
+                <td><span class="pill review">T1098.005</span></td>
+                <td>Device Registration</td>
+                <td>Persistence, Privilege Escalation</td>
+                <td><code>0.656</code></td>
+                <td class="snippet">Below threshold (combined=0.66 &lt; 0.82; BM25=0.19, cos=0.74) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1595 active scanning reconnaissance below threshold (combined=0.62 &lt; 0.82; bm25=0.14, cos=0.67) — flagged for analyst review.">
+                <td><span class="pill review">T1595</span></td>
+                <td>Active Scanning</td>
+                <td>Reconnaissance</td>
+                <td><code>0.620</code></td>
+                <td class="snippet">Below threshold (combined=0.62 &lt; 0.82; BM25=0.14, cos=0.67) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1590.001 domain properties reconnaissance below threshold (combined=0.60 &lt; 0.82; bm25=0.08, cos=0.65) — flagged for analyst review.">
+                <td><span class="pill review">T1590.001</span></td>
+                <td>Domain Properties</td>
+                <td>Reconnaissance</td>
+                <td><code>0.597</code></td>
+                <td class="snippet">Below threshold (combined=0.60 &lt; 0.82; BM25=0.08, cos=0.65) — flagged for analyst review.</td>
+              </tr>
+              
+              <tr class="review-row " data-search="t1653 power settings persistence below threshold (combined=0.48 &lt; 0.82; bm25=0.16, cos=0.50) — flagged for analyst review.">
+                <td><span class="pill review">T1653</span></td>
+                <td>Power Settings</td>
+                <td>Persistence</td>
+                <td><code>0.482</code></td>
+                <td class="snippet">Below threshold (combined=0.48 &lt; 0.82; BM25=0.16, cos=0.50) — flagged for analyst review.</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </details>
+      
+    </section>
+  </main>
+
+  <footer>
+    CTI-Verify v4.5 — IDB30102 Group O Dark Obsidian SOC Report (100% Offline, Zero External CDN Requests)
+  </footer>
+
+  <script>
+    let expandedAll = false;
+
+    function toggleHighlight(kind, btn) {
+      const box = document.getElementById("source-box");
+      const cls = "hide-" + kind;
+      box.classList.toggle(cls);
+      btn.classList.toggle("active");
+    }
+
+    function updateReviewVisibility() {
+      const input = document.getElementById("review-search");
+      const q = input ? input.value.trim().toLowerCase() : "";
+      const rows = document.querySelectorAll("#review-table tbody tr.review-row");
+      let shown = 0;
+      rows.forEach((row, idx) => {
+        const hay = row.getAttribute("data-search") || "";
+        const matches = !q || hay.includes(q);
+        const withinCap = expandedAll || Boolean(q) || idx < 25;
+        if (matches && withinCap) {
+          row.classList.remove("hidden-row");
+          shown += 1;
+        } else {
+          row.classList.add("hidden-row");
+        }
+      });
+      const cnt = document.getElementById("review-count");
+      if (cnt) cnt.textContent = `Showing ${shown} of ${rows.length}`;
+    }
+
+    function filterReviewRows() {
+      updateReviewVisibility();
+    }
+
+    function toggleExpandAll() {
+      expandedAll = !expandedAll;
+      const btn = document.getElementById("expand-btn");
+      const total = document.querySelectorAll("#review-table tbody tr.review-row").length;
+      if (btn) btn.textContent = expandedAll ? "Collapse to Top 25" : `Expand All (${total})`;
+      updateReviewVisibility();
+    }
+
+    updateReviewVisibility();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1697 @@
+{
+  "type": "bundle",
+  "id": "bundle--39bb6822-ff88-51e0-94c6-3230c37716d2",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IDB30102 Group O \u2014 Explainable Hybrid CTI Framework",
+      "description": "Offline CPU-only reuse-first hybrid CTI extraction and verification pipeline.",
+      "identity_class": "system"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--190463c6-2c0c-5aea-b582-85b6617b6cd6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 944153fb9692634d6c70899b83676575",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [5864:5896]: 944153fb9692634d6c70899b83676575 | ALPHV Windows Encryptor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '944153fb9692634d6c70899b83676575']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 5864,
+        "end_char": 5896,
+        "sentence_idx": 44,
+        "raw_match": "944153fb9692634d6c70899b83676575",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f0c64f61-74b3-5ad8-8869-0d952af36077",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 341d43d4d5c2e526cadd88ae8da70c1c",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [5923:5955]: 341d43d4d5c2e526cadd88ae8da70c1c | Anti Virus Tools Killer | 363.sys",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '341d43d4d5c2e526cadd88ae8da70c1c']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 5923,
+        "end_char": 5955,
+        "sentence_idx": 45,
+        "raw_match": "341d43d4d5c2e526cadd88ae8da70c1c",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7fbc1ead-79d7-55f2-b52d-fce388e7200f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 34aac5719824e5f13b80d6fe23cbfa07",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [5992:6024]: 34aac5719824e5f13b80d6fe23cbfa07 | CobaltStrike BEACON | LMtool.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '34aac5719824e5f13b80d6fe23cbfa07']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 5992,
+        "end_char": 6024,
+        "sentence_idx": 46,
+        "raw_match": "34aac5719824e5f13b80d6fe23cbfa07",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8c5a86a4-e860-50d0-a4cb-7e900487a179",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: eea9ab1f36394769d65909f6ae81834b",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6060:6092]: eea9ab1f36394769d65909f6ae81834b | CobaltStrike BEACON | Info.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'eea9ab1f36394769d65909f6ae81834b']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6060,
+        "end_char": 6092,
+        "sentence_idx": 47,
+        "raw_match": "eea9ab1f36394769d65909f6ae81834b",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1391a13b-6292-5886-8e5e-7745f0a3ee5b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 379bf8c60b091974f856f08475a03b04",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6126:6158]: 379bf8c60b091974f856f08475a03b04 | ALPHV Linux Encryptor | him",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '379bf8c60b091974f856f08475a03b04']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6126,
+        "end_char": 6158,
+        "sentence_idx": 48,
+        "raw_match": "379bf8c60b091974f856f08475a03b04",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d07b6a93-986d-5f1c-a053-736a8cab74da",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: ebca4398e949286cb7f7f6c68c28e838",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6189:6221]: ebca4398e949286cb7f7f6c68c28e838 | SimpleHelp Remote Management tool | first.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'ebca4398e949286cb7f7f6c68c28e838']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6189,
+        "end_char": 6221,
+        "sentence_idx": 49,
+        "raw_match": "ebca4398e949286cb7f7f6c68c28e838",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--16803e8e-b496-584a-a54d-5cc73676192a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: c04c386b945ccc04627d1a885b500edf",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6270:6302]: c04c386b945ccc04627d1a885b500edf | Tunneler Tool | conhost.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = 'c04c386b945ccc04627d1a885b500edf']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6270,
+        "end_char": 6302,
+        "sentence_idx": 50,
+        "raw_match": "c04c386b945ccc04627d1a885b500edf",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--02af3c76-bcef-5cfb-87a7-998bf9b0328b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 824d0e31fd08220a25c06baee1044818",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6333:6365]: 824d0e31fd08220a25c06baee1044818 | Anti Virus Tools Killer | ibmModule.dll",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '824d0e31fd08220a25c06baee1044818']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6333,
+        "end_char": 6365,
+        "sentence_idx": 51,
+        "raw_match": "824d0e31fd08220a25c06baee1044818",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1b0c6b44-9ad2-54ad-83da-32feb26d11b8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 61804a029e9b1753d58a6bf0274c25a6",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6568:6600]: 61804a029e9b1753d58a6bf0274c25a6 | MeshCentral Agent | WPEHOSTSVC64.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '61804a029e9b1753d58a6bf0274c25a6']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6568,
+        "end_char": 6600,
+        "sentence_idx": 54,
+        "raw_match": "61804a029e9b1753d58a6bf0274c25a6",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b6f91c42-b19d-552e-9610-5c57e72f7e77",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 83deea3b61b6a734e7e4a566dbb6bffa",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6640:6672]: 83deea3b61b6a734e7e4a566dbb6bffa | ScreenConnect & attacker tools installer | deployService.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '83deea3b61b6a734e7e4a566dbb6bffa']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6640,
+        "end_char": 6672,
+        "sentence_idx": 55,
+        "raw_match": "83deea3b61b6a734e7e4a566dbb6bffa",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--854d2249-57f7-5e06-8d0b-72e1a5e52910",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "MD5: 8738b8637a20fa65c6e64d84d1cfe570",
+      "description": "Verified md5 indicator from AA23-353A_alphv_blackcat [6736:6768]: 8738b8637a20fa65c6e64d84d1cfe570 | Suspected Proxy Tool | socks32.exe",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.MD5 = '8738b8637a20fa65c6e64d84d1cfe570']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6736,
+        "end_char": 6768,
+        "sentence_idx": 56,
+        "raw_match": "8738b8637a20fa65c6e64d84d1cfe570",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f1d92963-30fe-52b1-9f5e-9baab86e938f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [6827:6891]: c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16 | ALPHV Windows Encryptor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6827,
+        "end_char": 6891,
+        "sentence_idx": 58,
+        "raw_match": "c64300cf8bacc4e42e74715edf3f8c3287a780c9c0a38b0d9675d01e7e231f16",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5edfbb04-b5f3-5d60-9125-b84b0d2e7f65",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: 1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [6918:6982]: 1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5 | Anti Virus Tools Killer",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 6918,
+        "end_char": 6982,
+        "sentence_idx": 59,
+        "raw_match": "1f5e4e2c78451623cfbf32cf517a92253b7abfe0243297c5ddf7dd1448e460d5",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6a812de9-fc79-5789-ade5-773195fc5dd7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: 3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7009:7073]: 3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71 | CobaltStrike BEACON",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7009,
+        "end_char": 7073,
+        "sentence_idx": 60,
+        "raw_match": "3670dd4663adca40f168f3450fa9e7e84bc1a612d78830004020b73bd40fcd71",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3b8cf65e-a521-5a39-80d2-7d6aa67637cd",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7096:7160]: af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021 | CobaltStrike BEACON",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7096,
+        "end_char": 7160,
+        "sentence_idx": 61,
+        "raw_match": "af28b78c64a9effe3de0e5ccc778527428953837948d913d64dbd0fa45942021",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--83faff7a-49a0-5643-90c0-a73f99203fa3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7183:7247]: bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1 | ALPHV Linux Encryptor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7183,
+        "end_char": 7247,
+        "sentence_idx": 62,
+        "raw_match": "bbfe7289de6ab1f374d0bcbeecf31cad2333b0928ea883ca13b9e733b58e27b1",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6510591a-75c8-5d4d-a9ce-1e7b4b48703d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: 5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7272:7336]: 5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905 | SimpleHelp Remote Management tool",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7272,
+        "end_char": 7336,
+        "sentence_idx": 63,
+        "raw_match": "5d1df950b238825a36fa6204d1a2935a5fbcfe2a5991a7fc69c74f476df67905",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--13030af8-d707-5b78-af8e-61d8b6061444",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7373:7437]: bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e | Tunneler Tool",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7373,
+        "end_char": 7437,
+        "sentence_idx": 64,
+        "raw_match": "bd9edc3bf3d45e3cdf5236e8f8cd57a95ca3b41f61e4cd5c6c0404a83519058e",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--803e25dc-e97e-5a7e-b9ff-b6d67cb2f3e2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA256: 732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0",
+      "description": "Verified sha256 indicator from AA23-353A_alphv_blackcat [7454:7518]: 732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0 | Anti Virus Tools Killer",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7454,
+        "end_char": 7518,
+        "sentence_idx": 65,
+        "raw_match": "732e24cb5d7ab558effc6dc88854f756016352c923ff5155dcb2eece35c19bc0",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4fc7f1b9-ec07-5af8-ba54-490f09391e5d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 3dd0f674526f30729bced4271e6b7eb0bb890c52",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7564:7604]: 3dd0f674526f30729bced4271e6b7eb0bb890c52 | ALPHV Windows Encryptor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '3dd0f674526f30729bced4271e6b7eb0bb890c52']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7564,
+        "end_char": 7604,
+        "sentence_idx": 67,
+        "raw_match": "3dd0f674526f30729bced4271e6b7eb0bb890c52",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0c8ee807-de31-5ed4-b90c-005b9988335c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: d6d442e8b3b0aef856ac86391e4a57bcb93c19ad",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7631:7671]: d6d442e8b3b0aef856ac86391e4a57bcb93c19ad | Anti Virus Tools Killer",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = 'd6d442e8b3b0aef856ac86391e4a57bcb93c19ad']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7631,
+        "end_char": 7671,
+        "sentence_idx": 68,
+        "raw_match": "d6d442e8b3b0aef856ac86391e4a57bcb93c19ad",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c5501b8a-b801-52ab-b283-1048138684f0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 6b52543e4097f7c39cc913d55c0044fcf673f6fc",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7698:7738]: 6b52543e4097f7c39cc913d55c0044fcf673f6fc | CobaltStrike BEACON",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '6b52543e4097f7c39cc913d55c0044fcf673f6fc']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7698,
+        "end_char": 7738,
+        "sentence_idx": 69,
+        "raw_match": "6b52543e4097f7c39cc913d55c0044fcf673f6fc",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--76bd0256-c62c-5c27-b790-206384a7d79a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 004ba0454feb2c4033ff0bdb2ff67388af0c41b6",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7761:7801]: 004ba0454feb2c4033ff0bdb2ff67388af0c41b6 | CobaltStrike BEACON",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '004ba0454feb2c4033ff0bdb2ff67388af0c41b6']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7761,
+        "end_char": 7801,
+        "sentence_idx": 70,
+        "raw_match": "004ba0454feb2c4033ff0bdb2ff67388af0c41b6",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--37b334f4-ad14-503a-9a93-3290eed493c0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 430bd437162d4c60227288fa6a82cde8a5f87100",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7824:7864]: 430bd437162d4c60227288fa6a82cde8a5f87100 | SimpleHelp Remote Management tool",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '430bd437162d4c60227288fa6a82cde8a5f87100']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7824,
+        "end_char": 7864,
+        "sentence_idx": 71,
+        "raw_match": "430bd437162d4c60227288fa6a82cde8a5f87100",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7edd54e0-3a2a-55f1-be10-e34ecd89e780",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 1376ac8b5a126bb163423948bd1c7f861b4bfe32",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7901:7941]: 1376ac8b5a126bb163423948bd1c7f861b4bfe32 | Tunneler Tool",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '1376ac8b5a126bb163423948bd1c7f861b4bfe32']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7901,
+        "end_char": 7941,
+        "sentence_idx": 72,
+        "raw_match": "1376ac8b5a126bb163423948bd1c7f861b4bfe32",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--541885f9-e1f7-5430-a3da-2f859a48c704",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "SHA1: 380f941f8047904607210add4c6da2da8f8cd398",
+      "description": "Verified sha1 indicator from AA23-353A_alphv_blackcat [7958:7998]: 380f941f8047904607210add4c6da2da8f8cd398 | Anti Virus Tools Killer",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '380f941f8047904607210add4c6da2da8f8cd398']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 7958,
+        "end_char": 7998,
+        "sentence_idx": 73,
+        "raw_match": "380f941f8047904607210add4c6da2da8f8cd398",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d471d173-4948-5337-b3de-4009297e4b51",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "DOMAIN: resources.docusong.com",
+      "description": "Verified domain indicator from AA23-353A_alphv_blackcat [8083:8107]: Domain | resources.docusong[.]com | Command and Control Server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'resources.docusong.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8083,
+        "end_char": 8107,
+        "sentence_idx": 75,
+        "raw_match": "resources.docusong[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e8ae3ea0-314d-568f-9855-6a22cc3402be",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 5.199.168.24",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8216:8228]: IP Address | 5.199.168.24 | Command and Control Server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '5.199.168.24']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8216,
+        "end_char": 8228,
+        "sentence_idx": 77,
+        "raw_match": "5.199.168.24",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--04db0fb2-7a04-543f-99f3-5ee167e1f792",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 91.92.254.193",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8271:8284]: IP Address | 91.92.254.193 | SimpleHelp Remote Access",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '91.92.254.193']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8271,
+        "end_char": 8284,
+        "sentence_idx": 78,
+        "raw_match": "91.92.254.193",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9cc5be66-25f7-5c34-9c95-a040eb1fcd6e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "DOMAIN: pcrendal.com",
+      "description": "Verified domain indicator from AA23-353A_alphv_blackcat [8321:8335]: Domain | pcrendal[.]com | Command and Control Server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'pcrendal.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8321,
+        "end_char": 8335,
+        "sentence_idx": 79,
+        "raw_match": "pcrendal[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bd1b7911-d5e3-5d36-9fbc-469eae48e06f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 5.199.168.233",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8542:8557]: IP Address | 5.199.168[.]233 | IP Address used by Threat Actor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '5.199.168.233']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8542,
+        "end_char": 8557,
+        "sentence_idx": 82,
+        "raw_match": "5.199.168[.]233",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8e8c8b60-f4c2-5904-b453-79030619a409",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 92.223.89.55",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8605:8619]: IP Address | 92.223.89[.]55 | IP Address used by Threat Actor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '92.223.89.55']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8605,
+        "end_char": 8619,
+        "sentence_idx": 83,
+        "raw_match": "92.223.89[.]55",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0aebf33e-5fd9-5f97-ba96-2489b25296bb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 185.195.59.218",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8667:8683]: IP Address | 185.195.59[.]218 | IP Address used by Threat Actor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.195.59.218']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8667,
+        "end_char": 8683,
+        "sentence_idx": 84,
+        "raw_match": "185.195.59[.]218",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0be422f6-8c87-593e-81c0-0f4b22dc447f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 51.159.103.112",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8731:8747]: IP Address | 51.159.103[.]112 | IP Address used by Threat Actor",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '51.159.103.112']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8731,
+        "end_char": 8747,
+        "sentence_idx": 85,
+        "raw_match": "51.159.103[.]112",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1a51aeb3-89e4-53d1-8b67-52a563694482",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 45.32.141.168",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8795:8810]: IP Address | 45.32.141[.]168 | Command and Control Server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.32.141.168']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8795,
+        "end_char": 8810,
+        "sentence_idx": 86,
+        "raw_match": "45.32.141[.]168",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c90b9935-bba8-57bc-8180-d16265853a66",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IPV4: 45.77.0.92",
+      "description": "Verified ipv4 indicator from AA23-353A_alphv_blackcat [8853:8865]: IP Address | 45.77.0[.]92 | Command and Control Server",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.77.0.92']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:15:18.267954Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8853,
+        "end_char": 8865,
+        "sentence_idx": 87,
+        "raw_match": "45.77.0[.]92",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Compromise Accounts [T1586]",
+      "description": "Explicit ATT&CK ID anchor (T1586) cited in source text. | Evidence [3295:3465]: Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1586/",
+          "external_id": "T1586"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 3295,
+        "end_char": 3465,
+        "sentence_idx": 24,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1586) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8d7a8e2f-71f0-5e66-a97d-f9aa60ba58ea",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Phishing for Information [T1598]",
+      "description": "Explicit ATT&CK ID anchor (T1598) cited in source text. | Evidence [3295:3465]: Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1598/",
+          "external_id": "T1598"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 3295,
+        "end_char": 3465,
+        "sentence_idx": 24,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1598) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c52bf24d-6473-567e-ab81-ee3484ef87a9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Steal or Forge Kerberos Tickets [T1558]",
+      "description": "Explicit ATT&CK ID anchor (T1558) cited in source text. | Evidence [3814:3935]: ALPHV Blackcat affiliates create a user account, \u201caadmin,\u201d and use Kerberos token generation for domain access [ T1558 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1558/",
+          "external_id": "T1558"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 3814,
+        "end_char": 3935,
+        "sentence_idx": 27,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1558) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--47f36ce3-6822-59fd-87d8-01c129504c77",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Adversary-in-the-Middle [T1557]",
+      "description": "Explicit ATT&CK ID anchor (T1557) cited in source text. | Evidence [4195:4416]: ALPHV Blackcat affiliates use the open source adversary-in-the-middle attack [ T1557 ] framework Evilginx2, which allows them to obtain multifactor authentication (MFA) credentials, login credentials, and session cookies.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1557/",
+          "external_id": "T1557"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 4195,
+        "end_char": 4416,
+        "sentence_idx": 30,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1557) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a67aef7a-47c7-50f4-a7a4-9d723c381a28",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Credentials from Password Stores [T1555]",
+      "description": "Explicit ATT&CK ID anchor (T1555) cited in source text. | Evidence [4417:4571]: The actors also obtain passwords from the domain controller, local network, and deleted backup servers to move laterally throughout the network [ T1555 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1555/",
+          "external_id": "T1555"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 4417,
+        "end_char": 4571,
+        "sentence_idx": 31,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1555) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--b251cfca-7b97-57ab-b049-a1f3e915ea97",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "System Network Configuration Discovery [T1016]",
+      "description": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.86 >= 0.82). | Evidence [8529:8591]: IP Address | 5.199.168[.]233 | IP Address used by Threat Actor",
+      "confidence": 86,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1016/",
+          "external_id": "T1016"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8529,
+        "end_char": 8591,
+        "sentence_idx": 82,
+        "confidence": 0.8567,
+        "match_method": "hybrid_bm25_attack_bert",
+        "justification": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.86 >= 0.82)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--eaaae332-8a2c-58a4-b322-11234789dcb9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "IP Addresses [T1590.005]",
+      "description": "Stage 2A/2B ATTACK_BERT match (BM25=0.14, cos=0.87, conf=0.85 >= 0.82). | Evidence [8529:8591]: IP Address | 5.199.168[.]233 | IP Address used by Threat Actor",
+      "confidence": 85,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1590/005/",
+          "external_id": "T1590.005"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 8529,
+        "end_char": 8591,
+        "sentence_idx": 82,
+        "confidence": 0.8501,
+        "match_method": "hybrid_bm25_attack_bert",
+        "justification": "Stage 2A/2B ATTACK_BERT match (BM25=0.14, cos=0.87, conf=0.85 >= 0.82)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--791906fa-3e0e-556e-bdd1-67d69cf052c8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Password Cracking [T1110.002]",
+      "description": "Stage 2A/2B ATTACK_BERT match (BM25=0.46, cos=0.89, conf=0.83 >= 0.82). | Evidence [9434:9589]: Obtain Credentials from Passwords Stores | T1555 | ALPHV Blackcat affiliates obtain passwords from local networks, deleted servers, and domain controllers.",
+      "confidence": 83,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1110/002/",
+          "external_id": "T1110.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA23-353A_alphv_blackcat",
+        "start_char": 9434,
+        "end_char": 9589,
+        "sentence_idx": 95,
+        "confidence": 0.8261,
+        "match_method": "hybrid_bm25_attack_bert",
+        "justification": "Stage 2A/2B ATTACK_BERT match (BM25=0.46, cos=0.89, conf=0.83 >= 0.82)."
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--63b3a6c8-3321-57ca-bc93-209b282bf6fc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--190463c6-2c0c-5aea-b582-85b6617b6cd6",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ddf052ad-aad6-5f69-b99a-d0e784e5c83f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f0c64f61-74b3-5ad8-8869-0d952af36077",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c0237635-9862-55cf-90f6-87a67e34310a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7fbc1ead-79d7-55f2-b52d-fce388e7200f",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6f0727d9-7c4e-50c0-8c37-07bd2797bd57",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8c5a86a4-e860-50d0-a4cb-7e900487a179",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6b019a20-d62c-5ace-bd75-378eb5387b7c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1391a13b-6292-5886-8e5e-7745f0a3ee5b",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e4ed617a-e308-5e4f-b6fa-9e29a7144988",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d07b6a93-986d-5f1c-a053-736a8cab74da",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c25b36d2-4fc6-52c1-a5cf-96d6fb0c47c1",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--16803e8e-b496-584a-a54d-5cc73676192a",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cf38ef41-5b00-5bff-b73e-4e49c53816f2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--02af3c76-bcef-5cfb-87a7-998bf9b0328b",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f625bbcb-b73c-50d3-b802-0158afd3174e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1b0c6b44-9ad2-54ad-83da-32feb26d11b8",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--22dc73ab-96ae-5d51-996d-d0445e1577d3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b6f91c42-b19d-552e-9610-5c57e72f7e77",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dcdbcec7-c31a-5688-b5a6-a751265ca2b2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--854d2249-57f7-5e06-8d0b-72e1a5e52910",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c4a4ca6b-1543-55d3-ae8b-9c82162dae86",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f1d92963-30fe-52b1-9f5e-9baab86e938f",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--17c11e04-ef84-5883-9d1d-50aeaddc88f8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5edfbb04-b5f3-5d60-9125-b84b0d2e7f65",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--65efec4d-4bc6-5a2b-b0a9-611d60fbdf22",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6a812de9-fc79-5789-ade5-773195fc5dd7",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5abf542d-cbd8-5d87-8277-95fbf73556fa",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3b8cf65e-a521-5a39-80d2-7d6aa67637cd",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--57face44-2dc1-5099-949d-080948fc814d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--83faff7a-49a0-5643-90c0-a73f99203fa3",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--63c3243a-5175-59e5-b631-ca37acfbf75b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6510591a-75c8-5d4d-a9ce-1e7b4b48703d",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--45be4ece-a883-58b2-8b4c-0bf0059825dc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--13030af8-d707-5b78-af8e-61d8b6061444",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7e72a087-ff0a-5ec3-b246-cc61750b02bf",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--803e25dc-e97e-5a7e-b9ff-b6d67cb2f3e2",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4c29b218-f10a-5374-b1e6-13ecaa8a2fce",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4fc7f1b9-ec07-5af8-ba54-490f09391e5d",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e42d9c10-c7b4-5e19-b037-a3a2be6cb929",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0c8ee807-de31-5ed4-b90c-005b9988335c",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6b298d7f-2c1b-5c3a-8fac-133e14afadac",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c5501b8a-b801-52ab-b283-1048138684f0",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a0dd998a-3124-5a81-9fd0-1abe71608c9d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--76bd0256-c62c-5c27-b790-206384a7d79a",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--81f400d4-dae3-5bf4-a724-ffe9d62fb9e3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--37b334f4-ad14-503a-9a93-3290eed493c0",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--137d7b4f-b8f4-5ed5-90a0-9736765fecd3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7edd54e0-3a2a-55f1-be10-e34ecd89e780",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--09716183-1c6a-5893-b000-2c40920095ae",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--541885f9-e1f7-5430-a3da-2f859a48c704",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b78dead0-adae-535d-8835-1a6e00e37bee",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d471d173-4948-5337-b3de-4009297e4b51",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f0b9fda6-7571-5adc-9530-d19b16fd1460",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e8ae3ea0-314d-568f-9855-6a22cc3402be",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e9652978-d1a6-52a8-8481-59bfa3a15593",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--04db0fb2-7a04-543f-99f3-5ee167e1f792",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4b3773d7-6039-5b3b-864e-1fc5e80ee6ab",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9cc5be66-25f7-5c34-9c95-a040eb1fcd6e",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2ba2b157-c0d5-5449-8a27-d98df18435b3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bd1b7911-d5e3-5d36-9fbc-469eae48e06f",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3bd2c464-a4a9-5faf-9ebc-628d62073752",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8e8c8b60-f4c2-5904-b453-79030619a409",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--720590e8-ef6a-5386-ad91-9da652b0fef9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0aebf33e-5fd9-5f97-ba96-2489b25296bb",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e1962bc5-4a54-5930-9f79-3ef943d086f6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0be422f6-8c87-593e-81c0-0f4b22dc447f",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1426abda-e9ae-52b3-bcf8-00251af657cd",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1a51aeb3-89e4-53d1-8b67-52a563694482",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7ccf4f03-c463-5453-98b7-7b91de54c669",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c90b9935-bba8-57bc-8180-d16265853a66",
+      "target_ref": "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--2f81c67a-e0da-569f-b7ae-e0e3895e8f80",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:15:18.267954Z",
+      "modified": "2027-01-01T20:15:18.267954Z",
+      "name": "Explainable Hybrid CTI Report: AA23-353A_alphv_blackcat",
+      "description": "Preliminary Proof-of-Concept STIX 2.1 bundle generated from 05_Data_or_Sample_Input\\advisories\\AA23-353A_alphv_blackcat.txt.",
+      "report_types": [
+        "threat-report"
+      ],
+      "published": "2027-01-01T20:15:18.267954Z",
+      "object_refs": [
+        "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+        "indicator--190463c6-2c0c-5aea-b582-85b6617b6cd6",
+        "indicator--f0c64f61-74b3-5ad8-8869-0d952af36077",
+        "indicator--7fbc1ead-79d7-55f2-b52d-fce388e7200f",
+        "indicator--8c5a86a4-e860-50d0-a4cb-7e900487a179",
+        "indicator--1391a13b-6292-5886-8e5e-7745f0a3ee5b",
+        "indicator--d07b6a93-986d-5f1c-a053-736a8cab74da",
+        "indicator--16803e8e-b496-584a-a54d-5cc73676192a",
+        "indicator--02af3c76-bcef-5cfb-87a7-998bf9b0328b",
+        "indicator--1b0c6b44-9ad2-54ad-83da-32feb26d11b8",
+        "indicator--b6f91c42-b19d-552e-9610-5c57e72f7e77",
+        "indicator--854d2249-57f7-5e06-8d0b-72e1a5e52910",
+        "indicator--f1d92963-30fe-52b1-9f5e-9baab86e938f",
+        "indicator--5edfbb04-b5f3-5d60-9125-b84b0d2e7f65",
+        "indicator--6a812de9-fc79-5789-ade5-773195fc5dd7",
+        "indicator--3b8cf65e-a521-5a39-80d2-7d6aa67637cd",
+        "indicator--83faff7a-49a0-5643-90c0-a73f99203fa3",
+        "indicator--6510591a-75c8-5d4d-a9ce-1e7b4b48703d",
+        "indicator--13030af8-d707-5b78-af8e-61d8b6061444",
+        "indicator--803e25dc-e97e-5a7e-b9ff-b6d67cb2f3e2",
+        "indicator--4fc7f1b9-ec07-5af8-ba54-490f09391e5d",
+        "indicator--0c8ee807-de31-5ed4-b90c-005b9988335c",
+        "indicator--c5501b8a-b801-52ab-b283-1048138684f0",
+        "indicator--76bd0256-c62c-5c27-b790-206384a7d79a",
+        "indicator--37b334f4-ad14-503a-9a93-3290eed493c0",
+        "indicator--7edd54e0-3a2a-55f1-be10-e34ecd89e780",
+        "indicator--541885f9-e1f7-5430-a3da-2f859a48c704",
+        "indicator--d471d173-4948-5337-b3de-4009297e4b51",
+        "indicator--e8ae3ea0-314d-568f-9855-6a22cc3402be",
+        "indicator--04db0fb2-7a04-543f-99f3-5ee167e1f792",
+        "indicator--9cc5be66-25f7-5c34-9c95-a040eb1fcd6e",
+        "indicator--bd1b7911-d5e3-5d36-9fbc-469eae48e06f",
+        "indicator--8e8c8b60-f4c2-5904-b453-79030619a409",
+        "indicator--0aebf33e-5fd9-5f97-ba96-2489b25296bb",
+        "indicator--0be422f6-8c87-593e-81c0-0f4b22dc447f",
+        "indicator--1a51aeb3-89e4-53d1-8b67-52a563694482",
+        "indicator--c90b9935-bba8-57bc-8180-d16265853a66",
+        "attack-pattern--a22837e9-1746-5efe-9ec7-93560e1559bc",
+        "attack-pattern--8d7a8e2f-71f0-5e66-a97d-f9aa60ba58ea",
+        "attack-pattern--c52bf24d-6473-567e-ab81-ee3484ef87a9",
+        "attack-pattern--47f36ce3-6822-59fd-87d8-01c129504c77",
+        "attack-pattern--a67aef7a-47c7-50f4-a7a4-9d723c381a28",
+        "attack-pattern--b251cfca-7b97-57ab-b049-a1f3e915ea97",
+        "attack-pattern--eaaae332-8a2c-58a4-b322-11234789dcb9",
+        "attack-pattern--791906fa-3e0e-556e-bdd1-67d69cf052c8",
+        "relationship--63b3a6c8-3321-57ca-bc93-209b282bf6fc",
+        "relationship--ddf052ad-aad6-5f69-b99a-d0e784e5c83f",
+        "relationship--c0237635-9862-55cf-90f6-87a67e34310a",
+        "relationship--6f0727d9-7c4e-50c0-8c37-07bd2797bd57",
+        "relationship--6b019a20-d62c-5ace-bd75-378eb5387b7c",
+        "relationship--e4ed617a-e308-5e4f-b6fa-9e29a7144988",
+        "relationship--c25b36d2-4fc6-52c1-a5cf-96d6fb0c47c1",
+        "relationship--cf38ef41-5b00-5bff-b73e-4e49c53816f2",
+        "relationship--f625bbcb-b73c-50d3-b802-0158afd3174e",
+        "relationship--22dc73ab-96ae-5d51-996d-d0445e1577d3",
+        "relationship--dcdbcec7-c31a-5688-b5a6-a751265ca2b2",
+        "relationship--c4a4ca6b-1543-55d3-ae8b-9c82162dae86",
+        "relationship--17c11e04-ef84-5883-9d1d-50aeaddc88f8",
+        "relationship--65efec4d-4bc6-5a2b-b0a9-611d60fbdf22",
+        "relationship--5abf542d-cbd8-5d87-8277-95fbf73556fa",
+        "relationship--57face44-2dc1-5099-949d-080948fc814d",
+        "relationship--63c3243a-5175-59e5-b631-ca37acfbf75b",
+        "relationship--45be4ece-a883-58b2-8b4c-0bf0059825dc",
+        "relationship--7e72a087-ff0a-5ec3-b246-cc61750b02bf",
+        "relationship--4c29b218-f10a-5374-b1e6-13ecaa8a2fce",
+        "relationship--e42d9c10-c7b4-5e19-b037-a3a2be6cb929",
+        "relationship--6b298d7f-2c1b-5c3a-8fac-133e14afadac",
+        "relationship--a0dd998a-3124-5a81-9fd0-1abe71608c9d",
+        "relationship--81f400d4-dae3-5bf4-a724-ffe9d62fb9e3",
+        "relationship--137d7b4f-b8f4-5ed5-90a0-9736765fecd3",
+        "relationship--09716183-1c6a-5893-b000-2c40920095ae",
+        "relationship--b78dead0-adae-535d-8835-1a6e00e37bee",
+        "relationship--f0b9fda6-7571-5adc-9530-d19b16fd1460",
+        "relationship--e9652978-d1a6-52a8-8481-59bfa3a15593",
+        "relationship--4b3773d7-6039-5b3b-864e-1fc5e80ee6ab",
+        "relationship--2ba2b157-c0d5-5449-8a27-d98df18435b3",
+        "relationship--3bd2c464-a4a9-5faf-9ebc-628d62073752",
+        "relationship--720590e8-ef6a-5386-ad91-9da652b0fef9",
+        "relationship--e1962bc5-4a54-5930-9f79-3ef943d086f6",
+        "relationship--1426abda-e9ae-52b3-bcf8-00251af657cd",
+        "relationship--7ccf4f03-c463-5453-98b7-7b91de54c669"
+      ]
+    }
+  ]
+}

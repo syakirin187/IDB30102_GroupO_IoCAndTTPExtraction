@@ -1,0 +1,153 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA23-353A_alphv_blackcat",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA23-353A_alphv_blackcat by CTI-Verify v4.5. Verified=8, Review=33.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1586",
+      "tactic": "resource-development",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1586) cited in source text.\nEvidence [3295:3465]: Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1598",
+      "tactic": "reconnaissance",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1598) cited in source text.\nEvidence [3295:3465]: Actors pose as company IT and/or helpdesk staff and use phone calls or SMS messages [ T1598 ] to obtain credentials from employees to access the target network [ T1586 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1558",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1558) cited in source text.\nEvidence [3814:3935]: ALPHV Blackcat affiliates create a user account, \u201caadmin,\u201d and use Kerberos token generation for domain access [ T1558 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1557",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1557) cited in source text.\nEvidence [4195:4416]: ALPHV Blackcat affiliates use the open source adversary-in-the-middle attack [ T1557 ] framework Evilginx2, which allows them to obtain multifactor authentication (MFA) credentials, login credentials, and session cookies...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1557",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1557) cited in source text.\nEvidence [4195:4416]: ALPHV Blackcat affiliates use the open source adversary-in-the-middle attack [ T1557 ] framework Evilginx2, which allows them to obtain multifactor authentication (MFA) credentials, login credentials, and session cookies...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555) cited in source text.\nEvidence [4417:4571]: The actors also obtain passwords from the domain controller, local network, and deleted backup servers to move laterally throughout the network [ T1555 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.86 >= 0.82).\nEvidence [8529:8591]: IP Address | 5.199.168[.]233 | IP Address used by Threat Actor",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1590.005",
+      "tactic": "reconnaissance",
+      "score": 85,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.14, cos=0.87, conf=0.85 >= 0.82).\nEvidence [8529:8591]: IP Address | 5.199.168[.]233 | IP Address used by Threat Actor",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1110.002",
+      "tactic": "credential-access",
+      "score": 83,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.46, cos=0.89, conf=0.83 >= 0.82).\nEvidence [9434:9589]: Obtain Credentials from Passwords Stores | T1555 | ALPHV Blackcat affiliates obtain passwords from local networks, deleted servers, and domain controllers.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA23-353A_alphv_blackcat"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

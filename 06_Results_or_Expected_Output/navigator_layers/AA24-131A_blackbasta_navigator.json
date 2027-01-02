@@ -1,0 +1,225 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA24-131A_blackbasta",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA24-131A_blackbasta by CTI-Verify v4.5. Verified=14, Review=46.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1566) cited in source text.\nEvidence [4170:4256]: Black Basta affiliates primarily use spearphishing [ T1566 ] to obtain initial access.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1190) cited in source text.\nEvidence [4358:4487]: Starting in February 2024, Black Basta affiliates began exploiting ConnectWise vulnerability CVE-2024-1709 [ CWE-288 ] [ T1190 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [4488:4573]: In some instances, affiliates have been observed abusing valid credentials [ T1078 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [4488:4573]: In some instances, affiliates have been observed abusing valid credentials [ T1078 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [4488:4573]: In some instances, affiliates have been observed abusing valid credentials [ T1078 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [4488:4573]: In some instances, affiliates have been observed abusing valid credentials [ T1078 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1566.004",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1566.004) cited in source text.\nEvidence [4846:4972]: Black Basta affiliates would subsequently call the victim, act as technical support, and offer to fix the issue [ T1566.004 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1204",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1204) cited in source text.\nEvidence [4973:5121]: During this process, the actors requested the victim users download a tool for remote access, such as AnyDesk or Microsoft\u2019s Quick Assist\u00a0[ T1204 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1036",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1036) cited in source text.\nEvidence [5717:5902]: Cybersecurity researchers have observed affiliates conducting reconnaissance using utilities with innocuous file names such as Intel or Dell , left in the root drive C:\\ [ T1036 ].[ 1 ]",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1068",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1068) cited in source text.\nEvidence [6017:6350]: According to cybersecurity researchers, Black Basta affiliates have also exploited ZeroLogon ( CVE-2020-1472 [ CWE-330 ]), NoPac ( CVE-2021-42278 [ CWE-20 ] and CVE-2021-42287 [ CWE-269 ]), and PrintNightmare ( CVE-2021-...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.001) cited in source text.\nEvidence [6750:7161]: Prior to exfiltration, cybersecurity researchers have observed Black Basta affiliates using PowerShell [ T1059.001 ] to disable antivirus products, and in some instances, deploying a tool called Backstab, designed to dis...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1486) cited in source text.\nEvidence [6750:7161]: Prior to exfiltration, cybersecurity researchers have observed Black Basta affiliates using PowerShell [ T1059.001 ] to disable antivirus products, and in some instances, deploying a tool called Backstab, designed to dis...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1490",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1490) cited in source text.\nEvidence [7162:7427]: A .basta or otherwise random file extension is added to file names and a ransom note titled readme.txt is left on the compromised system.[ 4 ] To further inhibit system recovery, affiliates use the vssadmin.exe program t...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 92,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.71, cos=0.85, conf=0.92 >= 0.82).\nEvidence [6368:6494]: Black Basta affiliates use tools such as BITSAdmin and PsExec, along with Remote Desktop Protocol (RDP), for lateral movement.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1219.002",
+      "tactic": "command-and-control",
+      "score": 91,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.61, cos=0.85, conf=0.91 >= 0.82).\nEvidence [9329:9454]: ScreenConnect | Remote support, access, and meeting software that allows users to control devices remotely over the internet.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1598.004",
+      "tactic": "reconnaissance",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.96, cos=0.85, conf=0.87 >= 0.82).\nEvidence [14597:14765]: Phishing: Spearphishing Voice | T1566.004 | Black Basta affiliates have used spearphishing phone and Microsoft Teams calls to trick users into providing initial access.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1048.001",
+      "tactic": "exfiltration",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.27, cos=0.86, conf=0.86 >= 0.82).\nEvidence [6635:6662]: Exfiltration and Encryption",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA24-131A_blackbasta"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

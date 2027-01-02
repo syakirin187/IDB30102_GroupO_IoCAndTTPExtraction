@@ -1,0 +1,107 @@
+title: CTI-Verify Verified Indicators — AA26-204A_russian_state
+id: 3466dcc4-697b-51a8-8f45-888fb7373ab4
+status: experimental
+description: Auto-generated Sigma rule from CTI-Verify v4.5 covering 47 verified IoCs
+  and 38 ATT&CK techniques from AA26-204A_russian_state.
+author: CTI-Verify v4.5 (IDB30102 Group O)
+date: 2027/01/01
+tags:
+- attack.t1114.002
+- attack.t1078
+- attack.t1557
+- attack.t1114
+- attack.t1587.001
+- attack.t1589.001
+- attack.t1087
+- attack.t1098
+- attack.t1074.002
+- attack.t1595
+- attack.t1596.005
+- attack.t1589.002
+- attack.t1593
+- attack.t1597
+- attack.t1597.002
+- attack.t1583.003
+- attack.t1583
+- attack.t1608
+- attack.t1048
+- attack.t1048.002
+- attack.t1588.007
+- attack.t1588.002
+- attack.t1566
+- attack.t1203
+- attack.t1199
+- attack.t1587.004
+- attack.t1027.017
+- attack.t1027.013
+- attack.t1027.010
+- attack.t1119
+- attack.t1587
+- attack.t1550.004
+- attack.t1185
+- attack.t1556.006
+- attack.t1048.003
+- attack.t1560
+- attack.t1586.002
+- attack.t1074
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_dst_ip:
+    DestinationIp:
+    - 104.248.134.194
+    - 185.86.79.95
+    - 193.238.152.66
+    - 194.156.103.193
+    - 216.252.238.104
+    - 216.252.238.18
+    - 216.252.238.64
+    - 37.120.247.228
+    - 64.226.124.190
+  selection_dns_query:
+    QueryName|contains:
+    - analyticemailmeter.com
+    - emailanalytics.com.ua
+    - i.analyticemailmeter.com
+    - i.emailanalytics.com.ua
+    - i.istc-cloud.com
+    - i.mailnalysis.com
+    - i.synacorzimbra.nl
+    - i.zimbra-metadata.com
+    - i.zimbrasoft.com.ua
+    - i.zimbrastat.com
+    - i.zmailanalytics.com
+    - isofts.kiev.ua
+    - istc-cloud.com
+    - mailnalysis.com
+    - navs.edu.ua
+    - supo.fi
+    - synacorzimbra.nl
+    - window.top
+    - zimbra-metadata.com
+    - zimbrasoft.com.ua
+    - zimbrastat.com
+    - zmailanalytics.com
+  selection_hashes:
+    Hashes|contains:
+    - SHA256=1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760
+    - SHA256=60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874
+    - SHA256=98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf
+    - SHA256=b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d
+    - SHA256=ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629
+    - SHA1=18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8
+    - SHA1=1b25041ececf2457eef0270fc1d785cec8ec9ded
+    - SHA1=2e4f314bc9943cab5005d6fde0b271c74d47bc9d
+    - SHA1=50a87d926621dd06389ba50d86e0ff574ed713a8
+    - SHA1=62eb76432597694edb01c1fe57aab0cfe03a7178
+    - SHA1=8959c4d29e29f02ea94ea8bb21c8df2594c5549d
+    - SHA1=b6b77c9a455225d525834a403ca9ef5481ed0447
+    - SHA1=c5a72420e7bb308d078e62128430897f82194c95
+    - SHA1=cddf5c3be1e07f28140aed165b929bf2d614922a
+    - SHA1=e4fe6466a4f9a4249fe330651e914e45bbdca44a
+  condition: selection_dst_ip or selection_dns_query or selection_hashes
+falsepositives:
+- Shared VPN/cloud/CDN infrastructure annotated by CIRCL MISP Warninglists
+- Dual-use RMM tools recovered via LOLRMM context check
+level: high

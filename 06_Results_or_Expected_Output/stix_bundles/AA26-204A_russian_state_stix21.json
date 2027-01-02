@@ -1,0 +1,2964 @@
+{
+  "type": "bundle",
+  "id": "bundle--94306aa3-6208-5ab2-bdb2-bded66da2bef",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IDB30102 Group O \u2014 Explainable Hybrid CTI Framework",
+      "description": "Offline CPU-only reuse-first hybrid CTI extraction and verification pipeline.",
+      "identity_class": "system"
+    },
+    {
+      "type": "vulnerability",
+      "spec_version": "2.1",
+      "id": "vulnerability--ff4d04d7-21e1-59dd-9779-44374c1e8e06",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "CVE-2025-66376",
+      "description": "CVE extracted from AA26-204A_russian_state [1321:1335]: The vulnerability, Common Vulnerabilities and Exposures (CVE) CVE-2025-66376 , was patched in November 2025. This demonstrates LAUNDRY BEAR\u2019s intent and ability to deploy increasingly sophisticated technical capabilities.",
+      "external_references": [
+        {
+          "source_name": "cve",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66376",
+          "external_id": "CVE-2025-66376"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 1321,
+        "end_char": 1335,
+        "sentence_idx": 6,
+        "raw_match": "CVE-2025-66376",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ce856035-2de8-5f98-b5fb-baa2c5f5b9d1",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: window.top",
+      "description": "Verified domain indicator from AA26-204A_russian_state [22663:22673]: To prevent redundant collection and exfiltration of emails, a variable with a name based on the email date being queried, using a format of zd_comp_YYYY-MM-DD , and value of true , is saved to the window.top.localStorage property.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'window.top']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 22663,
+        "end_char": 22673,
+        "sentence_idx": 200,
+        "raw_match": "window.top",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d6ebe7d3-c53b-5e88-aa1f-ccf4d2a20586",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA256: ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+      "description": "Verified sha256 indicator from AA26-204A_russian_state [31774:31838]: The HTTP server typically responds with OK, except in cases where the path is \u201cpixel.gif\u201d when the response contains a 1x1 gif image with a SHA-256 hash of ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 31774,
+        "end_char": 31838,
+        "sentence_idx": 288,
+        "raw_match": "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--07caffe3-13fc-5749-8e8e-d431ef8ebeaa",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: zmailanalytics.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37068:37088]: zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zmailanalytics.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37068,
+        "end_char": 37088,
+        "sentence_idx": 331,
+        "raw_match": "zmailanalytics[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2f00349b-6d06-582d-821f-978f8424c583",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 216.252.238.104",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37091:37108]: zmailanalytics[.]com | 216.252.238[.]104 | 8 July 2025 | 15 October 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '216.252.238.104']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37091,
+        "end_char": 37108,
+        "sentence_idx": 331,
+        "raw_match": "216.252.238[.]104",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--29e64465-67f0-5e84-b4cd-21669c037e06",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: zimbra-metadata.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37141:37162]: zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zimbra-metadata.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37141,
+        "end_char": 37162,
+        "sentence_idx": 332,
+        "raw_match": "zimbra-metadata[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--b5be1cb7-5aae-5763-b2dc-3388f3019881",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 216.252.238.18",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37165:37181]: zimbra-metadata[.]com | 216.252.238[.]18 | 20 August 2025 | 14 October 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '216.252.238.18']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37165,
+        "end_char": 37181,
+        "sentence_idx": 332,
+        "raw_match": "216.252.238[.]18",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--98cfe2ec-f44d-5b2c-9e21-d5914f4e9e9e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: analyticemailmeter.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37217:37241]: analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'analyticemailmeter.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37217,
+        "end_char": 37241,
+        "sentence_idx": 333,
+        "raw_match": "analyticemailmeter[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3ec79a2c-7c17-54dd-8739-8704cbfbada0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 37.120.247.228",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37244:37260]: analyticemailmeter[.]com | 37.120.247[.]228 | 24 September 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '37.120.247.228']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37244,
+        "end_char": 37260,
+        "sentence_idx": 333,
+        "raw_match": "37.120.247[.]228",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--924c5ef4-0f1d-5590-a138-3c0c06f21390",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: emailanalytics.com.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37297:37320]: emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'emailanalytics.com.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37297,
+        "end_char": 37320,
+        "sentence_idx": 334,
+        "raw_match": "emailanalytics.com[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4ab6eede-6a5e-5bc2-b6e9-a2f6c658999b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 185.86.79.95",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37323:37337]: emailanalytics.com[.]ua | 185.86.79[.]95 | 24 September 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '185.86.79.95']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37323,
+        "end_char": 37337,
+        "sentence_idx": 334,
+        "raw_match": "185.86.79[.]95",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--71101af2-408d-5443-9401-df7c12d25056",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: mailnalysis.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37374:37391]: mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'mailnalysis.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37374,
+        "end_char": 37391,
+        "sentence_idx": 335,
+        "raw_match": "mailnalysis[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--18491f7f-870e-579f-a3c6-fcc6e4751983",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 104.248.134.194",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37394:37411]: mailnalysis[.]com | 104.248.134[.]194 | 11 November 2025 | 17 February 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '104.248.134.194']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37394,
+        "end_char": 37411,
+        "sentence_idx": 335,
+        "raw_match": "104.248.134[.]194",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5831a72f-d606-5a71-bcc0-a0a243188366",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: zimbrastat.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37450:37466]: zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zimbrastat.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37450,
+        "end_char": 37466,
+        "sentence_idx": 336,
+        "raw_match": "zimbrastat[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d7f0efbe-f663-5bc6-9062-7b023b28cd08",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 64.226.124.190",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37469:37485]: zimbrastat[.]com | 64.226.124[.]190 | 18 December 2025 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '64.226.124.190']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37469,
+        "end_char": 37485,
+        "sentence_idx": 336,
+        "raw_match": "64.226.124[.]190",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--32a43cbb-dafd-5c65-9280-8d14f0f050a2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: zimbrasoft.com.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37521:37540]: zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zimbrasoft.com.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37521,
+        "end_char": 37540,
+        "sentence_idx": 337,
+        "raw_match": "zimbrasoft.com[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--63ab5c83-ac26-5ae7-acf7-d89d6eceabe4",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 193.238.152.66",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37543:37559]: zimbrasoft.com[.]ua | 193.238.152[.]66 | 20 January 2026 | 18 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '193.238.152.66']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37543,
+        "end_char": 37559,
+        "sentence_idx": 337,
+        "raw_match": "193.238.152[.]66",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a10a3959-1b37-548c-aa40-2655f217694f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: synacorzimbra.nl",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37594:37612]: synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'synacorzimbra.nl']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37594,
+        "end_char": 37612,
+        "sentence_idx": 338,
+        "raw_match": "synacorzimbra[.]nl",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c3791688-5d2b-5b04-ba11-a863117f64aa",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 216.252.238.64",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37615:37631]: synacorzimbra[.]nl | 216.252.238[.]64 | 3 February 2026 | 30 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '216.252.238.64']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 85,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37615,
+        "end_char": 37631,
+        "sentence_idx": 338,
+        "raw_match": "216.252.238[.]64",
+        "confidence": 0.85,
+        "verdict": "retained_flagged_shared_infra"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c0e9bb46-8f50-5cd2-87db-8f5b3ebf0a87",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: istc-cloud.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37666:37682]: istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'istc-cloud.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37666,
+        "end_char": 37682,
+        "sentence_idx": 339,
+        "raw_match": "istc-cloud[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2855a12b-d7b4-5168-a86f-058879b7326e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "IPV4: 194.156.103.193",
+      "description": "Verified ipv4 indicator from AA26-204A_russian_state [37685:37702]: istc-cloud[.]com | 194.156.103[.]193 | 5 February 2026 | 30 March 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '194.156.103.193']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37685,
+        "end_char": 37702,
+        "sentence_idx": 339,
+        "raw_match": "194.156.103[.]193",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--08517968-83af-53df-a928-e7325db36580",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 2e4f314bc9943cab5005d6fde0b271c74d47bc9d",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [37822:37862]: zmailanalytics[.]com | 2e4f314bc9943cab5005d6fde0b271c74d47bc9d | 8 Jul 2025 | 6 Aug 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '2e4f314bc9943cab5005d6fde0b271c74d47bc9d']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37822,
+        "end_char": 37862,
+        "sentence_idx": 341,
+        "raw_match": "2e4f314bc9943cab5005d6fde0b271c74d47bc9d",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e332e718-bada-5e2d-96df-335a89161196",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.zmailanalytics.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37891:37913]: *.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.zmailanalytics.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37891,
+        "end_char": 37913,
+        "sentence_idx": 342,
+        "raw_match": "i.zmailanalytics[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6438d861-d700-50ab-9c45-391094d4e7ec",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 50a87d926621dd06389ba50d86e0ff574ed713a8",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [37916:37956]: *.i.zmailanalytics[.]com | 50a87d926621dd06389ba50d86e0ff574ed713a8 | 6 Aug 2025 | 13 Oct 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '50a87d926621dd06389ba50d86e0ff574ed713a8']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37916,
+        "end_char": 37956,
+        "sentence_idx": 342,
+        "raw_match": "50a87d926621dd06389ba50d86e0ff574ed713a8",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--cda90dc3-d178-5f2c-9678-64d5f0d4bc2f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.zimbra-metadata.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [37986:38009]: *.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.zimbra-metadata.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 37986,
+        "end_char": 38009,
+        "sentence_idx": 343,
+        "raw_match": "i.zimbra-metadata[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c04c76d6-151e-5fc0-b365-a75ebec12ff8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: c5a72420e7bb308d078e62128430897f82194c95",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38012:38052]: *.i.zimbra-metadata[.]com | c5a72420e7bb308d078e62128430897f82194c95 | 20 Aug 2025 | 14 Oct 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = 'c5a72420e7bb308d078e62128430897f82194c95']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38012,
+        "end_char": 38052,
+        "sentence_idx": 343,
+        "raw_match": "c5a72420e7bb308d078e62128430897f82194c95",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--dba0f3f1-221e-5619-ba53-0120cde719fb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.analyticemailmeter.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38083:38109]: *.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.analyticemailmeter.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38083,
+        "end_char": 38109,
+        "sentence_idx": 344,
+        "raw_match": "i.analyticemailmeter[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--421ba23c-68b5-58b5-8b34-fc46d0d7c4dc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 8959c4d29e29f02ea94ea8bb21c8df2594c5549d",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38112:38152]: *.i.analyticemailmeter[.]com | 8959c4d29e29f02ea94ea8bb21c8df2594c5549d | 24 Sep 2025 | 8 Nov 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '8959c4d29e29f02ea94ea8bb21c8df2594c5549d']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38112,
+        "end_char": 38152,
+        "sentence_idx": 344,
+        "raw_match": "8959c4d29e29f02ea94ea8bb21c8df2594c5549d",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4de7e5b7-fbde-5a5a-a15f-d903481904ca",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.emailanalytics.com.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38182:38207]: *.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.emailanalytics.com.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38182,
+        "end_char": 38207,
+        "sentence_idx": 345,
+        "raw_match": "i.emailanalytics.com[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a251d0d7-124c-5bbe-a289-5c9ad50b8d65",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 62eb76432597694edb01c1fe57aab0cfe03a7178",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38210:38250]: *.i.emailanalytics.com[.]ua | 62eb76432597694edb01c1fe57aab0cfe03a7178 | 25 Sep 2025 | 27 Sep 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '62eb76432597694edb01c1fe57aab0cfe03a7178']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38210,
+        "end_char": 38250,
+        "sentence_idx": 345,
+        "raw_match": "62eb76432597694edb01c1fe57aab0cfe03a7178",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2731d2c6-7056-5d7f-a870-c78599318ff2",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.mailnalysis.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38281:38300]: *.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.mailnalysis.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38281,
+        "end_char": 38300,
+        "sentence_idx": 346,
+        "raw_match": "i.mailnalysis[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c6379d79-d10e-5809-9c2f-8257af5eb103",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: cddf5c3be1e07f28140aed165b929bf2d614922a",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38303:38343]: *.i.mailnalysis[.]com | cddf5c3be1e07f28140aed165b929bf2d614922a | 12 Nov 2025 | 17 Dec 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = 'cddf5c3be1e07f28140aed165b929bf2d614922a']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38303,
+        "end_char": 38343,
+        "sentence_idx": 346,
+        "raw_match": "cddf5c3be1e07f28140aed165b929bf2d614922a",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--21c97ae4-a918-5129-adc9-4cb31b99ff26",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.zimbrastat.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38374:38392]: *.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.zimbrastat.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38374,
+        "end_char": 38392,
+        "sentence_idx": 347,
+        "raw_match": "i.zimbrastat[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2511aa56-db4c-5cc0-9770-626a332c85eb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38395:38435]: *.i.zimbrastat[.]com | 18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8 | 18 Dec 2025 | 28 Dec 2025",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38395,
+        "end_char": 38435,
+        "sentence_idx": 347,
+        "raw_match": "18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f37b615d-2ec6-534e-aa36-05abe0e58544",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.zimbrasoft.com.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38466:38487]: *.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.zimbrasoft.com.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38466,
+        "end_char": 38487,
+        "sentence_idx": 348,
+        "raw_match": "i.zimbrasoft.com[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0964e769-6d38-542e-83f8-2c2a57b7c90d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: 1b25041ececf2457eef0270fc1d785cec8ec9ded",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38490:38530]: *.i.zimbrasoft.com[.]ua | 1b25041ececf2457eef0270fc1d785cec8ec9ded | 21 Jan 2026 | 10 Feb 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = '1b25041ececf2457eef0270fc1d785cec8ec9ded']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38490,
+        "end_char": 38530,
+        "sentence_idx": 348,
+        "raw_match": "1b25041ececf2457eef0270fc1d785cec8ec9ded",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--09a7dd61-4035-5f0f-9ed6-894ce32a4800",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.synacorzimbra.nl",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38561:38581]: *.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.synacorzimbra.nl']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38561,
+        "end_char": 38581,
+        "sentence_idx": 349,
+        "raw_match": "i.synacorzimbra[.]nl",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1de0584d-2f92-5b84-b030-9b27e144e23a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: e4fe6466a4f9a4249fe330651e914e45bbdca44a",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38584:38624]: *.i.synacorzimbra[.]nl | e4fe6466a4f9a4249fe330651e914e45bbdca44a | 5 Feb 2026 | 22 Mar 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = 'e4fe6466a4f9a4249fe330651e914e45bbdca44a']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38584,
+        "end_char": 38624,
+        "sentence_idx": 349,
+        "raw_match": "e4fe6466a4f9a4249fe330651e914e45bbdca44a",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8ec9b218-c856-5d78-823e-32f44a4380f9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: i.istc-cloud.com",
+      "description": "Verified domain indicator from AA26-204A_russian_state [38654:38672]: *.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'i.istc-cloud.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38654,
+        "end_char": 38672,
+        "sentence_idx": 350,
+        "raw_match": "i.istc-cloud[.]com",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--4bd81990-1ca5-5859-b5ff-3f73bd971916",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA1: b6b77c9a455225d525834a403ca9ef5481ed0447",
+      "description": "Verified sha1 indicator from AA26-204A_russian_state [38675:38715]: *.i.istc-cloud[.]com | b6b77c9a455225d525834a403ca9ef5481ed0447 | 12 Feb 2026 | 30 Mar 2026",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-1' = 'b6b77c9a455225d525834a403ca9ef5481ed0447']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 38675,
+        "end_char": 38715,
+        "sentence_idx": 350,
+        "raw_match": "b6b77c9a455225d525834a403ca9ef5481ed0447",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--64ff074b-e118-596a-9007-003eb7b7f941",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: isofts.kiev.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [39443:39459]: - certain email addresses (presumably compromised) at the isofts.kiev[.]ua domain (i.e., ending with @isofts.kiev[.]ua), and",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'isofts.kiev.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39443,
+        "end_char": 39459,
+        "sentence_idx": 363,
+        "raw_match": "isofts.kiev[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1ee43916-8b41-5528-b23d-b9a7151d57cd",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: navs.edu.ua",
+      "description": "Verified domain indicator from AA26-204A_russian_state [39568:39581]: - certain email addresses (presumably compromised) at the navs.edu[.]ua domain (i.e., ending with @navs.edu[.]ua).",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'navs.edu.ua']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39568,
+        "end_char": 39581,
+        "sentence_idx": 364,
+        "raw_match": "navs.edu[.]ua",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--925714d2-fd50-5fbe-acb6-24795bef6f74",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA256: 98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf",
+      "description": "Verified sha256 indicator from AA26-204A_russian_state [39753:39817]: - 98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf,",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39753,
+        "end_char": 39817,
+        "sentence_idx": 366,
+        "raw_match": "98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--547179c6-8f4e-53a4-ac19-9868e9f3b37c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA256: 60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874",
+      "description": "Verified sha256 indicator from AA26-204A_russian_state [39821:39885]: - 60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874,",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39821,
+        "end_char": 39885,
+        "sentence_idx": 367,
+        "raw_match": "60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--e00c90d1-9e91-5b44-81c9-0d6a7fbf5bdb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA256: b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d",
+      "description": "Verified sha256 indicator from AA26-204A_russian_state [39889:39953]: - b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d, and",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = 'b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39889,
+        "end_char": 39953,
+        "sentence_idx": 368,
+        "raw_match": "b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--c51ce4e6-9779-55de-9ceb-e581811bd137",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SHA256: 1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760",
+      "description": "Verified sha256 indicator from AA26-204A_russian_state [39961:40025]: - 1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 39961,
+        "end_char": 40025,
+        "sentence_idx": 369,
+        "raw_match": "1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--3f9a3f76-e1cc-5fa3-a0dc-7443f01be84a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "DOMAIN: supo.fi",
+      "description": "Verified domain indicator from AA26-204A_russian_state [49369:49376]: - Finnish Security and Intelligence Service: supo.fi/en/contact",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'supo.fi']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2027-01-01T20:16:21.016344Z",
+      "confidence": 100,
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 49369,
+        "end_char": 49376,
+        "sentence_idx": 439,
+        "raw_match": "supo.fi",
+        "confidence": 1.0,
+        "verdict": "retained"
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Remote Email Collection [T1114.002]",
+      "description": "Explicit ATT&CK ID anchor (T1114.002) cited in source text. | Evidence [6384:6607]: The May 2025 advisories highlighted a cluster of activity targeting cloud-based email environments, including Microsoft Exchange in particular, and abusing legitimate APIs to perform data exfiltration in bulk [ T1114.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1114/002/",
+          "external_id": "T1114.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 6384,
+        "end_char": 6607,
+        "sentence_idx": 58,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1114.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--bd803a4f-db9f-5c9c-991d-b5d99d6148a9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Valid Accounts [T1078]",
+      "description": "Explicit ATT&CK ID anchor (T1078) cited in source text. | Evidence [6608:6872]: The group relied on unsophisticated means of initial access, including procuring stolen credentials on criminal marketplaces [ T1078 ], and using social engineering techniques to lure targets into interacting with a malicious site masquerading as a legitimate ",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1078/",
+          "external_id": "T1078"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 6608,
+        "end_char": 6872,
+        "sentence_idx": 59,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1078) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--c1dd4efd-01d0-511e-8b6f-0b2a5db205be",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Adversary-in-the-Middle [T1557]",
+      "description": "Explicit ATT&CK ID anchor (T1557) cited in source text. | Evidence [7448:7549]: This method of compromise is commonly known as an adversary-in-the-middle (AiTM) technique [ T1557 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1557/",
+          "external_id": "T1557"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 7448,
+        "end_char": 7549,
+        "sentence_idx": 63,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1557) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--64b92e0f-45c6-5a59-8ffc-7757ac4b0569",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Email Collection [T1114]",
+      "description": "Explicit ATT&CK ID anchor (T1114) cited in source text. | Evidence [7825:8085]: Using a custom-developed capability [ T1587.001 ] named \u201c \u0423\u043b\u0435\u0439 \u201d or \u201c Ulej \u201d (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who use the Zimbra Collaboration Suite (ZCS) product [ T1114 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1114/",
+          "external_id": "T1114"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 7825,
+        "end_char": 8085,
+        "sentence_idx": 65,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1114) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--8fdf1193-d8f7-530f-b5b4-d95ad1640ee7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Malware [T1587.001]",
+      "description": "Explicit ATT&CK ID anchor (T1587.001) cited in source text. | Evidence [7825:8085]: Using a custom-developed capability [ T1587.001 ] named \u201c \u0423\u043b\u0435\u0439 \u201d or \u201c Ulej \u201d (Russian for beehive), LAUNDRY BEAR successfully targeted and exfiltrated sensitive user information from organizations who use the Zimbra Collaboration Suite (ZCS) product [ T1114 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1587/001/",
+          "external_id": "T1587.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 7825,
+        "end_char": 8085,
+        "sentence_idx": 65,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1587.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7b4dd366-b12d-5f21-a8dd-cb158e5b07fe",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Credentials [T1589.001]",
+      "description": "Explicit ATT&CK ID anchor (T1589.001) cited in source text. | Evidence [8207:8232]: - Password [ T1589.001 ],",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1589/001/",
+          "external_id": "T1589.001"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 8207,
+        "end_char": 8232,
+        "sentence_idx": 69,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1589.001) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--129603b1-f4d6-5011-9c2d-89f234f0c6db",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Account Discovery [T1087]",
+      "description": "Explicit ATT&CK ID anchor (T1087) cited in source text. | Evidence [8233:8271]: - Global Address List (GAL) [ T1087 ],",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1087/",
+          "external_id": "T1087"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 8233,
+        "end_char": 8271,
+        "sentence_idx": 70,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1087) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--68cb736d-0c3b-5923-a665-12f7d4addd94",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Account Manipulation [T1098]",
+      "description": "Explicit ATT&CK ID anchor (T1098) cited in source text. | Evidence [8318:8365]: - Newly-created Application Passcode [ T1098 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1098/",
+          "external_id": "T1098"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 8318,
+        "end_char": 8365,
+        "sentence_idx": 72,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1098) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a3162cba-1b75-5791-b2a4-ff8bfd9a00f0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Remote Data Staging [T1074.002]",
+      "description": "Explicit ATT&CK ID anchor (T1074.002) cited in source text. | Evidence [9914:10177]: It exfiltrates emails and other sensitive user data from a victim\u2019s system immediately after exploitation and stores the data in an actor-controlled unattributable virtual private server (VPS) [ T1074.002 ] running LAUNDRY BEAR\u2019s \u201cFlowerbed\u201d collection framewo",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1074/002/",
+          "external_id": "T1074.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 9914,
+        "end_char": 10177,
+        "sentence_idx": 90,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1074.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d032a239-5153-57cc-b875-4221a8643929",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Active Scanning [T1595]",
+      "description": "Explicit ATT&CK ID anchor (T1595) cited in source text. | Evidence [10588:10794]: LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596.005 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1595/",
+          "external_id": "T1595"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10588,
+        "end_char": 10794,
+        "sentence_idx": 95,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1595) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--557bbb2d-6de2-5853-bff5-14feccbae1e6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Scan Databases [T1596.005]",
+      "description": "Explicit ATT&CK ID anchor (T1596.005) cited in source text. | Evidence [10588:10794]: LAUNDRY BEAR likely identifies organizations with public-facing Zimbra infrastructure by port scanning [ T1595 ] and fingerprinting datasets easily procured through various commercial vendors [ T1596.005 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1596/005/",
+          "external_id": "T1596.005"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10588,
+        "end_char": 10794,
+        "sentence_idx": 95,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1596.005) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--6ed89d80-5070-5d53-bc4e-e370664791d1",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Email Addresses [T1589.002]",
+      "description": "Explicit ATT&CK ID anchor (T1589.002) cited in source text. | Evidence [10795:11076]: After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002 ], open source intelligence [ T1593 ], or previously exfilt",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1589/002/",
+          "external_id": "T1589.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10795,
+        "end_char": 11076,
+        "sentence_idx": 96,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1589.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--41d0d981-e33e-52ab-8728-9fcfd0e836b4",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Search Open Websites/Domains [T1593]",
+      "description": "Explicit ATT&CK ID anchor (T1593) cited in source text. | Evidence [10795:11076]: After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002 ], open source intelligence [ T1593 ], or previously exfilt",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1593/",
+          "external_id": "T1593"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10795,
+        "end_char": 11076,
+        "sentence_idx": 96,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1593) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5f3e7e95-99ed-5b6a-b08f-51761cde4c2f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Search Closed Sources [T1597]",
+      "description": "Explicit ATT&CK ID anchor (T1597) cited in source text. | Evidence [10795:11076]: After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002 ], open source intelligence [ T1593 ], or previously exfilt",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1597/",
+          "external_id": "T1597"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10795,
+        "end_char": 11076,
+        "sentence_idx": 96,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1597) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--cff4429f-f99d-54b6-a69e-c62d01d56e59",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Purchase Technical Data [T1597.002]",
+      "description": "Explicit ATT&CK ID anchor (T1597.002) cited in source text. | Evidence [10795:11076]: After identifying a target organization, the group likely compiles email addresses for individual users to target with the exploit [ T1589.002 ] from datasets offered by commercial vendors [ T1597.002 ], open source intelligence [ T1593 ], or previously exfilt",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1597/002/",
+          "external_id": "T1597.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10795,
+        "end_char": 11076,
+        "sentence_idx": 96,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1597.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--cd77819d-4db0-5a91-8d55-4e989b308d86",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Virtual Private Server [T1583.003]",
+      "description": "Explicit ATT&CK ID anchor (T1583.003) cited in source text. | Evidence [11098:11261]: The actors procure VPSs from a variety of providers [ T1583.003 ], including those with Know Your Customer (KYC) requirements, and often use fabricated identities.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1583/003/",
+          "external_id": "T1583.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 11098,
+        "end_char": 11261,
+        "sentence_idx": 98,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1583.003) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7fab5991-80e6-5ab8-ac00-95015bd2dd04",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Acquire Infrastructure [T1583]",
+      "description": "Explicit ATT&CK ID anchor (T1583) cited in source text. | Evidence [11262:11454]: LAUNDRY BEAR primarily uses Mullvad VPN [ T1583 ] when interacting with these servers, further demonstrating the group\u2019s intent to mask their identity and maintain operations security (OPSEC).",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1583/",
+          "external_id": "T1583"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 11262,
+        "end_char": 11454,
+        "sentence_idx": 99,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1583) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--797ec1ec-d058-5694-969a-f3e5c24b5a37",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Stage Capabilities [T1608]",
+      "description": "Explicit ATT&CK ID anchor (T1608) cited in source text. | Evidence [11455:11652]: After the server is provisioned, an automated process deploys the Docker containers necessary for Ulej\u2019s Flowerbed framework [ T1608 ], which then receives and aggregates the data Ulej exfiltrates.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1608/",
+          "external_id": "T1608"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 11455,
+        "end_char": 11652,
+        "sentence_idx": 100,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1608) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--518acb61-77ba-5dcf-aebe-399ad0431b84",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Exfiltration Over Alternative Protocol [T1048]",
+      "description": "Explicit ATT&CK ID anchor (T1048) cited in source text. | Evidence [11933:12042]: Catcher acts as both a DNS and HTTP server to receive and aggregate exfiltrated victim information [ T1048 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1048/",
+          "external_id": "T1048"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 11933,
+        "end_char": 12042,
+        "sentence_idx": 109,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1048) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--caf0b8c5-b7a3-523f-b76b-70fb771f6b5f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Exfiltration Over Asymmetric Encrypted Non-C2 Protocol [T1048.002]",
+      "description": "Explicit ATT&CK ID anchor (T1048.002) cited in source text. | Evidence [12332:12565]: This certificate can then be used by the Nginx container, which serves as an HTTPS reverse proxy for Catcher, enabling Flowerbed to disguise some of its exfiltration activity through an encrypted communications channel [ T1048.002 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1048/002/",
+          "external_id": "T1048.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 12332,
+        "end_char": 12565,
+        "sentence_idx": 112,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1048.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--388362a1-8afd-5b42-b4ec-7fc6de3b603e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Artificial Intelligence [T1588.007]",
+      "description": "Explicit ATT&CK ID anchor (T1588.007) cited in source text. | Evidence [13160:13258]: This highlights how AI is increasingly being used to develop malicious capabilities [ T1588.007 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1588/007/",
+          "external_id": "T1588.007"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13160,
+        "end_char": 13258,
+        "sentence_idx": 119,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1588.007) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--680c6161-af38-5d69-9646-cd2f94a6199a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Tool [T1588.002]",
+      "description": "Explicit ATT&CK ID anchor (T1588.002) cited in source text. | Evidence [13259:13558]: The dependence on AI for a simple capability, such as Flowerbed, alongside a previous reliance on open source capabilities, such as Evilginx2 [ T1588.002 ], likely indicates a lack of advanced technical knowledge within LAUNDRY BEAR, especially in relation to ",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1588/002/",
+          "external_id": "T1588.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13259,
+        "end_char": 13558,
+        "sentence_idx": 120,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1588.002) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--ced5b9e8-9910-5db1-accb-c0d597ec673b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Phishing [T1566]",
+      "description": "Explicit ATT&CK ID anchor (T1566) cited in source text. | Evidence [13574:13692]: To gain initial access, LAUNDRY BEAR sends an email containing a malicious JavaScript payload to the target [ T1566 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1566/",
+          "external_id": "T1566"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13574,
+        "end_char": 13692,
+        "sentence_idx": 122,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1566) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3d16e794-4840-5783-9c01-e88b0b0d1978",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Exploitation for Client Execution [T1203]",
+      "description": "Explicit ATT&CK ID anchor (T1203) cited in source text. | Evidence [13693:13897]: Through exploitation of CVE-2025-66376 , this JavaScript payload is immediately executed once the user views the malicious email [ T1203 ], such as the one shown in Figure 1 , in the ZCS webmail platform.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1203/",
+          "external_id": "T1203"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13693,
+        "end_char": 13897,
+        "sentence_idx": 123,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1203) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5f6d0ab5-f5d0-5f1e-868c-7e34e8b217ba",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Trusted Relationship [T1199]",
+      "description": "Explicit ATT&CK ID anchor (T1199) cited in source text. | Evidence [13898:14088]: Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1199/",
+          "external_id": "T1199"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13898,
+        "end_char": 14088,
+        "sentence_idx": 124,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1199) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--02508d89-c7d0-5410-ac16-a6251b763bd4",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Exploits [T1587.004]",
+      "description": "Explicit ATT&CK ID anchor (T1587.004) cited in source text. | Evidence [14591:14808]: Because the activity attributed to this campaign began in July 2025\u2014months before Synacor released a patch and the CVE was published\u2014the payload initially exploited a zero-day vulnerability at that time [ T1587.004 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1587/004/",
+          "external_id": "T1587.004"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 14591,
+        "end_char": 14808,
+        "sentence_idx": 127,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1587.004) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--3a6d523e-b6fa-56c3-9fd1-a769a2fb7f43",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "SVG Smuggling [T1027.017]",
+      "description": "Explicit ATT&CK ID anchor (T1027.017) cited in source text. | Evidence [15009:15175]: Hidden in LAUNDRY BEAR\u2019s email is a Base64 encoded payload within the \u201conload\u201d field of a Scalable Vector Graphics (SVG) element [ T1027.017 ], as shown in Figure 3 .",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/017/",
+          "external_id": "T1027.017"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 15009,
+        "end_char": 15175,
+        "sentence_idx": 129,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1027.017) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7a7ac6ad-d043-5e1f-9e15-605941ca6924",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Encrypted/Encoded File [T1027.013]",
+      "description": "Explicit ATT&CK ID anchor (T1027.013) cited in source text. | Evidence [15325:15441]: This payload includes an XOR encrypted final script encoded in a Base64 inner payload (see Figure 3 ) [ T1027.013 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/013/",
+          "external_id": "T1027.013"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 15325,
+        "end_char": 15441,
+        "sentence_idx": 131,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1027.013) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--843f7969-75ad-574f-aa2e-bf08a682de81",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Command Obfuscation [T1027.010]",
+      "description": "Explicit ATT&CK ID anchor (T1027.010) cited in source text. | Evidence [15655:15896]: By changing the key used for the XOR encryption of the inner payload or adding additional @import directives with non-functional code [ T1027.010 ], LAUNDRY BEAR can easily generate new payloads that bypass basic threat detection signatures.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1027/010/",
+          "external_id": "T1027.010"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 15655,
+        "end_char": 15896,
+        "sentence_idx": 133,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1027.010) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7d781a2f-761e-54ac-a92c-46b5d7097ea5",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Automated Collection [T1119]",
+      "description": "Explicit ATT&CK ID anchor (T1119) cited in source text. | Evidence [15897:16003]: This malicious payload attempts to collect and exfiltrate information in 12 asynchronous stages [ T1119 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1119/",
+          "external_id": "T1119"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 15897,
+        "end_char": 16003,
+        "sentence_idx": 134,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1119) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--15d2b9a0-12dd-5b8a-b18a-1b81a52357b0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Develop Capabilities [T1587]",
+      "description": "Explicit ATT&CK ID anchor (T1587) cited in source text. | Evidence [16330:16531]: Use of a zero-day exploit within this campaign demonstrates the ability for even emerging threat groups like LAUNDRY BEAR to operationalize novel exploits into a highly successful capability [ T1587 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1587/",
+          "external_id": "T1587"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 16330,
+        "end_char": 16531,
+        "sentence_idx": 148,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1587) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--d9b19227-6c09-5fe6-95a4-8823a9434b0f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Web Session Cookie [T1550.004]",
+      "description": "Explicit ATT&CK ID anchor (T1550.004) cited in source text. | Evidence [16829:17044]: Other campaigns attributed to LAUNDRY BEAR also demonstrated the group\u2019s ability to circumvent multi-factor authentication through session token replay [ T1550.004 ], and the Zimbra campaign follows a similar trend.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1550/004/",
+          "external_id": "T1550.004"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 16829,
+        "end_char": 17044,
+        "sentence_idx": 152,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1550.004) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--1123d8f9-9f37-5914-aa06-53b50b4ed74a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Browser Session Hijacking [T1185]",
+      "description": "Explicit ATT&CK ID anchor (T1185) cited in source text. | Evidence [17538:17743]: If so, the script uses the \u201cGetIdentitiesRequest\u201d Simple Object Access Protocol (SOAP) command under the \u201cZimbraAccount\u201d namespace to determine the victim\u2019s email address [ T1185 ] and then exfiltrates it.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1185/",
+          "external_id": "T1185"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 17538,
+        "end_char": 17743,
+        "sentence_idx": 157,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1185) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--a60badeb-d44a-56a0-9ee9-dc4e448a353e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Multi-Factor Authentication [T1556.006]",
+      "description": "Explicit ATT&CK ID anchor (T1556.006) cited in source text. | Evidence [19719:19929]: During the gather_app_password stage, the script makes a SOAP request using the \u201cCreateAppSpecificPasswordRequest\u201d command under the \u201cZimbraAccount\u201d namespace to create a new Application Passcode [ T1556.006 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1556/006/",
+          "external_id": "T1556.006"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 19719,
+        "end_char": 19929,
+        "sentence_idx": 172,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1556.006) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--980c52e2-8dfd-588f-9bd0-4011258727e5",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol [T1048.003]",
+      "description": "Explicit ATT&CK ID anchor (T1048.003) cited in source text. | Evidence [24782:24873]: The script primarily relies on two forms of data exfiltration: DNS [ T1048.003 ] and HTTPS.",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1048/003/",
+          "external_id": "T1048.003"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 24782,
+        "end_char": 24873,
+        "sentence_idx": 217,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1048.003) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--7d99ca6f-faec-5813-be8d-594b1988a768",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Archive Collected Data [T1560]",
+      "description": "Explicit ATT&CK ID anchor (T1560) cited in source text. | Evidence [29263:29346]: For email exfiltration, the script sends it as a GZIP compressed archive [ T1560 ].",
+      "confidence": 98,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1560/",
+          "external_id": "T1560"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 29263,
+        "end_char": 29346,
+        "sentence_idx": 268,
+        "confidence": 0.98,
+        "match_method": "explicit_id",
+        "justification": "Explicit ATT&CK ID anchor (T1560) cited in source text."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--aa04e3f6-e5d6-52fe-a2b5-d23749b67dc9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Email Accounts [T1586.002]",
+      "description": "Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.86, conf=0.86 >= 0.82). | Evidence [13898:14088]: Since at least November 2025, LAUNDRY BEAR began sending these phishing emails from victim infrastructure through compromised accounts [ T1199 ], as shown in the email metadata in Figure 2 .",
+      "confidence": 86,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1586/002/",
+          "external_id": "T1586.002"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 13898,
+        "end_char": 14088,
+        "sentence_idx": 124,
+        "confidence": 0.8581,
+        "match_method": "hybrid_bm25_attack_bert",
+        "justification": "Stage 2A/2B ATTACK_BERT match (BM25=0.45, cos=0.86, conf=0.86 >= 0.82)."
+      }
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5af0b7dc-1ecb-53f2-9d9c-15a9d0502f71",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Data Staged [T1074]",
+      "description": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.85 >= 0.82). | Evidence [10178:10302]: The collected data is almost certainly further exfiltrated to internal network resources for review and long-term retention.",
+      "confidence": 85,
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "url": "https://attack.mitre.org/techniques/T1074/",
+          "external_id": "T1074"
+        }
+      ],
+      "x_evidence_span": {
+        "source_doc": "AA26-204A_russian_state",
+        "start_char": 10178,
+        "end_char": 10302,
+        "sentence_idx": 91,
+        "confidence": 0.8488,
+        "match_method": "hybrid_bm25_attack_bert",
+        "justification": "Stage 2A/2B ATTACK_BERT match (BM25=0.21, cos=0.86, conf=0.85 >= 0.82)."
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--592d5f15-95c9-55d7-bd27-40a3cc9fc090",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ce856035-2de8-5f98-b5fb-baa2c5f5b9d1",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0156ab80-5edf-5bb3-bbaf-041417d96ed3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d6ebe7d3-c53b-5e88-aa1f-ccf4d2a20586",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b1f431d5-8a88-51e6-99e0-b2aca3bd4530",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--07caffe3-13fc-5749-8e8e-d431ef8ebeaa",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e4dc327b-e412-5e57-a916-0a41c939cfbd",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2f00349b-6d06-582d-821f-978f8424c583",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2688b4cf-aca3-5501-a98d-79628162750b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--29e64465-67f0-5e84-b4cd-21669c037e06",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e7621d2c-9533-5b44-a57d-0d32950a38ce",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--b5be1cb7-5aae-5763-b2dc-3388f3019881",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ff4e21a0-c5a7-5e5a-a9ab-558029fd27bc",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--98cfe2ec-f44d-5b2c-9e21-d5914f4e9e9e",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--697c0b0f-492d-5fb8-9a8b-1f102a89267e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3ec79a2c-7c17-54dd-8739-8704cbfbada0",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2a5c11f0-0e0f-5b79-8d80-90116e1ab558",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--924c5ef4-0f1d-5590-a138-3c0c06f21390",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9a6cbf1c-1467-57fc-bfe7-c19707bf1d9d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4ab6eede-6a5e-5bc2-b6e9-a2f6c658999b",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--131ccda3-d647-5bd0-bd2d-81a1da73dd33",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--71101af2-408d-5443-9401-df7c12d25056",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f04bb581-f7ef-5b9f-af3f-72bc5c067381",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--18491f7f-870e-579f-a3c6-fcc6e4751983",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--03151e97-270f-5715-9bba-80867fc9f371",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5831a72f-d606-5a71-bcc0-a0a243188366",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--01c1c87e-bcc0-5d12-83c7-d3d856ffe389",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d7f0efbe-f663-5bc6-9062-7b023b28cd08",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--79a20b1b-425a-5912-89df-49dc9bdfacde",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--32a43cbb-dafd-5c65-9280-8d14f0f050a2",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0cc199b1-c38f-5b65-a1a3-a9c3b013b702",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--63ab5c83-ac26-5ae7-acf7-d89d6eceabe4",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6c28ee08-2f98-5e7a-8dc9-bd34bbd5c677",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a10a3959-1b37-548c-aa40-2655f217694f",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3894e0d3-3520-51f4-be9e-f093079428db",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c3791688-5d2b-5b04-ba11-a863117f64aa",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d65beee8-9aa0-52f0-945c-cf5a7bce0401",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c0e9bb46-8f50-5cd2-87db-8f5b3ebf0a87",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3e475ab5-d6b1-5666-b6d5-8d2e3a1ed295",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2855a12b-d7b4-5168-a86f-058879b7326e",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6e3e360c-dab1-5b53-9138-8fc6e13170c8",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--08517968-83af-53df-a928-e7325db36580",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--737ab748-abb6-55db-a9f8-534222130023",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e332e718-bada-5e2d-96df-335a89161196",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--12a8f4d5-8b55-5b99-81f6-7be2460521eb",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6438d861-d700-50ab-9c45-391094d4e7ec",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--eef0093a-a2c8-510f-85d1-ca54db96a6de",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--cda90dc3-d178-5f2c-9678-64d5f0d4bc2f",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--89fab529-18c7-54c8-945c-c695c66153f0",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c04c76d6-151e-5fc0-b365-a75ebec12ff8",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6da5a00f-d130-5bb4-bdc2-33581ffd1a10",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--dba0f3f1-221e-5619-ba53-0120cde719fb",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f74f292a-a761-5804-a86b-8fa0b7bff08f",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--421ba23c-68b5-58b5-8b34-fc46d0d7c4dc",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--831b9b7e-1969-59ff-bdcb-5bc61087a45d",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4de7e5b7-fbde-5a5a-a15f-d903481904ca",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--98dcc1fc-af00-57ea-b69e-3a9f45fef0b6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a251d0d7-124c-5bbe-a289-5c9ad50b8d65",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--634b5cd7-1aaa-562b-b4e4-3c36d981c82e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2731d2c6-7056-5d7f-a870-c78599318ff2",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--55883ab6-c245-5c8b-be2b-b86ebdce04a9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c6379d79-d10e-5809-9c2f-8257af5eb103",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--797a970a-37d8-57e6-b55e-094bb5900233",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--21c97ae4-a918-5129-adc9-4cb31b99ff26",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--897ea046-8b52-5c01-b788-140d464cf91a",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2511aa56-db4c-5cc0-9770-626a332c85eb",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fe121d6a-8fb0-50eb-b67f-7ccf0ffd5157",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f37b615d-2ec6-534e-aa36-05abe0e58544",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--df043b5f-212b-5b43-8d25-06eebd847f61",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0964e769-6d38-542e-83f8-2c2a57b7c90d",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--27297d55-964e-5ee3-9b53-5e70d2bcb5a9",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--09a7dd61-4035-5f0f-9ed6-894ce32a4800",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--b401fa96-57bb-5743-b785-22a293dc57f7",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1de0584d-2f92-5b84-b030-9b27e144e23a",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9782e107-27da-529c-aec1-f0fbb412ff51",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8ec9b218-c856-5d78-823e-32f44a4380f9",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--10295295-8939-59cf-87c4-1eac11d1d4f3",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--4bd81990-1ca5-5859-b5ff-3f73bd971916",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9f697ab4-2cda-51db-b42a-c92f392a6a7b",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--64ff074b-e118-596a-9007-003eb7b7f941",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--25149cc5-7796-5e1e-8053-bd881db20730",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1ee43916-8b41-5528-b23d-b9a7151d57cd",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--74bdc1c4-b9d0-58de-83fb-a467d37bd7a6",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--925714d2-fd50-5fbe-acb6-24795bef6f74",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--30c67069-5c54-5168-9e45-08a424b15246",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--547179c6-8f4e-53a4-ac19-9868e9f3b37c",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--aa85deca-386e-575a-a4a3-bb57df95bf91",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--e00c90d1-9e91-5b44-81c9-0d6a7fbf5bdb",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fa294189-13a6-5319-af14-232492478740",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--c51ce4e6-9779-55de-9ceb-e581811bd137",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a49b4c9a-8d22-515f-b8bf-3310c906a82e",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--3f9a3f76-e1cc-5fa3-a0dc-7443f01be84a",
+      "target_ref": "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db"
+    },
+    {
+      "type": "report",
+      "spec_version": "2.1",
+      "id": "report--994d7df2-d759-59c4-857d-6ff9034e1e7c",
+      "created_by_ref": "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+      "created": "2027-01-01T20:16:21.016344Z",
+      "modified": "2027-01-01T20:16:21.016344Z",
+      "name": "Explainable Hybrid CTI Report: AA26-204A_russian_state",
+      "description": "Preliminary Proof-of-Concept STIX 2.1 bundle generated from 05_Data_or_Sample_Input\\advisories\\AA26-204A_russian_state.txt.",
+      "report_types": [
+        "threat-report"
+      ],
+      "published": "2027-01-01T20:16:21.016344Z",
+      "object_refs": [
+        "identity--ec50994e-f3ef-5f94-b7d0-d7a1114132ad",
+        "vulnerability--ff4d04d7-21e1-59dd-9779-44374c1e8e06",
+        "indicator--ce856035-2de8-5f98-b5fb-baa2c5f5b9d1",
+        "indicator--d6ebe7d3-c53b-5e88-aa1f-ccf4d2a20586",
+        "indicator--07caffe3-13fc-5749-8e8e-d431ef8ebeaa",
+        "indicator--2f00349b-6d06-582d-821f-978f8424c583",
+        "indicator--29e64465-67f0-5e84-b4cd-21669c037e06",
+        "indicator--b5be1cb7-5aae-5763-b2dc-3388f3019881",
+        "indicator--98cfe2ec-f44d-5b2c-9e21-d5914f4e9e9e",
+        "indicator--3ec79a2c-7c17-54dd-8739-8704cbfbada0",
+        "indicator--924c5ef4-0f1d-5590-a138-3c0c06f21390",
+        "indicator--4ab6eede-6a5e-5bc2-b6e9-a2f6c658999b",
+        "indicator--71101af2-408d-5443-9401-df7c12d25056",
+        "indicator--18491f7f-870e-579f-a3c6-fcc6e4751983",
+        "indicator--5831a72f-d606-5a71-bcc0-a0a243188366",
+        "indicator--d7f0efbe-f663-5bc6-9062-7b023b28cd08",
+        "indicator--32a43cbb-dafd-5c65-9280-8d14f0f050a2",
+        "indicator--63ab5c83-ac26-5ae7-acf7-d89d6eceabe4",
+        "indicator--a10a3959-1b37-548c-aa40-2655f217694f",
+        "indicator--c3791688-5d2b-5b04-ba11-a863117f64aa",
+        "indicator--c0e9bb46-8f50-5cd2-87db-8f5b3ebf0a87",
+        "indicator--2855a12b-d7b4-5168-a86f-058879b7326e",
+        "indicator--08517968-83af-53df-a928-e7325db36580",
+        "indicator--e332e718-bada-5e2d-96df-335a89161196",
+        "indicator--6438d861-d700-50ab-9c45-391094d4e7ec",
+        "indicator--cda90dc3-d178-5f2c-9678-64d5f0d4bc2f",
+        "indicator--c04c76d6-151e-5fc0-b365-a75ebec12ff8",
+        "indicator--dba0f3f1-221e-5619-ba53-0120cde719fb",
+        "indicator--421ba23c-68b5-58b5-8b34-fc46d0d7c4dc",
+        "indicator--4de7e5b7-fbde-5a5a-a15f-d903481904ca",
+        "indicator--a251d0d7-124c-5bbe-a289-5c9ad50b8d65",
+        "indicator--2731d2c6-7056-5d7f-a870-c78599318ff2",
+        "indicator--c6379d79-d10e-5809-9c2f-8257af5eb103",
+        "indicator--21c97ae4-a918-5129-adc9-4cb31b99ff26",
+        "indicator--2511aa56-db4c-5cc0-9770-626a332c85eb",
+        "indicator--f37b615d-2ec6-534e-aa36-05abe0e58544",
+        "indicator--0964e769-6d38-542e-83f8-2c2a57b7c90d",
+        "indicator--09a7dd61-4035-5f0f-9ed6-894ce32a4800",
+        "indicator--1de0584d-2f92-5b84-b030-9b27e144e23a",
+        "indicator--8ec9b218-c856-5d78-823e-32f44a4380f9",
+        "indicator--4bd81990-1ca5-5859-b5ff-3f73bd971916",
+        "indicator--64ff074b-e118-596a-9007-003eb7b7f941",
+        "indicator--1ee43916-8b41-5528-b23d-b9a7151d57cd",
+        "indicator--925714d2-fd50-5fbe-acb6-24795bef6f74",
+        "indicator--547179c6-8f4e-53a4-ac19-9868e9f3b37c",
+        "indicator--e00c90d1-9e91-5b44-81c9-0d6a7fbf5bdb",
+        "indicator--c51ce4e6-9779-55de-9ceb-e581811bd137",
+        "indicator--3f9a3f76-e1cc-5fa3-a0dc-7443f01be84a",
+        "attack-pattern--600330cd-1dc7-596a-beb9-0bafd43996db",
+        "attack-pattern--bd803a4f-db9f-5c9c-991d-b5d99d6148a9",
+        "attack-pattern--c1dd4efd-01d0-511e-8b6f-0b2a5db205be",
+        "attack-pattern--64b92e0f-45c6-5a59-8ffc-7757ac4b0569",
+        "attack-pattern--8fdf1193-d8f7-530f-b5b4-d95ad1640ee7",
+        "attack-pattern--7b4dd366-b12d-5f21-a8dd-cb158e5b07fe",
+        "attack-pattern--129603b1-f4d6-5011-9c2d-89f234f0c6db",
+        "attack-pattern--68cb736d-0c3b-5923-a665-12f7d4addd94",
+        "attack-pattern--a3162cba-1b75-5791-b2a4-ff8bfd9a00f0",
+        "attack-pattern--d032a239-5153-57cc-b875-4221a8643929",
+        "attack-pattern--557bbb2d-6de2-5853-bff5-14feccbae1e6",
+        "attack-pattern--6ed89d80-5070-5d53-bc4e-e370664791d1",
+        "attack-pattern--41d0d981-e33e-52ab-8728-9fcfd0e836b4",
+        "attack-pattern--5f3e7e95-99ed-5b6a-b08f-51761cde4c2f",
+        "attack-pattern--cff4429f-f99d-54b6-a69e-c62d01d56e59",
+        "attack-pattern--cd77819d-4db0-5a91-8d55-4e989b308d86",
+        "attack-pattern--7fab5991-80e6-5ab8-ac00-95015bd2dd04",
+        "attack-pattern--797ec1ec-d058-5694-969a-f3e5c24b5a37",
+        "attack-pattern--518acb61-77ba-5dcf-aebe-399ad0431b84",
+        "attack-pattern--caf0b8c5-b7a3-523f-b76b-70fb771f6b5f",
+        "attack-pattern--388362a1-8afd-5b42-b4ec-7fc6de3b603e",
+        "attack-pattern--680c6161-af38-5d69-9646-cd2f94a6199a",
+        "attack-pattern--ced5b9e8-9910-5db1-accb-c0d597ec673b",
+        "attack-pattern--3d16e794-4840-5783-9c01-e88b0b0d1978",
+        "attack-pattern--5f6d0ab5-f5d0-5f1e-868c-7e34e8b217ba",
+        "attack-pattern--02508d89-c7d0-5410-ac16-a6251b763bd4",
+        "attack-pattern--3a6d523e-b6fa-56c3-9fd1-a769a2fb7f43",
+        "attack-pattern--7a7ac6ad-d043-5e1f-9e15-605941ca6924",
+        "attack-pattern--843f7969-75ad-574f-aa2e-bf08a682de81",
+        "attack-pattern--7d781a2f-761e-54ac-a92c-46b5d7097ea5",
+        "attack-pattern--15d2b9a0-12dd-5b8a-b18a-1b81a52357b0",
+        "attack-pattern--d9b19227-6c09-5fe6-95a4-8823a9434b0f",
+        "attack-pattern--1123d8f9-9f37-5914-aa06-53b50b4ed74a",
+        "attack-pattern--a60badeb-d44a-56a0-9ee9-dc4e448a353e",
+        "attack-pattern--980c52e2-8dfd-588f-9bd0-4011258727e5",
+        "attack-pattern--7d99ca6f-faec-5813-be8d-594b1988a768",
+        "attack-pattern--aa04e3f6-e5d6-52fe-a2b5-d23749b67dc9",
+        "attack-pattern--5af0b7dc-1ecb-53f2-9d9c-15a9d0502f71",
+        "relationship--592d5f15-95c9-55d7-bd27-40a3cc9fc090",
+        "relationship--0156ab80-5edf-5bb3-bbaf-041417d96ed3",
+        "relationship--b1f431d5-8a88-51e6-99e0-b2aca3bd4530",
+        "relationship--e4dc327b-e412-5e57-a916-0a41c939cfbd",
+        "relationship--2688b4cf-aca3-5501-a98d-79628162750b",
+        "relationship--e7621d2c-9533-5b44-a57d-0d32950a38ce",
+        "relationship--ff4e21a0-c5a7-5e5a-a9ab-558029fd27bc",
+        "relationship--697c0b0f-492d-5fb8-9a8b-1f102a89267e",
+        "relationship--2a5c11f0-0e0f-5b79-8d80-90116e1ab558",
+        "relationship--9a6cbf1c-1467-57fc-bfe7-c19707bf1d9d",
+        "relationship--131ccda3-d647-5bd0-bd2d-81a1da73dd33",
+        "relationship--f04bb581-f7ef-5b9f-af3f-72bc5c067381",
+        "relationship--03151e97-270f-5715-9bba-80867fc9f371",
+        "relationship--01c1c87e-bcc0-5d12-83c7-d3d856ffe389",
+        "relationship--79a20b1b-425a-5912-89df-49dc9bdfacde",
+        "relationship--0cc199b1-c38f-5b65-a1a3-a9c3b013b702",
+        "relationship--6c28ee08-2f98-5e7a-8dc9-bd34bbd5c677",
+        "relationship--3894e0d3-3520-51f4-be9e-f093079428db",
+        "relationship--d65beee8-9aa0-52f0-945c-cf5a7bce0401",
+        "relationship--3e475ab5-d6b1-5666-b6d5-8d2e3a1ed295",
+        "relationship--6e3e360c-dab1-5b53-9138-8fc6e13170c8",
+        "relationship--737ab748-abb6-55db-a9f8-534222130023",
+        "relationship--12a8f4d5-8b55-5b99-81f6-7be2460521eb",
+        "relationship--eef0093a-a2c8-510f-85d1-ca54db96a6de",
+        "relationship--89fab529-18c7-54c8-945c-c695c66153f0",
+        "relationship--6da5a00f-d130-5bb4-bdc2-33581ffd1a10",
+        "relationship--f74f292a-a761-5804-a86b-8fa0b7bff08f",
+        "relationship--831b9b7e-1969-59ff-bdcb-5bc61087a45d",
+        "relationship--98dcc1fc-af00-57ea-b69e-3a9f45fef0b6",
+        "relationship--634b5cd7-1aaa-562b-b4e4-3c36d981c82e",
+        "relationship--55883ab6-c245-5c8b-be2b-b86ebdce04a9",
+        "relationship--797a970a-37d8-57e6-b55e-094bb5900233",
+        "relationship--897ea046-8b52-5c01-b788-140d464cf91a",
+        "relationship--fe121d6a-8fb0-50eb-b67f-7ccf0ffd5157",
+        "relationship--df043b5f-212b-5b43-8d25-06eebd847f61",
+        "relationship--27297d55-964e-5ee3-9b53-5e70d2bcb5a9",
+        "relationship--b401fa96-57bb-5743-b785-22a293dc57f7",
+        "relationship--9782e107-27da-529c-aec1-f0fbb412ff51",
+        "relationship--10295295-8939-59cf-87c4-1eac11d1d4f3",
+        "relationship--9f697ab4-2cda-51db-b42a-c92f392a6a7b",
+        "relationship--25149cc5-7796-5e1e-8053-bd881db20730",
+        "relationship--74bdc1c4-b9d0-58de-83fb-a467d37bd7a6",
+        "relationship--30c67069-5c54-5168-9e45-08a424b15246",
+        "relationship--aa85deca-386e-575a-a4a3-bb57df95bf91",
+        "relationship--fa294189-13a6-5319-af14-232492478740",
+        "relationship--a49b4c9a-8d22-515f-b8bf-3310c906a82e"
+      ]
+    }
+  ]
+}

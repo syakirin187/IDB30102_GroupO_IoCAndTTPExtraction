@@ -1,0 +1,459 @@
+{
+  "name": "CTI-Verify v4.5 \u2014 AA25-203A_interlock",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Verified MITRE ATT&CK Enterprise techniques extracted from AA25-203A_interlock by CTI-Verify v4.5. Verified=31, Review=48.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Network",
+      "Cloud"
+    ]
+  },
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": true,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1189",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1189) cited in source text.\nEvidence [4746:4927]: FBI has observed Interlock actors obtaining initial access [ TA0001 ] via drive-by download [ T1189 ] from compromised legitimate websites, an atypical method for ransomware actors.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204.004",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1204.004) cited in source text.\nEvidence [5539:5724]: The CAPTCHA contains instructions for users to open the Windows Run window, paste the clipboard contents, and then execute a malicious Base64-encoded PowerShell process [ T1204.004 ]. 3",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1059.001) cited in source text.\nEvidence [5872:6099]: Based on FBI investigations, the fake Google Chrome browser executable functions as a remote access trojan (RAT) [ T1105 ] designed to execute a PowerShell script [ T1059.001 ] that drops a file into the Windows Startup ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1105) cited in source text.\nEvidence [5872:6099]: Based on FBI investigations, the fake Google Chrome browser executable functions as a remote access trojan (RAT) [ T1105 ] designed to execute a PowerShell script [ T1059.001 ] that drops a file into the Windows Startup ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1547.001) cited in source text.\nEvidence [6100:6229]: From there, the file is designed to run the RAT every time the victim logs in [ T1547.001 ], establishing persistence [ TA0003 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1547.001) cited in source text.\nEvidence [6100:6229]: From there, the file is designed to run the RAT every time the victim logs in [ T1547.001 ], establishing persistence [ TA0003 ].",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1036.005) cited in source text.\nEvidence [6403:6600]: To do so, Interlock actors used a PowerShell command [ T1059.001 ] designed to add a run key value named \u201cChrome Updater\u201d [ T1036.005 ] that uses a specific log file as an argument upon user login.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1033) cited in source text.\nEvidence [6809:6924]: WindowsIdentity.GetCurrent() | Returns a WindowsIdentity object that represents the current Windows user [ T1033 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1082) cited in source text.\nEvidence [6925:7135]: systeminfo | Displays detailed configuration information [ T1082 ] about a computer and its operating system, including operating system configuration, security information, product ID, and hardware properties.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1007",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1007) cited in source text.\nEvidence [7136:7255]: tasklist/svc | Lists unabridged service information [ T1007 ] for each process currently running on the local computer.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1016) cited in source text.\nEvidence [7645:7820]: arp -a | Displays and modifies entries in the Address Resolution Protocol (ARP) cache table [ T1016 ], which contains entries on the IPv4 and IPv6 addresses on host endpoints.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056.001",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1056.001) cited in source text.\nEvidence [8134:8378]: FBI observed that once Interlock actors establish remote control of a compromised system, they use a series of PowerShell commands to download a credential stealer ( cht.exe ) [ TA0006 ] and keylogger binary ( klg.dll ) ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1056.001",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1056.001) cited in source text.\nEvidence [8134:8378]: FBI observed that once Interlock actors establish remote control of a compromised system, they use a series of PowerShell commands to download a credential stealer ( cht.exe ) [ TA0006 ] and keylogger binary ( klg.dll ) ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [8379:8935]: According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [8379:8935]: According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [8379:8935]: According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078) cited in source text.\nEvidence [8379:8935]: According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes ...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1555.003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1555.003) cited in source text.\nEvidence [8379:8935]: According to open source reporting, the credential stealer collects login information and associated URLs for victims\u2019 online accounts [ T1555.003 ], while the keylogger dynamic link library (DLL) logs users\u2019 keystrokes ...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1021.001) cited in source text.\nEvidence [8936:9061]: Interlock actors leverage compromised credentials and Remote Desktop Protocol (RDP) 10 [ T1021.001 ] to move between systems.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.002",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.002) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.002",
+      "tactic": "persistence",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.002) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.002",
+      "tactic": "privilege-escalation",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.002) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1078.002",
+      "tactic": "initial-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1078.002) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1219",
+      "tactic": "command-and-control",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1219) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1558.003",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1558.003) cited in source text.\nEvidence [9062:9400]: They also use tools like AnyDesk to enable remote connectivity and PuTTY to assist with lateral movement [ T1219 ]. 11 In addition to stealing users\u2019 online credentials, Interlock actors have compromised domain administr...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1530",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1530) cited in source text.\nEvidence [9429:9593]: Interlock actors leverage Azure Storage Explorer ( StorageExplorer.exe ) to navigate victims\u2019 Microsoft Azure Storage accounts [ T1530 ] prior to exfiltrating data.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1048",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1048) cited in source text.\nEvidence [9594:9832]: According to open source reporting, Interlock actors execute AzCopy to exfiltrate data by uploading it to the Azure storage blob [ T1567.002 ]. 13 Interlock actors also exfiltrate data over file transfer tools, including...",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1567.002) cited in source text.\nEvidence [9594:9832]: According to open source reporting, Interlock actors execute AzCopy to exfiltrate data by uploading it to the Azure storage blob [ T1567.002 ]. 13 Interlock actors also exfiltrate data over file transfer tools, including...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1486) cited in source text.\nEvidence [9840:9980]: Following data exfiltration, Interlock actors deploy the encryption binary as a 64-bit executable named conhost.exe [ T1486 ],[ T1036.005 ].",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1070.004) cited in source text.\nEvidence [10422:10721]: A cybersecurity company identified a DLL binary named tmp41.wasd \u2014executed after encryption using rundll32.exe [ T1218.011 ]\u2014which uses the remove() function to delete the encryption binary [ T1070.004 ]; 15 on Linux mac...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1218.011",
+      "tactic": "stealth",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1218.011) cited in source text.\nEvidence [10422:10721]: A cybersecurity company identified a DLL binary named tmp41.wasd \u2014executed after encryption using rundll32.exe [ T1218.011 ]\u2014which uses the remove() function to delete the encryption binary [ T1070.004 ]; 15 on Linux mac...",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1657",
+      "tactic": "impact",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1657) cited in source text.\nEvidence [10895:10995]: Interlock actors use a double-extortion model [ T1657 ], encrypting systems after exfiltrating data.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056",
+      "tactic": "collection",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1056) cited in source text.\nEvidence [21097:21219]: Input Capture | T1056 | Interlock actors execute Lumma Stealer and Berserk Stealer information stealers on victim systems.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056",
+      "tactic": "credential-access",
+      "score": 98,
+      "color": "#0f766e",
+      "comment": "Explicit ATT&CK ID anchor (T1056) cited in source text.\nEvidence [21097:21219]: Input Capture | T1056 | Interlock actors execute Lumma Stealer and Berserk Stealer information stealers on victim systems.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.009",
+      "tactic": "persistence",
+      "score": 95,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.87, conf=0.95 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1547.009",
+      "tactic": "privilege-escalation",
+      "score": 95,
+      "color": "#0f766e",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=1.00, cos=0.87, conf=0.95 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1219.002",
+      "tactic": "command-and-control",
+      "score": 87,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.61, cos=0.84, conf=0.87 >= 0.82).\nEvidence [12812:12939]: ScreenConnect | A remote support, access, and meeting software that allows users to control devices remotely over the internet.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1037.001",
+      "tactic": "persistence",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.70, cos=0.89, conf=0.86 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1037.001",
+      "tactic": "privilege-escalation",
+      "score": 86,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.70, cos=0.89, conf=0.86 >= 0.82).\nEvidence [19060:19274]: Boot or Logon Autostart Execution: Registry Run Keys/Startup Folder | T1547.001 | Interlock actors establish persistence by adding a file into a Windows StartUp folder that executes a RAT every time a user logs in.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1680",
+      "tactic": "discovery",
+      "score": 85,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.68, cos=0.84, conf=0.85 >= 0.82).\nEvidence [7376:7531]: Get-PSDrive | Gets the drives [ T1082 ] in the current session, such as: Windows logical drives on the computer, including drives mapped to network shares.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "stealth",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.05, cos=0.85, conf=0.82 >= 0.82).\nEvidence [10076:10211]: Encryptors are designed to encrypt files using a combined Advanced Encryption Standard (AES) and Rivest-Shamir-Adleman (RSA) algorithm.",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1056.004",
+      "tactic": "collection",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.29, cos=0.88, conf=0.82 >= 0.82).\nEvidence [20690:20889]: Credential Access | TA0006 | Interlock actors download credential stealer cht.exe and execute other versions information stealers (including Lumma Stealer and Berserk Stealer) to harvest credentials.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1056.004",
+      "tactic": "credential-access",
+      "score": 82,
+      "color": "#14b8a6",
+      "comment": "Stage 2A/2B ATTACK_BERT match (BM25=0.29, cos=0.88, conf=0.82 >= 0.82).\nEvidence [20690:20889]: Credential Access | TA0006 | Interlock actors download credential stealer cht.exe and execute other versions information stealers (including Lumma Stealer and Berserk Stealer) to harvest credentials.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ccfbf1",
+      "#14b8a6",
+      "#0f766e"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Explicit ATT&CK ID Anchor (98%)",
+      "color": "#0f766e"
+    },
+    {
+      "label": "High-Confidence Hybrid Match (65\u201389%)",
+      "color": "#14b8a6"
+    },
+    {
+      "label": "Verified Hybrid Match (35\u201364%)",
+      "color": "#2dd4bf"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source_doc",
+      "value": "AA25-203A_interlock"
+    },
+    {
+      "name": "status",
+      "value": "preliminary_proof_of_concept"
+    },
+    {
+      "name": "tool",
+      "value": "CTI-Verify v4.5"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0f2942",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

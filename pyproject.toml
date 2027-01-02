@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cti-verify"
+version = "4.7.0"
+description = "Explainable Hybrid CTI Extraction, Verification, STIX 2.1 & ATT&CK Workbench (Mode C Offline CPU)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "UniKL MIIT IDB30102 Group O" }
+]
+dependencies = [
+  "ioc-finder",
+  "tldextract",
+  "pymispwarninglists",
+  "mitreattack-python",
+  "rank-bm25",
+  "scikit-learn",
+  "scipy",
+  "PyYAML",
+  "yara-x",
+  "pysigma",
+  "pysigma-backend-splunk",
+  "pysigma-backend-elasticsearch",
+  "stix2",
+  "stix2-validator",
+  "Jinja2",
+  "requests",
+  "beautifulsoup4",
+  "typer",
+  "rich",
+  "pypdf",
+  "streamlit",
+  "networkx",
+  "pyvis",
+  "plotly",
+  "matplotlib",
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+  "httpx",
+  "pywebview>=5.0",
+  "sentence-transformers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6.0", "httpx>=0.27"]
+desktop = ["pywebview>=5.0"]
+
+[project.scripts]
+cti-verify = "cti_verify.cli:entrypoint"
+
+[tool.setuptools]
+packages = ["cti_verify", "cti_verify.routers"]
+
+[tool.setuptools.package-dir]
+cti_verify = "04_Source_Code"
+
+[tool.setuptools.package-data]
+cti_verify = ["templates/*.j2", "web/*", "web/js/*", "web/vendor/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [
+  ".venv",
+  "05_Data_or_Sample_Input",
+  "06_Results_or_Expected_Output",
+  "04_Source_Code/ioc_extractor.py",
+  "04_Source_Code/misp_filter.py",
+  "04_Source_Code/attack_mapper.py",
+  "04_Source_Code/baselines.py",
+  "04_Source_Code/evaluate.py",
+  "04_Source_Code/stix_builder.py",
+  "04_Source_Code/stress_test.py",
+  "04_Source_Code/openrouter_client.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E402", "E501", "E701", "E702"]

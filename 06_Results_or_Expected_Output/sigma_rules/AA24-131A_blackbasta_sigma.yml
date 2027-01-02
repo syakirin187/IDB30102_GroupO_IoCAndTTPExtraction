@@ -1,0 +1,41 @@
+title: CTI-Verify Verified Indicators — AA24-131A_blackbasta
+id: 7cbbc50b-4cfb-5086-a6f6-d6a6c41766cf
+status: experimental
+description: Auto-generated Sigma rule from CTI-Verify v4.5 covering 11 verified IoCs
+  and 14 ATT&CK techniques from AA24-131A_blackbasta.
+author: CTI-Verify v4.5 (IDB30102 Group O)
+date: 2027/01/01
+tags:
+- attack.t1566
+- attack.t1190
+- attack.t1078
+- attack.t1566.004
+- attack.t1204
+- attack.t1036
+- attack.t1068
+- attack.t1059.001
+- attack.t1486
+- attack.t1490
+- attack.t1021.001
+- attack.t1219.002
+- attack.t1598.004
+- attack.t1048.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection_dst_ip:
+    DestinationIp:
+    - 170.130.165.73
+    - 45.11.181.44
+    - 66.42.118.54
+    - 79.132.130.211
+  selection_dns_query:
+    QueryName|contains:
+    - exckicks.com
+    - moereng.com
+  condition: selection_dst_ip or selection_dns_query
+falsepositives:
+- Shared VPN/cloud/CDN infrastructure annotated by CIRCL MISP Warninglists
+- Dual-use RMM tools recovered via LOLRMM context check
+level: high

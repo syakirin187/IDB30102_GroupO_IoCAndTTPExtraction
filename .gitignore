@@ -1,3 +1,42 @@
+# Secrets & local env files (NEVER commit)
+.env
+.env.*
+*.key
+
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large downloaded knowledge bases / model caches
+05_Data_or_Sample_Input/kb/enterprise-attack.json
+05_Data_or_Sample_Input/kb/rmm_tools.json
+05_Data_or_Sample_Input/kb/*.npz
+*.bin
+*.safetensors
+.cache/
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Runtime SQLite workspace database
+06_Results_or_Expected_Output/workspace.db
+06_Results_or_Expected_Output/workspace.db-wal
+06_Results_or_Expected_Output/workspace.db-shm
+06_Results_or_Expected_Output/workspace.db-journal
+
+# --- Upstream Group O Python Template Rules ---
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

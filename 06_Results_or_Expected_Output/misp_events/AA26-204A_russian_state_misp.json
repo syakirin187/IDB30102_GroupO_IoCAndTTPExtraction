@@ -1,0 +1,558 @@
+{
+  "Event": {
+    "uuid": "6289f8b9-db02-53f4-befe-e5a9e646552b",
+    "info": "CTI-Verify v4.5 \u2014 AA26-204A_russian_state (Filtered 12 benign IoCs)",
+    "date": "2027-01-01",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "0",
+    "published": false,
+    "Attribute": [
+      {
+        "uuid": "64b69c8c-d728-5fd5-b17f-1058d8e6503b",
+        "category": "External analysis",
+        "type": "vulnerability",
+        "value": "CVE-2025-66376",
+        "to_ids": false,
+        "comment": "verdict=retained; conf=1.00; span=[1321:1335]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "f7c50c89-f6f3-5a87-81a3-de6c497ecd58",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "window.top",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[22663:22673]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "d2d7cca3-bcc1-51cd-80e6-733f0a7bfeac",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "ef1955ae757c8b966c83248350331bd3a30f658ced11f387f8ebf05ab3368629",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[31774:31838]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "aeea77a6-a31a-5555-aba7-5ecb610b9965",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "zmailanalytics.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37068:37088]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "28f973b5-7da8-5932-b4f9-8053170fb3f4",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.252.238.104",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37091:37108]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "215df258-bff4-52c1-ad80-368c9a421123",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "zimbra-metadata.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37141:37162]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "00837469-dcc4-5573-bcbc-523e0315a576",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.252.238.18",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37165:37181]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "370cde38-8d32-5a46-ab9f-4902da5ce007",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "analyticemailmeter.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37217:37241]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "5377d550-5587-5f8f-bd80-03269cdad4a1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "37.120.247.228",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37244:37260]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "7e299fd2-4fab-5a38-bc56-2188ad27243c",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "emailanalytics.com.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37297:37320]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "a9607b2c-4513-59dc-8d1f-56fd3301d8b3",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "185.86.79.95",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37323:37337]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "ff35bf95-ac2a-502c-b708-414df9a17835",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "mailnalysis.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37374:37391]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "525e4d6a-ac98-5662-a226-b79634acf749",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "104.248.134.194",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37394:37411]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "a8163726-eecb-56d9-add2-925e8bb717ca",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "zimbrastat.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37450:37466]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "0d6b4cde-29a5-5af8-bc5e-a275b42520b1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "64.226.124.190",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37469:37485]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "21c15b10-9b0e-5f7e-9809-2686fc4e161f",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "zimbrasoft.com.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37521:37540]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "7cfea8dc-135e-5449-bc8f-216f95fd4e07",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "193.238.152.66",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37543:37559]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "60c796ce-451d-582a-b418-74718a68daad",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "synacorzimbra.nl",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37594:37612]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "18d4e1cb-feee-5e2e-8d25-c5037d0e18d1",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "216.252.238.64",
+        "to_ids": false,
+        "comment": "verdict=retained_flagged_shared_infra; conf=0.85; span=[37615:37631]; note=Specialized list of vpn-ipv4 addresses belonging to common VPN providers and datacenters",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "e067171c-96a4-5bf3-800a-aa5e84407858",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "istc-cloud.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37666:37682]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "4fa8ed8e-0c11-58e6-b467-a69e2ab7703c",
+        "category": "Network activity",
+        "type": "ip-dst",
+        "value": "194.156.103.193",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37685:37702]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "d73ade67-2409-5051-86f3-200741d5a1b2",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "2e4f314bc9943cab5005d6fde0b271c74d47bc9d",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37822:37862]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "94ca94d1-5b0e-5375-a7c3-516ac9ae06b6",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.zmailanalytics.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37891:37913]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "f008d8fe-3084-5f65-938a-14f763830521",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "50a87d926621dd06389ba50d86e0ff574ed713a8",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37916:37956]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "34b5a537-e8e6-5be7-bf61-1b9b07b96877",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.zimbra-metadata.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[37986:38009]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "da21de23-ecf5-54b0-aba2-b4b2434241fd",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "c5a72420e7bb308d078e62128430897f82194c95",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38012:38052]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "0e456a4b-c4fc-5b27-bab2-6dfef0d19504",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.analyticemailmeter.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38083:38109]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "b1b5b253-eae3-5e40-813b-4a1c8d028409",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "8959c4d29e29f02ea94ea8bb21c8df2594c5549d",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38112:38152]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "e818b914-d7d0-5c23-a1c3-c7457f79f909",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.emailanalytics.com.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38182:38207]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1c91492c-8804-5c72-b700-4c7fc38bb025",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "62eb76432597694edb01c1fe57aab0cfe03a7178",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38210:38250]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "fa29076b-c994-5c92-bd10-f38346f1462d",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.mailnalysis.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38281:38300]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "fe4580a6-a507-5cad-b113-211aacafb92b",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "cddf5c3be1e07f28140aed165b929bf2d614922a",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38303:38343]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "efeca756-7c34-501e-8242-a9e167413483",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.zimbrastat.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38374:38392]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "358edfd6-174f-54bc-954f-fdb3cef697c9",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "18b3ad442ce73cc8656d51d75bbd7c855f2cb7e8",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38395:38435]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "67828904-65db-5271-896c-319368fc3dac",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.zimbrasoft.com.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38466:38487]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1ec916ef-e476-5651-a39e-a1ff20421cdd",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "1b25041ececf2457eef0270fc1d785cec8ec9ded",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38490:38530]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "21747eee-3295-5776-a01d-41b711a63c10",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.synacorzimbra.nl",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38561:38581]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "103f057c-71ef-5d0e-8c6c-0c65542d19aa",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "e4fe6466a4f9a4249fe330651e914e45bbdca44a",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38584:38624]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "619eebf9-d72e-546c-ae47-9938bbb4610b",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "i.istc-cloud.com",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38654:38672]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "12c966e0-b200-595b-ae51-f1a1ad69a396",
+        "category": "Payload delivery",
+        "type": "sha1",
+        "value": "b6b77c9a455225d525834a403ca9ef5481ed0447",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[38675:38715]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "3c5fd59b-fe64-5f2f-b82b-43c3a1265022",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "isofts.kiev.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39443:39459]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "b2ad724d-1e4e-5cf0-815d-b405bc2c0b7c",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "navs.edu.ua",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39568:39581]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "1ac8d0da-2c0d-5df5-9105-3c90761105c8",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "98df604ecc57f884a2e6ce3266a0013ad64455cac48442c2312cfa4765007aaf",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39753:39817]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "4f228776-cd7c-55f5-b178-5cc3e2c2baf4",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "60db9abae75cd8ccc49dd7ea5feb41677566dcd442f12ebc5745ffd2810fb874",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39821:39885]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "4ae04f05-3f4e-5195-9ec6-5a0e50435cd8",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "b1f5beb1175fc5c7d1806a2f0d900eb124c54f0286c5c52b66eea7a6633adb1d",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39889:39953]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "8a1ace92-0657-5795-9ec2-5c13160196a0",
+        "category": "Payload delivery",
+        "type": "sha256",
+        "value": "1517b3caa495f6c4e832df9c75fc94667e3c233773f7fa4e056d5e30e5ead760",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[39961:40025]",
+        "disable_correlation": false
+      },
+      {
+        "uuid": "33128275-4196-5e0e-adff-207d0552faf3",
+        "category": "Network activity",
+        "type": "domain",
+        "value": "supo.fi",
+        "to_ids": true,
+        "comment": "verdict=retained; conf=1.00; span=[49369:49376]",
+        "disable_correlation": false
+      }
+    ],
+    "Tag": [
+      {
+        "name": "tlp:clear"
+      },
+      {
+        "name": "source:cti-verify-v4"
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Email Collection - T1114.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Valid Accounts - T1078\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Adversary-in-the-Middle - T1557\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Email Collection - T1114\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Malware - T1587.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Credentials - T1589.001\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Account Discovery - T1087\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Account Manipulation - T1098\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Remote Data Staging - T1074.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Active Scanning - T1595\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Scan Databases - T1596.005\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Email Addresses - T1589.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Search Open Websites/Domains - T1593\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Search Closed Sources - T1597\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Purchase Technical Data - T1597.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Virtual Private Server - T1583.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Acquire Infrastructure - T1583\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Stage Capabilities - T1608\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Alternative Protocol - T1048\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Asymmetric Encrypted Non-C2 Protocol - T1048.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Artificial Intelligence - T1588.007\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Tool - T1588.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exploitation for Client Execution - T1203\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Trusted Relationship - T1199\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exploits - T1587.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"SVG Smuggling - T1027.017\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Encrypted/Encoded File - T1027.013\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Command Obfuscation - T1027.010\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Automated Collection - T1119\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Develop Capabilities - T1587\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Web Session Cookie - T1550.004\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Browser Session Hijacking - T1185\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Multi-Factor Authentication - T1556.006\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Exfiltration Over Unencrypted Non-C2 Protocol - T1048.003\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Archive Collected Data - T1560\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Email Accounts - T1586.002\""
+      },
+      {
+        "name": "misp-galaxy:mitre-attack-pattern=\"Data Staged - T1074\""
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+category,type,value,rule_or_gate,score_or_conf,reason
+excluded_benign_ioc,domain,stopransomware.gov,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (stopransomware.gov); not an adversarial IoC.
+excluded_benign_ioc,domain,ic3.gov,advisory_reference_filter,1.0,Official cybersecurity advisory/reference domain (ic3.gov); not an adversarial IoC.
+flagged_ttp_review,T1486,Data Encrypted for Impact,ttp_confidence_gate,0.8221,"Below cosine floor (cos=0.79 < 0.82; combined=0.82, BM25=0.15) — flagged for analyst review."
+flagged_ttp_review,T1555.005,Password Managers,ttp_confidence_gate,0.8122,"Below threshold (combined=0.81 < 0.82; BM25=0.35, cos=0.89) — flagged for analyst review."
+flagged_ttp_review,T1567.002,Exfiltration to Cloud Storage,ttp_confidence_gate,0.8028,"Below threshold (combined=0.80 < 0.82; BM25=0.13, cos=0.87) — flagged for analyst review."
+flagged_ttp_review,T1688,Safe Mode Boot,ttp_confidence_gate,0.7757,"Below threshold (combined=0.78 < 0.82; BM25=0.15, cos=0.73) — flagged for analyst review."
+flagged_ttp_review,T1003.006,DCSync,ttp_confidence_gate,0.7719,"Below threshold (combined=0.77 < 0.82; BM25=0.20, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,ttp_confidence_gate,0.7684,"Below threshold (combined=0.77 < 0.82; BM25=0.11, cos=0.84) — flagged for analyst review."
+flagged_ttp_review,T1548.002,Bypass User Account Control,ttp_confidence_gate,0.767,"Below threshold (combined=0.77 < 0.82; BM25=0.04, cos=0.83) — flagged for analyst review."
+flagged_ttp_review,T1657,Financial Theft,ttp_confidence_gate,0.7514,"Below threshold (combined=0.75 < 0.82; BM25=0.17, cos=0.82) — flagged for analyst review."
+flagged_ttp_review,T1090.001,Internal Proxy,ttp_confidence_gate,0.742,"Below threshold (combined=0.74 < 0.82; BM25=0.14, cos=0.81) — flagged for analyst review."
+flagged_ttp_review,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,ttp_confidence_gate,0.6976,"Below threshold (combined=0.70 < 0.82; BM25=0.13, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1560.001,Archive via Utility,ttp_confidence_gate,0.6937,"Below threshold (combined=0.69 < 0.82; BM25=0.17, cos=0.74) — flagged for analyst review."
+flagged_ttp_review,T1218.005,Mshta,ttp_confidence_gate,0.6517,"Below threshold (combined=0.65 < 0.82; BM25=0.08, cos=0.75) — flagged for analyst review."
+flagged_ttp_review,T1547.001,Registry Run Keys / Startup Folder,ttp_confidence_gate,0.6074,"Below threshold (combined=0.61 < 0.82; BM25=0.09, cos=0.62) — flagged for analyst review."
+flagged_ttp_review,T1564.003,Hidden Window,ttp_confidence_gate,0.5303,"Below threshold (combined=0.53 < 0.82; BM25=0.09, cos=0.56) — flagged for analyst review."
