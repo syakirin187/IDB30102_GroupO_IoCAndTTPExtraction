@@ -1,0 +1,87 @@
+name: CTI-Verify CI
+
+on:
+  push:
+    branches: [main, "feat/**", "refactor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Frozen Engine Integrity Check (vs v4.3-cti-verify)
+        shell: bash
+        run: |
+          if git rev-parse -q --verify "refs/tags/v4.3-cti-verify" >/dev/null; then
+            DIFF=$(git diff v4.3-cti-verify -- \
+              04_Source_Code/ioc_extractor.py \
+              04_Source_Code/misp_filter.py \
+              04_Source_Code/attack_mapper.py \
+              04_Source_Code/baselines.py \
+              04_Source_Code/evaluate.py \
+              04_Source_Code/stix_builder.py \
+              04_Source_Code/stress_test.py \
+              04_Source_Code/openrouter_client.py)
+            if [ -n "$DIFF" ]; then
+              echo "::error::Frozen core engine files were modified!"
+              echo "$DIFF"
+              exit 1
+            fi
+            echo "Frozen engine integrity OK (0 lines changed vs v4.3-cti-verify)."
+          else
+            echo "Tag v4.3-cti-verify not present in shallow clone; skipping diff check."
+          fi
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install lint & test tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Python Lint (Ruff) & Bytecode Syntax Check
+        shell: bash
+        run: |
+          ruff check 04_Source_Code plugins
+          python -m py_compile \
+            04_Source_Code/api.py \
+            04_Source_Code/triage_overlay.py \
+            04_Source_Code/cli.py \
+            04_Source_Code/correlator.py \
+            04_Source_Code/exporters.py \
+            04_Source_Code/explainer.py \
+            04_Source_Code/ingest.py \
+            04_Source_Code/plugins.py \
+            04_Source_Code/providers.py \
+            04_Source_Code/workspace.py \
+            04_Source_Code/routers/*.py \
+            plugins/*.py
+
+      - name: Frontend ES Module Syntax Check
+        shell: bash
+        run: |
+          for f in 04_Source_Code/web/js/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Automated Test Suite
+        # Note: Full corpus benchmarks require locally cached enterprise-attack.json & HuggingFace models.
+        # In clean CI runners without external KB downloads, run fast offline/contract tests explicitly.
+        run: |
+          pytest -v 04_Source_Code/tests/test_web_and_desktop.py -k "not desktop_app_launcher"
+          echo "Note: Run full 69-test suite locally with cached KB: pytest -v 04_Source_Code/tests/"
