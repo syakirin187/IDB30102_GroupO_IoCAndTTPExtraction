@@ -15,6 +15,15 @@
 
 ---
 
+## 48-Second Guided Walkthrough
+
+Watch the full end-to-end walkthrough and download the master showcase videos from the **[v4.7-cti-verify Release](https://github.com/adambinborhan01-boop/CTI-Verify/releases/tag/v4.7-cti-verify)**:
+- **`CTI-Verify-v4.7-Guided-Walkthrough-1080p60.mp4`** — Full 48s 1080p60 master (47.5 MB)
+- **`CTI-Verify-v4.7-Guided-Walkthrough-GitHub.mp4`** — Crisp 720p30 web cut (8.26 MiB, `< 10 MB` inline-ready)
+- **`CTI-Verify-v4.7-Hype-Edit-1080p60.mp4`** — 36s 1080p60 showcase edit (37.1 MB)
+
+---
+
 ## Architecture Overview
 
 CTI-Verify enforces a strict **3-layer separation** so the peer-reviewable research engine remains byte-for-byte frozen (`0` lines diff vs `v4.3-cti-verify`) while the platform and analyst UI stay modular, extensible, and zero-build:
@@ -95,8 +104,8 @@ Every metric below is taken directly from saved evaluation artifacts in `06_Resu
 ### Windows (PowerShell)
 
 ```powershell
-git clone <YOUR_GITHUB_REPO_URL>
-cd Stage1_GroupO_ExplainableHybridCTI-v3
+git clone https://github.com/adambinborhan01-boop/CTI-Verify.git
+cd CTI-Verify
 
 python -m venv .venv
 .\.venv\Scripts\pip.exe install --index-url https://download.pytorch.org/whl/cpu torch
@@ -115,8 +124,8 @@ python -m venv .venv
 ### macOS / Linux (bash / zsh)
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
-cd Stage1_GroupO_ExplainableHybridCTI-v3
+git clone https://github.com/adambinborhan01-boop/CTI-Verify.git
+cd CTI-Verify
 
 python3 -m venv .venv
 source .venv/bin/activate
