@@ -849,7 +849,8 @@ def cmd_doctor() -> None:
         checks.append(("Gate:pySigma Splunk+Elastic", "[red]FAIL[/red]", str(exc))); missing += 1
 
     try:
-        import stix2, stix2validator
+        import stix2
+        import stix2validator
         ind = json.loads(stix2.Indicator(name="t", pattern="[ipv4-addr:value = '1.2.3.4']", pattern_type="stix").serialize())
         vr = stix2validator.validate_instance(ind, options=stix2validator.ValidationOptions(version="2.1"))
         checks.append(("Gate:stix2-validator", "[green]OK[/green]" if vr.is_valid else "[red]FAIL[/red]", "0 errors" if vr.is_valid else str(vr.errors)))

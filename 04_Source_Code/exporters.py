@@ -1927,12 +1927,14 @@ def export_executive_scorecard(
         **eval_summary.get("statistical_tests", {}),
         **eval_summary.get("blind_benchmark", {}).get("statistical_tests", {}),
     }
+    sig_yes = "<span class='pill ok'>YES</span>"
+    sig_no = "<span class='pill warn'>NO</span>"
     stat_rows = "\n".join(
         f"<tr><td><code>{_esc(k)}</code></td>"
         f"<td class='num'>{v['mean_diff']:+.4f}</td>"
         f"<td class='num'>[{v['ci95_low']:+.4f}, {v['ci95_high']:+.4f}]</td>"
         f"<td class='num'>{v['p_value']:.5f}</td>"
-        f"<td class='num'>{'<span class=\"pill ok\">YES</span>' if v['significant_p05'] else '<span class=\"pill warn\">NO</span>'}</td></tr>"
+        f"<td class='num'>{sig_yes if v['significant_p05'] else sig_no}</td></tr>"
         for k, v in all_stats.items()
     )
 
