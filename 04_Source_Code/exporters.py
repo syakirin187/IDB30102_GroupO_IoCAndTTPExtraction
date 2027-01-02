@@ -414,8 +414,9 @@ def export_case_pack_zip(
     graph_html: str,
     audit_csv_text: str,
     output_path: Optional[str | Path] = None,
+    extra_files: Optional[Dict[str, str]] = None,
 ) -> bytes:
-    """Bundle all validated SOC artifacts into a single 1-click Incident Case Pack `.zip`."""
+    """Bundle all validated SOC artifacts (+ optional plugin outputs) into a single `.zip`."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr(f"{doc_id}_stix21.json", json.dumps(stix_bundle_dict, indent=2))
@@ -429,6 +430,8 @@ def export_case_pack_zip(
         zf.writestr(f"{doc_id}_report.html", html_report)
         zf.writestr(f"{doc_id}_graph.html", graph_html)
         zf.writestr(f"{doc_id}_audit.csv", audit_csv_text)
+        for rel_name, content in (extra_files or {}).items():
+            zf.writestr(rel_name, str(content))
     zip_bytes = buf.getvalue()
     if output_path is not None:
         out = Path(output_path)

@@ -46,24 +46,36 @@ if str(_THIS_DIR) not in sys.path:
 from openrouter_client import ALLOWED_FREE_MODELS, load_openrouter_api_key
 
 api_app = FastAPI(
-    title="CTI-Verify v4.5 API",
-    version="4.5.0",
+    title="CTI-Verify v4.6 API",
+    version="4.6.0",
     description=(
-        "Offline CPU-only Explainable Hybrid CTI Extraction, Section-Aware Domain Mapping "
-        "(ATTACK-BERT + SecureBERT 2.0), Optional Mode D Nemotron Verifier, STIX 2.1, YARA-X & pySigma API "
-        "(IDB30102 Group O)."
+        "Offline CPU-only Explainable Hybrid CTI Platform — Living Workspace, Analyst Triage, "
+        "Org Allowlist, Drop-In Plugins (Sentinel KQL, Chronicle YARA-L, SOAR), Local/Custom LLM Providers, "
+        "STIX 2.1, YARA-X & pySigma (IDB30102 Group O)."
     ),
 )
 
 if _WEB_DIR.exists():
     api_app.mount("/static", StaticFiles(directory=str(_WEB_DIR)), name="static")
 
-_ALLOWED_VERIFIERS = {"tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"}
+_ALLOWED_VERIFIERS = {"tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm", "custom_llm"}
 _ALLOWED_UPLOAD_EXTS = {".pdf", ".txt", ".md", ".html", ".htm"}
-_CACHE: Dict[str, Any] = {"filter": None, "mappers": {}, "advisory_payloads": {}}
+_CACHE: Dict[str, Any] = {"filter": None, "mappers": {}, "advisory_payloads": {}, "plugin_manager": None}
 _ENV_LOCK = threading.Lock()
 _ENGINE_LOCK = threading.Lock()
 _WARMUP_STARTED = False
+
+
+def _get_plugin_manager() -> Any:
+    with _ENGINE_LOCK:
+        if _CACHE["plugin_manager"] is None:
+            from plugins import PluginManager
+            _CACHE["plugin_manager"] = PluginManager()
+        return _CACHE["plugin_manager"]
+
+
+def _invalidate_payload_cache() -> None:
+    _CACHE["advisory_payloads"].clear()
 
 
 def _get_engines(verifier: str) -> tuple[Any, Any]:
@@ -176,6 +188,45 @@ class AnalyzeRequest(BaseModel):
     soft_flag_shared_infra: bool = True
     enable_lolrmm: bool = True
     openrouter_api_key: Optional[str] = None
+    custom_provider: Optional[Dict[str, Any]] = None
+
+
+class SaveCaseRequest(BaseModel):
+    doc_id: str
+    title: Optional[str] = None
+    source_type: str = "paste"
+    tags: List[str] = []
+    notes: str = ""
+    raw_text: str = ""
+    result: Dict[str, Any] = {}
+    case_id: Optional[str] = None
+
+
+class TriageOverrideRequest(BaseModel):
+    doc_id: str
+    entity_type: str
+    entity_key: str
+    status: str
+    note: str = ""
+
+
+class AllowlistEntryRequest(BaseModel):
+    value: str
+    kind: str = "domain"
+    reason: str = ""
+
+
+class AllowlistImportRequest(BaseModel):
+    entries: List[Dict[str, Any]] = []
+
+
+class PluginToggleRequest(BaseModel):
+    enabled: bool
+
+
+class SoarPushRequest(BaseModel):
+    webhook_url: str
+    payload: Dict[str, Any]
 
 
 def _run_with_optional_key(
@@ -187,9 +238,41 @@ def _run_with_optional_key(
     soft_flag_shared_infra: bool,
     enable_lolrmm: bool,
     openrouter_api_key: Optional[str] = None,
+    custom_provider: Optional[Dict[str, Any]] = None,
 ) -> tuple[Dict[str, Any], str]:
     """Execute pipeline without writing any API key to disk or logs."""
     from cli import run_pipeline_on_doc
+
+    if verifier == "custom_llm":
+        from providers import run_custom_provider_ttp_verification
+        cfg = custom_provider or {}
+        base_url = str(cfg.get("base_url") or "").strip()
+        model = str(cfg.get("model") or "").strip()
+        api_key = cfg.get("api_key")
+        flt, base_mapper = _get_engines("attack_bert" if "attack_bert" in _CACHE["mappers"] else "tfidf")
+        res = run_pipeline_on_doc(
+            doc=doc,
+            output_dir=None,
+            benign_filter=flt,
+            mapper=base_mapper,
+            ttp_threshold=ttp_threshold,
+            min_cosine=cosine_floor,
+            soft_flag_shared_infra=soft_flag_shared_infra,
+            enable_lolrmm_recovery=enable_lolrmm,
+            blind_mode=blind_mode,
+        )
+        acc_ttps, flg_ttps, _pmeta = run_custom_provider_ttp_verification(
+            doc=doc,
+            mapper=base_mapper,
+            base_url=base_url,
+            model=model,
+            api_key=str(api_key) if api_key else None,
+        )
+        res["verified_ttps"] = acc_ttps
+        res["flagged_ttps"] = flg_ttps
+        res["custom_provider_meta"] = _pmeta
+        res["audit"]["verifier"] = f"custom_llm ({model})"
+        return res, getattr(base_mapper, "last_regime", "anchor_complement")
 
     flt, mapper = _get_engines(verifier)
     if verifier == "hybrid_llm" and openrouter_api_key and openrouter_api_key.strip():
@@ -230,6 +313,183 @@ def _run_with_optional_key(
     return res, getattr(mapper, "last_regime", "anchor_complement")
 
 
+def _apply_platform_postprocessing(
+    doc_id: str,
+    raw_text: str,
+    source_path: str,
+    verified_iocs: List[Dict[str, Any]],
+    excluded_iocs: List[Dict[str, Any]],
+    ttp_dicts: List[Dict[str, Any]],
+    flagged_dicts: List[Dict[str, Any]],
+    verifier: str,
+    force_regenerate: bool = False,
+) -> Dict[str, Any]:
+    """Apply Org Allowlist, analyst triage overrides & enabled exporter plugins outside the frozen engine."""
+    import workspace
+
+    allowlist = workspace.list_allowlist()
+    overrides = workspace.get_triage_overrides(doc_id)
+    ov_map: Dict[Tuple[str, str], Dict[str, Any]] = {
+        (o["entity_type"], o["entity_key"]): o for o in overrides
+    }
+
+    suppressed_count = 0
+    approved_count = 0
+    allowlist_suppressed_count = 0
+    changed = False
+
+    active_iocs: List[Dict[str, Any]] = []
+    out_excluded: List[Dict[str, Any]] = [dict(x) for x in excluded_iocs]
+    for raw_ioc in verified_iocs:
+        ioc = dict(raw_ioc)
+        key = f"{ioc.get('ioc_type', '')}::{ioc.get('value', '')}"
+        ov = ov_map.get(("ioc", key)) or ov_map.get(("ioc", str(ioc.get("value", ""))))
+        if ov and ov.get("note"):
+            ioc["analyst_note"] = ov["note"]
+        if ov and ov.get("status") == "approved":
+            ioc["triage_status"] = "approved"
+            approved_count += 1
+            active_iocs.append(ioc)
+            continue
+        if ov and ov.get("status") == "suppressed":
+            suppressed_count += 1
+            changed = True
+            ex = dict(ioc)
+            ex["suppressed_by"] = "analyst_triage"
+            ex["warninglist_name"] = "Analyst Override (Suppressed)"
+            ex["reason"] = ov.get("note") or "Suppressed by analyst triage."
+            out_excluded.append(ex)
+            continue
+        hit = workspace.match_org_allowlist(ioc, allowlist)
+        if hit is not None:
+            allowlist_suppressed_count += 1
+            suppressed_count += 1
+            changed = True
+            ex = dict(ioc)
+            ex["suppressed_by"] = "org_allowlist"
+            ex["warninglist_name"] = f"Org Allowlist ({hit['kind']})"
+            ex["reason"] = hit.get("reason") or f"Matched organization allowlist entry: {hit['value']}"
+            out_excluded.append(ex)
+            continue
+        ioc["triage_status"] = ov["status"] if ov else "default"
+        active_iocs.append(ioc)
+
+    active_ttps: List[Dict[str, Any]] = []
+    active_ttp_ids = set()
+    for raw_t in ttp_dicts:
+        t = dict(raw_t)
+        aid = str(t.get("attack_id") or "")
+        ov = ov_map.get(("ttp", aid))
+        if ov and ov.get("note"):
+            t["analyst_note"] = ov["note"]
+        if ov and ov.get("status") == "suppressed":
+            t["triage_status"] = "suppressed"
+            suppressed_count += 1
+            changed = True
+            continue
+        if ov and ov.get("status") == "approved":
+            t["triage_status"] = "approved"
+            approved_count += 1
+        else:
+            t["triage_status"] = "default"
+        active_ttps.append(t)
+        active_ttp_ids.add(aid)
+
+    out_flagged: List[Dict[str, Any]] = []
+    for raw_f in flagged_dicts:
+        f = dict(raw_f)
+        aid = str(f.get("attack_id") or "")
+        ov = ov_map.get(("ttp", aid)) or ov_map.get(("review", aid))
+        if ov and ov.get("note"):
+            f["analyst_note"] = ov["note"]
+        if ov and ov.get("status") == "approved" and aid not in active_ttp_ids:
+            f["triage_status"] = "approved"
+            f["match_method"] = f.get("match_method") or "analyst_approved"
+            active_ttps.append(f)
+            active_ttp_ids.add(aid)
+            approved_count += 1
+            changed = True
+            continue
+        if ov and ov.get("status") == "suppressed":
+            f["triage_status"] = "suppressed"
+            suppressed_count += 1
+            out_flagged.append(f)
+            continue
+        f["triage_status"] = "default"
+        out_flagged.append(f)
+
+    triage_summary = {
+        "suppressed_count": suppressed_count,
+        "approved_count": approved_count,
+        "allowlist_suppressed_count": allowlist_suppressed_count,
+        "override_count": len(overrides),
+        "active": bool(suppressed_count > 0 or approved_count > 0 or allowlist_suppressed_count > 0),
+    }
+
+    mgr = _get_plugin_manager()
+    plugin_exports = mgr.run_exporters(
+        {
+            "doc_id": doc_id,
+            "source_path": source_path,
+            "raw_text": raw_text,
+            "verifier": verifier,
+            "verified_iocs": active_iocs,
+            "excluded_iocs": out_excluded,
+            "verified_ttps": active_ttps,
+            "flagged_ttps": out_flagged,
+            "triage_summary": triage_summary,
+        }
+    )
+
+    extra_exports: Dict[str, Any] = {}
+    if changed or force_regenerate:
+        from exporters import (
+            export_attack_navigator_layer,
+            export_misp_event,
+            export_sigma_rule,
+            export_yara_rule,
+        )
+        from stix_builder import build_stix_bundle
+
+        stix_res = build_stix_bundle(
+            doc_id=doc_id,
+            source_path=source_path,
+            verified_iocs=active_iocs,
+            verified_ttps=active_ttps,
+            output_path=None,
+        )
+        sigma_yaml, siem_info = export_sigma_rule(doc_id, active_iocs, active_ttps, return_compile_info=True)
+        yara_text, yara_info = export_yara_rule(doc_id, active_iocs, active_ttps, return_compile_info=True)
+        misp_event = export_misp_event(doc_id, active_iocs, active_ttps, excluded_iocs=out_excluded)
+        nav_layer = export_attack_navigator_layer(doc_id, active_ttps, out_flagged)
+        extra_exports = {
+            "stix_bundle": stix_res.bundle_dict,
+            "stix_schema_errors": stix_res.schema_error_count,
+            "sigma_yaml": sigma_yaml,
+            "siem_queries": siem_info,
+            "sigma_compiled": bool(siem_info["sigma_compiled"]),
+            "sigma_errors": siem_info["errors"],
+            "yara_text": yara_text,
+            "yara_compile_info": yara_info,
+            "yara_x_compiled": bool(yara_info["yara_x_compiled"]),
+            "yara_x_errors": yara_info["errors"],
+            "misp_event": misp_event,
+            "navigator_layer": nav_layer,
+        }
+
+    return {
+        "changed": changed,
+        "verified_iocs": active_iocs,
+        "excluded_iocs": out_excluded,
+        "verified_ttps": active_ttps,
+        "flagged_ttps": out_flagged,
+        "triage_summary": triage_summary,
+        "overrides": overrides,
+        "plugin_exports": plugin_exports,
+        "extra_exports": extra_exports,
+    }
+
+
 def _format_api_response(
     res: Dict[str, Any],
     regime_selected: str = "anchor_complement",
@@ -237,14 +497,29 @@ def _format_api_response(
 ) -> Dict[str, Any]:
     audit = res["audit"]
     doc = res["doc"]
-    verified_iocs = res["verified_iocs"]
-    excluded_iocs = res["excluded_iocs"]
-    verified_ttps = res["verified_ttps"]
-    flagged_ttps = res["flagged_ttps"]
-    ttp_dicts = [t.to_dict() for t in verified_ttps]
-    flagged_dicts = [t.to_dict() for t in flagged_ttps]
+    raw_verified_iocs = res["verified_iocs"]
+    raw_excluded_iocs = res["excluded_iocs"]
+    raw_ttp_dicts = [t.to_dict() if hasattr(t, "to_dict") else dict(t) for t in res["verified_ttps"]]
+    raw_flagged_dicts = [t.to_dict() if hasattr(t, "to_dict") else dict(t) for t in res["flagged_ttps"]]
     orig_chars = original_char_count if original_char_count is not None else len(doc.raw_text)
     redacted_chars = max(0, orig_chars - len(doc.raw_text))
+
+    pp = _apply_platform_postprocessing(
+        doc_id=audit["doc_id"],
+        raw_text=doc.raw_text,
+        source_path=doc.source_path,
+        verified_iocs=raw_verified_iocs,
+        excluded_iocs=raw_excluded_iocs,
+        ttp_dicts=raw_ttp_dicts,
+        flagged_dicts=raw_flagged_dicts,
+        verifier=audit["verifier"],
+        force_regenerate=str(audit.get("verifier") or "").startswith("custom_llm"),
+    )
+    verified_iocs = pp["verified_iocs"]
+    excluded_iocs = pp["excluded_iocs"]
+    ttp_dicts = pp["verified_ttps"]
+    flagged_dicts = pp["flagged_ttps"]
+    ext = pp["extra_exports"]
 
     from explainer import build_highlighted_html
     from exporters import build_stix_graph, graph_to_vis_json
@@ -269,8 +544,15 @@ def _format_api_response(
         "suppressed_items": excluded_iocs,
         "lolrmm_items": lolrmm_recovered,
     }
+    kpis = dict(audit["counts"])
+    kpis["verified_iocs"] = len(verified_iocs)
+    kpis["excluded_benign_iocs"] = len(excluded_iocs)
+    kpis["verified_ttps"] = len(ttp_dicts)
+    kpis["flagged_ttps"] = len(flagged_dicts)
+    if "stix_schema_errors" in ext:
+        kpis["stix_schema_errors"] = ext["stix_schema_errors"]
 
-    return {
+    resp = {
         "doc_id": audit["doc_id"],
         "source_path": doc.source_path,
         "char_count": len(doc.raw_text),
@@ -279,13 +561,13 @@ def _format_api_response(
         "verifier": audit["verifier"],
         "blind_mode": audit.get("blind_mode", False),
         "regime_selected": regime_selected,
-        "kpis": audit["counts"],
+        "kpis": kpis,
         "evidence_grounding_rate_pct": safe_grounding,
         "runtime_seconds": audit["runtime_seconds"],
-        "yara_x_compiled": audit.get("yara_x_compiled", False),
-        "yara_x_errors": audit.get("yara_x_errors", []),
-        "sigma_compiled": audit.get("sigma_compiled", False),
-        "sigma_errors": audit.get("sigma_errors", []),
+        "yara_x_compiled": ext.get("yara_x_compiled", audit.get("yara_x_compiled", False)),
+        "yara_x_errors": ext.get("yara_x_errors", audit.get("yara_x_errors", [])),
+        "sigma_compiled": ext.get("sigma_compiled", audit.get("sigma_compiled", False)),
+        "sigma_errors": ext.get("sigma_errors", audit.get("sigma_errors", [])),
         "raw_text": doc.raw_text,
         "highlighted_html": highlighted_html,
         "b1_diff": b1_diff,
@@ -293,16 +575,66 @@ def _format_api_response(
         "excluded_iocs": excluded_iocs,
         "verified_ttps": ttp_dicts,
         "flagged_ttps": flagged_dicts,
+        "triage_summary": pp["triage_summary"],
+        "triage_overrides": pp["overrides"],
+        "plugin_exports": pp["plugin_exports"],
         "graph_data": graph_data,
-        "stix_bundle": res["stix_result"].bundle_dict,
-        "sigma_yaml": res["sigma_yaml"],
-        "siem_queries": res["siem_compile_info"],
-        "yara_text": res["yara_text"],
-        "yara_compile_info": res["yara_compile_info"],
-        "misp_event": res["misp_event"],
-        "navigator_layer": res["navigator_layer"],
+        "stix_bundle": ext.get("stix_bundle", res["stix_result"].bundle_dict),
+        "sigma_yaml": ext.get("sigma_yaml", res["sigma_yaml"]),
+        "siem_queries": ext.get("siem_queries", res["siem_compile_info"]),
+        "yara_text": ext.get("yara_text", res["yara_text"]),
+        "yara_compile_info": ext.get("yara_compile_info", res["yara_compile_info"]),
+        "misp_event": ext.get("misp_event", res["misp_event"]),
+        "navigator_layer": ext.get("navigator_layer", res["navigator_layer"]),
         "audit_csv": res["audit_csv_text"],
     }
+    if "custom_provider_meta" in res:
+        resp["custom_provider_meta"] = res["custom_provider_meta"]
+    return resp
+
+
+def _build_case_pack_with_overrides(res: Dict[str, Any]) -> bytes:
+    """Build Case Pack `.zip` incorporating Org Allowlist, triage overrides, and enabled plugin outputs."""
+    from exporters import build_stix_graph, export_case_pack_zip, export_pyvis_graph
+    from explainer import render_html_report
+
+    payload = _format_api_response(res)
+    extra_files = {
+        f"plugins/{p['base_filename']}": p["content"]
+        for p in payload.get("plugin_exports", [])
+        if p.get("content") and not p.get("error")
+    }
+    graph = build_stix_graph(payload["doc_id"], payload["verified_iocs"], payload["verified_ttps"])
+    graph_html = export_pyvis_graph(
+        graph,
+        output_path=None,
+        title=f"{payload['doc_id']} — Threat Graph",
+        subtitle=f"{len(payload['verified_iocs'])} IoCs · {len(payload['verified_ttps'])} TTPs · Offline Dark SOC",
+    )
+    html_report, _gr, _ge = render_html_report(
+        doc=res["doc"],
+        verified_iocs=payload["verified_iocs"],
+        excluded_iocs=payload["excluded_iocs"],
+        verified_ttps=payload["verified_ttps"],
+        flagged_ttps=payload["flagged_ttps"],
+        schema_error_count=payload["kpis"].get("stix_schema_errors", 0),
+        runtime_seconds=payload["runtime_seconds"],
+        verifier_mode=payload["verifier"],
+        output_path=None,
+    )
+    return export_case_pack_zip(
+        doc_id=payload["doc_id"],
+        stix_bundle_dict=payload["stix_bundle"],
+        navigator_layer=payload["navigator_layer"],
+        sigma_yaml=payload["sigma_yaml"],
+        siem_compile_info=payload["siem_queries"],
+        yara_text=payload["yara_text"],
+        misp_event=payload["misp_event"],
+        html_report=html_report,
+        graph_html=graph_html,
+        audit_csv_text=res["audit_csv_text"],
+        extra_files=extra_files,
+    )
 
 
 @api_app.get("/", include_in_schema=False)
@@ -327,14 +659,14 @@ def health_check() -> Dict[str, Any]:
 
     return {
         "status": "ok",
-        "version": "4.5.0",
+        "version": "4.6.0",
         "engines_ready": engines_ready,
         "mode": "Mode C (Offline CPU Default)",
         "attack_techniques_loaded": len(mapper.techniques) if mapper is not None else 0,
         "attack_procedures_loaded": mapper.procedure_count if mapper is not None else 0,
         "lolrmm_domains_loaded": len(flt.lolrmm_domains) if flt is not None else 0,
         "misp_warninglists_loaded": len(flt._fast.warninglists) if flt is not None else 0,
-        "available_verifiers": ["tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm"],
+        "available_verifiers": ["tfidf", "minilm", "attack_bert", "rerank", "hybrid_llm", "custom_llm"],
         "openrouter_key_configured": bool(load_openrouter_api_key()),
         "allowed_free_models": list(ALLOWED_FREE_MODELS),
         "paid_models_blocked": True,
@@ -403,15 +735,6 @@ def download_advisory_case_pack(
         raise HTTPException(status_code=400, detail=f"verifier must be one of: {sorted(_ALLOWED_VERIFIERS)}")
     path, _meta = _resolve_advisory_path(doc_id)
 
-    # Serve pre-built pack when non-blind default saved pack exists and matches
-    saved_zip = _RESULTS_DIR / "case_packs" / f"{doc_id}_case_pack.zip"
-    if not blind_mode and verifier in {"attack_bert", "default"} and saved_zip.exists():
-        return Response(
-            content=saved_zip.read_bytes(),
-            media_type="application/zip",
-            headers={"Content-Disposition": f'attachment; filename="{doc_id}_case_pack.zip"'},
-        )
-
     from ingest import load_advisory, load_advisory_blind
 
     doc = load_advisory(path, doc_id=doc_id)
@@ -427,7 +750,7 @@ def download_advisory_case_pack(
         enable_lolrmm=True,
     )
     return Response(
-        content=res["case_pack_zip"],
+        content=_build_case_pack_with_overrides(res),
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="{doc_id}_case_pack.zip"'},
     )
@@ -490,6 +813,7 @@ def analyze_payload(req: AnalyzeRequest) -> Dict[str, Any]:
             soft_flag_shared_infra=req.soft_flag_shared_infra,
             enable_lolrmm=req.enable_lolrmm,
             openrouter_api_key=req.openrouter_api_key,
+            custom_provider=req.custom_provider,
         )
     except HTTPException:
         raise
@@ -528,13 +852,14 @@ def analyze_payload_case_pack(req: AnalyzeRequest) -> Response:
             soft_flag_shared_infra=req.soft_flag_shared_infra,
             enable_lolrmm=req.enable_lolrmm,
             openrouter_api_key=req.openrouter_api_key,
+            custom_provider=req.custom_provider,
         )
     except HTTPException:
         raise
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Case pack generation failed: {exc}")
     return Response(
-        content=res["case_pack_zip"],
+        content=_build_case_pack_with_overrides(res),
         media_type="application/zip",
         headers={"Content-Disposition": f'attachment; filename="{safe_id}_case_pack.zip"'},
     )
@@ -592,8 +917,243 @@ async def analyze_file(
         raise HTTPException(status_code=400, detail=f"Could not analyze uploaded file: {exc}")
     if return_case_pack:
         return Response(
-            content=res["case_pack_zip"],
+            content=_build_case_pack_with_overrides(res),
             media_type="application/zip",
             headers={"Content-Disposition": f'attachment; filename="{stem}_case_pack.zip"'},
         )
     return _format_api_response(res, regime_selected=regime, original_char_count=orig_chars)
+
+
+# ---------------------------------------------------------------------------
+# CTI-Verify v4.6 Platform Endpoints (Workspace, Triage, Allowlist, Plugins, Providers, KB)
+# ---------------------------------------------------------------------------
+
+@api_app.get("/api/v1/workspace/cases")
+def api_list_workspace_cases() -> Dict[str, Any]:
+    import workspace
+    items = workspace.list_cases()
+    return {"total": len(items), "cases": items}
+
+
+@api_app.post("/api/v1/workspace/cases")
+def api_save_workspace_case(req: SaveCaseRequest) -> Dict[str, Any]:
+    import workspace
+    saved = workspace.save_case(
+        doc_id=req.doc_id,
+        raw_text=req.raw_text,
+        result_payload=req.result,
+        title=req.title,
+        source_type=req.source_type,
+        tags=req.tags,
+        notes=req.notes,
+        case_id=req.case_id,
+    )
+    return saved
+
+
+@api_app.get("/api/v1/workspace/cases/{case_id}")
+def api_get_workspace_case(case_id: str) -> Dict[str, Any]:
+    import workspace
+    case = workspace.get_case(case_id)
+    if case is None:
+        raise HTTPException(status_code=404, detail=f"Workspace case '{case_id}' not found.")
+    res = case.get("result")
+    if isinstance(res, dict) and res.get("doc_id"):
+        doc_id = str(res["doc_id"])
+        raw_text = str(res.get("raw_text") or case.get("raw_text") or "")
+        source_path = str(res.get("source_path") or f"workspace://{case_id}")
+        pp = _apply_platform_postprocessing(
+            doc_id=doc_id,
+            raw_text=raw_text,
+            source_path=source_path,
+            verified_iocs=list(res.get("verified_iocs") or []),
+            excluded_iocs=list(res.get("excluded_iocs") or []),
+            ttp_dicts=list(res.get("verified_ttps") or []),
+            flagged_dicts=list(res.get("flagged_ttps") or []),
+            verifier=str(res.get("verifier") or "tfidf"),
+        )
+        from explainer import build_highlighted_html
+        from exporters import build_stix_graph, graph_to_vis_json
+
+        ext = pp["extra_exports"]
+        res["verified_iocs"] = pp["verified_iocs"]
+        res["excluded_iocs"] = pp["excluded_iocs"]
+        res["verified_ttps"] = pp["verified_ttps"]
+        res["flagged_ttps"] = pp["flagged_ttps"]
+        res["triage_summary"] = pp["triage_summary"]
+        res["triage_overrides"] = pp["overrides"]
+        res["plugin_exports"] = pp["plugin_exports"]
+        res["highlighted_html"] = build_highlighted_html(
+            raw_text,
+            verified_iocs=pp["verified_iocs"],
+            excluded_iocs=pp["excluded_iocs"],
+            verified_ttps=pp["verified_ttps"],
+        )
+        res["graph_data"] = graph_to_vis_json(
+            build_stix_graph(doc_id, pp["verified_iocs"], pp["verified_ttps"]),
+            max_ioc_nodes=120,
+        )
+        kpis = dict(res.get("kpis") or {})
+        kpis["verified_iocs"] = len(pp["verified_iocs"])
+        kpis["excluded_benign_iocs"] = len(pp["excluded_iocs"])
+        kpis["verified_ttps"] = len(pp["verified_ttps"])
+        kpis["flagged_ttps"] = len(pp["flagged_ttps"])
+        if "stix_schema_errors" in ext:
+            kpis["stix_schema_errors"] = ext["stix_schema_errors"]
+        res["kpis"] = kpis
+        if ext:
+            res["stix_bundle"] = ext["stix_bundle"]
+            res["sigma_yaml"] = ext["sigma_yaml"]
+            res["siem_queries"] = ext["siem_queries"]
+            res["sigma_compiled"] = ext["sigma_compiled"]
+            res["sigma_errors"] = ext["sigma_errors"]
+            res["yara_text"] = ext["yara_text"]
+            res["yara_compile_info"] = ext["yara_compile_info"]
+            res["yara_x_compiled"] = ext["yara_x_compiled"]
+            res["yara_x_errors"] = ext["yara_x_errors"]
+            res["misp_event"] = ext["misp_event"]
+            res["navigator_layer"] = ext["navigator_layer"]
+        case["result"] = res
+    return case
+
+
+@api_app.delete("/api/v1/workspace/cases/{case_id}")
+def api_delete_workspace_case(case_id: str) -> Dict[str, Any]:
+    import workspace
+    ok = workspace.delete_case(case_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"Workspace case '{case_id}' not found.")
+    return {"deleted": True, "case_id": case_id}
+
+
+@api_app.get("/api/v1/correlation")
+def api_get_correlation(scope: str = Query("corpus")) -> Dict[str, Any]:
+    clean_scope = (scope or "corpus").strip().lower()
+    if clean_scope == "live":
+        import workspace
+        from correlator import correlate_live_workspace
+        ws_cases = workspace.list_cases_full()
+        data = correlate_live_workspace(
+            stix_dir=_RESULTS_DIR / "stix_bundles",
+            workspace_cases=ws_cases,
+            min_shared_ttp_freq=2,
+        )
+        return data
+    base = _read_json_if_exists(_RESULTS_DIR / "campaign_correlation" / "correlation_summary.json")
+    if base is None:
+        raise HTTPException(status_code=404, detail="correlation_summary.json not found.")
+    base["scope"] = "corpus"
+    base["workspace_case_count"] = 0
+    return base
+
+
+@api_app.get("/api/v1/workspace/triage/{doc_id}")
+def api_get_triage_overrides(doc_id: str) -> Dict[str, Any]:
+    import workspace
+    items = workspace.get_triage_overrides(doc_id)
+    return {"doc_id": doc_id, "overrides": items}
+
+
+@api_app.post("/api/v1/workspace/triage")
+def api_set_triage_override(req: TriageOverrideRequest) -> Dict[str, Any]:
+    import workspace
+    try:
+        item = workspace.set_triage_override(
+            doc_id=req.doc_id,
+            entity_type=req.entity_type,
+            entity_key=req.entity_key,
+            status=req.status,
+            note=req.note,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    _invalidate_payload_cache()
+    return item
+
+
+@api_app.get("/api/v1/workspace/allowlist")
+def api_list_allowlist() -> Dict[str, Any]:
+    import workspace
+    items = workspace.list_allowlist()
+    return {"total": len(items), "entries": items}
+
+
+@api_app.post("/api/v1/workspace/allowlist")
+def api_add_allowlist(req: AllowlistEntryRequest) -> Dict[str, Any]:
+    import workspace
+    try:
+        item = workspace.add_allowlist_entry(value=req.value, kind=req.kind, reason=req.reason)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    _invalidate_payload_cache()
+    return item
+
+
+@api_app.post("/api/v1/workspace/allowlist/import")
+def api_import_allowlist(req: AllowlistImportRequest) -> Dict[str, Any]:
+    import workspace
+    res = workspace.import_allowlist(req.entries)
+    _invalidate_payload_cache()
+    return res
+
+
+@api_app.delete("/api/v1/workspace/allowlist/{entry_id}")
+def api_delete_allowlist(entry_id: int) -> Dict[str, Any]:
+    import workspace
+    ok = workspace.delete_allowlist_entry(entry_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"Allowlist entry {entry_id} not found.")
+    _invalidate_payload_cache()
+    return {"deleted": True, "id": entry_id}
+
+
+@api_app.get("/api/v1/plugins")
+def api_list_plugins() -> Dict[str, Any]:
+    mgr = _get_plugin_manager()
+    items = mgr.list_plugins()
+    return {"total": len(items), "plugins": items}
+
+
+@api_app.post("/api/v1/plugins/{plugin_id}/toggle")
+def api_toggle_plugin(plugin_id: str, req: PluginToggleRequest) -> Dict[str, Any]:
+    mgr = _get_plugin_manager()
+    try:
+        updated = mgr.toggle_plugin(plugin_id, req.enabled)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    _invalidate_payload_cache()
+    return updated
+
+
+@api_app.post("/api/v1/plugins/soar_webhook/push")
+def api_push_soar_webhook(req: SoarPushRequest) -> Dict[str, Any]:
+    """Explicit opt-in webhook push — fires ONLY when the user clicks Send."""
+    import urllib.request
+    from urllib.parse import urlparse
+
+    url = (req.webhook_url or "").strip()
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise HTTPException(status_code=400, detail="webhook_url must start with http:// or https://")
+    body = json.dumps(req.payload).encode("utf-8")
+    hreq = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(hreq, timeout=8.0) as resp:
+            return {"ok": 200 <= resp.status < 300, "status_code": resp.status, "url": url}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Webhook delivery failed: {exc}")
+
+
+@api_app.get("/api/v1/providers/local-models")
+def api_probe_local_providers() -> Dict[str, Any]:
+    from providers import probe_local_providers
+    return probe_local_providers(timeout=0.5)
+
+
+@api_app.get("/api/v1/kb/status")
+def api_kb_status() -> Dict[str, Any]:
+    from providers import get_kb_freshness_status
+    return get_kb_freshness_status(
+        mapper=_CACHE["mappers"].get("tfidf"),
+        benign_filter=_CACHE["filter"],
+    )
