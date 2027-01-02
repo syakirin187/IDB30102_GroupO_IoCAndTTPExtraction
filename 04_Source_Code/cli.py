@@ -604,7 +604,7 @@ def cmd_web(
     url = f"http://{host}:{port}/"
     console.print(
         Panel.fit(
-            f"[bold cyan]CTI-Verify v4.5 — Dark Obsidian SOC Web Console[/bold cyan]\n"
+            f"[bold cyan]CTI-Verify v4.6 — Dark Obsidian SOC Web Console[/bold cyan]\n"
             f"Console: [bold]{url}[/bold]\nSwagger: {url}docs\nMode: Offline CPU · Zero CDNs",
             border_style="cyan",
         )
@@ -885,6 +885,60 @@ def cmd_ui(port: int = typer.Option(8501, "--port")) -> None:
     console.print(Panel.fit(f"[bold]CTI-Verify v4.5 Dark SOC Workbench[/bold]\nhttp://localhost:{port}", border_style="cyan"))
     proc = subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_script), "--server.port", str(port)], check=False)
     raise typer.Exit(code=proc.returncode)
+
+
+plugins_app = typer.Typer(help="Discover and inspect drop-in CTI-Verify plugins.", no_args_is_help=True)
+kb_app = typer.Typer(help="Inspect offline Knowledge Base freshness.", no_args_is_help=True)
+app.add_typer(plugins_app, name="plugins")
+app.add_typer(kb_app, name="kb")
+
+
+@plugins_app.command("list")
+def cmd_plugins_list() -> None:
+    """List all discovered plugins, types, versions, and enable/disable status."""
+    from plugins import PluginManager
+
+    mgr = PluginManager()
+    items = mgr.list_plugins()
+    table = Table(title="CTI-Verify v4.6 Discovered Plugins")
+    table.add_column("Plugin ID", style="bold cyan", no_wrap=True)
+    table.add_column("Name")
+    table.add_column("Kind")
+    table.add_column("Version")
+    table.add_column("Status")
+    table.add_column("Source / Details", style="dim")
+    for p in items:
+        if p.get("error"):
+            st = "[bold red]ERROR[/bold red]"
+            det = f"{p.get('source_file', '')} — {p['error']}"
+        elif p.get("enabled"):
+            st = "[green]ENABLED[/green]"
+            det = p.get("source_file", "")
+        else:
+            st = "[yellow]DISABLED[/yellow]"
+            det = p.get("source_file", "")
+        table.add_row(str(p["plugin_id"]), str(p["name"]), str(p["kind"]), str(p["version"]), st, det)
+    console.print(table)
+
+
+@kb_app.command("status")
+def cmd_kb_status() -> None:
+    """Display local offline Knowledge Base counts, sizes, and last-modified timestamps."""
+    from providers import get_kb_freshness_status
+
+    info = get_kb_freshness_status()
+    table = Table(title="CTI-Verify v4.6 Offline Knowledge Base Status")
+    table.add_column("Knowledge Base", style="bold cyan")
+    table.add_column("Status")
+    table.add_column("Coverage")
+    table.add_column("Size", justify="right")
+    table.add_column("Last Modified")
+    for it in info["items"]:
+        st = "[green]OK[/green]" if it["exists"] else "[yellow]MISSING[/yellow]"
+        sz = f"{it['size_bytes']:,} B" if it["size_bytes"] else "pkg"
+        lm = it["last_modified"] or "installed"
+        table.add_row(it["name"], st, it["count_label"], sz, lm)
+    console.print(table)
 
 
 def entrypoint() -> None:

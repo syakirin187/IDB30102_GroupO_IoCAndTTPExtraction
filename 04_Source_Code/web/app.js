@@ -127,6 +127,15 @@
 
   const state = {
     catalog: [],
+    workspaceCases: [],
+    currentCaseId: null,
+    corrScope: "corpus",
+    corrDataLive: null,
+    customProvider: { base_url: "", model: "", api_key: "" },
+    activeModalTab: "exec",
+    pendingNoteTarget: null,
+    allowlistEntries: [],
+    plugins: [],
     currentDocId: "AA24-109A_akira",
     inputMode: "saved",
     activeView: "evidence",
@@ -197,6 +206,13 @@
       mode: "Opt-In Hybrid",
       latency: "~3–8s",
       bestFor: "Constrained LLM double-check with 0 hallucinations & 100% span grounding.",
+    },
+    custom_llm: {
+      label: "Custom / Local LLM",
+      caption: "Ollama, LM Studio, or any OpenAI-compatible endpoint with strict 0-hallucination grounding.",
+      mode: "Configurable",
+      latency: "~2–12s",
+      bestFor: "Air-gapped local LLMs or enterprise self-hosted endpoints.",
     },
   };
 
@@ -298,12 +314,21 @@
   }
 
   function getControls() {
+    const customCfg =
+      getSelectedVerifier() === "custom_llm" && state.customProvider.base_url && state.customProvider.model
+        ? {
+            base_url: state.customProvider.base_url,
+            model: state.customProvider.model,
+            api_key: state.customProvider.api_key || null,
+          }
+        : null;
     return {
       verifier: getSelectedVerifier(),
       blind_mode: $("blind-toggle").checked,
       soft_flag_shared_infra: $("shared-infra-toggle").checked,
       enable_lolrmm: $("lolrmm-toggle").checked,
       openrouter_api_key: state.sessionApiKey || null,
+      custom_provider: customCfg,
     };
   }
 
@@ -337,8 +362,11 @@
   function syncPolicyCards(mode) {
     state.policyMode = mode;
     const isExt = mode === "external";
-    $("policy-card-local").classList.toggle("active", !isExt);
+    const isCustom = mode === "custom";
+    $("policy-card-local").classList.toggle("active", !isExt && !isCustom);
+    $("policy-card-custom")?.classList.toggle("active", isCustom);
     $("policy-card-external").classList.toggle("active", isExt);
+    $("policy-custom-panel")?.classList.toggle("hidden", !isCustom);
     $("policy-external-panel").classList.toggle("hidden", !isExt);
   }
 
@@ -474,7 +502,7 @@
   // ---------- Zero-Dependency Single-Pass Offline Syntax Highlighter ----------
   function highlightCode(text, tab) {
     const safe = esc(text || "");
-    if (tab === "stix" || tab === "misp") {
+    if (tab === "stix" || tab === "misp" || tab === "plugin::soar_webhook" || tab === "json") {
       return safe.replace(
         /(&quot;(?:\\.|[^&])*?&quot;)(\s*:)?|\b(true|false|null|-?\d+(?:\.\d+)?)\b/g,
         (m, strTok, colon, numTok) => {
@@ -484,6 +512,34 @@
           return m;
         }
       );
+    }
+    if (tab === "kql") {
+      return safe
+        .split("\n")
+        .map((line) => {
+          if (/^\s*\/\//.test(line)) return `<span class="syn-cmt">${line}</span>`;
+          return line.replace(
+            /(&quot;(?:\\.|[^&])*?&quot;)|\b(let|dynamic|where|project|sort|by|desc|asc|in~?|has_any|contains|ago|take|and|or|DeviceNetworkEvents|DeviceFileEvents|CommonSecurityLog|DeviceTvmSoftwareVulnerabilities|SecurityAlert)\b/g,
+            (m, strTok, kwTok) => (strTok ? `<span class="syn-str">${strTok}</span>` : `<span class="syn-kw">${kwTok}</span>`)
+          );
+        })
+        .join("\n");
+    }
+    if (tab === "yaral") {
+      return safe
+        .split("\n")
+        .map((line) => {
+          if (/^\s*\/\//.test(line)) return `<span class="syn-cmt">${line}</span>`;
+          return line.replace(
+            /(&quot;(?:\\.|[^&])*?&quot;)|(\$[A-Za-z0-9_.]+)|\b(rule|meta|events|outcome|condition|in|or|and|nocase|re\.regex|array_distinct|count)\b/g,
+            (m, strTok, varTok, kwTok) => {
+              if (strTok) return `<span class="syn-str">${strTok}</span>`;
+              if (varTok) return `<span class="syn-var">${varTok}</span>`;
+              return `<span class="syn-kw">${kwTok}</span>`;
+            }
+          );
+        })
+        .join("\n");
     }
     if (tab === "sigma") {
       return safe
@@ -1886,20 +1942,31 @@
         container.innerHTML = `<div class="empty-state">${(data.verified_iocs || []).length === 0 ? "No malicious IoCs detected in this report — all compiler gates passed cleanly (0 errors)." : "No verified IoCs match your filter."}</div>`;
         return;
       }
-      container.innerHTML = `<table class="data-table"><thead><tr><th>Type</th><th>Value</th><th>Verdict</th><th class="num">Conf</th><th class="nowrap">Span</th><th></th></tr></thead><tbody>${rows
+      container.innerHTML = `<table class="data-table"><thead><tr><th>Type</th><th>Value</th><th>Verdict</th><th class="num">Conf</th><th class="nowrap">Span</th><th>Actions</th></tr></thead><tbody>${rows
         .map((r) => {
           const isRmm = r.verdict === "retained_flagged_dual_use_rmm";
           const isWarn = String(r.verdict || "").startsWith("retained_flagged");
           const vBadge = isRmm ? "amber" : isWarn ? "violet" : "emerald";
           const vLbl = isRmm ? "Dual-Use LOLRMM" : isWarn ? "Flagged" : "Verified";
           const nid = `ioc::${r.ioc_type}::${r.value}`;
+          const tKey = `${r.ioc_type}::${r.value}`;
+          const tStat = r.triage_status || "default";
+          const noteLine = r.analyst_note ? `<div class="reason-text" style="color:var(--teal);">Note: ${esc(r.analyst_note)}</div>` : "";
           return `<tr class="clickable" data-pulse="${esc(r.value)}" data-kind="ioc">
             <td><span class="badge sky">${esc(r.ioc_type)}</span></td>
-            <td><div class="val-mono">${esc(r.value)}</div>${r.warninglist_name ? `<div class="reason-text">${esc(r.warninglist_name)}</div>` : ""}</td>
+            <td><div class="val-mono">${esc(r.value)}</div>${r.warninglist_name ? `<div class="reason-text">${esc(r.warninglist_name)}</div>` : ""}${noteLine}</td>
             <td><span class="badge ${vBadge}">${vLbl}</span></td>
             <td class="num nowrap">${Number(r.confidence ?? 1).toFixed(2)}</td>
             <td class="val-mono nowrap">[${r.start_char}:${r.end_char}]</td>
-            <td class="nowrap"><button type="button" class="graph-jump-btn" data-graph-node="${esc(nid)}" data-graph-label="${esc(r.value)}">Graph ↗</button></td>
+            <td class="nowrap">
+              <div class="triage-btns">
+                <button type="button" class="tri-btn ok ${tStat === "approved" ? "active" : ""}" data-triage-type="ioc" data-triage-key="${esc(tKey)}" data-triage-status="approved" title="Approve">✓</button>
+                <button type="button" class="tri-btn sup ${tStat === "suppressed" ? "active" : ""}" data-triage-type="ioc" data-triage-key="${esc(tKey)}" data-triage-status="suppressed" title="Suppress from rules">✕</button>
+                <button type="button" class="tri-btn" data-triage-note="ioc" data-triage-key="${esc(tKey)}" data-triage-cur="${esc(r.analyst_note || "")}" data-triage-stat="${esc(tStat)}" title="Add note">✎</button>
+                <button type="button" class="tri-btn allow" data-allow-val="${esc(r.value)}" data-allow-type="${esc(r.ioc_type)}" title="Add to Org Allowlist">+ Allow</button>
+                <button type="button" class="graph-jump-btn" data-graph-node="${esc(nid)}" data-graph-label="${esc(r.value)}">Graph ↗</button>
+              </div>
+            </td>
           </tr>`;
         })
         .join("")}</tbody></table>`;
@@ -1957,15 +2024,26 @@
         container.innerHTML = `${hint}<div class="empty-state">No grounded ATT&amp;CK TTPs matched your filter.</div>`;
         return;
       }
-      container.innerHTML = `${hint}<table class="data-table"><thead><tr><th>Technique</th><th>Tactic</th><th class="num">Conf</th><th>Justification</th><th></th></tr></thead><tbody>${rows
+      container.innerHTML = `${hint}<table class="data-table"><thead><tr><th>Technique</th><th>Tactic</th><th class="num">Conf</th><th>Justification</th><th>Actions</th></tr></thead><tbody>${rows
         .map(
-          (t) => `<tr class="clickable" data-pulse="${esc(t.attack_id)}" data-kind="ttp">
+          (t) => {
+            const tStat = t.triage_status || "default";
+            const noteLine = t.analyst_note ? `<div class="reason-text" style="color:var(--teal);">Note: ${esc(t.analyst_note)}</div>` : "";
+            return `<tr class="clickable" data-pulse="${esc(t.attack_id)}" data-kind="ttp">
             <td><span class="badge emerald">${esc(t.attack_id)}</span><div style="font-size:0.73rem;color:var(--heading);margin-top:3px;font-weight:600;">${esc(t.name)}</div></td>
             <td style="font-size:0.71rem;color:var(--muted);">${esc(t.tactic)}</td>
             <td class="num nowrap">${Number(t.confidence ?? 0).toFixed(2)}</td>
-            <td><div class="reason-text">${esc(t.justification || "")}</div><div class="val-mono nowrap" style="color:var(--dim);margin-top:3px;">[${t.start_char}:${t.end_char}]</div></td>
-            <td class="nowrap"><button type="button" class="graph-jump-btn" data-graph-node="ttp::${esc(t.attack_id)}" data-graph-label="${esc(t.attack_id)}">Graph ↗</button></td>
-          </tr>`
+            <td><div class="reason-text">${esc(t.justification || "")}</div>${noteLine}<div class="val-mono nowrap" style="color:var(--dim);margin-top:3px;">[${t.start_char}:${t.end_char}]</div></td>
+            <td class="nowrap">
+              <div class="triage-btns">
+                <button type="button" class="tri-btn ok ${tStat === "approved" ? "active" : ""}" data-triage-type="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-status="approved" title="Approve">✓</button>
+                <button type="button" class="tri-btn sup ${tStat === "suppressed" ? "active" : ""}" data-triage-type="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-status="suppressed" title="Suppress from rules">✕</button>
+                <button type="button" class="tri-btn" data-triage-note="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-cur="${esc(t.analyst_note || "")}" data-triage-stat="${esc(tStat)}" title="Add note">✎</button>
+                <button type="button" class="graph-jump-btn" data-graph-node="ttp::${esc(t.attack_id)}" data-graph-label="${esc(t.attack_id)}">Graph ↗</button>
+              </div>
+            </td>
+          </tr>`;
+          }
         )
         .join("")}</tbody></table>`;
     } else {
@@ -1978,15 +2056,26 @@
         container.innerHTML = `${hint}<div class="empty-state">No candidates flagged for analyst review.</div>`;
         return;
       }
-      container.innerHTML = `${hint}<table class="data-table"><thead><tr><th>Candidate</th><th>Tactic</th><th class="num">Score</th><th>Review Rationale</th></tr></thead><tbody>${rows
+      container.innerHTML = `${hint}<table class="data-table"><thead><tr><th>Candidate</th><th>Tactic</th><th class="num">Score</th><th>Review Rationale</th><th>Actions</th></tr></thead><tbody>${rows
         .slice(0, 120)
         .map(
-          (t) => `<tr class="clickable" data-pulse="${esc((t.source_sentence || "").slice(0, 32))}" data-kind="review">
+          (t) => {
+            const tStat = t.triage_status || "default";
+            const noteLine = t.analyst_note ? `<div class="reason-text" style="color:var(--teal);">Note: ${esc(t.analyst_note)}</div>` : "";
+            return `<tr class="clickable" data-pulse="${esc((t.source_sentence || "").slice(0, 32))}" data-kind="review">
             <td><span class="badge violet">${esc(t.attack_id)}</span><div style="font-size:0.72rem;color:var(--heading);margin-top:3px;font-weight:600;">${esc(t.name)}</div></td>
             <td style="font-size:0.7rem;color:var(--muted);">${esc(t.tactic)}</td>
             <td class="num nowrap">${Number(t.confidence ?? 0).toFixed(3)}</td>
-            <td><div class="reason-text">${esc(t.justification || "")}</div><div class="val-mono nowrap" style="color:var(--dim);margin-top:3px;">[${t.start_char}:${t.end_char}]</div></td>
-          </tr>`
+            <td><div class="reason-text">${esc(t.justification || "")}</div>${noteLine}<div class="val-mono nowrap" style="color:var(--dim);margin-top:3px;">[${t.start_char}:${t.end_char}]</div></td>
+            <td class="nowrap">
+              <div class="triage-btns">
+                <button type="button" class="tri-btn ok ${tStat === "approved" ? "active" : ""}" data-triage-type="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-status="approved" title="Approve & promote to active rules">✓</button>
+                <button type="button" class="tri-btn sup ${tStat === "suppressed" ? "active" : ""}" data-triage-type="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-status="suppressed" title="Suppress">✕</button>
+                <button type="button" class="tri-btn" data-triage-note="ttp" data-triage-key="${esc(t.attack_id)}" data-triage-cur="${esc(t.analyst_note || "")}" data-triage-stat="${esc(tStat)}" title="Add note">✎</button>
+              </div>
+            </td>
+          </tr>`;
+          }
         )
         .join("")}</tbody></table>`;
     }
@@ -1998,6 +2087,29 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         pivotToThreatGraph(btn.getAttribute("data-graph-node"), btn.getAttribute("data-graph-label"));
+      });
+    });
+    container.querySelectorAll("[data-triage-type]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        submitTriage(btn.getAttribute("data-triage-type"), btn.getAttribute("data-triage-key"), btn.getAttribute("data-triage-status"));
+      });
+    });
+    container.querySelectorAll("[data-triage-note]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openTriageNoteBar(
+          btn.getAttribute("data-triage-note"),
+          btn.getAttribute("data-triage-key"),
+          btn.getAttribute("data-triage-stat") || "default",
+          btn.getAttribute("data-triage-cur") || ""
+        );
+      });
+    });
+    container.querySelectorAll("[data-allow-val]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        addAllowlistFromIoC(btn.getAttribute("data-allow-val"), btn.getAttribute("data-allow-type"));
       });
     });
   }
@@ -2056,31 +2168,75 @@
         });
       });
     }
+    syncRuleCodeTabs(data);
     renderCodeViewer();
+  }
+
+  function syncRuleCodeTabs(data) {
+    const tabBar = $("rules-code-tabs");
+    if (!tabBar) return;
+    const builtins = [
+      ["splunk", "Splunk SPL"],
+      ["elastic", "Elastic Lucene"],
+      ["sigma", "Sigma YAML"],
+      ["yara", "YARA-X"],
+      ["stix", "STIX 2.1"],
+      ["misp", "MISP JSON"],
+    ];
+    const plugins = (data?.plugin_exports || []).map((p) => [`plugin::${p.plugin_id}`, p.tab_label || p.name]);
+    const allTabs = builtins.concat(plugins);
+    if (!allTabs.some(([k]) => k === state.activeCodeTab)) state.activeCodeTab = "splunk";
+    tabBar.innerHTML = allTabs
+      .map(([k, lbl]) => `<button class="sub-tab ${k === state.activeCodeTab ? "active" : ""}" data-ctab="${esc(k)}" type="button">${esc(lbl)}</button>`)
+      .join("");
+    tabBar.querySelectorAll("[data-ctab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.activeCodeTab = b.dataset.ctab;
+        tabBar.querySelectorAll("[data-ctab]").forEach((x) => x.classList.toggle("active", x === b));
+        renderCodeViewer();
+      });
+    });
   }
 
   function getActiveCodePayload() {
     const d = state.analysis;
-    if (!d) return { text: "", filename: "artifact.txt", label: "Artifact", ok: true, badge: "Ready" };
+    if (!d) return { text: "", filename: "artifact.txt", label: "Artifact", ok: true, badge: "Ready", syntax: "text" };
     const id = d.doc_id || "advisory";
     const siem = d.siem_queries || {};
     const map = {
-      splunk: { text: siem.splunk_spl || "# No Splunk SPL compiled", filename: `${id}.spl`, label: "Splunk SPL", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma → SPL OK" : "pySigma Error" },
-      elastic: { text: siem.elastic_lucene || "# No Elastic Lucene compiled", filename: `${id}.lucene`, label: "Elastic Lucene", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma → Lucene OK" : "pySigma Error" },
-      sigma: { text: d.sigma_yaml || "# No Sigma YAML generated", filename: `${id}_sigma.yml`, label: "Sigma YAML", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma Validated OK" : "Sigma Error" },
-      yara: { text: d.yara_text || "// No YARA-X rule generated", filename: `${id}.yar`, label: "YARA-X Rule", ok: Boolean(d.yara_x_compiled), badge: d.yara_x_compiled ? "YARA-X Compiled OK" : "YARA-X Error" },
-      stix: { text: JSON.stringify(d.stix_bundle || {}, null, 2), filename: `${id}_stix21.json`, label: "STIX 2.1 JSON", ok: (d.kpis?.stix_schema_errors ?? 1) === 0, badge: (d.kpis?.stix_schema_errors ?? 1) === 0 ? "0 STIX 2.1 Schema Errors" : `${d.kpis.stix_schema_errors} Schema Errors` },
-      misp: { text: JSON.stringify(d.misp_event || {}, null, 2), filename: `${id}_misp.json`, label: "MISP Event JSON", ok: true, badge: "MISP Event JSON" },
+      splunk: { text: siem.splunk_spl || "# No Splunk SPL compiled", filename: `${id}.spl`, label: "Splunk SPL", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma → SPL OK" : "pySigma Error", syntax: "splunk" },
+      elastic: { text: siem.elastic_lucene || "# No Elastic Lucene compiled", filename: `${id}.lucene`, label: "Elastic Lucene", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma → Lucene OK" : "pySigma Error", syntax: "elastic" },
+      sigma: { text: d.sigma_yaml || "# No Sigma YAML generated", filename: `${id}_sigma.yml`, label: "Sigma YAML", ok: Boolean(d.sigma_compiled), badge: d.sigma_compiled ? "pySigma Validated OK" : "Sigma Error", syntax: "sigma" },
+      yara: { text: d.yara_text || "// No YARA-X rule generated", filename: `${id}.yar`, label: "YARA-X Rule", ok: Boolean(d.yara_x_compiled), badge: d.yara_x_compiled ? "YARA-X Compiled OK" : "YARA-X Error", syntax: "yara" },
+      stix: { text: JSON.stringify(d.stix_bundle || {}, null, 2), filename: `${id}_stix21.json`, label: "STIX 2.1 JSON", ok: (d.kpis?.stix_schema_errors ?? 1) === 0, badge: (d.kpis?.stix_schema_errors ?? 1) === 0 ? "0 STIX 2.1 Schema Errors" : `${d.kpis.stix_schema_errors} Schema Errors`, syntax: "stix" },
+      misp: { text: JSON.stringify(d.misp_event || {}, null, 2), filename: `${id}_misp.json`, label: "MISP Event JSON", ok: true, badge: "MISP Event JSON", syntax: "misp" },
     };
+    if (String(state.activeCodeTab).startsWith("plugin::")) {
+      const pid = state.activeCodeTab.slice("plugin::".length);
+      const px = (d.plugin_exports || []).find((p) => p.plugin_id === pid);
+      if (px) {
+        return {
+          text: px.content || "",
+          filename: px.filename || `${id}_${pid}.txt`,
+          label: px.tab_label || px.name || pid,
+          ok: !px.error,
+          badge: px.badge || `${pid} OK`,
+          syntax: px.syntax || "text",
+          plugin_id: pid,
+        };
+      }
+    }
     return map[state.activeCodeTab] || map.splunk;
   }
 
   function renderCodeViewer() {
     const p = getActiveCodePayload();
-    $("code-viewer").innerHTML = highlightCode(p.text, state.activeCodeTab);
+    $("code-viewer").innerHTML = highlightCode(p.text, p.syntax || state.activeCodeTab);
     const badge = $("code-gate-badge");
     badge.textContent = p.badge;
     badge.className = `gate-pill ${p.ok ? "ok" : "err"}`;
+    const soarBar = $("soar-push-bar");
+    if (soarBar) soarBar.classList.toggle("hidden", p.plugin_id !== "soar_webhook");
   }
 
   function pctBar(val, color) {
@@ -2466,28 +2622,203 @@
     }
   }
 
+  function rebuildAdvisorySelects() {
+    const groups = new Map();
+    if (state.workspaceCases.length) {
+      groups.set(
+        "Saved Workspace Cases",
+        state.workspaceCases.map((c) => ({
+          value: `ws::${c.case_id}`,
+          label: `${c.title || c.doc_id}${c.tags?.length ? ` [${c.tags.join(", ")}]` : ""}`,
+        }))
+      );
+    }
+    state.catalog.forEach((a) => {
+      if (!groups.has(a.group_label)) groups.set(a.group_label, []);
+      groups.get(a.group_label).push({
+        value: a.doc_id,
+        label: `${a.doc_id}${a.group === "holdout_non_cisa" ? ` · ${a.agency}` : ""}`,
+      });
+    });
+    const optsHtml = Array.from(groups.entries())
+      .map(
+        ([gLabel, items]) =>
+          `<optgroup label="${esc(gLabel)} (${items.length})">${items
+            .map((i) => `<option value="${esc(i.value)}">${esc(i.label)}</option>`)
+            .join("")}</optgroup>`
+      )
+      .join("");
+    $("top-advisory-select").innerHTML = optsHtml;
+    $("rail-advisory-select").innerHTML = optsHtml;
+    const selVal = state.currentCaseId ? `ws::${state.currentCaseId}` : state.currentDocId;
+    if (selVal) {
+      $("top-advisory-select").value = selVal;
+      $("rail-advisory-select").value = selVal;
+    }
+  }
+
+  async function loadWorkspaceCases() {
+    try {
+      const res = await fetch("/api/v1/workspace/cases");
+      if (!res.ok) return;
+      const data = await res.json();
+      state.workspaceCases = data.cases || [];
+      if (state.catalog.length) rebuildAdvisorySelects();
+    } catch {
+      // non-fatal during cold boot
+    }
+  }
+
+  async function loadWorkspaceCase(caseId) {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/v1/workspace/cases/${encodeURIComponent(caseId)}`);
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      const c = await res.json();
+      state.currentCaseId = caseId;
+      state.currentDocId = c.doc_id;
+      $("btn-delete-ws-case")?.classList.remove("hidden");
+      $("selected-advisory-meta").textContent = `Workspace Case · ${c.source_type} · ${c.tags?.join(", ") || "no tags"}`;
+      if (c.result && c.result.doc_id) {
+        applyAnalysisPayload(c.result);
+      }
+      $("top-advisory-select").value = `ws::${caseId}`;
+      $("rail-advisory-select").value = `ws::${caseId}`;
+      toast(`Opened workspace case: ${c.title || c.doc_id}`);
+    } catch (err) {
+      toast(`Workspace load failed: ${err.message}`, true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function saveCurrentToWorkspace() {
+    if (!state.analysis) {
+      toast("Run analysis before saving to workspace.", true);
+      return;
+    }
+    const tagsRaw = ($("ws-save-tags")?.value || "").trim();
+    const tags = tagsRaw ? tagsRaw.split(",").map((t) => t.trim()).filter(Boolean) : [];
+    try {
+      const res = await fetch("/api/v1/workspace/cases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          doc_id: state.analysis.doc_id,
+          title: state.analysis.doc_id,
+          source_type: state.inputMode,
+          tags,
+          raw_text: state.analysis.raw_text || "",
+          result: state.analysis,
+        }),
+      });
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      const saved = await res.json();
+      state.currentCaseId = saved.case_id;
+      await loadWorkspaceCases();
+      $("btn-delete-ws-case")?.classList.remove("hidden");
+      toast(`Saved "${saved.doc_id}" to Workspace`);
+      if (state.corrScope === "live") state.corrDataLive = null;
+    } catch (err) {
+      toast(`Save failed: ${err.message}`, true);
+    }
+  }
+
+  async function deleteCurrentWorkspaceCase() {
+    if (!state.currentCaseId) return;
+    const cid = state.currentCaseId;
+    try {
+      const res = await fetch(`/api/v1/workspace/cases/${encodeURIComponent(cid)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      state.currentCaseId = null;
+      $("btn-delete-ws-case")?.classList.add("hidden");
+      await loadWorkspaceCases();
+      if (state.corrScope === "live") switchCorrelationScope("live");
+      toast("Deleted workspace case");
+      if (state.catalog[0]) runSavedAnalysis(state.catalog[0].doc_id, true);
+    } catch (err) {
+      toast(`Delete failed: ${err.message}`, true);
+    }
+  }
+
+  function renderOverrideBanners(data) {
+    const ts = data?.triage_summary || {};
+    const msg = ts.active
+      ? `Analyst Overrides Active: ${ts.suppressed_count || 0} suppressed (${ts.allowlist_suppressed_count || 0} org allowlist) · ${ts.approved_count || 0} approved`
+      : "";
+    ["override-banner-evidence", "override-banner-rules"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("hidden", !msg);
+    });
+  }
+
+  async function refreshAfterMutation() {
+    if (state.currentCaseId) {
+      await loadWorkspaceCase(state.currentCaseId);
+    } else if (state.inputMode === "paste") {
+      await runPasteAnalysis();
+    } else if (state.inputMode === "upload" && state.uploadedFile) {
+      await runUploadAnalysis();
+    } else {
+      await runSavedAnalysis(state.currentDocId, false);
+    }
+  }
+
+  async function submitTriage(entityType, entityKey, status, note = "") {
+    if (!state.analysis) return;
+    try {
+      const res = await fetch("/api/v1/workspace/triage", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          doc_id: state.analysis.doc_id,
+          entity_type: entityType,
+          entity_key: entityKey,
+          status,
+          note,
+        }),
+      });
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      toast(`Saved override: ${entityKey} → ${status}`);
+      await refreshAfterMutation();
+    } catch (err) {
+      toast(`Triage save failed: ${err.message}`, true);
+    }
+  }
+
+  function openTriageNoteBar(entityType, entityKey, status, curNote) {
+    state.pendingNoteTarget = { entityType, entityKey, status };
+    $("triage-note-label").textContent = entityKey;
+    $("triage-note-input").value = curNote || "";
+    $("triage-note-bar").classList.remove("hidden");
+    $("triage-note-input").focus();
+  }
+
+  async function addAllowlistFromIoC(value, iocType) {
+    const kind = iocType === "ipv4" || iocType === "ipv6" ? "ip" : iocType === "md5" || iocType === "sha1" || iocType === "sha256" ? "hash" : iocType === "url" ? "url" : "domain";
+    try {
+      const res = await fetch("/api/v1/workspace/allowlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ value, kind, reason: `Added from ${state.analysis?.doc_id || "advisory"} triage` }),
+      });
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      toast(`Added ${value} to Org Allowlist`);
+      await refreshAfterMutation();
+    } catch (err) {
+      toast(`Allowlist failed: ${err.message}`, true);
+    }
+  }
+
   async function loadCatalog() {
     const res = await fetch("/api/v1/advisories");
     if (!res.ok) throw new Error(`Catalog load failed (${res.status})`);
     const data = await res.json();
     setDisconnectBanner(false);
     state.catalog = data.advisories || [];
-
-    const groups = new Map();
-    state.catalog.forEach((a) => {
-      if (!groups.has(a.group_label)) groups.set(a.group_label, []);
-      groups.get(a.group_label).push(a);
-    });
-    const optsHtml = Array.from(groups.entries())
-      .map(
-        ([gLabel, items]) =>
-          `<optgroup label="${esc(gLabel)} (${items.length})">${items
-            .map((i) => `<option value="${esc(i.doc_id)}">${esc(i.doc_id)}${i.group === "holdout_non_cisa" ? ` · ${esc(i.agency)}` : ""}</option>`)
-            .join("")}</optgroup>`
-      )
-      .join("");
-    $("top-advisory-select").innerHTML = optsHtml;
-    $("rail-advisory-select").innerHTML = optsHtml;
+    rebuildAdvisorySelects();
 
     const hashDoc = parseHash().doc;
     const preferred =
@@ -2516,6 +2847,7 @@
     state.analysis = data;
     markDirty(false);
     $("tg-title").textContent = `${data.doc_id} — Threat Graph`;
+    renderOverrideBanners(data);
     renderEvidenceView(data);
     renderRulesView(data);
     state.threatGraph.render(data.graph_data);
@@ -2583,6 +2915,7 @@
           soft_flag_shared_infra: ctrl.soft_flag_shared_infra,
           enable_lolrmm: ctrl.enable_lolrmm,
           openrouter_api_key: ctrl.openrouter_api_key,
+          custom_provider: ctrl.custom_provider,
         }),
       });
       if (!res.ok) {
@@ -2695,7 +3028,42 @@
     return state.benchmarksPromise;
   }
 
+  async function switchCorrelationScope(scope) {
+    state.corrScope = scope === "live" ? "live" : "corpus";
+    document.querySelectorAll("[data-corr-scope]").forEach((b) => {
+      const act = b.dataset.corrScope === state.corrScope;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
+    });
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/v1/correlation?scope=${encodeURIComponent(state.corrScope)}`);
+      if (!res.ok) throw new Error(await extractErrorText(res));
+      const corr = await res.json();
+      const totalShared = corr.shared_ttp_count ?? 0;
+      const shownTtp = (corr.graph_data?.types || []).find((t) => t.type === "shared_ttp")?.count ?? Math.min(25, totalShared);
+      $("cc-prov-badge").textContent =
+        state.corrScope === "live"
+          ? `Live · ${corr.corpus_count ?? 17} Corpus + ${corr.workspace_case_count ?? 0} Workspace`
+          : `${corr.advisory_count} Saved Bundles · ATTACK-BERT`;
+      $("cc-cap-badge").textContent = `Top ${shownTtp} of ${totalShared} Shared TTPs`;
+      $("cc-counts").textContent = `${corr.advisory_count} reports · ${corr.shared_cve_count} CVEs · ${totalShared} TTPs`;
+      state.corrInitialized = true;
+      state.corrGraph.render(corr.graph_data);
+      const docForFocus = state.currentCaseId ? (state.analysis?.doc_id || state.currentDocId) : state.currentDocId;
+      state.corrGraph.syncActiveAdvisory(docForFocus, state.inputMode === "saved" || Boolean(state.currentCaseId));
+    } catch (err) {
+      toast(`Correlation load failed: ${err.message}`, true);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function initCorrelationGraph() {
+    if (state.corrScope === "live") {
+      await switchCorrelationScope("live");
+      return;
+    }
     const b = await ensureBenchmarks();
     const corr = b?.correlation;
     const meta = b?.correlation_meta || {};
@@ -2795,10 +3163,146 @@
     }
   }
 
+  async function switchModalTab(tab) {
+    state.activeModalTab = tab;
+    document.querySelectorAll("[data-mtab]").forEach((b) => b.classList.toggle("active", b.dataset.mtab === tab));
+    document.querySelectorAll(".modal-pane").forEach((p) => p.classList.toggle("active", p.id === `mpane-${tab}`));
+    if (tab === "plugins") await loadPluginsTab();
+    if (tab === "allowlist") await loadAllowlistTab();
+    if (tab === "kb") await loadKbTab();
+  }
+
+  async function detectLocalLlms() {
+    const list = $("local-models-list");
+    list.innerHTML = '<span class="meta-hint">Probing 127.0.0.1:11434 &amp; :1234…</span>';
+    try {
+      const res = await fetch("/api/v1/providers/local-models");
+      const data = await res.json();
+      const chips = [];
+      for (const prov of [data.ollama, data.lmstudio]) {
+        if (!prov || !prov.available) continue;
+        (prov.models || []).forEach((m) => {
+          chips.push(`<button type="button" class="model-chip" data-prov-url="${esc(prov.base_url)}" data-prov-model="${esc(m)}">${esc(prov.label)}: ${esc(m)}</button>`);
+        });
+      }
+      if (!chips.length) {
+        list.innerHTML = '<span class="meta-hint">No local Ollama/LM Studio server detected on localhost — enter a custom OpenAI-compatible URL below.</span>';
+        return;
+      }
+      list.innerHTML = chips.join("");
+      list.querySelectorAll("[data-prov-model]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("custom-base-url").value = btn.getAttribute("data-prov-url");
+          $("custom-model-name").value = btn.getAttribute("data-prov-model");
+        });
+      });
+    } catch {
+      list.innerHTML = '<span class="meta-hint">Local probe unavailable.</span>';
+    }
+  }
+
+  async function loadPluginsTab() {
+    try {
+      const res = await fetch("/api/v1/plugins");
+      const data = await res.json();
+      state.plugins = data.plugins || [];
+      $("plugins-list").innerHTML = state.plugins
+        .map(
+          (p) => `<div class="plugin-card">
+            <div class="plugin-card-main">
+              <div class="plugin-card-title">
+                <span>${esc(p.name)}</span>
+                <span class="badge sky">${esc(p.kind)}</span>
+                <span class="badge emerald">v${esc(p.version)}</span>
+              </div>
+              <div class="plugin-card-desc">${esc(p.description)}</div>
+              ${p.error ? `<div class="plugin-err">Error: ${esc(p.error)}</div>` : ""}
+            </div>
+            ${p.error ? '<span class="badge rose">Failed</span>' : `<input type="checkbox" class="toggle-cb" data-plugin-toggle="${esc(p.plugin_id)}" ${p.enabled ? "checked" : ""} />`}
+          </div>`
+        )
+        .join("");
+      $("plugins-list").querySelectorAll("[data-plugin-toggle]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const pid = cb.getAttribute("data-plugin-toggle");
+          const r = await fetch(`/api/v1/plugins/${encodeURIComponent(pid)}/toggle`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ enabled: cb.checked }),
+          });
+          if (r.ok) {
+            toast(`Plugin ${pid} ${cb.checked ? "enabled" : "disabled"}`);
+            await refreshAfterMutation();
+          }
+        });
+      });
+    } catch (err) {
+      $("plugins-list").innerHTML = `<div class="empty-state">Failed to load plugins: ${esc(err.message)}</div>`;
+    }
+  }
+
+  async function loadAllowlistTab() {
+    try {
+      const res = await fetch("/api/v1/workspace/allowlist");
+      const data = await res.json();
+      state.allowlistEntries = data.entries || [];
+      $("allowlist-count").textContent = `${state.allowlistEntries.length} entries`;
+      if (!state.allowlistEntries.length) {
+        $("allowlist-table").innerHTML = '<div class="empty-state">No organization allowlist entries configured.</div>';
+        return;
+      }
+      $("allowlist-table").innerHTML = `<table class="data-table"><thead><tr><th>Kind</th><th>Value</th><th>Reason</th><th></th></tr></thead><tbody>${state.allowlistEntries
+        .map(
+          (e) => `<tr>
+            <td><span class="badge sky">${esc(e.kind)}</span></td>
+            <td class="val-mono">${esc(e.value)}</td>
+            <td class="reason-text">${esc(e.reason || "")}</td>
+            <td class="nowrap"><button type="button" class="tri-btn sup" data-del-allow="${e.id}">Delete</button></td>
+          </tr>`
+        )
+        .join("")}</tbody></table>`;
+      $("allowlist-table").querySelectorAll("[data-del-allow]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-del-allow");
+          await fetch(`/api/v1/workspace/allowlist/${encodeURIComponent(id)}`, { method: "DELETE" });
+          await loadAllowlistTab();
+          await refreshAfterMutation();
+          toast("Removed allowlist entry");
+        });
+      });
+    } catch (err) {
+      $("allowlist-table").innerHTML = `<div class="empty-state">Failed to load allowlist: ${esc(err.message)}</div>`;
+    }
+  }
+
+  async function loadKbTab() {
+    try {
+      const res = await fetch("/api/v1/kb/status");
+      const data = await res.json();
+      $("kb-status-grid").innerHTML = (data.items || [])
+        .map(
+          (it) => `<div class="kb-card">
+            <div class="kb-card-head">
+              <span>${esc(it.name)}</span>
+              <span class="badge ${it.exists ? "emerald" : "amber"}">${it.exists ? "Ready" : "Missing"}</span>
+            </div>
+            <div class="kb-card-meta">${esc(it.count_label)}</div>
+            <div class="kb-card-meta">${it.size_bytes ? `${(it.size_bytes / 1024 / 1024).toFixed(2)} MB` : "Package-managed"}${it.last_modified ? ` · Updated ${esc(it.last_modified)}` : ""}</div>
+            <div class="kb-card-path">${esc(it.path)}</div>
+          </div>`
+        )
+        .join("");
+    } catch (err) {
+      $("kb-status-grid").innerHTML = `<div class="empty-state">Failed to load KB status: ${esc(err.message)}</div>`;
+    }
+  }
+
   function openModal(id) {
     hidePopoverTip();
     if (id === "settings-modal") {
-      syncPolicyCards(getSelectedVerifier() === "hybrid_llm" ? "external" : state.policyMode);
+      const v = getSelectedVerifier();
+      syncPolicyCards(v === "hybrid_llm" ? "external" : v === "custom_llm" ? "custom" : state.policyMode);
+      switchModalTab(state.activeModalTab || "exec");
     }
     $(id).classList.remove("hidden");
   }
@@ -2941,24 +3445,69 @@
     $("paste-text").addEventListener("input", () => setInlineError("paste-error", ""));
 
     $("verifier-select").addEventListener("change", () => {
-      syncPolicyCards(getSelectedVerifier() === "hybrid_llm" ? "external" : "local");
+      const v = getSelectedVerifier();
+      syncPolicyCards(v === "hybrid_llm" ? "external" : v === "custom_llm" ? "custom" : "local");
       updatePrivacyUI();
       markDirty(true);
     });
     $("shared-infra-toggle").addEventListener("change", () => markDirty(true));
     $("lolrmm-toggle").addEventListener("change", () => markDirty(true));
 
-    $("top-advisory-select").addEventListener("change", (e) => {
-      $("rail-advisory-select").value = e.target.value;
-      state.currentDocId = e.target.value;
-      updateAdvisoryMetaHint(e.target.value);
-      runSavedAnalysis(e.target.value, true);
+    const handleSelectAdvisory = (val) => {
+      $("top-advisory-select").value = val;
+      $("rail-advisory-select").value = val;
+      if (String(val).startsWith("ws::")) {
+        loadWorkspaceCase(String(val).slice(4));
+      } else {
+        state.currentCaseId = null;
+        $("btn-delete-ws-case")?.classList.add("hidden");
+        state.currentDocId = val;
+        updateAdvisoryMetaHint(val);
+        runSavedAnalysis(val, true);
+      }
+    };
+    $("top-advisory-select").addEventListener("change", (e) => handleSelectAdvisory(e.target.value));
+    $("rail-advisory-select").addEventListener("change", (e) => handleSelectAdvisory(e.target.value));
+    $("btn-save-workspace")?.addEventListener("click", saveCurrentToWorkspace);
+    $("btn-delete-ws-case")?.addEventListener("click", deleteCurrentWorkspaceCase);
+    document.querySelectorAll("[data-corr-scope]").forEach((b) => {
+      b.addEventListener("click", () => switchCorrelationScope(b.dataset.corrScope));
     });
-    $("rail-advisory-select").addEventListener("change", (e) => {
-      $("top-advisory-select").value = e.target.value;
-      state.currentDocId = e.target.value;
-      updateAdvisoryMetaHint(e.target.value);
-      runSavedAnalysis(e.target.value, true);
+    $("btn-save-triage-note")?.addEventListener("click", async () => {
+      const t = state.pendingNoteTarget;
+      if (!t) return;
+      $("triage-note-bar").classList.add("hidden");
+      await submitTriage(t.entityType, t.entityKey, t.status, $("triage-note-input").value);
+      state.pendingNoteTarget = null;
+    });
+    $("btn-cancel-triage-note")?.addEventListener("click", () => {
+      $("triage-note-bar").classList.add("hidden");
+      state.pendingNoteTarget = null;
+    });
+    $("btn-soar-send")?.addEventListener("click", async () => {
+      const url = ($("soar-webhook-url")?.value || "").trim();
+      if (!url) {
+        toast("Enter a webhook URL first.", true);
+        return;
+      }
+      const p = getActiveCodePayload();
+      let parsed = {};
+      try {
+        parsed = JSON.parse(p.text || "{}");
+      } catch {
+        parsed = { raw: p.text };
+      }
+      try {
+        const res = await fetch("/api/v1/plugins/soar_webhook/push", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ webhook_url: url, payload: parsed }),
+        });
+        if (!res.ok) throw new Error(await extractErrorText(res));
+        toast("SOAR webhook delivered.");
+      } catch (err) {
+        toast(err.message, true);
+      }
     });
 
     // Drag-and-drop hardened Upload UX
@@ -2988,7 +3537,14 @@
     const triggerRun = () => {
       if (state.inputMode === "paste") runPasteAnalysis();
       else if (state.inputMode === "upload") runUploadAnalysis();
-      else runSavedAnalysis($("rail-advisory-select").value || state.currentDocId, true);
+      else {
+        const selVal = $("rail-advisory-select").value || state.currentDocId;
+        if (String(selVal).startsWith("ws::")) {
+          loadWorkspaceCase(String(selVal).slice(4));
+        } else {
+          runSavedAnalysis(selVal, true);
+        }
+      }
     };
     $("btn-top-analyze").addEventListener("click", triggerRun);
     $("btn-run-analysis").addEventListener("click", triggerRun);
@@ -3097,7 +3653,75 @@
       })
     );
     $("policy-card-local").addEventListener("click", () => syncPolicyCards("local"));
+    $("policy-card-custom")?.addEventListener("click", () => syncPolicyCards("custom"));
     $("policy-card-external").addEventListener("click", () => syncPolicyCards("external"));
+    document.querySelectorAll("[data-mtab]").forEach((b) => {
+      b.addEventListener("click", () => switchModalTab(b.dataset.mtab));
+    });
+    $("btn-detect-local-llms")?.addEventListener("click", detectLocalLlms);
+    $("btn-apply-custom-provider")?.addEventListener("click", () => {
+      const baseUrl = ($("custom-base-url")?.value || "").trim();
+      const model = ($("custom-model-name")?.value || "").trim();
+      const apiKey = ($("custom-api-key")?.value || "").trim();
+      if (!baseUrl || !model) {
+        toast("Enter Base URL and Model Name.", true);
+        return;
+      }
+      state.customProvider = { base_url: baseUrl, model, api_key: apiKey };
+      $("verifier-select").value = "custom_llm";
+      $("custom-provider-status").textContent = `Active: ${model}`;
+      updatePrivacyUI();
+      markDirty(true);
+      toast(`Configured custom provider: ${model}`);
+    });
+    $("allowlist-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const value = $("allowlist-value").value.trim();
+      const kind = $("allowlist-kind").value;
+      const reason = $("allowlist-reason").value.trim();
+      try {
+        const res = await fetch("/api/v1/workspace/allowlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ value, kind, reason }),
+        });
+        if (!res.ok) throw new Error(await extractErrorText(res));
+        $("allowlist-value").value = "";
+        $("allowlist-reason").value = "";
+        await loadAllowlistTab();
+        await refreshAfterMutation();
+        toast(`Added ${value} to Org Allowlist`);
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+    $("btn-export-allowlist")?.addEventListener("click", () => {
+      triggerBlobDownload(
+        new Blob([JSON.stringify(state.allowlistEntries || [], null, 2)], { type: "application/json" }),
+        "cti_verify_org_allowlist.json"
+      );
+    });
+    $("allowlist-import-file")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const entries = JSON.parse(await file.text());
+        const res = await fetch("/api/v1/workspace/allowlist/import", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ entries: Array.isArray(entries) ? entries : [] }),
+        });
+        if (!res.ok) throw new Error(await extractErrorText(res));
+        const info = await res.json();
+        await loadAllowlistTab();
+        await refreshAfterMutation();
+        toast(`Imported ${info.imported} allowlist entries`);
+      } catch (err) {
+        toast(`Import failed: ${err.message}`, true);
+      } finally {
+        e.target.value = "";
+      }
+    });
 
     $("btn-toggle-pw").addEventListener("click", () => {
       const inp = $("vault-key-input");
@@ -3172,7 +3796,7 @@
     };
 
     const initial = parseHash();
-    Promise.all([loadHealth(), loadCatalog()])
+    Promise.all([loadHealth(), loadCatalog(), loadWorkspaceCases()])
       .then(() => {
         if (initial.view && initial.view !== "evidence") switchView(initial.view, false);
         pushHash(state.activeView, state.currentDocId, true);

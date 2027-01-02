@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CTI-Verify v4.5 — SOC Analyst Console</title>
+  <title>CTI-Verify v4.6 — SOC Analyst Console</title>
   <script>(function(){try{var t=localStorage.getItem("cti_verify_theme");if(t==="obsidian"||t==="paper"||t==="noir")document.documentElement.setAttribute("data-theme",t);else document.documentElement.setAttribute("data-theme","obsidian");}catch(e){document.documentElement.setAttribute("data-theme","obsidian");}})();</script>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
@@ -77,6 +77,7 @@
           <label class="field-label" for="rail-advisory-select">Advisory Corpus (26 Reports)</label>
           <select id="rail-advisory-select" class="control-input"></select>
           <div id="selected-advisory-meta" class="meta-hint"></div>
+          <button id="btn-delete-ws-case" class="link-btn danger hidden" type="button">Delete Workspace Case</button>
         </div>
 
         <div id="input-paste" class="input-pane">
@@ -116,6 +117,7 @@
           <option value="attack_bert">ATTACK-BERT · Cyber Domain + Proc-Graph</option>
           <option value="rerank">SecureBERT 2.0 · Two-Stage Reranker</option>
           <option value="hybrid_llm">Mode D · External Hybrid Verifier</option>
+          <option value="custom_llm">Custom / Local LLM · OpenAI-Compatible</option>
         </select>
         <div id="engine-caption" class="engine-caption">Lexical BM25 + TF-IDF cosine over 706 ATT&amp;CK techniques. 100% offline CPU.</div>
 
@@ -167,6 +169,10 @@
       <div class="rail-section rail-actions">
         <div id="dirty-hint" class="dirty-hint hidden">● Settings changed — run to update results</div>
         <button id="btn-run-analysis" class="btn-primary full" type="button">Run Analysis</button>
+        <div class="ws-save-row">
+          <input id="ws-save-tags" class="control-input ws-tag-input" type="text" placeholder="Optional tags (comma-sep)" autocomplete="off" />
+          <button id="btn-save-workspace" class="btn-secondary sm" type="button" title="Save active report into persistent local SQLite Workspace">Save to Workspace</button>
+        </div>
         <button id="btn-download-pack" class="btn-secondary full" type="button">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           <span>Download Case Pack (.zip)</span>
@@ -237,6 +243,8 @@
               <span class="blind-dot"></span>
               <span id="blind-banner-text">BLIND MODE ACTIVE · Redacted MITRE IDs &amp; tables · Switched automatically to Pure Prose Mode</span>
             </div>
+            <!-- Analyst Triage Override / Allowlist Active Banner -->
+            <div id="override-banner-evidence" class="override-banner hidden"></div>
             <div id="prose-container" class="prose-box">
               <div class="skeleton-stack">
                 <div class="skeleton-line w90"></div>
@@ -259,6 +267,12 @@
                 <button class="sub-tab" data-rtab="review" type="button">Needs Review <span id="cnt-review" class="cnt violet">0</span></button>
               </div>
               <input id="audit-search" class="search-sm" type="text" placeholder="Filter rows (/)..." />
+            </div>
+            <div id="triage-note-bar" class="triage-note-bar hidden">
+              <span id="triage-note-label" class="triage-note-label"></span>
+              <input id="triage-note-input" class="control-input" type="text" placeholder="Analyst rationale note..." autocomplete="off" />
+              <button id="btn-save-triage-note" class="btn-primary sm" type="button">Save</button>
+              <button id="btn-cancel-triage-note" class="btn-secondary sm" type="button">Cancel</button>
             </div>
             <div id="audit-table-body" class="table-scroll">
               <div class="skeleton-stack" style="padding:16px;">
@@ -334,7 +348,7 @@
 
           <div class="panel code-panel">
             <div class="panel-head wrap">
-              <div class="sub-tabs" role="tablist">
+              <div id="rules-code-tabs" class="sub-tabs" role="tablist">
                 <button class="sub-tab active" data-ctab="splunk" type="button">Splunk SPL</button>
                 <button class="sub-tab" data-ctab="elastic" type="button">Elastic Lucene</button>
                 <button class="sub-tab" data-ctab="sigma" type="button">Sigma YAML</button>
@@ -347,6 +361,12 @@
                 <button id="btn-copy-code" class="btn-secondary sm" type="button">Copy</button>
                 <button id="btn-dl-code" class="btn-secondary sm" type="button">Download</button>
               </div>
+            </div>
+            <div id="override-banner-rules" class="override-banner hidden"></div>
+            <div id="soar-push-bar" class="soar-push-bar hidden">
+              <span class="soar-label">Opt-In Webhook Push:</span>
+              <input id="soar-webhook-url" class="control-input mono" type="url" placeholder="https://your-soar.local/webhook (manual send only)" autocomplete="off" />
+              <button id="btn-soar-send" class="btn-primary sm" type="button">Send</button>
             </div>
             <pre id="code-viewer" class="code-box mono"></pre>
           </div>
@@ -372,6 +392,10 @@
               <span class="pulse-dot"></span>
               <span class="hud-title">Cross-Campaign Correlation</span>
               <span id="cc-counts" class="hud-sub">Loading...</span>
+            </div>
+            <div class="scope-toggle glass" role="group" aria-label="Correlation scope">
+              <button id="cc-scope-corpus" class="scope-btn active" data-corr-scope="corpus" type="button" aria-pressed="true">Benchmark (17)</button>
+              <button id="cc-scope-live" class="scope-btn" data-corr-scope="live" type="button" aria-pressed="false">Live Workspace</button>
             </div>
             <span id="cc-prov-badge" class="prov-chip glass">17 Saved Bundles · ATTACK-BERT</span>
             <span id="cc-cap-badge" class="prov-chip glass amber">Top 25 of 109 Shared TTPs</span>
@@ -419,69 +443,149 @@
   <!-- VIEWPORT-CLAMPED POPOVER TOOLTIP -->
   <div id="popover-tip" class="popover-tip hidden" role="tooltip"></div>
 
-  <!-- UNIVERSAL EXECUTION & DATA POLICY MODAL -->
+  <!-- UNIVERSAL EXECUTION & DATA POLICY MODAL (4-TAB PLATFORM HUB) -->
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
-    <div class="modal-card modal-policy glass">
+    <div class="modal-card modal-wide glass">
       <div class="modal-head">
         <div>
-          <h2 id="settings-modal-title">Execution &amp; Data Policy</h2>
-          <p class="modal-sub">Choose how threat prose is verified. IoC filtering, STIX 2.1, YARA-X, and pySigma always run locally.</p>
+          <h2 id="settings-modal-title">Execution &amp; Platform Policy</h2>
+          <p class="modal-sub">Manage AI verification providers, drop-in plugins, organization allowlist, and offline Knowledge Bases.</p>
         </div>
         <button id="btn-close-settings" class="icon-btn" type="button" title="Close (Esc)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-mtab="exec" type="button">Execution &amp; AI</button>
+        <button class="modal-tab" data-mtab="plugins" type="button">Plugins</button>
+        <button class="modal-tab" data-mtab="allowlist" type="button">Org Allowlist</button>
+        <button class="modal-tab" data-mtab="kb" type="button">Knowledge Base</button>
+      </div>
       <div class="modal-body">
-        <div class="policy-cards">
-          <button id="policy-card-local" class="policy-card active" type="button">
-            <div class="policy-card-head">
-              <strong>Local Air-Gapped Execution</strong>
-              <span class="badge emerald">Default</span>
-            </div>
-            <p>Zero outbound network traffic, no credentials required, 100% deterministic extraction paired with local CPU models.</p>
-          </button>
-          <button id="policy-card-external" class="policy-card" type="button">
-            <div class="policy-card-head">
-              <strong>External LLM Verifier</strong>
-              <span class="badge amber">Opt-In Hybrid</span>
-            </div>
-            <p>Sends only narrative sentences &amp; top-25 ATT&amp;CK candidates to an approved external model endpoint for double-checking.</p>
-          </button>
-        </div>
-
-        <!-- Dynamically revealed only when External LLM Verifier is selected/expanded -->
-        <div id="policy-external-panel" class="policy-external hidden">
-          <div class="vault-status-row">
-            <span class="vault-k">Connection Credential Status</span>
-            <span id="vault-status-badge" class="badge sky">Checking…</span>
+        <!-- TAB 1: EXECUTION & AI -->
+        <div id="mpane-exec" class="modal-pane active">
+          <div class="policy-cards policy-cards-3">
+            <button id="policy-card-local" class="policy-card active" type="button">
+              <div class="policy-card-head">
+                <strong>Local Air-Gapped CPU</strong>
+                <span class="badge emerald">Default</span>
+              </div>
+              <p>Zero outbound network traffic, no credentials required, 100% deterministic extraction + local CPU models.</p>
+            </button>
+            <button id="policy-card-custom" class="policy-card" type="button">
+              <div class="policy-card-head">
+                <strong>Local / Custom OpenAI</strong>
+                <span class="badge sky">Pluggable</span>
+              </div>
+              <p>Ollama, LM Studio, or any OpenAI-compatible <code>/v1/chat/completions</code> server with 0-hallucination guard.</p>
+            </button>
+            <button id="policy-card-external" class="policy-card" type="button">
+              <div class="policy-card-head">
+                <strong>OpenRouter Free Hybrid</strong>
+                <span class="badge amber">Opt-In</span>
+              </div>
+              <p>Sends narrative sentences + top-25 candidates to locked $0/M NVIDIA endpoints only.</p>
+            </button>
           </div>
 
-          <div class="vault-field">
-            <label class="field-label" for="vault-key-input">Session API Credential (optional if server environment is configured)</label>
-            <div class="pw-wrap">
-              <input id="vault-key-input" class="control-input mono" type="password" placeholder="Enter session credential (memory only)" autocomplete="off" data-lpignore="true" />
-              <button id="btn-toggle-pw" class="icon-btn sm" type="button" title="Show/hide credential">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              </button>
+          <div id="policy-custom-panel" class="policy-external hidden">
+            <div class="vault-status-row">
+              <span class="vault-k">Local LLM Auto-Detection (127.0.0.1 only)</span>
+              <button id="btn-detect-local-llms" class="btn-secondary sm" type="button">Detect Local Models</button>
+            </div>
+            <div id="local-models-list" class="local-models-list"></div>
+            <div class="custom-provider-grid">
+              <div>
+                <label class="field-label" for="custom-base-url">Base URL</label>
+                <input id="custom-base-url" class="control-input mono" type="url" placeholder="http://127.0.0.1:11434/v1" autocomplete="off" />
+              </div>
+              <div>
+                <label class="field-label" for="custom-model-name">Model Name</label>
+                <input id="custom-model-name" class="control-input mono" type="text" placeholder="llama3.2:latest" autocomplete="off" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="custom-api-key">Optional Session API Key (memory only)</label>
+              <input id="custom-api-key" class="control-input mono" type="password" placeholder="Leave blank for local Ollama / LM Studio" autocomplete="off" data-lpignore="true" />
             </div>
             <div class="vault-actions">
-              <button id="btn-apply-session-key" class="btn-primary" type="button">Apply Session Key</button>
-              <button id="btn-clear-session-key" class="btn-secondary" type="button">Clear</button>
+              <button id="btn-apply-custom-provider" class="btn-primary sm" type="button">Use Custom Provider</button>
+              <span id="custom-provider-status" class="meta-hint"></span>
             </div>
           </div>
 
-          <div class="privacy-guarantee">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10B981" stroke-width="2"><path d="M12 2 4 5.5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
-            <div><strong>Memory only — never persisted to disk, localStorage, or Git.</strong><br/>Credential lives solely in browser memory and is restored immediately after each request completes.</div>
+          <!-- Dynamically revealed only when External LLM Verifier is selected/expanded -->
+          <div id="policy-external-panel" class="policy-external hidden">
+            <div class="vault-status-row">
+              <span class="vault-k">Connection Credential Status</span>
+              <span id="vault-status-badge" class="badge sky">Checking…</span>
+            </div>
+
+            <div class="vault-field">
+              <label class="field-label" for="vault-key-input">Session API Credential (optional if server environment is configured)</label>
+              <div class="pw-wrap">
+                <input id="vault-key-input" class="control-input mono" type="password" placeholder="Enter session credential (memory only)" autocomplete="off" data-lpignore="true" />
+                <button id="btn-toggle-pw" class="icon-btn sm" type="button" title="Show/hide credential">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="vault-actions">
+                <button id="btn-apply-session-key" class="btn-primary" type="button">Apply Session Key</button>
+                <button id="btn-clear-session-key" class="btn-secondary" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="privacy-guarantee">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10B981" stroke-width="2"><path d="M12 2 4 5.5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11v-6L12 2Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div><strong>Memory only — never persisted to disk, localStorage, or Git.</strong><br/>Credential lives solely in browser memory and is restored immediately after each request completes.</div>
+            </div>
           </div>
+
+          <details class="policy-details">
+            <summary>
+              <span>Outbound Endpoint Policy</span>
+              <span class="badge rose">Paid Models: BLOCKED</span>
+            </summary>
+            <p class="policy-note">Restricted by default to verified zero-cost open endpoints to prevent unapproved model routing or unexpected API billing.</p>
+            <ul id="vault-model-list" class="allowlist-items"></ul>
+          </details>
         </div>
 
-        <details class="policy-details">
-          <summary>
-            <span>Outbound Endpoint Policy</span>
-            <span class="badge rose">Paid Models: BLOCKED</span>
-          </summary>
-          <p class="policy-note">Restricted by default to verified zero-cost open endpoints to prevent unapproved model routing or unexpected API billing.</p>
-          <ul id="vault-model-list" class="allowlist-items"></ul>
-        </details>
+        <!-- TAB 2: PLUGINS -->
+        <div id="mpane-plugins" class="modal-pane">
+          <div class="modal-pane-head">
+            <span class="meta-hint">Drop-in modules auto-discovered from <code>plugins/*.py</code>. Enabled exporters appear directly in View 3 &amp; Case Pack <code>.zip</code>.</span>
+          </div>
+          <div id="plugins-list" class="plugin-list"></div>
+        </div>
+
+        <!-- TAB 3: ORG ALLOWLIST -->
+        <div id="mpane-allowlist" class="modal-pane">
+          <form id="allowlist-form" class="allowlist-form">
+            <input id="allowlist-value" class="control-input mono" type="text" placeholder="corp.example.com, 10.0.0.0/8, or hash" required autocomplete="off" />
+            <select id="allowlist-kind" class="control-input">
+              <option value="domain">domain</option>
+              <option value="ip">ip</option>
+              <option value="cidr">cidr</option>
+              <option value="url">url</option>
+              <option value="hash">hash</option>
+              <option value="keyword">keyword</option>
+            </select>
+            <input id="allowlist-reason" class="control-input" type="text" placeholder="Reason (e.g. Internal SOC infra)" autocomplete="off" />
+            <button class="btn-primary sm" type="submit">Add</button>
+          </form>
+          <div class="allowlist-toolbar">
+            <span id="allowlist-count" class="meta-hint">0 entries</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-export-allowlist" class="btn-secondary sm" type="button">Export JSON</button>
+              <label class="btn-secondary sm" style="cursor:pointer;">Import JSON<input id="allowlist-import-file" type="file" accept=".json" hidden /></label>
+            </div>
+          </div>
+          <div id="allowlist-table" class="table-scroll" style="max-height:260px;"></div>
+        </div>
+
+        <!-- TAB 4: KNOWLEDGE BASE -->
+        <div id="mpane-kb" class="modal-pane">
+          <div id="kb-status-grid" class="kb-grid"></div>
+        </div>
       </div>
     </div>
   </div>
