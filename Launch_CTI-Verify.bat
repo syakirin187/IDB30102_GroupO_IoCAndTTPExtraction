@@ -6,9 +6,10 @@ if not exist ".\.venv\Scripts\cti-verify.exe" (
     echo [CTI-Verify] Virtual environment not initialized.
     echo.
     echo Please set up the environment first:
-    echo   python -m venv .venv
-    echo   .\.venv\Scripts\pip.exe install -r requirements.txt
-    echo   .\.venv\Scripts\pip.exe install -e ".[desktop]"
+    echo   1. python -m venv .venv
+    echo   2. .\.venv\Scripts\pip.exe install --index-url https://download.pytorch.org/whl/cpu torch
+    echo   3. .\.venv\Scripts\pip.exe install -e .
+    echo   4. .\.venv\Scripts\cti-verify.exe fetch
     echo.
     pause
     popd

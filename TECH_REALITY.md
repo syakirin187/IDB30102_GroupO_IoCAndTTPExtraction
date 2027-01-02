@@ -5,8 +5,8 @@
 > **Status Label:** Preliminary Proof-of-Concept / Expected Outputs
 
 ## 1. Environment & Installed Package Versions
-- **Python:** `3.12.10` (`C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\python.exe`)
-- **CLI Entrypoint:** `C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe`
+- **Python:** `3.12.10` (`.venv\Scripts\python.exe`)
+- **CLI Entrypoint:** `.venv\Scripts\cti-verify.exe`
 - **OS:** Windows-11-10.0.26300-SP0
 
 ```text
@@ -105,7 +105,7 @@ yara-x==1.25.0
 ## 3. Executed Verification Commands
 ### 3.1 Environment Doctor (`cti-verify doctor`)
 ```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe doctor
+$ .venv\Scripts\cti-verify.exe doctor
 (exit=0)
 CTI-Verify v4.3 Environment Doctor                       
 ┌─────────────────────────────────────┬────────┬──────────────────────────────┐
@@ -160,12 +160,12 @@ CTI-Verify v4.3 Environment Doctor
 
 ### 3.2 Full Test Suite (`pytest`, 39 tests incl. zero-peeking, B2 full-context, holdout, FP CSV, live HTTP & Streamlit smokes)
 ```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\python.exe -m pytest -v 04_Source_Code/tests/test_pipeline.py
+$ .venv\Scripts\python.exe -m pytest -v 04_Source_Code/tests/test_pipeline.py
 (exit=0)
 ============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\python.exe
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- .venv\Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3
+rootdir: .
 configfile: pytest.ini
 plugins: anyio-4.17.0, huggingface_hub-2.9.0, platformdirs-4.16.0
 collecting ... collected 39 items
@@ -215,7 +215,7 @@ collecting ... collected 39 items
 
 ### 3.3 Development Dual Benchmark (`cti-verify eval --ablation --blind --llm-baseline`)
 ```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe eval --ablation --blind --llm-baseline
+$ .venv\Scripts\cti-verify.exe eval --ablation --blind --llm-baseline
 (exit=0)
 Standard CISA Benchmark (17 advisories)                    
 ┌────────┬────────┬────────┬────────┬───────┬────────┬───────┬────────┬───────┐
@@ -249,7 +249,7 @@ Standard CISA Benchmark (17 advisories)
 │ FP Taxonomy: 66 unlisted CVEs, 42 unlisted hashes, 56 residual noise FPs  | │
 │ Eff. Noise-Only P: 96.31%                                                   │
 │ Scorecard:                                                                  │
-│ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\06_Result │
+│ 06_Result │
 │ s_or_Expected_Output\executive_scorecard.html                               │
 └─────────────────────────────────────────────────────────────────────────────┘
 
@@ -275,7 +275,7 @@ Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3314
 
 ### 3.4 Zero-Touch Unseen Holdout Evaluation (`cti-verify eval --holdout`)
 ```text
-$ C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\.venv\Scripts\cti-verify.exe eval --holdout
+$ .venv\Scripts\cti-verify.exe eval --holdout
 (exit=0)
 Unseen CISA Holdout — Standard (6 advisories, FROZEN engine)          
 ┌────────────┬────────┬────────┬───────────┬───────────┬────────────┬─────────┐
@@ -328,7 +328,7 @@ Loading weights: 100%|██████████| 138/138 [00:00<00:00, 504.
 ## 4. Development Set Results (17 Advisories, Zero-Peeking Auto-Regime)
 - **Auto Regime Selector:** `True` | **B2 Status:** `16k (17/17 std, 17/17 blind) | Full120k (17/17 std, 17/17 blind)` | **Mode D Status:** `completed (17/17 std, 17/17 blind)`
 - **B2 Hallucinated TTPs:** 16k=`13`, Full120k=`23` | **Mode D Hallucinations Rejected:** `206`
-- **FP Taxonomy Sample CSV:** `C:\Users\Lysander\Downloads\Stage1_GroupO_ExplainableHybridCTI-v3\06_Results_or_Expected_Output\fp_taxonomy_audit_sample.csv`
+- **FP Taxonomy Sample CSV:** `06_Results_or_Expected_Output\fp_taxonomy_audit_sample.csv`
 
 ### 4.1 Standard CISA Benchmark (With Explicit IDs)
 | System | IoC TP | IoC FP | IoC Precision | IoC F1 | TTP P | TTP R | Strict F1 | Parent F1 | STIX Err % | Grounding % | Avg Time (s) |

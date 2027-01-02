@@ -90,29 +90,61 @@ Every metric below is taken directly from saved evaluation artifacts in `06_Resu
 
 ---
 
-## 60-Second Quickstart
+## Fresh Clone → Running App Quickstart
+
+### Windows (PowerShell)
 
 ```powershell
-# 1. One-click native desktop console (pywebview, auto-shutdown on close)
+git clone <YOUR_GITHUB_REPO_URL>
+cd Stage1_GroupO_ExplainableHybridCTI-v3
+
+python -m venv .venv
+.\.venv\Scripts\pip.exe install --index-url https://download.pytorch.org/whl/cpu torch
+.\.venv\Scripts\pip.exe install -e .
+.\.venv\Scripts\cti-verify.exe fetch
+.\.venv\Scripts\cti-verify.exe doctor
+
+# Launch native desktop window (auto-shutdown on close)
 .\Launch_CTI-Verify.bat
-# or via CLI:
-.venv\Scripts\cti-verify.exe app
+# Or via CLI:
+.\.venv\Scripts\cti-verify.exe app
+# Or local web console (http://127.0.0.1:8000):
+.\.venv\Scripts\cti-verify.exe serve --host 127.0.0.1 --port 8000
+```
 
-# 2. Local Dark SOC Web Console (zero build step, zero CDNs)
-.venv\Scripts\cti-verify.exe serve --host 127.0.0.1 --port 8000
+### macOS / Linux (bash / zsh)
 
-# 3. Verify environment, 30+ packages, KBs & compiler gates
-.venv\Scripts\cti-verify.exe doctor
+```bash
+git clone <YOUR_GITHUB_REPO_URL>
+cd Stage1_GroupO_ExplainableHybridCTI-v3
 
-# 4. Run batch pipeline, campaign correlation, plugin & KB inspection
-.venv\Scripts\cti-verify.exe batch
-.venv\Scripts\cti-verify.exe correlate
-.venv\Scripts\cti-verify.exe plugins list
-.venv\Scripts\cti-verify.exe kb status
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --index-url https://download.pytorch.org/whl/cpu torch
+pip install -e .
+cti-verify fetch
+cti-verify doctor
 
-# 5. Run full lint, JS module syntax & 69-test verification suite
-.venv\Scripts\ruff.exe check 04_Source_Code plugins
-.venv\Scripts\pytest.exe -v 04_Source_Code/tests/
+# Launch local dark SOC web console (http://127.0.0.1:8000)
+cti-verify serve --host 127.0.0.1 --port 8000
+# Or native desktop window:
+cti-verify app
+```
+
+> **First-Run Offline KB & Model Expectations:** Large knowledge bases (`05_Data_or_Sample_Input/kb/enterprise-attack.json` ~55 MB and `rmm_tools.json`) are gitignored and downloaded once by `cti-verify fetch`. The default **TF-IDF** verifier runs immediately **100% offline (`<1s`)** with zero external model downloads. Optional semantic CPU verifiers (`minilm`, `attack_bert`, `rerank`) download once from HuggingFace on first selection and cache locally for offline reuse.
+
+### Common CLI & Verification Commands
+
+```powershell
+# Run batch pipeline, campaign correlation, plugin & KB inspection
+.\.venv\Scripts\cti-verify.exe batch
+.\.venv\Scripts\cti-verify.exe correlate
+.\.venv\Scripts\cti-verify.exe plugins list
+.\.venv\Scripts\cti-verify.exe kb status
+
+# Run full lint, JS module syntax & 69-test verification suite
+.\.venv\Scripts\ruff.exe check 04_Source_Code plugins
+.\.venv\Scripts\pytest.exe -v 04_Source_Code/tests/
 ```
 
 **Local Ollama / OpenAI-Compatible AI Setup (Optional):** Open **Execution & Policy** in the top bar → **Execution & AI** tab → **Custom / Local LLM** → click **Detect Local Models** (`127.0.0.1:11434` Ollama or `127.0.0.1:1234` LM Studio), or enter any OpenAI-compatible `/v1` endpoint. Optional API keys live strictly in memory—never persisted to SQLite, `localStorage`, or Git.
