@@ -6,11 +6,16 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 
 SRC_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SRC_DIR.parent
+_HAS_ADVISORY_CORPUS = (REPO_ROOT / "05_Data_or_Sample_Input" / "advisories" / "AA24-109A_akira.txt").exists()
+_HAS_CORRELATION_OUTPUTS = (
+    REPO_ROOT / "06_Results_or_Expected_Output" / "campaign_correlation" / "correlation_summary.json"
+).exists()
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -19,6 +24,7 @@ from api import api_app
 from cli import app as cli_app
 
 
+@pytest.mark.skipif(not _HAS_CORRELATION_OUTPUTS, reason="Member 4 correlation outputs (06_Results_or_Expected_Output) not yet populated")
 def test_v46_workspace_crud_and_live_correlation(tmp_path: Path, monkeypatch) -> None:
     db_file = tmp_path / "ws_test.db"
     monkeypatch.setenv("CTI_VERIFY_WORKSPACE_DB", str(db_file))
@@ -153,6 +159,7 @@ def test_v46_triage_overrides_and_org_allowlist_downstream_exclusion(tmp_path: P
     assert client.delete(f"/api/v1/workspace/allowlist/{allow_id}").status_code == 200
 
 
+@pytest.mark.skipif(not _HAS_ADVISORY_CORPUS, reason="Member 4 advisory corpus (05_Data_or_Sample_Input/advisories) not yet populated")
 def test_v46_triage_promote_needs_review_to_active_ttps(tmp_path: Path, monkeypatch) -> None:
     db_file = tmp_path / "promote_test.db"
     monkeypatch.setenv("CTI_VERIFY_WORKSPACE_DB", str(db_file))
@@ -325,6 +332,7 @@ def test_v46_soar_webhook_url_validation() -> None:
     assert r.status_code == 400
 
 
+@pytest.mark.skipif(not _HAS_CORRELATION_OUTPUTS, reason="Member 4 correlation outputs (06_Results_or_Expected_Output) not yet populated")
 def test_v46_correlate_live_workspace_preserves_corpus_file(tmp_path: Path, monkeypatch) -> None:
     from correlator import correlate_live_workspace
 

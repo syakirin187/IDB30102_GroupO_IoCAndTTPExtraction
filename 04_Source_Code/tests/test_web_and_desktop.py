@@ -27,7 +27,8 @@ from ingest import load_advisory
 from ioc_extractor import extract_iocs
 from misp_filter import BenignIoCFilter
 
-FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+_DATA_FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+FIXTURES_DIR = _DATA_FIXTURES_DIR if _DATA_FIXTURES_DIR.exists() else Path(__file__).resolve().parent / "fixtures"
 MINI_ADVISORY = FIXTURES_DIR / "sample_advisory_mini.txt"
 MINI_ATTACK_KB = FIXTURES_DIR / "sample_attack_mini.json"
 

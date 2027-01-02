@@ -14,7 +14,8 @@ import matplotlib.pyplot as plt
 
 SRC_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SRC_DIR.parent
-FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+_DATA_FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+FIXTURES_DIR = _DATA_FIXTURES_DIR if _DATA_FIXTURES_DIR.exists() else Path(__file__).resolve().parent / "fixtures"
 MINI_ADVISORY = FIXTURES_DIR / "sample_advisory_mini.txt"
 MINI_GT = FIXTURES_DIR / "sample_advisory_mini_gt.json"
 MINI_ATTACK_KB = FIXTURES_DIR / "sample_attack_mini.json"

@@ -7,16 +7,20 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 
 SRC_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SRC_DIR.parent
-FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+_DATA_FIXTURES_DIR = REPO_ROOT / "05_Data_or_Sample_Input" / "fixtures"
+FIXTURES_DIR = _DATA_FIXTURES_DIR if _DATA_FIXTURES_DIR.exists() else Path(__file__).resolve().parent / "fixtures"
 MINI_ADVISORY = FIXTURES_DIR / "sample_advisory_mini.txt"
 MINI_GT = FIXTURES_DIR / "sample_advisory_mini_gt.json"
 MINI_ATTACK_KB = FIXTURES_DIR / "sample_attack_mini.json"
+_HAS_ADVISORY_CORPUS = (REPO_ROOT / "05_Data_or_Sample_Input" / "advisories" / "AA24-109A_akira.txt").exists()
+_HAS_EVAL_OUTPUTS = (REPO_ROOT / "06_Results_or_Expected_Output" / "evaluation_summary.json").exists()
 
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
@@ -290,6 +294,7 @@ def test_v4_fastapi_health_and_analyze() -> None:
     assert rf.headers["content-type"] == "application/zip"
 
 
+@pytest.mark.skipif(not _HAS_ADVISORY_CORPUS, reason="Member 4 advisory corpus (05_Data_or_Sample_Input/advisories) not yet populated")
 def test_v4_doctor_and_stress_test_tp_preservation(tmp_path: Path) -> None:
     runner = CliRunner()
     d = runner.invoke(cli_app, ["doctor"])
@@ -408,6 +413,7 @@ def test_v42_live_streamlit_headless_boot_smoke() -> None:
             proc.kill()
 
 
+@pytest.mark.skipif(not _HAS_ADVISORY_CORPUS, reason="Member 4 advisory corpus (05_Data_or_Sample_Input/advisories) not yet populated")
 def test_v44_api_advisories_and_case_pack() -> None:
     import io
     import zipfile
@@ -448,6 +454,7 @@ def test_v44_api_advisories_and_case_pack() -> None:
         assert any(n.endswith(".spl") for n in names)
 
 
+@pytest.mark.skipif(not _HAS_EVAL_OUTPUTS, reason="Member 4 benchmark outputs (06_Results_or_Expected_Output) not yet populated")
 def test_v44_api_benchmarks_endpoint() -> None:
     from fastapi.testclient import TestClient
     from api import api_app
