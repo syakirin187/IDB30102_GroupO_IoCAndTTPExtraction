@@ -17,6 +17,10 @@
 
 ## 48-Second Guided Walkthrough
 
+
+https://github.com/user-attachments/assets/33038a3f-21aa-44a5-bb7c-16183bf97bfa
+
+
 Watch the full end-to-end walkthrough and download the master showcase videos from the **[v4.7-cti-verify Release](https://github.com/adambinborhan01-boop/CTI-Verify/releases/tag/v4.7-cti-verify)**:
 - **`CTI-Verify-v4.7-Guided-Walkthrough-1080p60.mp4`** — Full 48s 1080p60 master (47.5 MB)
 - **`CTI-Verify-v4.7-Guided-Walkthrough-GitHub.mp4`** — Crisp 720p30 web cut (8.26 MiB, `< 10 MB` inline-ready)
